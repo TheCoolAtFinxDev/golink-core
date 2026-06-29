@@ -39,6 +39,14 @@ export class PspSessionCacheService {
     return token;
   }
 
+  async hasValid(merchantId: string, rail: PspRail): Promise<boolean> {
+    const now = new Date();
+    const existing = await this.prisma.pspSessionCache.findUnique({
+      where: { merchantId_rail: { merchantId, rail } },
+    });
+    return !!(existing && existing.expiresAt > now);
+  }
+
   async invalidate(merchantId: string, rail: PspRail): Promise<void> {
     await this.prisma.pspSessionCache.deleteMany({ where: { merchantId, rail } });
   }

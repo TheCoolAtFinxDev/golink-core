@@ -7,11 +7,13 @@ import type {
   PaymentProvider,
   PspRail,
   RefundParams,
+  TransactionType,
 } from '../payment-provider.interface';
 
 @Injectable()
 export class CpsPaymentProvider implements PaymentProvider {
   readonly rail: PspRail = 'EFT';
+  readonly capabilities: ReadonlySet<TransactionType> = new Set(['EFT_BATCH']);
   private readonly logger = new Logger(CpsPaymentProvider.name);
 
   constructor(private readonly prisma: PrismaService) {}

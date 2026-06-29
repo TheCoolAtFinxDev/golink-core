@@ -12,7 +12,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import type { Response } from 'express';
-import { ApiBearerAuth, ApiOperation, ApiSecurity, ApiTags, ApiHeader, ApiResponse, ApiParam, ApiQuery } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiExcludeController, ApiOperation, ApiSecurity, ApiTags, ApiHeader, ApiResponse, ApiParam, ApiQuery } from '@nestjs/swagger';
 import {
   IsEnum,
   IsInt,
@@ -97,27 +97,49 @@ export class PaymentsController {
   @Post()
   @ApiOperation({
     summary: 'Submit a payment instruction',
-    description: `
-Submits a payment instruction to the Golink Transact gateway. The gateway routes the request
-to the appropriate PSP based on the \`rail\` field and the merchant's configured PSP settings.
+    description: `Submits a payment instruction to the gateway. Routing to the correct PSP and transaction type is automatic.
 
-**Idempotency:** Requests with the same \`idempotencyKey\` (scoped per merchant) return the
-original response without re-executing. Safe to retry on network failures.
+**Idempotency:** The same \`idempotencyKey\` (scoped per merchant) always returns the original response — safe to retry on network failures.
 
-**Supported rails:**
-- \`MPESA\` — Vodacom M-PESA (Lesotho). \`payer.phone\` required in \`266XXXXXXXX\` format.
-- \`ECOCASH\` — Econet EcoCash. \`payer.phone\` required.
-- \`CARD\` — iVeri card acquiring. \`cardData\` required. Supports 3DS.
-- \`EFT\` — Nedbank CPS batch EFT.
+**Transaction type routing (automatic):**
+| Condition | Type | Action |
+|---|---|---|
+| MPESA DEBIT, no storedPaymentMethodId | C2B | USSD push to \`payer.phone\` |
+| MPESA DEBIT, storedPaymentMethodId = mandate | DIRECT_DEBIT | Silent charge, no USSD |
+| MPESA CREDIT, payee.phone | B2C | Disburse to phone wallet |
+| MPESA CREDIT, payee.shortCode | B2B | Pay to business shortcode |
+| CARD DEBIT, cardData | CARD_CIT | Card-present / e-commerce |
+| CARD DEBIT, storedPaymentMethodId | CARD_MIT | Merchant-initiated (subscription) |
 
-**Response statuses:**
-- \`PENDING\` / \`PROCESSING\` — Payment queued or awaiting PSP confirmation
-- \`SUCCEEDED\` — Payment completed successfully
-- \`FAILED\` — Payment rejected by PSP (see execution \`responsePayload\` for reason)
-    `.trim(),
+**Response status lifecycle:** \`PENDING\` → \`PROCESSING\` → \`SUCCEEDED\` | \`FAILED\`
+
+M-PESA C2B and B2C/B2B are asynchronous — the instruction returns \`PROCESSING\` and transitions to \`SUCCEEDED\` or \`FAILED\` via PSP callback. Subscribe to \`payment.succeeded\` / \`payment.failed\` webhooks.
+
+iVeri CARD and M-PESA Direct Debit are synchronous — the final status is in the response.`,
   })
-  @ApiResponse({ status: 200, description: 'Payment instruction created and executed' })
-  @ApiResponse({ status: 422, description: 'No active PSP config for the requested rail' })
+  @ApiResponse({
+    status: 200,
+    description: 'Payment instruction created and PSP execution initiated',
+    schema: {
+      example: {
+        id: 'f47ac10b-58cc-4372-a567-0e02b2c3d479',
+        status: 'PROCESSING',
+        direction: 'DEBIT',
+        rail: 'MPESA',
+        amount: '150.00',
+        currency: 'LSL',
+        payer: { phone: '26662227190', name: 'Mohau Ramakhula' },
+        payee: { name: 'IthembaHealth' },
+        sourceReference: 'BILL-2026-00123',
+        description: 'Monthly health cover',
+        idempotencyKey: 'merchant:bill-123-attempt-1',
+        createdAt: '2026-06-29T10:00:00.000Z',
+        executions: [{ id: 'uuid', attempt: 1, status: 'PENDING', pspRail: 'MPESA', pspReference: 'GLNK…' }],
+      },
+    },
+  })
+  @ApiResponse({ status: 409, description: 'Duplicate idempotency key with different parameters' })
+  @ApiResponse({ status: 422, description: 'No active PSP config for the requested rail, or rail does not support the requested transaction type' })
   @ApiResponse({ status: 401, description: 'Invalid or missing API key' })
   submit(
     @Body() dto: CreatePaymentDto,
@@ -142,7 +164,7 @@ original response without re-executing. Safe to retry on network failures.
   @ApiQuery({ name: 'limit', required: false, description: 'Max results (default 50, max 200)' })
   @ApiQuery({ name: 'offset', required: false, description: 'Pagination offset (default 0)' })
   @ApiQuery({ name: 'format', required: false, enum: ['json','csv'], description: 'Response format. Use csv for reconciliation export.' })
-  @ApiResponse({ status: 200, description: 'List of payment instructions (JSON or CSV)' })
+  @ApiResponse({ status: 200, description: 'Array of payment instructions (JSON) or CSV text for download' })
   async list(
     @Query() query: ListPaymentsQueryDto,
     @ApiClient() client: ApiClientContext,
@@ -187,7 +209,18 @@ original response without re-executing. Safe to retry on network failures.
     description: 'Returns the payment instruction and its latest execution attempt. Scoped to the calling merchant.',
   })
   @ApiParam({ name: 'id', description: 'Payment instruction UUID' })
-  @ApiResponse({ status: 200, description: 'Payment instruction with executions and splits' })
+  @ApiResponse({
+    status: 200,
+    description: 'Payment instruction with all execution attempts and splits',
+    schema: {
+      example: {
+        id: 'uuid', status: 'SUCCEEDED', direction: 'DEBIT', rail: 'MPESA',
+        amount: '150.00', currency: 'LSL',
+        executions: [{ attempt: 1, status: 'SUCCESS', pspReference: 'TXN123456', completedAt: '2026-06-29T10:00:10.000Z' }],
+        splits: [],
+      },
+    },
+  })
   @ApiResponse({ status: 404, description: 'Payment not found or belongs to a different merchant' })
   findOne(
     @Param('id') id: string,
@@ -328,6 +361,7 @@ export class AdminPaymentsController {
   }
 }
 
+@ApiExcludeController()
 @Controller('psp')
 export class PspCallbackController {
   constructor(private readonly paymentsService: PaymentsService) {}

@@ -11,6 +11,7 @@ import { RedisPublisherService } from '../events/redis-publisher.service';
 import { WebhooksService } from '../webhooks/webhooks.service';
 import type { ApiClientContext } from '../auth/api-key.guard';
 import type { CreatePaymentDto } from './dto/create-payment.dto';
+import { resolveTransactionType } from '../psp/payment-provider.interface';
 import type { ExecuteParams } from '../psp/payment-provider.interface';
 import type { PaymentStatus } from '../../generated/prisma';
 
@@ -79,6 +80,9 @@ export class PaymentsService {
         mobileNumber: spm.mobileNumber ?? undefined,
         accountNumber: spm.accountNumber ?? undefined,
         bankCode: spm.bankCode ?? undefined,
+        mandateId: spm.mandateId ?? undefined,
+        msisdnToken: spm.msisdnToken ?? undefined,
+        mandateReference: spm.mandateReference ?? undefined,
       };
     }
 
@@ -145,7 +149,8 @@ export class PaymentsService {
     const provider = this.pspRegistry.get(dto.rail);
     const merchantReference = instruction.id;
 
-    const execParams: ExecuteParams = {
+    // Resolve transaction type and check capability matrix before hitting any PSP
+    const partialParams = {
       paymentId: instruction.id,
       merchantId,
       direction: dto.direction,
@@ -157,6 +162,59 @@ export class PaymentsService {
       pspConfig: pspConfig.config as Record<string, unknown>,
       storedToken,
       cardData: dto.cardData,
+    };
+    const transactionType = resolveTransactionType(partialParams, dto.rail);
+
+    if (!provider.capabilities.has(transactionType)) {
+      await this.prisma.paymentInstruction.update({ where: { id: instruction.id }, data: { status: 'FAILED' } });
+      throw new UnprocessableEntityException(
+        `Rail ${dto.rail} does not support transaction type ${transactionType}`,
+      );
+    }
+
+    // Pre-checks: use PSP optional endpoints to improve certainty before committing funds
+    if (dto.rail === 'MPESA') {
+      // Direct Debit: verify mandate is still active on Vodacom before charging
+      if (transactionType === 'DIRECT_DEBIT' && storedToken?.mandateId && provider.queryDirectDebit) {
+        const mandateCheck = await provider.queryDirectDebit({
+          merchantId,
+          mandateId: storedToken.mandateId,
+          msisdnToken: storedToken.msisdnToken!,
+          mandateReference: storedToken.mandateReference!,
+          currency: dto.currency,
+          pspConfig: pspConfig.config as Record<string, unknown>,
+        });
+        if (!mandateCheck.found || mandateCheck.mandateStatus?.toLowerCase() !== 'active') {
+          await this.prisma.paymentInstruction.update({ where: { id: instruction.id }, data: { status: 'FAILED' } });
+          throw new UnprocessableEntityException(
+            `Direct debit mandate is not active: ${mandateCheck.failureReason ?? mandateCheck.mandateStatus ?? 'unknown status'}`,
+          );
+        }
+      }
+
+      // B2C: look up beneficiary name and log it — non-blocking, helps with dispute resolution
+      if (transactionType === 'B2C' && provider.queryBeneficiary) {
+        const phone = (dto.payee['phone'] ?? dto.payee['mobileNumber']) as string | undefined;
+        if (phone) {
+          const beneficiary = await provider.queryBeneficiary({
+            merchantId,
+            customerPhone: phone,
+            pspConfig: pspConfig.config as Record<string, unknown>,
+          }).catch(() => null);
+          if (beneficiary?.found) {
+            this.logger.log(
+              `B2C pre-check paymentId=${instruction.id} payee=${beneficiary.firstName ?? ''} ${beneficiary.lastName ?? ''}`.trim(),
+            );
+          } else {
+            this.logger.warn(`B2C pre-check: could not verify payee phone=${phone} paymentId=${instruction.id}`);
+          }
+        }
+      }
+    }
+
+    const execParams: ExecuteParams = {
+      ...partialParams,
+      transactionType,
     };
 
     const result = await provider.execute(execParams);
@@ -363,7 +421,7 @@ export class PaymentsService {
     await this.prisma.paymentInstruction.update({ where: { id }, data: { status: 'PROCESSING' } });
 
     const provider = this.pspRegistry.get(instruction.rail);
-    const execParams: ExecuteParams = {
+    const retryPartial = {
       paymentId: id,
       merchantId: instruction.merchantId,
       direction: instruction.direction,
@@ -373,6 +431,10 @@ export class PaymentsService {
       payee: instruction.payee as Record<string, unknown>,
       merchantReference: id,
       pspConfig: pspConfig.config as Record<string, unknown>,
+    };
+    const execParams: ExecuteParams = {
+      ...retryPartial,
+      transactionType: resolveTransactionType(retryPartial, instruction.rail),
     };
 
     const result = await provider.execute(execParams);
@@ -451,7 +513,7 @@ export class PaymentsService {
     });
 
     const provider = this.pspRegistry.get(dto.rail as any);
-    const execParams: ExecuteParams = {
+    const adminPartial = {
       paymentId: instruction.id,
       merchantId: dto.merchantId,
       direction: dto.direction,
@@ -461,6 +523,10 @@ export class PaymentsService {
       payee: dto.payee,
       merchantReference: instruction.id,
       pspConfig: pspConfig.config as Record<string, unknown>,
+    };
+    const execParams: ExecuteParams = {
+      ...adminPartial,
+      transactionType: resolveTransactionType(adminPartial, dto.rail as any),
     };
 
     const result = await provider.execute(execParams);

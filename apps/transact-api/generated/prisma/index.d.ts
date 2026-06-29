@@ -140,7 +140,9 @@ export const PspRail: {
   CARD: 'CARD',
   MPESA: 'MPESA',
   ECOCASH: 'ECOCASH',
-  EFT: 'EFT'
+  EFT: 'EFT',
+  CPAY: 'CPAY',
+  PAYSLIP: 'PAYSLIP'
 };
 
 export type PspRail = (typeof PspRail)[keyof typeof PspRail]
@@ -188,7 +190,8 @@ export type ExecutionStatus = (typeof ExecutionStatus)[keyof typeof ExecutionSta
 export const PaymentMethodKind: {
   CARD: 'CARD',
   MOBILE_WALLET: 'MOBILE_WALLET',
-  BANK_ACCOUNT: 'BANK_ACCOUNT'
+  BANK_ACCOUNT: 'BANK_ACCOUNT',
+  MPESA_MANDATE: 'MPESA_MANDATE'
 };
 
 export type PaymentMethodKind = (typeof PaymentMethodKind)[keyof typeof PaymentMethodKind]
@@ -9064,11 +9067,15 @@ export namespace Prisma {
     scheme: string | null
     mobileNumber: string | null
     walletRail: $Enums.PspRail | null
+    mandateId: string | null
+    msisdnToken: string | null
+    mandateReference: string | null
     accountNumber: string | null
     bankCode: string | null
     accountName: string | null
     customerId: string | null
     isActive: boolean | null
+    isSettlementAccount: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -9083,11 +9090,15 @@ export namespace Prisma {
     scheme: string | null
     mobileNumber: string | null
     walletRail: $Enums.PspRail | null
+    mandateId: string | null
+    msisdnToken: string | null
+    mandateReference: string | null
     accountNumber: string | null
     bankCode: string | null
     accountName: string | null
     customerId: string | null
     isActive: boolean | null
+    isSettlementAccount: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -9102,11 +9113,15 @@ export namespace Prisma {
     scheme: number
     mobileNumber: number
     walletRail: number
+    mandateId: number
+    msisdnToken: number
+    mandateReference: number
     accountNumber: number
     bankCode: number
     accountName: number
     customerId: number
     isActive: number
+    isSettlementAccount: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -9123,11 +9138,15 @@ export namespace Prisma {
     scheme?: true
     mobileNumber?: true
     walletRail?: true
+    mandateId?: true
+    msisdnToken?: true
+    mandateReference?: true
     accountNumber?: true
     bankCode?: true
     accountName?: true
     customerId?: true
     isActive?: true
+    isSettlementAccount?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -9142,11 +9161,15 @@ export namespace Prisma {
     scheme?: true
     mobileNumber?: true
     walletRail?: true
+    mandateId?: true
+    msisdnToken?: true
+    mandateReference?: true
     accountNumber?: true
     bankCode?: true
     accountName?: true
     customerId?: true
     isActive?: true
+    isSettlementAccount?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -9161,11 +9184,15 @@ export namespace Prisma {
     scheme?: true
     mobileNumber?: true
     walletRail?: true
+    mandateId?: true
+    msisdnToken?: true
+    mandateReference?: true
     accountNumber?: true
     bankCode?: true
     accountName?: true
     customerId?: true
     isActive?: true
+    isSettlementAccount?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -9253,11 +9280,15 @@ export namespace Prisma {
     scheme: string | null
     mobileNumber: string | null
     walletRail: $Enums.PspRail | null
+    mandateId: string | null
+    msisdnToken: string | null
+    mandateReference: string | null
     accountNumber: string | null
     bankCode: string | null
     accountName: string | null
     customerId: string | null
     isActive: boolean
+    isSettlementAccount: boolean
     createdAt: Date
     updatedAt: Date
     _count: StoredPaymentMethodCountAggregateOutputType | null
@@ -9289,11 +9320,15 @@ export namespace Prisma {
     scheme?: boolean
     mobileNumber?: boolean
     walletRail?: boolean
+    mandateId?: boolean
+    msisdnToken?: boolean
+    mandateReference?: boolean
     accountNumber?: boolean
     bankCode?: boolean
     accountName?: boolean
     customerId?: boolean
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     merchant?: boolean | MerchantDefaultArgs<ExtArgs>
@@ -9313,11 +9348,15 @@ export namespace Prisma {
     scheme?: boolean
     mobileNumber?: boolean
     walletRail?: boolean
+    mandateId?: boolean
+    msisdnToken?: boolean
+    mandateReference?: boolean
     accountNumber?: boolean
     bankCode?: boolean
     accountName?: boolean
     customerId?: boolean
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     merchant?: boolean | MerchantDefaultArgs<ExtArgs>
@@ -9333,11 +9372,15 @@ export namespace Prisma {
     scheme?: boolean
     mobileNumber?: boolean
     walletRail?: boolean
+    mandateId?: boolean
+    msisdnToken?: boolean
+    mandateReference?: boolean
     accountNumber?: boolean
     bankCode?: boolean
     accountName?: boolean
     customerId?: boolean
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -9371,11 +9414,15 @@ export namespace Prisma {
       scheme: string | null
       mobileNumber: string | null
       walletRail: $Enums.PspRail | null
+      mandateId: string | null
+      msisdnToken: string | null
+      mandateReference: string | null
       accountNumber: string | null
       bankCode: string | null
       accountName: string | null
       customerId: string | null
       isActive: boolean
+      isSettlementAccount: boolean
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["storedPaymentMethod"]>
@@ -9784,11 +9831,15 @@ export namespace Prisma {
     readonly scheme: FieldRef<"StoredPaymentMethod", 'String'>
     readonly mobileNumber: FieldRef<"StoredPaymentMethod", 'String'>
     readonly walletRail: FieldRef<"StoredPaymentMethod", 'PspRail'>
+    readonly mandateId: FieldRef<"StoredPaymentMethod", 'String'>
+    readonly msisdnToken: FieldRef<"StoredPaymentMethod", 'String'>
+    readonly mandateReference: FieldRef<"StoredPaymentMethod", 'String'>
     readonly accountNumber: FieldRef<"StoredPaymentMethod", 'String'>
     readonly bankCode: FieldRef<"StoredPaymentMethod", 'String'>
     readonly accountName: FieldRef<"StoredPaymentMethod", 'String'>
     readonly customerId: FieldRef<"StoredPaymentMethod", 'String'>
     readonly isActive: FieldRef<"StoredPaymentMethod", 'Boolean'>
+    readonly isSettlementAccount: FieldRef<"StoredPaymentMethod", 'Boolean'>
     readonly createdAt: FieldRef<"StoredPaymentMethod", 'DateTime'>
     readonly updatedAt: FieldRef<"StoredPaymentMethod", 'DateTime'>
   }
@@ -26827,11 +26878,15 @@ export namespace Prisma {
     scheme: 'scheme',
     mobileNumber: 'mobileNumber',
     walletRail: 'walletRail',
+    mandateId: 'mandateId',
+    msisdnToken: 'msisdnToken',
+    mandateReference: 'mandateReference',
     accountNumber: 'accountNumber',
     bankCode: 'bankCode',
     accountName: 'accountName',
     customerId: 'customerId',
     isActive: 'isActive',
+    isSettlementAccount: 'isSettlementAccount',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -27976,11 +28031,15 @@ export namespace Prisma {
     scheme?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     mobileNumber?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     walletRail?: EnumPspRailNullableFilter<"StoredPaymentMethod"> | $Enums.PspRail | null
+    mandateId?: StringNullableFilter<"StoredPaymentMethod"> | string | null
+    msisdnToken?: StringNullableFilter<"StoredPaymentMethod"> | string | null
+    mandateReference?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     accountNumber?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     bankCode?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     accountName?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     customerId?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     isActive?: BoolFilter<"StoredPaymentMethod"> | boolean
+    isSettlementAccount?: BoolFilter<"StoredPaymentMethod"> | boolean
     createdAt?: DateTimeFilter<"StoredPaymentMethod"> | Date | string
     updatedAt?: DateTimeFilter<"StoredPaymentMethod"> | Date | string
     merchant?: XOR<MerchantRelationFilter, MerchantWhereInput>
@@ -27999,11 +28058,15 @@ export namespace Prisma {
     scheme?: SortOrderInput | SortOrder
     mobileNumber?: SortOrderInput | SortOrder
     walletRail?: SortOrderInput | SortOrder
+    mandateId?: SortOrderInput | SortOrder
+    msisdnToken?: SortOrderInput | SortOrder
+    mandateReference?: SortOrderInput | SortOrder
     accountNumber?: SortOrderInput | SortOrder
     bankCode?: SortOrderInput | SortOrder
     accountName?: SortOrderInput | SortOrder
     customerId?: SortOrderInput | SortOrder
     isActive?: SortOrder
+    isSettlementAccount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     merchant?: MerchantOrderByWithRelationInput
@@ -28025,11 +28088,15 @@ export namespace Prisma {
     scheme?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     mobileNumber?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     walletRail?: EnumPspRailNullableFilter<"StoredPaymentMethod"> | $Enums.PspRail | null
+    mandateId?: StringNullableFilter<"StoredPaymentMethod"> | string | null
+    msisdnToken?: StringNullableFilter<"StoredPaymentMethod"> | string | null
+    mandateReference?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     accountNumber?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     bankCode?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     accountName?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     customerId?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     isActive?: BoolFilter<"StoredPaymentMethod"> | boolean
+    isSettlementAccount?: BoolFilter<"StoredPaymentMethod"> | boolean
     createdAt?: DateTimeFilter<"StoredPaymentMethod"> | Date | string
     updatedAt?: DateTimeFilter<"StoredPaymentMethod"> | Date | string
     merchant?: XOR<MerchantRelationFilter, MerchantWhereInput>
@@ -28048,11 +28115,15 @@ export namespace Prisma {
     scheme?: SortOrderInput | SortOrder
     mobileNumber?: SortOrderInput | SortOrder
     walletRail?: SortOrderInput | SortOrder
+    mandateId?: SortOrderInput | SortOrder
+    msisdnToken?: SortOrderInput | SortOrder
+    mandateReference?: SortOrderInput | SortOrder
     accountNumber?: SortOrderInput | SortOrder
     bankCode?: SortOrderInput | SortOrder
     accountName?: SortOrderInput | SortOrder
     customerId?: SortOrderInput | SortOrder
     isActive?: SortOrder
+    isSettlementAccount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: StoredPaymentMethodCountOrderByAggregateInput
@@ -28073,11 +28144,15 @@ export namespace Prisma {
     scheme?: StringNullableWithAggregatesFilter<"StoredPaymentMethod"> | string | null
     mobileNumber?: StringNullableWithAggregatesFilter<"StoredPaymentMethod"> | string | null
     walletRail?: EnumPspRailNullableWithAggregatesFilter<"StoredPaymentMethod"> | $Enums.PspRail | null
+    mandateId?: StringNullableWithAggregatesFilter<"StoredPaymentMethod"> | string | null
+    msisdnToken?: StringNullableWithAggregatesFilter<"StoredPaymentMethod"> | string | null
+    mandateReference?: StringNullableWithAggregatesFilter<"StoredPaymentMethod"> | string | null
     accountNumber?: StringNullableWithAggregatesFilter<"StoredPaymentMethod"> | string | null
     bankCode?: StringNullableWithAggregatesFilter<"StoredPaymentMethod"> | string | null
     accountName?: StringNullableWithAggregatesFilter<"StoredPaymentMethod"> | string | null
     customerId?: StringNullableWithAggregatesFilter<"StoredPaymentMethod"> | string | null
     isActive?: BoolWithAggregatesFilter<"StoredPaymentMethod"> | boolean
+    isSettlementAccount?: BoolWithAggregatesFilter<"StoredPaymentMethod"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"StoredPaymentMethod"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"StoredPaymentMethod"> | Date | string
   }
@@ -30022,11 +30097,15 @@ export namespace Prisma {
     scheme?: string | null
     mobileNumber?: string | null
     walletRail?: $Enums.PspRail | null
+    mandateId?: string | null
+    msisdnToken?: string | null
+    mandateReference?: string | null
     accountNumber?: string | null
     bankCode?: string | null
     accountName?: string | null
     customerId?: string | null
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     merchant: MerchantCreateNestedOneWithoutStoredPaymentMethodsInput
@@ -30045,11 +30124,15 @@ export namespace Prisma {
     scheme?: string | null
     mobileNumber?: string | null
     walletRail?: $Enums.PspRail | null
+    mandateId?: string | null
+    msisdnToken?: string | null
+    mandateReference?: string | null
     accountNumber?: string | null
     bankCode?: string | null
     accountName?: string | null
     customerId?: string | null
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     paymentInstructions?: PaymentInstructionUncheckedCreateNestedManyWithoutStoredPaymentMethodInput
@@ -30066,11 +30149,15 @@ export namespace Prisma {
     scheme?: NullableStringFieldUpdateOperationsInput | string | null
     mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
     walletRail?: NullableEnumPspRailFieldUpdateOperationsInput | $Enums.PspRail | null
+    mandateId?: NullableStringFieldUpdateOperationsInput | string | null
+    msisdnToken?: NullableStringFieldUpdateOperationsInput | string | null
+    mandateReference?: NullableStringFieldUpdateOperationsInput | string | null
     accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     bankCode?: NullableStringFieldUpdateOperationsInput | string | null
     accountName?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isSettlementAccount?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     merchant?: MerchantUpdateOneRequiredWithoutStoredPaymentMethodsNestedInput
@@ -30089,11 +30176,15 @@ export namespace Prisma {
     scheme?: NullableStringFieldUpdateOperationsInput | string | null
     mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
     walletRail?: NullableEnumPspRailFieldUpdateOperationsInput | $Enums.PspRail | null
+    mandateId?: NullableStringFieldUpdateOperationsInput | string | null
+    msisdnToken?: NullableStringFieldUpdateOperationsInput | string | null
+    mandateReference?: NullableStringFieldUpdateOperationsInput | string | null
     accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     bankCode?: NullableStringFieldUpdateOperationsInput | string | null
     accountName?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isSettlementAccount?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentInstructions?: PaymentInstructionUncheckedUpdateManyWithoutStoredPaymentMethodNestedInput
@@ -30111,11 +30202,15 @@ export namespace Prisma {
     scheme?: string | null
     mobileNumber?: string | null
     walletRail?: $Enums.PspRail | null
+    mandateId?: string | null
+    msisdnToken?: string | null
+    mandateReference?: string | null
     accountNumber?: string | null
     bankCode?: string | null
     accountName?: string | null
     customerId?: string | null
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -30129,11 +30224,15 @@ export namespace Prisma {
     scheme?: NullableStringFieldUpdateOperationsInput | string | null
     mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
     walletRail?: NullableEnumPspRailFieldUpdateOperationsInput | $Enums.PspRail | null
+    mandateId?: NullableStringFieldUpdateOperationsInput | string | null
+    msisdnToken?: NullableStringFieldUpdateOperationsInput | string | null
+    mandateReference?: NullableStringFieldUpdateOperationsInput | string | null
     accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     bankCode?: NullableStringFieldUpdateOperationsInput | string | null
     accountName?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isSettlementAccount?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -30148,11 +30247,15 @@ export namespace Prisma {
     scheme?: NullableStringFieldUpdateOperationsInput | string | null
     mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
     walletRail?: NullableEnumPspRailFieldUpdateOperationsInput | $Enums.PspRail | null
+    mandateId?: NullableStringFieldUpdateOperationsInput | string | null
+    msisdnToken?: NullableStringFieldUpdateOperationsInput | string | null
+    mandateReference?: NullableStringFieldUpdateOperationsInput | string | null
     accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     bankCode?: NullableStringFieldUpdateOperationsInput | string | null
     accountName?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isSettlementAccount?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -32482,11 +32585,15 @@ export namespace Prisma {
     scheme?: SortOrder
     mobileNumber?: SortOrder
     walletRail?: SortOrder
+    mandateId?: SortOrder
+    msisdnToken?: SortOrder
+    mandateReference?: SortOrder
     accountNumber?: SortOrder
     bankCode?: SortOrder
     accountName?: SortOrder
     customerId?: SortOrder
     isActive?: SortOrder
+    isSettlementAccount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -32501,11 +32608,15 @@ export namespace Prisma {
     scheme?: SortOrder
     mobileNumber?: SortOrder
     walletRail?: SortOrder
+    mandateId?: SortOrder
+    msisdnToken?: SortOrder
+    mandateReference?: SortOrder
     accountNumber?: SortOrder
     bankCode?: SortOrder
     accountName?: SortOrder
     customerId?: SortOrder
     isActive?: SortOrder
+    isSettlementAccount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -32520,11 +32631,15 @@ export namespace Prisma {
     scheme?: SortOrder
     mobileNumber?: SortOrder
     walletRail?: SortOrder
+    mandateId?: SortOrder
+    msisdnToken?: SortOrder
+    mandateReference?: SortOrder
     accountNumber?: SortOrder
     bankCode?: SortOrder
     accountName?: SortOrder
     customerId?: SortOrder
     isActive?: SortOrder
+    isSettlementAccount?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -36318,11 +36433,15 @@ export namespace Prisma {
     scheme?: string | null
     mobileNumber?: string | null
     walletRail?: $Enums.PspRail | null
+    mandateId?: string | null
+    msisdnToken?: string | null
+    mandateReference?: string | null
     accountNumber?: string | null
     bankCode?: string | null
     accountName?: string | null
     customerId?: string | null
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     paymentInstructions?: PaymentInstructionCreateNestedManyWithoutStoredPaymentMethodInput
@@ -36339,11 +36458,15 @@ export namespace Prisma {
     scheme?: string | null
     mobileNumber?: string | null
     walletRail?: $Enums.PspRail | null
+    mandateId?: string | null
+    msisdnToken?: string | null
+    mandateReference?: string | null
     accountNumber?: string | null
     bankCode?: string | null
     accountName?: string | null
     customerId?: string | null
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     paymentInstructions?: PaymentInstructionUncheckedCreateNestedManyWithoutStoredPaymentMethodInput
@@ -36808,11 +36931,15 @@ export namespace Prisma {
     scheme?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     mobileNumber?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     walletRail?: EnumPspRailNullableFilter<"StoredPaymentMethod"> | $Enums.PspRail | null
+    mandateId?: StringNullableFilter<"StoredPaymentMethod"> | string | null
+    msisdnToken?: StringNullableFilter<"StoredPaymentMethod"> | string | null
+    mandateReference?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     accountNumber?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     bankCode?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     accountName?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     customerId?: StringNullableFilter<"StoredPaymentMethod"> | string | null
     isActive?: BoolFilter<"StoredPaymentMethod"> | boolean
+    isSettlementAccount?: BoolFilter<"StoredPaymentMethod"> | boolean
     createdAt?: DateTimeFilter<"StoredPaymentMethod"> | Date | string
     updatedAt?: DateTimeFilter<"StoredPaymentMethod"> | Date | string
   }
@@ -37648,11 +37775,15 @@ export namespace Prisma {
     scheme?: string | null
     mobileNumber?: string | null
     walletRail?: $Enums.PspRail | null
+    mandateId?: string | null
+    msisdnToken?: string | null
+    mandateReference?: string | null
     accountNumber?: string | null
     bankCode?: string | null
     accountName?: string | null
     customerId?: string | null
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     merchant: MerchantCreateNestedOneWithoutStoredPaymentMethodsInput
@@ -37670,11 +37801,15 @@ export namespace Prisma {
     scheme?: string | null
     mobileNumber?: string | null
     walletRail?: $Enums.PspRail | null
+    mandateId?: string | null
+    msisdnToken?: string | null
+    mandateReference?: string | null
     accountNumber?: string | null
     bankCode?: string | null
     accountName?: string | null
     customerId?: string | null
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     threeDsSessions?: ThreeDsSessionUncheckedCreateNestedManyWithoutStoredPaymentMethodInput
@@ -38008,11 +38143,15 @@ export namespace Prisma {
     scheme?: NullableStringFieldUpdateOperationsInput | string | null
     mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
     walletRail?: NullableEnumPspRailFieldUpdateOperationsInput | $Enums.PspRail | null
+    mandateId?: NullableStringFieldUpdateOperationsInput | string | null
+    msisdnToken?: NullableStringFieldUpdateOperationsInput | string | null
+    mandateReference?: NullableStringFieldUpdateOperationsInput | string | null
     accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     bankCode?: NullableStringFieldUpdateOperationsInput | string | null
     accountName?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isSettlementAccount?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     merchant?: MerchantUpdateOneRequiredWithoutStoredPaymentMethodsNestedInput
@@ -38030,11 +38169,15 @@ export namespace Prisma {
     scheme?: NullableStringFieldUpdateOperationsInput | string | null
     mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
     walletRail?: NullableEnumPspRailFieldUpdateOperationsInput | $Enums.PspRail | null
+    mandateId?: NullableStringFieldUpdateOperationsInput | string | null
+    msisdnToken?: NullableStringFieldUpdateOperationsInput | string | null
+    mandateReference?: NullableStringFieldUpdateOperationsInput | string | null
     accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     bankCode?: NullableStringFieldUpdateOperationsInput | string | null
     accountName?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isSettlementAccount?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     threeDsSessions?: ThreeDsSessionUncheckedUpdateManyWithoutStoredPaymentMethodNestedInput
@@ -38870,11 +39013,15 @@ export namespace Prisma {
     scheme?: string | null
     mobileNumber?: string | null
     walletRail?: $Enums.PspRail | null
+    mandateId?: string | null
+    msisdnToken?: string | null
+    mandateReference?: string | null
     accountNumber?: string | null
     bankCode?: string | null
     accountName?: string | null
     customerId?: string | null
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     merchant: MerchantCreateNestedOneWithoutStoredPaymentMethodsInput
@@ -38892,11 +39039,15 @@ export namespace Prisma {
     scheme?: string | null
     mobileNumber?: string | null
     walletRail?: $Enums.PspRail | null
+    mandateId?: string | null
+    msisdnToken?: string | null
+    mandateReference?: string | null
     accountNumber?: string | null
     bankCode?: string | null
     accountName?: string | null
     customerId?: string | null
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     paymentInstructions?: PaymentInstructionUncheckedCreateNestedManyWithoutStoredPaymentMethodInput
@@ -39063,11 +39214,15 @@ export namespace Prisma {
     scheme?: NullableStringFieldUpdateOperationsInput | string | null
     mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
     walletRail?: NullableEnumPspRailFieldUpdateOperationsInput | $Enums.PspRail | null
+    mandateId?: NullableStringFieldUpdateOperationsInput | string | null
+    msisdnToken?: NullableStringFieldUpdateOperationsInput | string | null
+    mandateReference?: NullableStringFieldUpdateOperationsInput | string | null
     accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     bankCode?: NullableStringFieldUpdateOperationsInput | string | null
     accountName?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isSettlementAccount?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     merchant?: MerchantUpdateOneRequiredWithoutStoredPaymentMethodsNestedInput
@@ -39085,11 +39240,15 @@ export namespace Prisma {
     scheme?: NullableStringFieldUpdateOperationsInput | string | null
     mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
     walletRail?: NullableEnumPspRailFieldUpdateOperationsInput | $Enums.PspRail | null
+    mandateId?: NullableStringFieldUpdateOperationsInput | string | null
+    msisdnToken?: NullableStringFieldUpdateOperationsInput | string | null
+    mandateReference?: NullableStringFieldUpdateOperationsInput | string | null
     accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     bankCode?: NullableStringFieldUpdateOperationsInput | string | null
     accountName?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isSettlementAccount?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentInstructions?: PaymentInstructionUncheckedUpdateManyWithoutStoredPaymentMethodNestedInput
@@ -39207,11 +39366,15 @@ export namespace Prisma {
     scheme?: string | null
     mobileNumber?: string | null
     walletRail?: $Enums.PspRail | null
+    mandateId?: string | null
+    msisdnToken?: string | null
+    mandateReference?: string | null
     accountNumber?: string | null
     bankCode?: string | null
     accountName?: string | null
     customerId?: string | null
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     merchant: MerchantCreateNestedOneWithoutStoredPaymentMethodsInput
@@ -39229,11 +39392,15 @@ export namespace Prisma {
     scheme?: string | null
     mobileNumber?: string | null
     walletRail?: $Enums.PspRail | null
+    mandateId?: string | null
+    msisdnToken?: string | null
+    mandateReference?: string | null
     accountNumber?: string | null
     bankCode?: string | null
     accountName?: string | null
     customerId?: string | null
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     paymentInstructions?: PaymentInstructionUncheckedCreateNestedManyWithoutStoredPaymentMethodInput
@@ -39428,11 +39595,15 @@ export namespace Prisma {
     scheme?: NullableStringFieldUpdateOperationsInput | string | null
     mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
     walletRail?: NullableEnumPspRailFieldUpdateOperationsInput | $Enums.PspRail | null
+    mandateId?: NullableStringFieldUpdateOperationsInput | string | null
+    msisdnToken?: NullableStringFieldUpdateOperationsInput | string | null
+    mandateReference?: NullableStringFieldUpdateOperationsInput | string | null
     accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     bankCode?: NullableStringFieldUpdateOperationsInput | string | null
     accountName?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isSettlementAccount?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     merchant?: MerchantUpdateOneRequiredWithoutStoredPaymentMethodsNestedInput
@@ -39450,11 +39621,15 @@ export namespace Prisma {
     scheme?: NullableStringFieldUpdateOperationsInput | string | null
     mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
     walletRail?: NullableEnumPspRailFieldUpdateOperationsInput | $Enums.PspRail | null
+    mandateId?: NullableStringFieldUpdateOperationsInput | string | null
+    msisdnToken?: NullableStringFieldUpdateOperationsInput | string | null
+    mandateReference?: NullableStringFieldUpdateOperationsInput | string | null
     accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     bankCode?: NullableStringFieldUpdateOperationsInput | string | null
     accountName?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isSettlementAccount?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentInstructions?: PaymentInstructionUncheckedUpdateManyWithoutStoredPaymentMethodNestedInput
@@ -41644,11 +41819,15 @@ export namespace Prisma {
     scheme?: string | null
     mobileNumber?: string | null
     walletRail?: $Enums.PspRail | null
+    mandateId?: string | null
+    msisdnToken?: string | null
+    mandateReference?: string | null
     accountNumber?: string | null
     bankCode?: string | null
     accountName?: string | null
     customerId?: string | null
     isActive?: boolean
+    isSettlementAccount?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -41919,11 +42098,15 @@ export namespace Prisma {
     scheme?: NullableStringFieldUpdateOperationsInput | string | null
     mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
     walletRail?: NullableEnumPspRailFieldUpdateOperationsInput | $Enums.PspRail | null
+    mandateId?: NullableStringFieldUpdateOperationsInput | string | null
+    msisdnToken?: NullableStringFieldUpdateOperationsInput | string | null
+    mandateReference?: NullableStringFieldUpdateOperationsInput | string | null
     accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     bankCode?: NullableStringFieldUpdateOperationsInput | string | null
     accountName?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isSettlementAccount?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentInstructions?: PaymentInstructionUpdateManyWithoutStoredPaymentMethodNestedInput
@@ -41940,11 +42123,15 @@ export namespace Prisma {
     scheme?: NullableStringFieldUpdateOperationsInput | string | null
     mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
     walletRail?: NullableEnumPspRailFieldUpdateOperationsInput | $Enums.PspRail | null
+    mandateId?: NullableStringFieldUpdateOperationsInput | string | null
+    msisdnToken?: NullableStringFieldUpdateOperationsInput | string | null
+    mandateReference?: NullableStringFieldUpdateOperationsInput | string | null
     accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     bankCode?: NullableStringFieldUpdateOperationsInput | string | null
     accountName?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isSettlementAccount?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentInstructions?: PaymentInstructionUncheckedUpdateManyWithoutStoredPaymentMethodNestedInput
@@ -41961,11 +42148,15 @@ export namespace Prisma {
     scheme?: NullableStringFieldUpdateOperationsInput | string | null
     mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
     walletRail?: NullableEnumPspRailFieldUpdateOperationsInput | $Enums.PspRail | null
+    mandateId?: NullableStringFieldUpdateOperationsInput | string | null
+    msisdnToken?: NullableStringFieldUpdateOperationsInput | string | null
+    mandateReference?: NullableStringFieldUpdateOperationsInput | string | null
     accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     bankCode?: NullableStringFieldUpdateOperationsInput | string | null
     accountName?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    isSettlementAccount?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

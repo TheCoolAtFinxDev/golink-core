@@ -20,6 +20,7 @@ import { WebhooksModule } from '../webhooks/webhooks.module';
 import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
 import { StoredPaymentMethodsModule } from '../stored-payment-methods/stored-payment-methods.module';
 import { PayoutsModule } from '../payouts/payouts.module';
+import { MandatesModule } from '../mandates/mandates.module';
 
 @Module({
   imports: [
@@ -44,6 +45,7 @@ import { PayoutsModule } from '../payouts/payouts.module';
     SubscriptionsModule,
     StoredPaymentMethodsModule,
     PayoutsModule,
+    MandatesModule,
   ],
 })
 export class AppModule {}

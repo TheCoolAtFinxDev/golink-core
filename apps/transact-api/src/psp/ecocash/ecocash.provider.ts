@@ -8,6 +8,7 @@ import type {
   PaymentProvider,
   PspRail,
   RefundParams,
+  TransactionType,
 } from '../payment-provider.interface';
 import type {
   EcocashConfig,
@@ -19,6 +20,7 @@ import type {
 @Injectable()
 export class EcocashPaymentProvider implements PaymentProvider {
   readonly rail: PspRail = 'ECOCASH';
+  readonly capabilities: ReadonlySet<TransactionType> = new Set(['C2B']);
   private readonly logger = new Logger(EcocashPaymentProvider.name);
 
   constructor(private readonly sessionCache: PspSessionCacheService) {}

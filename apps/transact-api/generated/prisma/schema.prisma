@@ -20,6 +20,8 @@ enum PspRail {
   MPESA
   ECOCASH
   EFT
+  CPAY
+  PAYSLIP
 }
 
 enum SourceSystem {
@@ -53,6 +55,7 @@ enum PaymentMethodKind {
   CARD
   MOBILE_WALLET
   BANK_ACCOUNT
+  MPESA_MANDATE
 }
 
 enum ThreeDsSessionKind {
@@ -222,26 +225,31 @@ model PaymentExecution {
 }
 
 model StoredPaymentMethod {
-  id               String            @id @default(uuid())
-  merchantId       String
-  kind             PaymentMethodKind
+  id                  String            @id @default(uuid())
+  merchantId          String
+  kind                PaymentMethodKind
   // Card (iVeri MIT token)
-  transactionIndex String?           @unique
-  maskedPan        String?
-  expiryMMYY       String?
-  scheme           String?
+  transactionIndex    String?           @unique
+  maskedPan           String?
+  expiryMMYY          String?
+  scheme              String?
   // Mobile wallet
-  mobileNumber     String?
-  walletRail       PspRail?
+  mobileNumber        String?
+  walletRail          PspRail?
+  // M-PESA Direct Debit mandate
+  mandateId           String?
+  msisdnToken         String?
+  mandateReference    String?
   // Bank account
-  accountNumber    String?
-  bankCode         String?
-  accountName      String?
+  accountNumber       String?
+  bankCode            String?
+  accountName         String?
   // Soft reference to Collect's customer
-  customerId       String?
-  isActive         Boolean           @default(true)
-  createdAt        DateTime          @default(now())
-  updatedAt        DateTime          @updatedAt
+  customerId          String?
+  isActive            Boolean           @default(true)
+  isSettlementAccount Boolean           @default(false)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
 
   merchant            Merchant             @relation(fields: [merchantId], references: [id])
   paymentInstructions PaymentInstruction[]

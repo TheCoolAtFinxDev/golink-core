@@ -201,11 +201,15 @@ exports.Prisma.StoredPaymentMethodScalarFieldEnum = {
   scheme: 'scheme',
   mobileNumber: 'mobileNumber',
   walletRail: 'walletRail',
+  mandateId: 'mandateId',
+  msisdnToken: 'msisdnToken',
+  mandateReference: 'mandateReference',
   accountNumber: 'accountNumber',
   bankCode: 'bankCode',
   accountName: 'accountName',
   customerId: 'customerId',
   isActive: 'isActive',
+  isSettlementAccount: 'isSettlementAccount',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -459,7 +463,9 @@ exports.PspRail = exports.$Enums.PspRail = {
   CARD: 'CARD',
   MPESA: 'MPESA',
   ECOCASH: 'ECOCASH',
-  EFT: 'EFT'
+  EFT: 'EFT',
+  CPAY: 'CPAY',
+  PAYSLIP: 'PAYSLIP'
 };
 
 exports.SourceSystem = exports.$Enums.SourceSystem = {
@@ -492,7 +498,8 @@ exports.ExecutionStatus = exports.$Enums.ExecutionStatus = {
 exports.PaymentMethodKind = exports.$Enums.PaymentMethodKind = {
   CARD: 'CARD',
   MOBILE_WALLET: 'MOBILE_WALLET',
-  BANK_ACCOUNT: 'BANK_ACCOUNT'
+  BANK_ACCOUNT: 'BANK_ACCOUNT',
+  MPESA_MANDATE: 'MPESA_MANDATE'
 };
 
 exports.ThreeDsSessionKind = exports.$Enums.ThreeDsSessionKind = {

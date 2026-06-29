@@ -6,6 +6,7 @@ import type {
   PaymentProvider,
   PspRail,
   RefundParams,
+  TransactionType,
 } from '../payment-provider.interface';
 
 // Payslip (Employer deduction) provider — pending API documentation
@@ -14,6 +15,7 @@ import type {
 @Injectable()
 export class PayslipPaymentProvider implements PaymentProvider {
   readonly rail: PspRail = 'PAYSLIP';
+  readonly capabilities: ReadonlySet<TransactionType> = new Set(['PAYROLL_PAYSLIP']);
 
   async execute(_params: ExecuteParams): Promise<PaymentExecutionResult> {
     return {

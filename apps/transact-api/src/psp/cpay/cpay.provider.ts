@@ -9,6 +9,7 @@ import type {
   PaymentProvider,
   PspRail,
   RefundParams,
+  TransactionType,
 } from '../payment-provider.interface';
 import type { CpayConfig, CpayTransactionResponse, CpayStatusResponse } from './cpay.types';
 
@@ -18,6 +19,7 @@ const httpsAgent = new https.Agent({ rejectUnauthorized: false });
 @Injectable()
 export class CpayPaymentProvider implements PaymentProvider {
   readonly rail: PspRail = 'CPAY';
+  readonly capabilities: ReadonlySet<TransactionType> = new Set(['PAYROLL_CPAY']);
   private readonly logger = new Logger(CpayPaymentProvider.name);
 
   private parseConfig(raw: Record<string, unknown>): CpayConfig {

@@ -7,6 +7,7 @@ import type {
   PaymentProvider,
   PspRail,
   RefundParams,
+  TransactionType,
 } from '../payment-provider.interface';
 import type { IveriConfig, IveriTransactionResult } from './iveri.types';
 import * as iVeriCodes from './iveri-codes.json';
@@ -16,6 +17,7 @@ const DEBIT_TIMEOUT_MS = 60_000;
 @Injectable()
 export class IveriPaymentProvider implements PaymentProvider {
   readonly rail: PspRail = 'CARD';
+  readonly capabilities: ReadonlySet<TransactionType> = new Set(['CARD_CIT', 'CARD_MIT']);
   private readonly logger = new Logger(IveriPaymentProvider.name);
 
   private parseConfig(raw: Record<string, unknown>): IveriConfig {

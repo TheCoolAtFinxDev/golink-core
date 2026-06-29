@@ -24,6 +24,8 @@ export enum RailDto {
   MPESA = 'MPESA',
   ECOCASH = 'ECOCASH',
   EFT = 'EFT',
+  CPAY = 'CPAY',
+  PAYSLIP = 'PAYSLIP',
 }
 
 export class ThreeDsDataDto {
@@ -102,15 +104,27 @@ export class CreatePaymentDto {
   currency!: string;
 
   @ApiProperty({
-    description: 'Payer identity. For MPESA/ECOCASH include phone (266XXXXXXXX). For CARD include name.',
+    description: `Who is paying. Required fields vary by rail and direction — see the API overview for full table.
+
+**MPESA C2B (DEBIT):** \`{ "phone": "26662227190", "name": "Customer Name" }\`
+**MPESA Direct Debit:** \`{}\` — identity is held in the mandate (use \`storedPaymentMethodId\`)
+**MPESA B2C/B2B (CREDIT):** \`{ "name": "Merchant Name" }\`
+**ECOCASH (DEBIT):** \`{ "phone": "26361234567", "name": "Customer Name" }\`
+**CARD (DEBIT):** \`{ "name": "Cardholder Name", "email": "card@example.com" }\``,
     example: { name: 'Mohau Ramakhula', phone: '26662227190' },
   })
   @IsObject()
   payer!: Record<string, unknown>;
 
   @ApiProperty({
-    description: 'Payee identity (the merchant/biller receiving funds)',
-    example: { name: 'FinX Pty Ltd' },
+    description: `Who is being paid. Required fields vary by rail and direction.
+
+**MPESA C2B (DEBIT):** \`{ "name": "Merchant Name" }\`
+**MPESA B2C (CREDIT to phone):** \`{ "phone": "26662227190", "name": "Customer Name" }\`
+**MPESA B2B (CREDIT to shortcode):** \`{ "shortCode": "200200", "name": "Provider Name" }\`
+**ECOCASH / CARD:** \`{ "name": "Merchant Name" }\`
+**EFT (CREDIT):** \`{ "name": "Employee Name", "accountNumber": "123456789", "bankCode": "NEDZ" }\``,
+    example: { name: 'IthembaHealth' },
   })
   @IsObject()
   payee!: Record<string, unknown>;
@@ -137,7 +151,12 @@ export class CreatePaymentDto {
   metadata?: Record<string, unknown>;
 
   @ApiPropertyOptional({
-    description: 'Stored card/wallet token ID for repeat payments (CARD rail)',
+    description: `UUID of a stored payment method — enables repeat or mandate-based charges without re-entering credentials.
+
+**CARD (MIT):** Pass the \`transactionIndex\` stored from a previous CIT card payment.
+**MPESA Direct Debit:** Pass the mandate \`id\` returned from \`POST /mandates\`.
+When set, the gateway routes to the appropriate silent-charge flow automatically.`,
+    example: 'f47ac10b-58cc-4372-a567-0e02b2c3d479',
   })
   @IsString() @IsOptional()
   storedPaymentMethodId?: string;

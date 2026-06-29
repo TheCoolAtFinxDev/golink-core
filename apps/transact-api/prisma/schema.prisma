@@ -55,6 +55,7 @@ enum PaymentMethodKind {
   CARD
   MOBILE_WALLET
   BANK_ACCOUNT
+  MPESA_MANDATE
 }
 
 enum ThreeDsSessionKind {
@@ -235,6 +236,10 @@ model StoredPaymentMethod {
   // Mobile wallet
   mobileNumber     String?
   walletRail       PspRail?
+  // M-PESA Direct Debit mandate
+  mandateId        String?
+  msisdnToken      String?
+  mandateReference String?
   // Bank account
   accountNumber    String?
   bankCode         String?
