@@ -4,6 +4,7 @@ import type {
   CollectCustomerCreatedPayload,
   CollectBillCreatedPayload,
   CollectBillUpdatedPayload,
+  CollectBillerRailConfiguredPayload,
 } from './payloads/collect.js';
 import type {
   TransactPaymentCreatedPayload,
@@ -23,6 +24,7 @@ export type GolinkEventPayloadMap = {
   [GolinkEventType.CollectCustomerCreated]: CollectCustomerCreatedPayload;
   [GolinkEventType.CollectBillCreated]: CollectBillCreatedPayload;
   [GolinkEventType.CollectBillUpdated]: CollectBillUpdatedPayload;
+  [GolinkEventType.CollectBillerRailConfigured]: CollectBillerRailConfiguredPayload;
   [GolinkEventType.TransactPaymentCreated]: TransactPaymentCreatedPayload;
   [GolinkEventType.TransactPaymentStatusChanged]: TransactPaymentStatusChangedPayload;
 };

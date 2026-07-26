@@ -26,3 +26,14 @@ export interface CollectBillUpdatedPayload {
     status: BillStatus;
   }>;
 }
+
+// A Biller's collection-rail selection (Collect's CollectionRail enum) changed —
+// consumed by transact-api to keep a matching Merchant(type: BILLER) profile in sync.
+export interface CollectBillerRailConfiguredPayload {
+  billerId: string;
+  organizationId: string;
+  billerName: string;
+  billerCode: string;
+  rail: string;
+  isActive: boolean;
+}
