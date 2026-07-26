@@ -29,6 +29,16 @@ export type Organization = $Result.DefaultSelection<Prisma.$OrganizationPayload>
  */
 export type Biller = $Result.DefaultSelection<Prisma.$BillerPayload>
 /**
+ * Model BillSourceConfig
+ * 
+ */
+export type BillSourceConfig = $Result.DefaultSelection<Prisma.$BillSourceConfigPayload>
+/**
+ * Model BillerCollectionRailConfig
+ * 
+ */
+export type BillerCollectionRailConfig = $Result.DefaultSelection<Prisma.$BillerCollectionRailConfigPayload>
+/**
  * Model Bill
  * 
  */
@@ -172,6 +182,27 @@ export const OrganizationType: {
 export type OrganizationType = (typeof OrganizationType)[keyof typeof OrganizationType]
 
 
+export const BillSourceMethod: {
+  COLLECT_UPLOAD: 'COLLECT_UPLOAD',
+  QUERY_API: 'QUERY_API',
+  SFTP_FILE: 'SFTP_FILE'
+};
+
+export type BillSourceMethod = (typeof BillSourceMethod)[keyof typeof BillSourceMethod]
+
+
+export const CollectionRail: {
+  CARD: 'CARD',
+  BANK: 'BANK',
+  MPESA: 'MPESA',
+  ECOCASH: 'ECOCASH',
+  PAYSLIP: 'PAYSLIP',
+  EMPLOYER: 'EMPLOYER'
+};
+
+export type CollectionRail = (typeof CollectionRail)[keyof typeof CollectionRail]
+
+
 export const GolinkProduct: {
   TRANSACT: 'TRANSACT',
   COLLECT: 'COLLECT'
@@ -187,18 +218,6 @@ export const BillType: {
 };
 
 export type BillType = (typeof BillType)[keyof typeof BillType]
-
-
-export const CollectionRail: {
-  CARD: 'CARD',
-  BANK: 'BANK',
-  MPESA: 'MPESA',
-  ECOCASH: 'ECOCASH',
-  PAYSLIP: 'PAYSLIP',
-  EMPLOYER: 'EMPLOYER'
-};
-
-export type CollectionRail = (typeof CollectionRail)[keyof typeof CollectionRail]
 
 
 export const SubscriptionInterval: {
@@ -355,6 +374,14 @@ export type OrganizationType = $Enums.OrganizationType
 
 export const OrganizationType: typeof $Enums.OrganizationType
 
+export type BillSourceMethod = $Enums.BillSourceMethod
+
+export const BillSourceMethod: typeof $Enums.BillSourceMethod
+
+export type CollectionRail = $Enums.CollectionRail
+
+export const CollectionRail: typeof $Enums.CollectionRail
+
 export type GolinkProduct = $Enums.GolinkProduct
 
 export const GolinkProduct: typeof $Enums.GolinkProduct
@@ -362,10 +389,6 @@ export const GolinkProduct: typeof $Enums.GolinkProduct
 export type BillType = $Enums.BillType
 
 export const BillType: typeof $Enums.BillType
-
-export type CollectionRail = $Enums.CollectionRail
-
-export const CollectionRail: typeof $Enums.CollectionRail
 
 export type SubscriptionInterval = $Enums.SubscriptionInterval
 
@@ -571,6 +594,26 @@ export class PrismaClient<
     * ```
     */
   get biller(): Prisma.BillerDelegate<ExtArgs>;
+
+  /**
+   * `prisma.billSourceConfig`: Exposes CRUD operations for the **BillSourceConfig** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BillSourceConfigs
+    * const billSourceConfigs = await prisma.billSourceConfig.findMany()
+    * ```
+    */
+  get billSourceConfig(): Prisma.BillSourceConfigDelegate<ExtArgs>;
+
+  /**
+   * `prisma.billerCollectionRailConfig`: Exposes CRUD operations for the **BillerCollectionRailConfig** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BillerCollectionRailConfigs
+    * const billerCollectionRailConfigs = await prisma.billerCollectionRailConfig.findMany()
+    * ```
+    */
+  get billerCollectionRailConfig(): Prisma.BillerCollectionRailConfigDelegate<ExtArgs>;
 
   /**
    * `prisma.bill`: Exposes CRUD operations for the **Bill** model.
@@ -1225,6 +1268,8 @@ export namespace Prisma {
     Customer: 'Customer',
     Organization: 'Organization',
     Biller: 'Biller',
+    BillSourceConfig: 'BillSourceConfig',
+    BillerCollectionRailConfig: 'BillerCollectionRailConfig',
     Bill: 'Bill',
     PaymentProjection: 'PaymentProjection',
     CustomerKycProfile: 'CustomerKycProfile',
@@ -1261,7 +1306,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "customer" | "organization" | "biller" | "bill" | "paymentProjection" | "customerKycProfile" | "customerAddress" | "customerEmployer" | "customerBankAccount" | "kycCase" | "kycWebhookEvent" | "organizationBillingProfile" | "organizationComplianceProfile" | "beneficialOwner" | "complianceAssociatedCompany" | "complianceDocument" | "authorizedSignatory" | "settlementAccount" | "organizationPricingProfile" | "organizationUsageEvent" | "systemUser" | "organizationMembership" | "permission" | "permissionGrant"
+      modelProps: "customer" | "organization" | "biller" | "billSourceConfig" | "billerCollectionRailConfig" | "bill" | "paymentProjection" | "customerKycProfile" | "customerAddress" | "customerEmployer" | "customerBankAccount" | "kycCase" | "kycWebhookEvent" | "organizationBillingProfile" | "organizationComplianceProfile" | "beneficialOwner" | "complianceAssociatedCompany" | "complianceDocument" | "authorizedSignatory" | "settlementAccount" | "organizationPricingProfile" | "organizationUsageEvent" | "systemUser" | "organizationMembership" | "permission" | "permissionGrant"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1472,6 +1517,146 @@ export namespace Prisma {
           count: {
             args: Prisma.BillerCountArgs<ExtArgs>
             result: $Utils.Optional<BillerCountAggregateOutputType> | number
+          }
+        }
+      }
+      BillSourceConfig: {
+        payload: Prisma.$BillSourceConfigPayload<ExtArgs>
+        fields: Prisma.BillSourceConfigFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BillSourceConfigFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillSourceConfigPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BillSourceConfigFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillSourceConfigPayload>
+          }
+          findFirst: {
+            args: Prisma.BillSourceConfigFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillSourceConfigPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BillSourceConfigFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillSourceConfigPayload>
+          }
+          findMany: {
+            args: Prisma.BillSourceConfigFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillSourceConfigPayload>[]
+          }
+          create: {
+            args: Prisma.BillSourceConfigCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillSourceConfigPayload>
+          }
+          createMany: {
+            args: Prisma.BillSourceConfigCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BillSourceConfigCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillSourceConfigPayload>[]
+          }
+          delete: {
+            args: Prisma.BillSourceConfigDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillSourceConfigPayload>
+          }
+          update: {
+            args: Prisma.BillSourceConfigUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillSourceConfigPayload>
+          }
+          deleteMany: {
+            args: Prisma.BillSourceConfigDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BillSourceConfigUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.BillSourceConfigUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillSourceConfigPayload>
+          }
+          aggregate: {
+            args: Prisma.BillSourceConfigAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBillSourceConfig>
+          }
+          groupBy: {
+            args: Prisma.BillSourceConfigGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BillSourceConfigGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BillSourceConfigCountArgs<ExtArgs>
+            result: $Utils.Optional<BillSourceConfigCountAggregateOutputType> | number
+          }
+        }
+      }
+      BillerCollectionRailConfig: {
+        payload: Prisma.$BillerCollectionRailConfigPayload<ExtArgs>
+        fields: Prisma.BillerCollectionRailConfigFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BillerCollectionRailConfigFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillerCollectionRailConfigPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BillerCollectionRailConfigFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillerCollectionRailConfigPayload>
+          }
+          findFirst: {
+            args: Prisma.BillerCollectionRailConfigFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillerCollectionRailConfigPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BillerCollectionRailConfigFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillerCollectionRailConfigPayload>
+          }
+          findMany: {
+            args: Prisma.BillerCollectionRailConfigFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillerCollectionRailConfigPayload>[]
+          }
+          create: {
+            args: Prisma.BillerCollectionRailConfigCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillerCollectionRailConfigPayload>
+          }
+          createMany: {
+            args: Prisma.BillerCollectionRailConfigCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BillerCollectionRailConfigCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillerCollectionRailConfigPayload>[]
+          }
+          delete: {
+            args: Prisma.BillerCollectionRailConfigDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillerCollectionRailConfigPayload>
+          }
+          update: {
+            args: Prisma.BillerCollectionRailConfigUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillerCollectionRailConfigPayload>
+          }
+          deleteMany: {
+            args: Prisma.BillerCollectionRailConfigDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BillerCollectionRailConfigUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.BillerCollectionRailConfigUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BillerCollectionRailConfigPayload>
+          }
+          aggregate: {
+            args: Prisma.BillerCollectionRailConfigAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBillerCollectionRailConfig>
+          }
+          groupBy: {
+            args: Prisma.BillerCollectionRailConfigGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BillerCollectionRailConfigGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BillerCollectionRailConfigCountArgs<ExtArgs>
+            result: $Utils.Optional<BillerCollectionRailConfigCountAggregateOutputType> | number
           }
         }
       }
@@ -3233,11 +3418,15 @@ export namespace Prisma {
   export type BillerCountOutputType = {
     bills: number
     usageEvents: number
+    sourceConfigs: number
+    railConfigs: number
   }
 
   export type BillerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     bills?: boolean | BillerCountOutputTypeCountBillsArgs
     usageEvents?: boolean | BillerCountOutputTypeCountUsageEventsArgs
+    sourceConfigs?: boolean | BillerCountOutputTypeCountSourceConfigsArgs
+    railConfigs?: boolean | BillerCountOutputTypeCountRailConfigsArgs
   }
 
   // Custom InputTypes
@@ -3263,6 +3452,20 @@ export namespace Prisma {
    */
   export type BillerCountOutputTypeCountUsageEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrganizationUsageEventWhereInput
+  }
+
+  /**
+   * BillerCountOutputType without action
+   */
+  export type BillerCountOutputTypeCountSourceConfigsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BillSourceConfigWhereInput
+  }
+
+  /**
+   * BillerCountOutputType without action
+   */
+  export type BillerCountOutputTypeCountRailConfigsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BillerCollectionRailConfigWhereInput
   }
 
 
@@ -5914,6 +6117,7 @@ export namespace Prisma {
     callbackUrl: string | null
     type: string | null
     defaultCurrency: string | null
+    activeSourceMethod: $Enums.BillSourceMethod | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -5927,6 +6131,7 @@ export namespace Prisma {
     callbackUrl: string | null
     type: string | null
     defaultCurrency: string | null
+    activeSourceMethod: $Enums.BillSourceMethod | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -5941,6 +6146,7 @@ export namespace Prisma {
     type: number
     defaultCurrency: number
     meta: number
+    activeSourceMethod: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -5956,6 +6162,7 @@ export namespace Prisma {
     callbackUrl?: true
     type?: true
     defaultCurrency?: true
+    activeSourceMethod?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -5969,6 +6176,7 @@ export namespace Prisma {
     callbackUrl?: true
     type?: true
     defaultCurrency?: true
+    activeSourceMethod?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -5983,6 +6191,7 @@ export namespace Prisma {
     type?: true
     defaultCurrency?: true
     meta?: true
+    activeSourceMethod?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -6070,6 +6279,7 @@ export namespace Prisma {
     type: string | null
     defaultCurrency: string | null
     meta: JsonValue | null
+    activeSourceMethod: $Enums.BillSourceMethod
     createdAt: Date
     updatedAt: Date
     _count: BillerCountAggregateOutputType | null
@@ -6101,11 +6311,14 @@ export namespace Prisma {
     type?: boolean
     defaultCurrency?: boolean
     meta?: boolean
+    activeSourceMethod?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
     bills?: boolean | Biller$billsArgs<ExtArgs>
     usageEvents?: boolean | Biller$usageEventsArgs<ExtArgs>
+    sourceConfigs?: boolean | Biller$sourceConfigsArgs<ExtArgs>
+    railConfigs?: boolean | Biller$railConfigsArgs<ExtArgs>
     _count?: boolean | BillerCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["biller"]>
 
@@ -6119,6 +6332,7 @@ export namespace Prisma {
     type?: boolean
     defaultCurrency?: boolean
     meta?: boolean
+    activeSourceMethod?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
@@ -6134,6 +6348,7 @@ export namespace Prisma {
     type?: boolean
     defaultCurrency?: boolean
     meta?: boolean
+    activeSourceMethod?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -6142,6 +6357,8 @@ export namespace Prisma {
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
     bills?: boolean | Biller$billsArgs<ExtArgs>
     usageEvents?: boolean | Biller$usageEventsArgs<ExtArgs>
+    sourceConfigs?: boolean | Biller$sourceConfigsArgs<ExtArgs>
+    railConfigs?: boolean | Biller$railConfigsArgs<ExtArgs>
     _count?: boolean | BillerCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type BillerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6154,6 +6371,8 @@ export namespace Prisma {
       organization: Prisma.$OrganizationPayload<ExtArgs>
       bills: Prisma.$BillPayload<ExtArgs>[]
       usageEvents: Prisma.$OrganizationUsageEventPayload<ExtArgs>[]
+      sourceConfigs: Prisma.$BillSourceConfigPayload<ExtArgs>[]
+      railConfigs: Prisma.$BillerCollectionRailConfigPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6165,6 +6384,7 @@ export namespace Prisma {
       type: string | null
       defaultCurrency: string | null
       meta: Prisma.JsonValue | null
+      activeSourceMethod: $Enums.BillSourceMethod
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["biller"]>
@@ -6534,6 +6754,8 @@ export namespace Prisma {
     organization<T extends OrganizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizationDefaultArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     bills<T extends Biller$billsArgs<ExtArgs> = {}>(args?: Subset<T, Biller$billsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BillPayload<ExtArgs>, T, "findMany"> | Null>
     usageEvents<T extends Biller$usageEventsArgs<ExtArgs> = {}>(args?: Subset<T, Biller$usageEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationUsageEventPayload<ExtArgs>, T, "findMany"> | Null>
+    sourceConfigs<T extends Biller$sourceConfigsArgs<ExtArgs> = {}>(args?: Subset<T, Biller$sourceConfigsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BillSourceConfigPayload<ExtArgs>, T, "findMany"> | Null>
+    railConfigs<T extends Biller$railConfigsArgs<ExtArgs> = {}>(args?: Subset<T, Biller$railConfigsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BillerCollectionRailConfigPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6572,6 +6794,7 @@ export namespace Prisma {
     readonly type: FieldRef<"Biller", 'String'>
     readonly defaultCurrency: FieldRef<"Biller", 'String'>
     readonly meta: FieldRef<"Biller", 'Json'>
+    readonly activeSourceMethod: FieldRef<"Biller", 'BillSourceMethod'>
     readonly createdAt: FieldRef<"Biller", 'DateTime'>
     readonly updatedAt: FieldRef<"Biller", 'DateTime'>
   }
@@ -6932,6 +7155,46 @@ export namespace Prisma {
   }
 
   /**
+   * Biller.sourceConfigs
+   */
+  export type Biller$sourceConfigsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillSourceConfig
+     */
+    select?: BillSourceConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillSourceConfigInclude<ExtArgs> | null
+    where?: BillSourceConfigWhereInput
+    orderBy?: BillSourceConfigOrderByWithRelationInput | BillSourceConfigOrderByWithRelationInput[]
+    cursor?: BillSourceConfigWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BillSourceConfigScalarFieldEnum | BillSourceConfigScalarFieldEnum[]
+  }
+
+  /**
+   * Biller.railConfigs
+   */
+  export type Biller$railConfigsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillerCollectionRailConfig
+     */
+    select?: BillerCollectionRailConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillerCollectionRailConfigInclude<ExtArgs> | null
+    where?: BillerCollectionRailConfigWhereInput
+    orderBy?: BillerCollectionRailConfigOrderByWithRelationInput | BillerCollectionRailConfigOrderByWithRelationInput[]
+    cursor?: BillerCollectionRailConfigWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BillerCollectionRailConfigScalarFieldEnum | BillerCollectionRailConfigScalarFieldEnum[]
+  }
+
+  /**
    * Biller without action
    */
   export type BillerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6943,6 +7206,1912 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: BillerInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model BillSourceConfig
+   */
+
+  export type AggregateBillSourceConfig = {
+    _count: BillSourceConfigCountAggregateOutputType | null
+    _min: BillSourceConfigMinAggregateOutputType | null
+    _max: BillSourceConfigMaxAggregateOutputType | null
+  }
+
+  export type BillSourceConfigMinAggregateOutputType = {
+    id: string | null
+    billerId: string | null
+    method: $Enums.BillSourceMethod | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type BillSourceConfigMaxAggregateOutputType = {
+    id: string | null
+    billerId: string | null
+    method: $Enums.BillSourceMethod | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type BillSourceConfigCountAggregateOutputType = {
+    id: number
+    billerId: number
+    method: number
+    isActive: number
+    config: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type BillSourceConfigMinAggregateInputType = {
+    id?: true
+    billerId?: true
+    method?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type BillSourceConfigMaxAggregateInputType = {
+    id?: true
+    billerId?: true
+    method?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type BillSourceConfigCountAggregateInputType = {
+    id?: true
+    billerId?: true
+    method?: true
+    isActive?: true
+    config?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type BillSourceConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BillSourceConfig to aggregate.
+     */
+    where?: BillSourceConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BillSourceConfigs to fetch.
+     */
+    orderBy?: BillSourceConfigOrderByWithRelationInput | BillSourceConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BillSourceConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BillSourceConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BillSourceConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BillSourceConfigs
+    **/
+    _count?: true | BillSourceConfigCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BillSourceConfigMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BillSourceConfigMaxAggregateInputType
+  }
+
+  export type GetBillSourceConfigAggregateType<T extends BillSourceConfigAggregateArgs> = {
+        [P in keyof T & keyof AggregateBillSourceConfig]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBillSourceConfig[P]>
+      : GetScalarType<T[P], AggregateBillSourceConfig[P]>
+  }
+
+
+
+
+  export type BillSourceConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BillSourceConfigWhereInput
+    orderBy?: BillSourceConfigOrderByWithAggregationInput | BillSourceConfigOrderByWithAggregationInput[]
+    by: BillSourceConfigScalarFieldEnum[] | BillSourceConfigScalarFieldEnum
+    having?: BillSourceConfigScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BillSourceConfigCountAggregateInputType | true
+    _min?: BillSourceConfigMinAggregateInputType
+    _max?: BillSourceConfigMaxAggregateInputType
+  }
+
+  export type BillSourceConfigGroupByOutputType = {
+    id: string
+    billerId: string
+    method: $Enums.BillSourceMethod
+    isActive: boolean
+    config: JsonValue
+    createdAt: Date
+    updatedAt: Date
+    _count: BillSourceConfigCountAggregateOutputType | null
+    _min: BillSourceConfigMinAggregateOutputType | null
+    _max: BillSourceConfigMaxAggregateOutputType | null
+  }
+
+  type GetBillSourceConfigGroupByPayload<T extends BillSourceConfigGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BillSourceConfigGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BillSourceConfigGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BillSourceConfigGroupByOutputType[P]>
+            : GetScalarType<T[P], BillSourceConfigGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BillSourceConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    billerId?: boolean
+    method?: boolean
+    isActive?: boolean
+    config?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    biller?: boolean | BillerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["billSourceConfig"]>
+
+  export type BillSourceConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    billerId?: boolean
+    method?: boolean
+    isActive?: boolean
+    config?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    biller?: boolean | BillerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["billSourceConfig"]>
+
+  export type BillSourceConfigSelectScalar = {
+    id?: boolean
+    billerId?: boolean
+    method?: boolean
+    isActive?: boolean
+    config?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type BillSourceConfigInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    biller?: boolean | BillerDefaultArgs<ExtArgs>
+  }
+  export type BillSourceConfigIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    biller?: boolean | BillerDefaultArgs<ExtArgs>
+  }
+
+  export type $BillSourceConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BillSourceConfig"
+    objects: {
+      biller: Prisma.$BillerPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      billerId: string
+      method: $Enums.BillSourceMethod
+      isActive: boolean
+      config: Prisma.JsonValue
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["billSourceConfig"]>
+    composites: {}
+  }
+
+  type BillSourceConfigGetPayload<S extends boolean | null | undefined | BillSourceConfigDefaultArgs> = $Result.GetResult<Prisma.$BillSourceConfigPayload, S>
+
+  type BillSourceConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<BillSourceConfigFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: BillSourceConfigCountAggregateInputType | true
+    }
+
+  export interface BillSourceConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BillSourceConfig'], meta: { name: 'BillSourceConfig' } }
+    /**
+     * Find zero or one BillSourceConfig that matches the filter.
+     * @param {BillSourceConfigFindUniqueArgs} args - Arguments to find a BillSourceConfig
+     * @example
+     * // Get one BillSourceConfig
+     * const billSourceConfig = await prisma.billSourceConfig.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BillSourceConfigFindUniqueArgs>(args: SelectSubset<T, BillSourceConfigFindUniqueArgs<ExtArgs>>): Prisma__BillSourceConfigClient<$Result.GetResult<Prisma.$BillSourceConfigPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one BillSourceConfig that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {BillSourceConfigFindUniqueOrThrowArgs} args - Arguments to find a BillSourceConfig
+     * @example
+     * // Get one BillSourceConfig
+     * const billSourceConfig = await prisma.billSourceConfig.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BillSourceConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, BillSourceConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BillSourceConfigClient<$Result.GetResult<Prisma.$BillSourceConfigPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first BillSourceConfig that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BillSourceConfigFindFirstArgs} args - Arguments to find a BillSourceConfig
+     * @example
+     * // Get one BillSourceConfig
+     * const billSourceConfig = await prisma.billSourceConfig.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BillSourceConfigFindFirstArgs>(args?: SelectSubset<T, BillSourceConfigFindFirstArgs<ExtArgs>>): Prisma__BillSourceConfigClient<$Result.GetResult<Prisma.$BillSourceConfigPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first BillSourceConfig that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BillSourceConfigFindFirstOrThrowArgs} args - Arguments to find a BillSourceConfig
+     * @example
+     * // Get one BillSourceConfig
+     * const billSourceConfig = await prisma.billSourceConfig.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BillSourceConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, BillSourceConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__BillSourceConfigClient<$Result.GetResult<Prisma.$BillSourceConfigPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more BillSourceConfigs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BillSourceConfigFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BillSourceConfigs
+     * const billSourceConfigs = await prisma.billSourceConfig.findMany()
+     * 
+     * // Get first 10 BillSourceConfigs
+     * const billSourceConfigs = await prisma.billSourceConfig.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const billSourceConfigWithIdOnly = await prisma.billSourceConfig.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BillSourceConfigFindManyArgs>(args?: SelectSubset<T, BillSourceConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BillSourceConfigPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a BillSourceConfig.
+     * @param {BillSourceConfigCreateArgs} args - Arguments to create a BillSourceConfig.
+     * @example
+     * // Create one BillSourceConfig
+     * const BillSourceConfig = await prisma.billSourceConfig.create({
+     *   data: {
+     *     // ... data to create a BillSourceConfig
+     *   }
+     * })
+     * 
+     */
+    create<T extends BillSourceConfigCreateArgs>(args: SelectSubset<T, BillSourceConfigCreateArgs<ExtArgs>>): Prisma__BillSourceConfigClient<$Result.GetResult<Prisma.$BillSourceConfigPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many BillSourceConfigs.
+     * @param {BillSourceConfigCreateManyArgs} args - Arguments to create many BillSourceConfigs.
+     * @example
+     * // Create many BillSourceConfigs
+     * const billSourceConfig = await prisma.billSourceConfig.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BillSourceConfigCreateManyArgs>(args?: SelectSubset<T, BillSourceConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BillSourceConfigs and returns the data saved in the database.
+     * @param {BillSourceConfigCreateManyAndReturnArgs} args - Arguments to create many BillSourceConfigs.
+     * @example
+     * // Create many BillSourceConfigs
+     * const billSourceConfig = await prisma.billSourceConfig.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BillSourceConfigs and only return the `id`
+     * const billSourceConfigWithIdOnly = await prisma.billSourceConfig.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BillSourceConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, BillSourceConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BillSourceConfigPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a BillSourceConfig.
+     * @param {BillSourceConfigDeleteArgs} args - Arguments to delete one BillSourceConfig.
+     * @example
+     * // Delete one BillSourceConfig
+     * const BillSourceConfig = await prisma.billSourceConfig.delete({
+     *   where: {
+     *     // ... filter to delete one BillSourceConfig
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BillSourceConfigDeleteArgs>(args: SelectSubset<T, BillSourceConfigDeleteArgs<ExtArgs>>): Prisma__BillSourceConfigClient<$Result.GetResult<Prisma.$BillSourceConfigPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one BillSourceConfig.
+     * @param {BillSourceConfigUpdateArgs} args - Arguments to update one BillSourceConfig.
+     * @example
+     * // Update one BillSourceConfig
+     * const billSourceConfig = await prisma.billSourceConfig.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BillSourceConfigUpdateArgs>(args: SelectSubset<T, BillSourceConfigUpdateArgs<ExtArgs>>): Prisma__BillSourceConfigClient<$Result.GetResult<Prisma.$BillSourceConfigPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more BillSourceConfigs.
+     * @param {BillSourceConfigDeleteManyArgs} args - Arguments to filter BillSourceConfigs to delete.
+     * @example
+     * // Delete a few BillSourceConfigs
+     * const { count } = await prisma.billSourceConfig.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BillSourceConfigDeleteManyArgs>(args?: SelectSubset<T, BillSourceConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BillSourceConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BillSourceConfigUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BillSourceConfigs
+     * const billSourceConfig = await prisma.billSourceConfig.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BillSourceConfigUpdateManyArgs>(args: SelectSubset<T, BillSourceConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one BillSourceConfig.
+     * @param {BillSourceConfigUpsertArgs} args - Arguments to update or create a BillSourceConfig.
+     * @example
+     * // Update or create a BillSourceConfig
+     * const billSourceConfig = await prisma.billSourceConfig.upsert({
+     *   create: {
+     *     // ... data to create a BillSourceConfig
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BillSourceConfig we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BillSourceConfigUpsertArgs>(args: SelectSubset<T, BillSourceConfigUpsertArgs<ExtArgs>>): Prisma__BillSourceConfigClient<$Result.GetResult<Prisma.$BillSourceConfigPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of BillSourceConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BillSourceConfigCountArgs} args - Arguments to filter BillSourceConfigs to count.
+     * @example
+     * // Count the number of BillSourceConfigs
+     * const count = await prisma.billSourceConfig.count({
+     *   where: {
+     *     // ... the filter for the BillSourceConfigs we want to count
+     *   }
+     * })
+    **/
+    count<T extends BillSourceConfigCountArgs>(
+      args?: Subset<T, BillSourceConfigCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BillSourceConfigCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BillSourceConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BillSourceConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BillSourceConfigAggregateArgs>(args: Subset<T, BillSourceConfigAggregateArgs>): Prisma.PrismaPromise<GetBillSourceConfigAggregateType<T>>
+
+    /**
+     * Group by BillSourceConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BillSourceConfigGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BillSourceConfigGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BillSourceConfigGroupByArgs['orderBy'] }
+        : { orderBy?: BillSourceConfigGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BillSourceConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBillSourceConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BillSourceConfig model
+   */
+  readonly fields: BillSourceConfigFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BillSourceConfig.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BillSourceConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    biller<T extends BillerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BillerDefaultArgs<ExtArgs>>): Prisma__BillerClient<$Result.GetResult<Prisma.$BillerPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BillSourceConfig model
+   */ 
+  interface BillSourceConfigFieldRefs {
+    readonly id: FieldRef<"BillSourceConfig", 'String'>
+    readonly billerId: FieldRef<"BillSourceConfig", 'String'>
+    readonly method: FieldRef<"BillSourceConfig", 'BillSourceMethod'>
+    readonly isActive: FieldRef<"BillSourceConfig", 'Boolean'>
+    readonly config: FieldRef<"BillSourceConfig", 'Json'>
+    readonly createdAt: FieldRef<"BillSourceConfig", 'DateTime'>
+    readonly updatedAt: FieldRef<"BillSourceConfig", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BillSourceConfig findUnique
+   */
+  export type BillSourceConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillSourceConfig
+     */
+    select?: BillSourceConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillSourceConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which BillSourceConfig to fetch.
+     */
+    where: BillSourceConfigWhereUniqueInput
+  }
+
+  /**
+   * BillSourceConfig findUniqueOrThrow
+   */
+  export type BillSourceConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillSourceConfig
+     */
+    select?: BillSourceConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillSourceConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which BillSourceConfig to fetch.
+     */
+    where: BillSourceConfigWhereUniqueInput
+  }
+
+  /**
+   * BillSourceConfig findFirst
+   */
+  export type BillSourceConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillSourceConfig
+     */
+    select?: BillSourceConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillSourceConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which BillSourceConfig to fetch.
+     */
+    where?: BillSourceConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BillSourceConfigs to fetch.
+     */
+    orderBy?: BillSourceConfigOrderByWithRelationInput | BillSourceConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BillSourceConfigs.
+     */
+    cursor?: BillSourceConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BillSourceConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BillSourceConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BillSourceConfigs.
+     */
+    distinct?: BillSourceConfigScalarFieldEnum | BillSourceConfigScalarFieldEnum[]
+  }
+
+  /**
+   * BillSourceConfig findFirstOrThrow
+   */
+  export type BillSourceConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillSourceConfig
+     */
+    select?: BillSourceConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillSourceConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which BillSourceConfig to fetch.
+     */
+    where?: BillSourceConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BillSourceConfigs to fetch.
+     */
+    orderBy?: BillSourceConfigOrderByWithRelationInput | BillSourceConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BillSourceConfigs.
+     */
+    cursor?: BillSourceConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BillSourceConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BillSourceConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BillSourceConfigs.
+     */
+    distinct?: BillSourceConfigScalarFieldEnum | BillSourceConfigScalarFieldEnum[]
+  }
+
+  /**
+   * BillSourceConfig findMany
+   */
+  export type BillSourceConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillSourceConfig
+     */
+    select?: BillSourceConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillSourceConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which BillSourceConfigs to fetch.
+     */
+    where?: BillSourceConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BillSourceConfigs to fetch.
+     */
+    orderBy?: BillSourceConfigOrderByWithRelationInput | BillSourceConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BillSourceConfigs.
+     */
+    cursor?: BillSourceConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BillSourceConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BillSourceConfigs.
+     */
+    skip?: number
+    distinct?: BillSourceConfigScalarFieldEnum | BillSourceConfigScalarFieldEnum[]
+  }
+
+  /**
+   * BillSourceConfig create
+   */
+  export type BillSourceConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillSourceConfig
+     */
+    select?: BillSourceConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillSourceConfigInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BillSourceConfig.
+     */
+    data: XOR<BillSourceConfigCreateInput, BillSourceConfigUncheckedCreateInput>
+  }
+
+  /**
+   * BillSourceConfig createMany
+   */
+  export type BillSourceConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BillSourceConfigs.
+     */
+    data: BillSourceConfigCreateManyInput | BillSourceConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BillSourceConfig createManyAndReturn
+   */
+  export type BillSourceConfigCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillSourceConfig
+     */
+    select?: BillSourceConfigSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many BillSourceConfigs.
+     */
+    data: BillSourceConfigCreateManyInput | BillSourceConfigCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillSourceConfigIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BillSourceConfig update
+   */
+  export type BillSourceConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillSourceConfig
+     */
+    select?: BillSourceConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillSourceConfigInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BillSourceConfig.
+     */
+    data: XOR<BillSourceConfigUpdateInput, BillSourceConfigUncheckedUpdateInput>
+    /**
+     * Choose, which BillSourceConfig to update.
+     */
+    where: BillSourceConfigWhereUniqueInput
+  }
+
+  /**
+   * BillSourceConfig updateMany
+   */
+  export type BillSourceConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BillSourceConfigs.
+     */
+    data: XOR<BillSourceConfigUpdateManyMutationInput, BillSourceConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which BillSourceConfigs to update
+     */
+    where?: BillSourceConfigWhereInput
+  }
+
+  /**
+   * BillSourceConfig upsert
+   */
+  export type BillSourceConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillSourceConfig
+     */
+    select?: BillSourceConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillSourceConfigInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BillSourceConfig to update in case it exists.
+     */
+    where: BillSourceConfigWhereUniqueInput
+    /**
+     * In case the BillSourceConfig found by the `where` argument doesn't exist, create a new BillSourceConfig with this data.
+     */
+    create: XOR<BillSourceConfigCreateInput, BillSourceConfigUncheckedCreateInput>
+    /**
+     * In case the BillSourceConfig was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BillSourceConfigUpdateInput, BillSourceConfigUncheckedUpdateInput>
+  }
+
+  /**
+   * BillSourceConfig delete
+   */
+  export type BillSourceConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillSourceConfig
+     */
+    select?: BillSourceConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillSourceConfigInclude<ExtArgs> | null
+    /**
+     * Filter which BillSourceConfig to delete.
+     */
+    where: BillSourceConfigWhereUniqueInput
+  }
+
+  /**
+   * BillSourceConfig deleteMany
+   */
+  export type BillSourceConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BillSourceConfigs to delete
+     */
+    where?: BillSourceConfigWhereInput
+  }
+
+  /**
+   * BillSourceConfig without action
+   */
+  export type BillSourceConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillSourceConfig
+     */
+    select?: BillSourceConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillSourceConfigInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model BillerCollectionRailConfig
+   */
+
+  export type AggregateBillerCollectionRailConfig = {
+    _count: BillerCollectionRailConfigCountAggregateOutputType | null
+    _min: BillerCollectionRailConfigMinAggregateOutputType | null
+    _max: BillerCollectionRailConfigMaxAggregateOutputType | null
+  }
+
+  export type BillerCollectionRailConfigMinAggregateOutputType = {
+    id: string | null
+    billerId: string | null
+    rail: $Enums.CollectionRail | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type BillerCollectionRailConfigMaxAggregateOutputType = {
+    id: string | null
+    billerId: string | null
+    rail: $Enums.CollectionRail | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type BillerCollectionRailConfigCountAggregateOutputType = {
+    id: number
+    billerId: number
+    rail: number
+    isActive: number
+    config: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type BillerCollectionRailConfigMinAggregateInputType = {
+    id?: true
+    billerId?: true
+    rail?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type BillerCollectionRailConfigMaxAggregateInputType = {
+    id?: true
+    billerId?: true
+    rail?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type BillerCollectionRailConfigCountAggregateInputType = {
+    id?: true
+    billerId?: true
+    rail?: true
+    isActive?: true
+    config?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type BillerCollectionRailConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BillerCollectionRailConfig to aggregate.
+     */
+    where?: BillerCollectionRailConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BillerCollectionRailConfigs to fetch.
+     */
+    orderBy?: BillerCollectionRailConfigOrderByWithRelationInput | BillerCollectionRailConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BillerCollectionRailConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BillerCollectionRailConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BillerCollectionRailConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BillerCollectionRailConfigs
+    **/
+    _count?: true | BillerCollectionRailConfigCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BillerCollectionRailConfigMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BillerCollectionRailConfigMaxAggregateInputType
+  }
+
+  export type GetBillerCollectionRailConfigAggregateType<T extends BillerCollectionRailConfigAggregateArgs> = {
+        [P in keyof T & keyof AggregateBillerCollectionRailConfig]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBillerCollectionRailConfig[P]>
+      : GetScalarType<T[P], AggregateBillerCollectionRailConfig[P]>
+  }
+
+
+
+
+  export type BillerCollectionRailConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BillerCollectionRailConfigWhereInput
+    orderBy?: BillerCollectionRailConfigOrderByWithAggregationInput | BillerCollectionRailConfigOrderByWithAggregationInput[]
+    by: BillerCollectionRailConfigScalarFieldEnum[] | BillerCollectionRailConfigScalarFieldEnum
+    having?: BillerCollectionRailConfigScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BillerCollectionRailConfigCountAggregateInputType | true
+    _min?: BillerCollectionRailConfigMinAggregateInputType
+    _max?: BillerCollectionRailConfigMaxAggregateInputType
+  }
+
+  export type BillerCollectionRailConfigGroupByOutputType = {
+    id: string
+    billerId: string
+    rail: $Enums.CollectionRail
+    isActive: boolean
+    config: JsonValue | null
+    createdAt: Date
+    updatedAt: Date
+    _count: BillerCollectionRailConfigCountAggregateOutputType | null
+    _min: BillerCollectionRailConfigMinAggregateOutputType | null
+    _max: BillerCollectionRailConfigMaxAggregateOutputType | null
+  }
+
+  type GetBillerCollectionRailConfigGroupByPayload<T extends BillerCollectionRailConfigGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BillerCollectionRailConfigGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BillerCollectionRailConfigGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BillerCollectionRailConfigGroupByOutputType[P]>
+            : GetScalarType<T[P], BillerCollectionRailConfigGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BillerCollectionRailConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    billerId?: boolean
+    rail?: boolean
+    isActive?: boolean
+    config?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    biller?: boolean | BillerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["billerCollectionRailConfig"]>
+
+  export type BillerCollectionRailConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    billerId?: boolean
+    rail?: boolean
+    isActive?: boolean
+    config?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    biller?: boolean | BillerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["billerCollectionRailConfig"]>
+
+  export type BillerCollectionRailConfigSelectScalar = {
+    id?: boolean
+    billerId?: boolean
+    rail?: boolean
+    isActive?: boolean
+    config?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type BillerCollectionRailConfigInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    biller?: boolean | BillerDefaultArgs<ExtArgs>
+  }
+  export type BillerCollectionRailConfigIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    biller?: boolean | BillerDefaultArgs<ExtArgs>
+  }
+
+  export type $BillerCollectionRailConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BillerCollectionRailConfig"
+    objects: {
+      biller: Prisma.$BillerPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      billerId: string
+      rail: $Enums.CollectionRail
+      isActive: boolean
+      config: Prisma.JsonValue | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["billerCollectionRailConfig"]>
+    composites: {}
+  }
+
+  type BillerCollectionRailConfigGetPayload<S extends boolean | null | undefined | BillerCollectionRailConfigDefaultArgs> = $Result.GetResult<Prisma.$BillerCollectionRailConfigPayload, S>
+
+  type BillerCollectionRailConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<BillerCollectionRailConfigFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: BillerCollectionRailConfigCountAggregateInputType | true
+    }
+
+  export interface BillerCollectionRailConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BillerCollectionRailConfig'], meta: { name: 'BillerCollectionRailConfig' } }
+    /**
+     * Find zero or one BillerCollectionRailConfig that matches the filter.
+     * @param {BillerCollectionRailConfigFindUniqueArgs} args - Arguments to find a BillerCollectionRailConfig
+     * @example
+     * // Get one BillerCollectionRailConfig
+     * const billerCollectionRailConfig = await prisma.billerCollectionRailConfig.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BillerCollectionRailConfigFindUniqueArgs>(args: SelectSubset<T, BillerCollectionRailConfigFindUniqueArgs<ExtArgs>>): Prisma__BillerCollectionRailConfigClient<$Result.GetResult<Prisma.$BillerCollectionRailConfigPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one BillerCollectionRailConfig that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {BillerCollectionRailConfigFindUniqueOrThrowArgs} args - Arguments to find a BillerCollectionRailConfig
+     * @example
+     * // Get one BillerCollectionRailConfig
+     * const billerCollectionRailConfig = await prisma.billerCollectionRailConfig.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BillerCollectionRailConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, BillerCollectionRailConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BillerCollectionRailConfigClient<$Result.GetResult<Prisma.$BillerCollectionRailConfigPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first BillerCollectionRailConfig that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BillerCollectionRailConfigFindFirstArgs} args - Arguments to find a BillerCollectionRailConfig
+     * @example
+     * // Get one BillerCollectionRailConfig
+     * const billerCollectionRailConfig = await prisma.billerCollectionRailConfig.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BillerCollectionRailConfigFindFirstArgs>(args?: SelectSubset<T, BillerCollectionRailConfigFindFirstArgs<ExtArgs>>): Prisma__BillerCollectionRailConfigClient<$Result.GetResult<Prisma.$BillerCollectionRailConfigPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first BillerCollectionRailConfig that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BillerCollectionRailConfigFindFirstOrThrowArgs} args - Arguments to find a BillerCollectionRailConfig
+     * @example
+     * // Get one BillerCollectionRailConfig
+     * const billerCollectionRailConfig = await prisma.billerCollectionRailConfig.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BillerCollectionRailConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, BillerCollectionRailConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__BillerCollectionRailConfigClient<$Result.GetResult<Prisma.$BillerCollectionRailConfigPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more BillerCollectionRailConfigs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BillerCollectionRailConfigFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BillerCollectionRailConfigs
+     * const billerCollectionRailConfigs = await prisma.billerCollectionRailConfig.findMany()
+     * 
+     * // Get first 10 BillerCollectionRailConfigs
+     * const billerCollectionRailConfigs = await prisma.billerCollectionRailConfig.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const billerCollectionRailConfigWithIdOnly = await prisma.billerCollectionRailConfig.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BillerCollectionRailConfigFindManyArgs>(args?: SelectSubset<T, BillerCollectionRailConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BillerCollectionRailConfigPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a BillerCollectionRailConfig.
+     * @param {BillerCollectionRailConfigCreateArgs} args - Arguments to create a BillerCollectionRailConfig.
+     * @example
+     * // Create one BillerCollectionRailConfig
+     * const BillerCollectionRailConfig = await prisma.billerCollectionRailConfig.create({
+     *   data: {
+     *     // ... data to create a BillerCollectionRailConfig
+     *   }
+     * })
+     * 
+     */
+    create<T extends BillerCollectionRailConfigCreateArgs>(args: SelectSubset<T, BillerCollectionRailConfigCreateArgs<ExtArgs>>): Prisma__BillerCollectionRailConfigClient<$Result.GetResult<Prisma.$BillerCollectionRailConfigPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many BillerCollectionRailConfigs.
+     * @param {BillerCollectionRailConfigCreateManyArgs} args - Arguments to create many BillerCollectionRailConfigs.
+     * @example
+     * // Create many BillerCollectionRailConfigs
+     * const billerCollectionRailConfig = await prisma.billerCollectionRailConfig.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BillerCollectionRailConfigCreateManyArgs>(args?: SelectSubset<T, BillerCollectionRailConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BillerCollectionRailConfigs and returns the data saved in the database.
+     * @param {BillerCollectionRailConfigCreateManyAndReturnArgs} args - Arguments to create many BillerCollectionRailConfigs.
+     * @example
+     * // Create many BillerCollectionRailConfigs
+     * const billerCollectionRailConfig = await prisma.billerCollectionRailConfig.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BillerCollectionRailConfigs and only return the `id`
+     * const billerCollectionRailConfigWithIdOnly = await prisma.billerCollectionRailConfig.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BillerCollectionRailConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, BillerCollectionRailConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BillerCollectionRailConfigPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a BillerCollectionRailConfig.
+     * @param {BillerCollectionRailConfigDeleteArgs} args - Arguments to delete one BillerCollectionRailConfig.
+     * @example
+     * // Delete one BillerCollectionRailConfig
+     * const BillerCollectionRailConfig = await prisma.billerCollectionRailConfig.delete({
+     *   where: {
+     *     // ... filter to delete one BillerCollectionRailConfig
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BillerCollectionRailConfigDeleteArgs>(args: SelectSubset<T, BillerCollectionRailConfigDeleteArgs<ExtArgs>>): Prisma__BillerCollectionRailConfigClient<$Result.GetResult<Prisma.$BillerCollectionRailConfigPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one BillerCollectionRailConfig.
+     * @param {BillerCollectionRailConfigUpdateArgs} args - Arguments to update one BillerCollectionRailConfig.
+     * @example
+     * // Update one BillerCollectionRailConfig
+     * const billerCollectionRailConfig = await prisma.billerCollectionRailConfig.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BillerCollectionRailConfigUpdateArgs>(args: SelectSubset<T, BillerCollectionRailConfigUpdateArgs<ExtArgs>>): Prisma__BillerCollectionRailConfigClient<$Result.GetResult<Prisma.$BillerCollectionRailConfigPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more BillerCollectionRailConfigs.
+     * @param {BillerCollectionRailConfigDeleteManyArgs} args - Arguments to filter BillerCollectionRailConfigs to delete.
+     * @example
+     * // Delete a few BillerCollectionRailConfigs
+     * const { count } = await prisma.billerCollectionRailConfig.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BillerCollectionRailConfigDeleteManyArgs>(args?: SelectSubset<T, BillerCollectionRailConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BillerCollectionRailConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BillerCollectionRailConfigUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BillerCollectionRailConfigs
+     * const billerCollectionRailConfig = await prisma.billerCollectionRailConfig.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BillerCollectionRailConfigUpdateManyArgs>(args: SelectSubset<T, BillerCollectionRailConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one BillerCollectionRailConfig.
+     * @param {BillerCollectionRailConfigUpsertArgs} args - Arguments to update or create a BillerCollectionRailConfig.
+     * @example
+     * // Update or create a BillerCollectionRailConfig
+     * const billerCollectionRailConfig = await prisma.billerCollectionRailConfig.upsert({
+     *   create: {
+     *     // ... data to create a BillerCollectionRailConfig
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BillerCollectionRailConfig we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BillerCollectionRailConfigUpsertArgs>(args: SelectSubset<T, BillerCollectionRailConfigUpsertArgs<ExtArgs>>): Prisma__BillerCollectionRailConfigClient<$Result.GetResult<Prisma.$BillerCollectionRailConfigPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of BillerCollectionRailConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BillerCollectionRailConfigCountArgs} args - Arguments to filter BillerCollectionRailConfigs to count.
+     * @example
+     * // Count the number of BillerCollectionRailConfigs
+     * const count = await prisma.billerCollectionRailConfig.count({
+     *   where: {
+     *     // ... the filter for the BillerCollectionRailConfigs we want to count
+     *   }
+     * })
+    **/
+    count<T extends BillerCollectionRailConfigCountArgs>(
+      args?: Subset<T, BillerCollectionRailConfigCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BillerCollectionRailConfigCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BillerCollectionRailConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BillerCollectionRailConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BillerCollectionRailConfigAggregateArgs>(args: Subset<T, BillerCollectionRailConfigAggregateArgs>): Prisma.PrismaPromise<GetBillerCollectionRailConfigAggregateType<T>>
+
+    /**
+     * Group by BillerCollectionRailConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BillerCollectionRailConfigGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BillerCollectionRailConfigGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BillerCollectionRailConfigGroupByArgs['orderBy'] }
+        : { orderBy?: BillerCollectionRailConfigGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BillerCollectionRailConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBillerCollectionRailConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BillerCollectionRailConfig model
+   */
+  readonly fields: BillerCollectionRailConfigFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BillerCollectionRailConfig.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BillerCollectionRailConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    biller<T extends BillerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BillerDefaultArgs<ExtArgs>>): Prisma__BillerClient<$Result.GetResult<Prisma.$BillerPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BillerCollectionRailConfig model
+   */ 
+  interface BillerCollectionRailConfigFieldRefs {
+    readonly id: FieldRef<"BillerCollectionRailConfig", 'String'>
+    readonly billerId: FieldRef<"BillerCollectionRailConfig", 'String'>
+    readonly rail: FieldRef<"BillerCollectionRailConfig", 'CollectionRail'>
+    readonly isActive: FieldRef<"BillerCollectionRailConfig", 'Boolean'>
+    readonly config: FieldRef<"BillerCollectionRailConfig", 'Json'>
+    readonly createdAt: FieldRef<"BillerCollectionRailConfig", 'DateTime'>
+    readonly updatedAt: FieldRef<"BillerCollectionRailConfig", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BillerCollectionRailConfig findUnique
+   */
+  export type BillerCollectionRailConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillerCollectionRailConfig
+     */
+    select?: BillerCollectionRailConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillerCollectionRailConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which BillerCollectionRailConfig to fetch.
+     */
+    where: BillerCollectionRailConfigWhereUniqueInput
+  }
+
+  /**
+   * BillerCollectionRailConfig findUniqueOrThrow
+   */
+  export type BillerCollectionRailConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillerCollectionRailConfig
+     */
+    select?: BillerCollectionRailConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillerCollectionRailConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which BillerCollectionRailConfig to fetch.
+     */
+    where: BillerCollectionRailConfigWhereUniqueInput
+  }
+
+  /**
+   * BillerCollectionRailConfig findFirst
+   */
+  export type BillerCollectionRailConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillerCollectionRailConfig
+     */
+    select?: BillerCollectionRailConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillerCollectionRailConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which BillerCollectionRailConfig to fetch.
+     */
+    where?: BillerCollectionRailConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BillerCollectionRailConfigs to fetch.
+     */
+    orderBy?: BillerCollectionRailConfigOrderByWithRelationInput | BillerCollectionRailConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BillerCollectionRailConfigs.
+     */
+    cursor?: BillerCollectionRailConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BillerCollectionRailConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BillerCollectionRailConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BillerCollectionRailConfigs.
+     */
+    distinct?: BillerCollectionRailConfigScalarFieldEnum | BillerCollectionRailConfigScalarFieldEnum[]
+  }
+
+  /**
+   * BillerCollectionRailConfig findFirstOrThrow
+   */
+  export type BillerCollectionRailConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillerCollectionRailConfig
+     */
+    select?: BillerCollectionRailConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillerCollectionRailConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which BillerCollectionRailConfig to fetch.
+     */
+    where?: BillerCollectionRailConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BillerCollectionRailConfigs to fetch.
+     */
+    orderBy?: BillerCollectionRailConfigOrderByWithRelationInput | BillerCollectionRailConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BillerCollectionRailConfigs.
+     */
+    cursor?: BillerCollectionRailConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BillerCollectionRailConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BillerCollectionRailConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BillerCollectionRailConfigs.
+     */
+    distinct?: BillerCollectionRailConfigScalarFieldEnum | BillerCollectionRailConfigScalarFieldEnum[]
+  }
+
+  /**
+   * BillerCollectionRailConfig findMany
+   */
+  export type BillerCollectionRailConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillerCollectionRailConfig
+     */
+    select?: BillerCollectionRailConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillerCollectionRailConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which BillerCollectionRailConfigs to fetch.
+     */
+    where?: BillerCollectionRailConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BillerCollectionRailConfigs to fetch.
+     */
+    orderBy?: BillerCollectionRailConfigOrderByWithRelationInput | BillerCollectionRailConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BillerCollectionRailConfigs.
+     */
+    cursor?: BillerCollectionRailConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BillerCollectionRailConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BillerCollectionRailConfigs.
+     */
+    skip?: number
+    distinct?: BillerCollectionRailConfigScalarFieldEnum | BillerCollectionRailConfigScalarFieldEnum[]
+  }
+
+  /**
+   * BillerCollectionRailConfig create
+   */
+  export type BillerCollectionRailConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillerCollectionRailConfig
+     */
+    select?: BillerCollectionRailConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillerCollectionRailConfigInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BillerCollectionRailConfig.
+     */
+    data: XOR<BillerCollectionRailConfigCreateInput, BillerCollectionRailConfigUncheckedCreateInput>
+  }
+
+  /**
+   * BillerCollectionRailConfig createMany
+   */
+  export type BillerCollectionRailConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BillerCollectionRailConfigs.
+     */
+    data: BillerCollectionRailConfigCreateManyInput | BillerCollectionRailConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BillerCollectionRailConfig createManyAndReturn
+   */
+  export type BillerCollectionRailConfigCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillerCollectionRailConfig
+     */
+    select?: BillerCollectionRailConfigSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many BillerCollectionRailConfigs.
+     */
+    data: BillerCollectionRailConfigCreateManyInput | BillerCollectionRailConfigCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillerCollectionRailConfigIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BillerCollectionRailConfig update
+   */
+  export type BillerCollectionRailConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillerCollectionRailConfig
+     */
+    select?: BillerCollectionRailConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillerCollectionRailConfigInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BillerCollectionRailConfig.
+     */
+    data: XOR<BillerCollectionRailConfigUpdateInput, BillerCollectionRailConfigUncheckedUpdateInput>
+    /**
+     * Choose, which BillerCollectionRailConfig to update.
+     */
+    where: BillerCollectionRailConfigWhereUniqueInput
+  }
+
+  /**
+   * BillerCollectionRailConfig updateMany
+   */
+  export type BillerCollectionRailConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BillerCollectionRailConfigs.
+     */
+    data: XOR<BillerCollectionRailConfigUpdateManyMutationInput, BillerCollectionRailConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which BillerCollectionRailConfigs to update
+     */
+    where?: BillerCollectionRailConfigWhereInput
+  }
+
+  /**
+   * BillerCollectionRailConfig upsert
+   */
+  export type BillerCollectionRailConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillerCollectionRailConfig
+     */
+    select?: BillerCollectionRailConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillerCollectionRailConfigInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BillerCollectionRailConfig to update in case it exists.
+     */
+    where: BillerCollectionRailConfigWhereUniqueInput
+    /**
+     * In case the BillerCollectionRailConfig found by the `where` argument doesn't exist, create a new BillerCollectionRailConfig with this data.
+     */
+    create: XOR<BillerCollectionRailConfigCreateInput, BillerCollectionRailConfigUncheckedCreateInput>
+    /**
+     * In case the BillerCollectionRailConfig was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BillerCollectionRailConfigUpdateInput, BillerCollectionRailConfigUncheckedUpdateInput>
+  }
+
+  /**
+   * BillerCollectionRailConfig delete
+   */
+  export type BillerCollectionRailConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillerCollectionRailConfig
+     */
+    select?: BillerCollectionRailConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillerCollectionRailConfigInclude<ExtArgs> | null
+    /**
+     * Filter which BillerCollectionRailConfig to delete.
+     */
+    where: BillerCollectionRailConfigWhereUniqueInput
+  }
+
+  /**
+   * BillerCollectionRailConfig deleteMany
+   */
+  export type BillerCollectionRailConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BillerCollectionRailConfigs to delete
+     */
+    where?: BillerCollectionRailConfigWhereInput
+  }
+
+  /**
+   * BillerCollectionRailConfig without action
+   */
+  export type BillerCollectionRailConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BillerCollectionRailConfig
+     */
+    select?: BillerCollectionRailConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BillerCollectionRailConfigInclude<ExtArgs> | null
   }
 
 
@@ -29434,11 +31603,38 @@ export namespace Prisma {
     type: 'type',
     defaultCurrency: 'defaultCurrency',
     meta: 'meta',
+    activeSourceMethod: 'activeSourceMethod',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type BillerScalarFieldEnum = (typeof BillerScalarFieldEnum)[keyof typeof BillerScalarFieldEnum]
+
+
+  export const BillSourceConfigScalarFieldEnum: {
+    id: 'id',
+    billerId: 'billerId',
+    method: 'method',
+    isActive: 'isActive',
+    config: 'config',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type BillSourceConfigScalarFieldEnum = (typeof BillSourceConfigScalarFieldEnum)[keyof typeof BillSourceConfigScalarFieldEnum]
+
+
+  export const BillerCollectionRailConfigScalarFieldEnum: {
+    id: 'id',
+    billerId: 'billerId',
+    rail: 'rail',
+    isActive: 'isActive',
+    config: 'config',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type BillerCollectionRailConfigScalarFieldEnum = (typeof BillerCollectionRailConfigScalarFieldEnum)[keyof typeof BillerCollectionRailConfigScalarFieldEnum]
 
 
   export const BillScalarFieldEnum: {
@@ -30013,6 +32209,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'BillSourceMethod'
+   */
+  export type EnumBillSourceMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BillSourceMethod'>
+    
+
+
+  /**
+   * Reference to a field of type 'BillSourceMethod[]'
+   */
+  export type ListEnumBillSourceMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BillSourceMethod[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CollectionRail'
+   */
+  export type EnumCollectionRailFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CollectionRail'>
+    
+
+
+  /**
+   * Reference to a field of type 'CollectionRail[]'
+   */
+  export type ListEnumCollectionRailFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CollectionRail[]'>
+    
+
+
+  /**
    * Reference to a field of type 'GolinkProduct'
    */
   export type EnumGolinkProductFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GolinkProduct'>
@@ -30037,20 +32261,6 @@ export namespace Prisma {
    * Reference to a field of type 'BillType[]'
    */
   export type ListEnumBillTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BillType[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'CollectionRail'
-   */
-  export type EnumCollectionRailFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CollectionRail'>
-    
-
-
-  /**
-   * Reference to a field of type 'CollectionRail[]'
-   */
-  export type ListEnumCollectionRailFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CollectionRail[]'>
     
 
 
@@ -30505,11 +32715,14 @@ export namespace Prisma {
     type?: StringNullableFilter<"Biller"> | string | null
     defaultCurrency?: StringNullableFilter<"Biller"> | string | null
     meta?: JsonNullableFilter<"Biller">
+    activeSourceMethod?: EnumBillSourceMethodFilter<"Biller"> | $Enums.BillSourceMethod
     createdAt?: DateTimeFilter<"Biller"> | Date | string
     updatedAt?: DateTimeFilter<"Biller"> | Date | string
     organization?: XOR<OrganizationRelationFilter, OrganizationWhereInput>
     bills?: BillListRelationFilter
     usageEvents?: OrganizationUsageEventListRelationFilter
+    sourceConfigs?: BillSourceConfigListRelationFilter
+    railConfigs?: BillerCollectionRailConfigListRelationFilter
   }
 
   export type BillerOrderByWithRelationInput = {
@@ -30522,11 +32735,14 @@ export namespace Prisma {
     type?: SortOrderInput | SortOrder
     defaultCurrency?: SortOrderInput | SortOrder
     meta?: SortOrderInput | SortOrder
+    activeSourceMethod?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     organization?: OrganizationOrderByWithRelationInput
     bills?: BillOrderByRelationAggregateInput
     usageEvents?: OrganizationUsageEventOrderByRelationAggregateInput
+    sourceConfigs?: BillSourceConfigOrderByRelationAggregateInput
+    railConfigs?: BillerCollectionRailConfigOrderByRelationAggregateInput
   }
 
   export type BillerWhereUniqueInput = Prisma.AtLeast<{
@@ -30542,11 +32758,14 @@ export namespace Prisma {
     type?: StringNullableFilter<"Biller"> | string | null
     defaultCurrency?: StringNullableFilter<"Biller"> | string | null
     meta?: JsonNullableFilter<"Biller">
+    activeSourceMethod?: EnumBillSourceMethodFilter<"Biller"> | $Enums.BillSourceMethod
     createdAt?: DateTimeFilter<"Biller"> | Date | string
     updatedAt?: DateTimeFilter<"Biller"> | Date | string
     organization?: XOR<OrganizationRelationFilter, OrganizationWhereInput>
     bills?: BillListRelationFilter
     usageEvents?: OrganizationUsageEventListRelationFilter
+    sourceConfigs?: BillSourceConfigListRelationFilter
+    railConfigs?: BillerCollectionRailConfigListRelationFilter
   }, "id" | "code">
 
   export type BillerOrderByWithAggregationInput = {
@@ -30559,6 +32778,7 @@ export namespace Prisma {
     type?: SortOrderInput | SortOrder
     defaultCurrency?: SortOrderInput | SortOrder
     meta?: SortOrderInput | SortOrder
+    activeSourceMethod?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: BillerCountOrderByAggregateInput
@@ -30579,8 +32799,141 @@ export namespace Prisma {
     type?: StringNullableWithAggregatesFilter<"Biller"> | string | null
     defaultCurrency?: StringNullableWithAggregatesFilter<"Biller"> | string | null
     meta?: JsonNullableWithAggregatesFilter<"Biller">
+    activeSourceMethod?: EnumBillSourceMethodWithAggregatesFilter<"Biller"> | $Enums.BillSourceMethod
     createdAt?: DateTimeWithAggregatesFilter<"Biller"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Biller"> | Date | string
+  }
+
+  export type BillSourceConfigWhereInput = {
+    AND?: BillSourceConfigWhereInput | BillSourceConfigWhereInput[]
+    OR?: BillSourceConfigWhereInput[]
+    NOT?: BillSourceConfigWhereInput | BillSourceConfigWhereInput[]
+    id?: StringFilter<"BillSourceConfig"> | string
+    billerId?: StringFilter<"BillSourceConfig"> | string
+    method?: EnumBillSourceMethodFilter<"BillSourceConfig"> | $Enums.BillSourceMethod
+    isActive?: BoolFilter<"BillSourceConfig"> | boolean
+    config?: JsonFilter<"BillSourceConfig">
+    createdAt?: DateTimeFilter<"BillSourceConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"BillSourceConfig"> | Date | string
+    biller?: XOR<BillerRelationFilter, BillerWhereInput>
+  }
+
+  export type BillSourceConfigOrderByWithRelationInput = {
+    id?: SortOrder
+    billerId?: SortOrder
+    method?: SortOrder
+    isActive?: SortOrder
+    config?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    biller?: BillerOrderByWithRelationInput
+  }
+
+  export type BillSourceConfigWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    billerId_method?: BillSourceConfigBillerIdMethodCompoundUniqueInput
+    AND?: BillSourceConfigWhereInput | BillSourceConfigWhereInput[]
+    OR?: BillSourceConfigWhereInput[]
+    NOT?: BillSourceConfigWhereInput | BillSourceConfigWhereInput[]
+    billerId?: StringFilter<"BillSourceConfig"> | string
+    method?: EnumBillSourceMethodFilter<"BillSourceConfig"> | $Enums.BillSourceMethod
+    isActive?: BoolFilter<"BillSourceConfig"> | boolean
+    config?: JsonFilter<"BillSourceConfig">
+    createdAt?: DateTimeFilter<"BillSourceConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"BillSourceConfig"> | Date | string
+    biller?: XOR<BillerRelationFilter, BillerWhereInput>
+  }, "id" | "billerId_method">
+
+  export type BillSourceConfigOrderByWithAggregationInput = {
+    id?: SortOrder
+    billerId?: SortOrder
+    method?: SortOrder
+    isActive?: SortOrder
+    config?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: BillSourceConfigCountOrderByAggregateInput
+    _max?: BillSourceConfigMaxOrderByAggregateInput
+    _min?: BillSourceConfigMinOrderByAggregateInput
+  }
+
+  export type BillSourceConfigScalarWhereWithAggregatesInput = {
+    AND?: BillSourceConfigScalarWhereWithAggregatesInput | BillSourceConfigScalarWhereWithAggregatesInput[]
+    OR?: BillSourceConfigScalarWhereWithAggregatesInput[]
+    NOT?: BillSourceConfigScalarWhereWithAggregatesInput | BillSourceConfigScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"BillSourceConfig"> | string
+    billerId?: StringWithAggregatesFilter<"BillSourceConfig"> | string
+    method?: EnumBillSourceMethodWithAggregatesFilter<"BillSourceConfig"> | $Enums.BillSourceMethod
+    isActive?: BoolWithAggregatesFilter<"BillSourceConfig"> | boolean
+    config?: JsonWithAggregatesFilter<"BillSourceConfig">
+    createdAt?: DateTimeWithAggregatesFilter<"BillSourceConfig"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"BillSourceConfig"> | Date | string
+  }
+
+  export type BillerCollectionRailConfigWhereInput = {
+    AND?: BillerCollectionRailConfigWhereInput | BillerCollectionRailConfigWhereInput[]
+    OR?: BillerCollectionRailConfigWhereInput[]
+    NOT?: BillerCollectionRailConfigWhereInput | BillerCollectionRailConfigWhereInput[]
+    id?: StringFilter<"BillerCollectionRailConfig"> | string
+    billerId?: StringFilter<"BillerCollectionRailConfig"> | string
+    rail?: EnumCollectionRailFilter<"BillerCollectionRailConfig"> | $Enums.CollectionRail
+    isActive?: BoolFilter<"BillerCollectionRailConfig"> | boolean
+    config?: JsonNullableFilter<"BillerCollectionRailConfig">
+    createdAt?: DateTimeFilter<"BillerCollectionRailConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"BillerCollectionRailConfig"> | Date | string
+    biller?: XOR<BillerRelationFilter, BillerWhereInput>
+  }
+
+  export type BillerCollectionRailConfigOrderByWithRelationInput = {
+    id?: SortOrder
+    billerId?: SortOrder
+    rail?: SortOrder
+    isActive?: SortOrder
+    config?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    biller?: BillerOrderByWithRelationInput
+  }
+
+  export type BillerCollectionRailConfigWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    billerId_rail?: BillerCollectionRailConfigBillerIdRailCompoundUniqueInput
+    AND?: BillerCollectionRailConfigWhereInput | BillerCollectionRailConfigWhereInput[]
+    OR?: BillerCollectionRailConfigWhereInput[]
+    NOT?: BillerCollectionRailConfigWhereInput | BillerCollectionRailConfigWhereInput[]
+    billerId?: StringFilter<"BillerCollectionRailConfig"> | string
+    rail?: EnumCollectionRailFilter<"BillerCollectionRailConfig"> | $Enums.CollectionRail
+    isActive?: BoolFilter<"BillerCollectionRailConfig"> | boolean
+    config?: JsonNullableFilter<"BillerCollectionRailConfig">
+    createdAt?: DateTimeFilter<"BillerCollectionRailConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"BillerCollectionRailConfig"> | Date | string
+    biller?: XOR<BillerRelationFilter, BillerWhereInput>
+  }, "id" | "billerId_rail">
+
+  export type BillerCollectionRailConfigOrderByWithAggregationInput = {
+    id?: SortOrder
+    billerId?: SortOrder
+    rail?: SortOrder
+    isActive?: SortOrder
+    config?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: BillerCollectionRailConfigCountOrderByAggregateInput
+    _max?: BillerCollectionRailConfigMaxOrderByAggregateInput
+    _min?: BillerCollectionRailConfigMinOrderByAggregateInput
+  }
+
+  export type BillerCollectionRailConfigScalarWhereWithAggregatesInput = {
+    AND?: BillerCollectionRailConfigScalarWhereWithAggregatesInput | BillerCollectionRailConfigScalarWhereWithAggregatesInput[]
+    OR?: BillerCollectionRailConfigScalarWhereWithAggregatesInput[]
+    NOT?: BillerCollectionRailConfigScalarWhereWithAggregatesInput | BillerCollectionRailConfigScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"BillerCollectionRailConfig"> | string
+    billerId?: StringWithAggregatesFilter<"BillerCollectionRailConfig"> | string
+    rail?: EnumCollectionRailWithAggregatesFilter<"BillerCollectionRailConfig"> | $Enums.CollectionRail
+    isActive?: BoolWithAggregatesFilter<"BillerCollectionRailConfig"> | boolean
+    config?: JsonNullableWithAggregatesFilter<"BillerCollectionRailConfig">
+    createdAt?: DateTimeWithAggregatesFilter<"BillerCollectionRailConfig"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"BillerCollectionRailConfig"> | Date | string
   }
 
   export type BillWhereInput = {
@@ -30861,6 +33214,7 @@ export namespace Prisma {
   export type CustomerKycProfileWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     customerId?: string
+    nationalIdNumber?: string
     AND?: CustomerKycProfileWhereInput | CustomerKycProfileWhereInput[]
     OR?: CustomerKycProfileWhereInput[]
     NOT?: CustomerKycProfileWhereInput | CustomerKycProfileWhereInput[]
@@ -30868,7 +33222,6 @@ export namespace Prisma {
     lastName?: StringNullableFilter<"CustomerKycProfile"> | string | null
     dateOfBirth?: DateTimeNullableFilter<"CustomerKycProfile"> | Date | string | null
     nationality?: StringNullableFilter<"CustomerKycProfile"> | string | null
-    nationalIdNumber?: StringNullableFilter<"CustomerKycProfile"> | string | null
     passportNumber?: StringNullableFilter<"CustomerKycProfile"> | string | null
     idDocumentType?: StringNullableFilter<"CustomerKycProfile"> | string | null
     idDocumentNumber?: StringNullableFilter<"CustomerKycProfile"> | string | null
@@ -30881,7 +33234,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"CustomerKycProfile"> | Date | string
     updatedAt?: DateTimeFilter<"CustomerKycProfile"> | Date | string
     customer?: XOR<CustomerRelationFilter, CustomerWhereInput>
-  }, "id" | "customerId">
+  }, "id" | "customerId" | "nationalIdNumber">
 
   export type CustomerKycProfileOrderByWithAggregationInput = {
     id?: SortOrder
@@ -33037,11 +35390,14 @@ export namespace Prisma {
     type?: string | null
     defaultCurrency?: string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: $Enums.BillSourceMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     organization: OrganizationCreateNestedOneWithoutBillersInput
     bills?: BillCreateNestedManyWithoutBillerInput
     usageEvents?: OrganizationUsageEventCreateNestedManyWithoutBillerInput
+    sourceConfigs?: BillSourceConfigCreateNestedManyWithoutBillerInput
+    railConfigs?: BillerCollectionRailConfigCreateNestedManyWithoutBillerInput
   }
 
   export type BillerUncheckedCreateInput = {
@@ -33054,10 +35410,13 @@ export namespace Prisma {
     type?: string | null
     defaultCurrency?: string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: $Enums.BillSourceMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     bills?: BillUncheckedCreateNestedManyWithoutBillerInput
     usageEvents?: OrganizationUsageEventUncheckedCreateNestedManyWithoutBillerInput
+    sourceConfigs?: BillSourceConfigUncheckedCreateNestedManyWithoutBillerInput
+    railConfigs?: BillerCollectionRailConfigUncheckedCreateNestedManyWithoutBillerInput
   }
 
   export type BillerUpdateInput = {
@@ -33069,11 +35428,14 @@ export namespace Prisma {
     type?: NullableStringFieldUpdateOperationsInput | string | null
     defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organization?: OrganizationUpdateOneRequiredWithoutBillersNestedInput
     bills?: BillUpdateManyWithoutBillerNestedInput
     usageEvents?: OrganizationUsageEventUpdateManyWithoutBillerNestedInput
+    sourceConfigs?: BillSourceConfigUpdateManyWithoutBillerNestedInput
+    railConfigs?: BillerCollectionRailConfigUpdateManyWithoutBillerNestedInput
   }
 
   export type BillerUncheckedUpdateInput = {
@@ -33086,10 +35448,13 @@ export namespace Prisma {
     type?: NullableStringFieldUpdateOperationsInput | string | null
     defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bills?: BillUncheckedUpdateManyWithoutBillerNestedInput
     usageEvents?: OrganizationUsageEventUncheckedUpdateManyWithoutBillerNestedInput
+    sourceConfigs?: BillSourceConfigUncheckedUpdateManyWithoutBillerNestedInput
+    railConfigs?: BillerCollectionRailConfigUncheckedUpdateManyWithoutBillerNestedInput
   }
 
   export type BillerCreateManyInput = {
@@ -33102,6 +35467,7 @@ export namespace Prisma {
     type?: string | null
     defaultCurrency?: string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: $Enums.BillSourceMethod
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -33115,6 +35481,7 @@ export namespace Prisma {
     type?: NullableStringFieldUpdateOperationsInput | string | null
     defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -33129,6 +35496,145 @@ export namespace Prisma {
     type?: NullableStringFieldUpdateOperationsInput | string | null
     defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BillSourceConfigCreateInput = {
+    id?: string
+    method: $Enums.BillSourceMethod
+    isActive?: boolean
+    config: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    biller: BillerCreateNestedOneWithoutSourceConfigsInput
+  }
+
+  export type BillSourceConfigUncheckedCreateInput = {
+    id?: string
+    billerId: string
+    method: $Enums.BillSourceMethod
+    isActive?: boolean
+    config: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BillSourceConfigUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    method?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    config?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    biller?: BillerUpdateOneRequiredWithoutSourceConfigsNestedInput
+  }
+
+  export type BillSourceConfigUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    billerId?: StringFieldUpdateOperationsInput | string
+    method?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    config?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BillSourceConfigCreateManyInput = {
+    id?: string
+    billerId: string
+    method: $Enums.BillSourceMethod
+    isActive?: boolean
+    config: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BillSourceConfigUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    method?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    config?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BillSourceConfigUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    billerId?: StringFieldUpdateOperationsInput | string
+    method?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    config?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BillerCollectionRailConfigCreateInput = {
+    id?: string
+    rail: $Enums.CollectionRail
+    isActive?: boolean
+    config?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    biller: BillerCreateNestedOneWithoutRailConfigsInput
+  }
+
+  export type BillerCollectionRailConfigUncheckedCreateInput = {
+    id?: string
+    billerId: string
+    rail: $Enums.CollectionRail
+    isActive?: boolean
+    config?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BillerCollectionRailConfigUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    rail?: EnumCollectionRailFieldUpdateOperationsInput | $Enums.CollectionRail
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    config?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    biller?: BillerUpdateOneRequiredWithoutRailConfigsNestedInput
+  }
+
+  export type BillerCollectionRailConfigUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    billerId?: StringFieldUpdateOperationsInput | string
+    rail?: EnumCollectionRailFieldUpdateOperationsInput | $Enums.CollectionRail
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    config?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BillerCollectionRailConfigCreateManyInput = {
+    id?: string
+    billerId: string
+    rail: $Enums.CollectionRail
+    isActive?: boolean
+    config?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BillerCollectionRailConfigUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    rail?: EnumCollectionRailFieldUpdateOperationsInput | $Enums.CollectionRail
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    config?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BillerCollectionRailConfigUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    billerId?: StringFieldUpdateOperationsInput | string
+    rail?: EnumCollectionRailFieldUpdateOperationsInput | $Enums.CollectionRail
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    config?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -36111,9 +38617,36 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type EnumBillSourceMethodFilter<$PrismaModel = never> = {
+    equals?: $Enums.BillSourceMethod | EnumBillSourceMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.BillSourceMethod[] | ListEnumBillSourceMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BillSourceMethod[] | ListEnumBillSourceMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumBillSourceMethodFilter<$PrismaModel> | $Enums.BillSourceMethod
+  }
+
   export type OrganizationRelationFilter = {
     is?: OrganizationWhereInput
     isNot?: OrganizationWhereInput
+  }
+
+  export type BillSourceConfigListRelationFilter = {
+    every?: BillSourceConfigWhereInput
+    some?: BillSourceConfigWhereInput
+    none?: BillSourceConfigWhereInput
+  }
+
+  export type BillerCollectionRailConfigListRelationFilter = {
+    every?: BillerCollectionRailConfigWhereInput
+    some?: BillerCollectionRailConfigWhereInput
+    none?: BillerCollectionRailConfigWhereInput
+  }
+
+  export type BillSourceConfigOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BillerCollectionRailConfigOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type BillerCountOrderByAggregateInput = {
@@ -36126,6 +38659,7 @@ export namespace Prisma {
     type?: SortOrder
     defaultCurrency?: SortOrder
     meta?: SortOrder
+    activeSourceMethod?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -36139,6 +38673,7 @@ export namespace Prisma {
     callbackUrl?: SortOrder
     type?: SortOrder
     defaultCurrency?: SortOrder
+    activeSourceMethod?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -36152,8 +38687,154 @@ export namespace Prisma {
     callbackUrl?: SortOrder
     type?: SortOrder
     defaultCurrency?: SortOrder
+    activeSourceMethod?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type EnumBillSourceMethodWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.BillSourceMethod | EnumBillSourceMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.BillSourceMethod[] | ListEnumBillSourceMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BillSourceMethod[] | ListEnumBillSourceMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumBillSourceMethodWithAggregatesFilter<$PrismaModel> | $Enums.BillSourceMethod
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumBillSourceMethodFilter<$PrismaModel>
+    _max?: NestedEnumBillSourceMethodFilter<$PrismaModel>
+  }
+  export type JsonFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type BillerRelationFilter = {
+    is?: BillerWhereInput
+    isNot?: BillerWhereInput
+  }
+
+  export type BillSourceConfigBillerIdMethodCompoundUniqueInput = {
+    billerId: string
+    method: $Enums.BillSourceMethod
+  }
+
+  export type BillSourceConfigCountOrderByAggregateInput = {
+    id?: SortOrder
+    billerId?: SortOrder
+    method?: SortOrder
+    isActive?: SortOrder
+    config?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BillSourceConfigMaxOrderByAggregateInput = {
+    id?: SortOrder
+    billerId?: SortOrder
+    method?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BillSourceConfigMinOrderByAggregateInput = {
+    id?: SortOrder
+    billerId?: SortOrder
+    method?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type EnumCollectionRailFilter<$PrismaModel = never> = {
+    equals?: $Enums.CollectionRail | EnumCollectionRailFieldRefInput<$PrismaModel>
+    in?: $Enums.CollectionRail[] | ListEnumCollectionRailFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CollectionRail[] | ListEnumCollectionRailFieldRefInput<$PrismaModel>
+    not?: NestedEnumCollectionRailFilter<$PrismaModel> | $Enums.CollectionRail
+  }
+
+  export type BillerCollectionRailConfigBillerIdRailCompoundUniqueInput = {
+    billerId: string
+    rail: $Enums.CollectionRail
+  }
+
+  export type BillerCollectionRailConfigCountOrderByAggregateInput = {
+    id?: SortOrder
+    billerId?: SortOrder
+    rail?: SortOrder
+    isActive?: SortOrder
+    config?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BillerCollectionRailConfigMaxOrderByAggregateInput = {
+    id?: SortOrder
+    billerId?: SortOrder
+    rail?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BillerCollectionRailConfigMinOrderByAggregateInput = {
+    id?: SortOrder
+    billerId?: SortOrder
+    rail?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumCollectionRailWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CollectionRail | EnumCollectionRailFieldRefInput<$PrismaModel>
+    in?: $Enums.CollectionRail[] | ListEnumCollectionRailFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CollectionRail[] | ListEnumCollectionRailFieldRefInput<$PrismaModel>
+    not?: NestedEnumCollectionRailWithAggregatesFilter<$PrismaModel> | $Enums.CollectionRail
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCollectionRailFilter<$PrismaModel>
+    _max?: NestedEnumCollectionRailFilter<$PrismaModel>
   }
 
   export type EnumGolinkProductFilter<$PrismaModel = never> = {
@@ -36200,11 +38881,6 @@ export namespace Prisma {
     in?: $Enums.BillStatus[] | ListEnumBillStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.BillStatus[] | ListEnumBillStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumBillStatusFilter<$PrismaModel> | $Enums.BillStatus
-  }
-
-  export type BillerRelationFilter = {
-    is?: BillerWhereInput
-    isNot?: BillerWhereInput
   }
 
   export type CustomerNullableRelationFilter = {
@@ -36755,28 +39431,6 @@ export namespace Prisma {
     _min?: NestedEnumKycCaseStatusFilter<$PrismaModel>
     _max?: NestedEnumKycCaseStatusFilter<$PrismaModel>
   }
-  export type JsonFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type KycCaseNullableRelationFilter = {
     is?: KycCaseWhereInput | null
@@ -36818,31 +39472,6 @@ export namespace Prisma {
     signature?: SortOrder
     receivedAt?: SortOrder
     processedAt?: SortOrder
-  }
-  export type JsonWithAggregatesFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedJsonFilter<$PrismaModel>
-    _max?: NestedJsonFilter<$PrismaModel>
   }
 
   export type EnumOrganizationReadinessStatusFilter<$PrismaModel = never> = {
@@ -38443,6 +41072,20 @@ export namespace Prisma {
     connect?: OrganizationUsageEventWhereUniqueInput | OrganizationUsageEventWhereUniqueInput[]
   }
 
+  export type BillSourceConfigCreateNestedManyWithoutBillerInput = {
+    create?: XOR<BillSourceConfigCreateWithoutBillerInput, BillSourceConfigUncheckedCreateWithoutBillerInput> | BillSourceConfigCreateWithoutBillerInput[] | BillSourceConfigUncheckedCreateWithoutBillerInput[]
+    connectOrCreate?: BillSourceConfigCreateOrConnectWithoutBillerInput | BillSourceConfigCreateOrConnectWithoutBillerInput[]
+    createMany?: BillSourceConfigCreateManyBillerInputEnvelope
+    connect?: BillSourceConfigWhereUniqueInput | BillSourceConfigWhereUniqueInput[]
+  }
+
+  export type BillerCollectionRailConfigCreateNestedManyWithoutBillerInput = {
+    create?: XOR<BillerCollectionRailConfigCreateWithoutBillerInput, BillerCollectionRailConfigUncheckedCreateWithoutBillerInput> | BillerCollectionRailConfigCreateWithoutBillerInput[] | BillerCollectionRailConfigUncheckedCreateWithoutBillerInput[]
+    connectOrCreate?: BillerCollectionRailConfigCreateOrConnectWithoutBillerInput | BillerCollectionRailConfigCreateOrConnectWithoutBillerInput[]
+    createMany?: BillerCollectionRailConfigCreateManyBillerInputEnvelope
+    connect?: BillerCollectionRailConfigWhereUniqueInput | BillerCollectionRailConfigWhereUniqueInput[]
+  }
+
   export type BillUncheckedCreateNestedManyWithoutBillerInput = {
     create?: XOR<BillCreateWithoutBillerInput, BillUncheckedCreateWithoutBillerInput> | BillCreateWithoutBillerInput[] | BillUncheckedCreateWithoutBillerInput[]
     connectOrCreate?: BillCreateOrConnectWithoutBillerInput | BillCreateOrConnectWithoutBillerInput[]
@@ -38455,6 +41098,24 @@ export namespace Prisma {
     connectOrCreate?: OrganizationUsageEventCreateOrConnectWithoutBillerInput | OrganizationUsageEventCreateOrConnectWithoutBillerInput[]
     createMany?: OrganizationUsageEventCreateManyBillerInputEnvelope
     connect?: OrganizationUsageEventWhereUniqueInput | OrganizationUsageEventWhereUniqueInput[]
+  }
+
+  export type BillSourceConfigUncheckedCreateNestedManyWithoutBillerInput = {
+    create?: XOR<BillSourceConfigCreateWithoutBillerInput, BillSourceConfigUncheckedCreateWithoutBillerInput> | BillSourceConfigCreateWithoutBillerInput[] | BillSourceConfigUncheckedCreateWithoutBillerInput[]
+    connectOrCreate?: BillSourceConfigCreateOrConnectWithoutBillerInput | BillSourceConfigCreateOrConnectWithoutBillerInput[]
+    createMany?: BillSourceConfigCreateManyBillerInputEnvelope
+    connect?: BillSourceConfigWhereUniqueInput | BillSourceConfigWhereUniqueInput[]
+  }
+
+  export type BillerCollectionRailConfigUncheckedCreateNestedManyWithoutBillerInput = {
+    create?: XOR<BillerCollectionRailConfigCreateWithoutBillerInput, BillerCollectionRailConfigUncheckedCreateWithoutBillerInput> | BillerCollectionRailConfigCreateWithoutBillerInput[] | BillerCollectionRailConfigUncheckedCreateWithoutBillerInput[]
+    connectOrCreate?: BillerCollectionRailConfigCreateOrConnectWithoutBillerInput | BillerCollectionRailConfigCreateOrConnectWithoutBillerInput[]
+    createMany?: BillerCollectionRailConfigCreateManyBillerInputEnvelope
+    connect?: BillerCollectionRailConfigWhereUniqueInput | BillerCollectionRailConfigWhereUniqueInput[]
+  }
+
+  export type EnumBillSourceMethodFieldUpdateOperationsInput = {
+    set?: $Enums.BillSourceMethod
   }
 
   export type OrganizationUpdateOneRequiredWithoutBillersNestedInput = {
@@ -38493,6 +41154,34 @@ export namespace Prisma {
     deleteMany?: OrganizationUsageEventScalarWhereInput | OrganizationUsageEventScalarWhereInput[]
   }
 
+  export type BillSourceConfigUpdateManyWithoutBillerNestedInput = {
+    create?: XOR<BillSourceConfigCreateWithoutBillerInput, BillSourceConfigUncheckedCreateWithoutBillerInput> | BillSourceConfigCreateWithoutBillerInput[] | BillSourceConfigUncheckedCreateWithoutBillerInput[]
+    connectOrCreate?: BillSourceConfigCreateOrConnectWithoutBillerInput | BillSourceConfigCreateOrConnectWithoutBillerInput[]
+    upsert?: BillSourceConfigUpsertWithWhereUniqueWithoutBillerInput | BillSourceConfigUpsertWithWhereUniqueWithoutBillerInput[]
+    createMany?: BillSourceConfigCreateManyBillerInputEnvelope
+    set?: BillSourceConfigWhereUniqueInput | BillSourceConfigWhereUniqueInput[]
+    disconnect?: BillSourceConfigWhereUniqueInput | BillSourceConfigWhereUniqueInput[]
+    delete?: BillSourceConfigWhereUniqueInput | BillSourceConfigWhereUniqueInput[]
+    connect?: BillSourceConfigWhereUniqueInput | BillSourceConfigWhereUniqueInput[]
+    update?: BillSourceConfigUpdateWithWhereUniqueWithoutBillerInput | BillSourceConfigUpdateWithWhereUniqueWithoutBillerInput[]
+    updateMany?: BillSourceConfigUpdateManyWithWhereWithoutBillerInput | BillSourceConfigUpdateManyWithWhereWithoutBillerInput[]
+    deleteMany?: BillSourceConfigScalarWhereInput | BillSourceConfigScalarWhereInput[]
+  }
+
+  export type BillerCollectionRailConfigUpdateManyWithoutBillerNestedInput = {
+    create?: XOR<BillerCollectionRailConfigCreateWithoutBillerInput, BillerCollectionRailConfigUncheckedCreateWithoutBillerInput> | BillerCollectionRailConfigCreateWithoutBillerInput[] | BillerCollectionRailConfigUncheckedCreateWithoutBillerInput[]
+    connectOrCreate?: BillerCollectionRailConfigCreateOrConnectWithoutBillerInput | BillerCollectionRailConfigCreateOrConnectWithoutBillerInput[]
+    upsert?: BillerCollectionRailConfigUpsertWithWhereUniqueWithoutBillerInput | BillerCollectionRailConfigUpsertWithWhereUniqueWithoutBillerInput[]
+    createMany?: BillerCollectionRailConfigCreateManyBillerInputEnvelope
+    set?: BillerCollectionRailConfigWhereUniqueInput | BillerCollectionRailConfigWhereUniqueInput[]
+    disconnect?: BillerCollectionRailConfigWhereUniqueInput | BillerCollectionRailConfigWhereUniqueInput[]
+    delete?: BillerCollectionRailConfigWhereUniqueInput | BillerCollectionRailConfigWhereUniqueInput[]
+    connect?: BillerCollectionRailConfigWhereUniqueInput | BillerCollectionRailConfigWhereUniqueInput[]
+    update?: BillerCollectionRailConfigUpdateWithWhereUniqueWithoutBillerInput | BillerCollectionRailConfigUpdateWithWhereUniqueWithoutBillerInput[]
+    updateMany?: BillerCollectionRailConfigUpdateManyWithWhereWithoutBillerInput | BillerCollectionRailConfigUpdateManyWithWhereWithoutBillerInput[]
+    deleteMany?: BillerCollectionRailConfigScalarWhereInput | BillerCollectionRailConfigScalarWhereInput[]
+  }
+
   export type BillUncheckedUpdateManyWithoutBillerNestedInput = {
     create?: XOR<BillCreateWithoutBillerInput, BillUncheckedCreateWithoutBillerInput> | BillCreateWithoutBillerInput[] | BillUncheckedCreateWithoutBillerInput[]
     connectOrCreate?: BillCreateOrConnectWithoutBillerInput | BillCreateOrConnectWithoutBillerInput[]
@@ -38519,6 +41208,66 @@ export namespace Prisma {
     update?: OrganizationUsageEventUpdateWithWhereUniqueWithoutBillerInput | OrganizationUsageEventUpdateWithWhereUniqueWithoutBillerInput[]
     updateMany?: OrganizationUsageEventUpdateManyWithWhereWithoutBillerInput | OrganizationUsageEventUpdateManyWithWhereWithoutBillerInput[]
     deleteMany?: OrganizationUsageEventScalarWhereInput | OrganizationUsageEventScalarWhereInput[]
+  }
+
+  export type BillSourceConfigUncheckedUpdateManyWithoutBillerNestedInput = {
+    create?: XOR<BillSourceConfigCreateWithoutBillerInput, BillSourceConfigUncheckedCreateWithoutBillerInput> | BillSourceConfigCreateWithoutBillerInput[] | BillSourceConfigUncheckedCreateWithoutBillerInput[]
+    connectOrCreate?: BillSourceConfigCreateOrConnectWithoutBillerInput | BillSourceConfigCreateOrConnectWithoutBillerInput[]
+    upsert?: BillSourceConfigUpsertWithWhereUniqueWithoutBillerInput | BillSourceConfigUpsertWithWhereUniqueWithoutBillerInput[]
+    createMany?: BillSourceConfigCreateManyBillerInputEnvelope
+    set?: BillSourceConfigWhereUniqueInput | BillSourceConfigWhereUniqueInput[]
+    disconnect?: BillSourceConfigWhereUniqueInput | BillSourceConfigWhereUniqueInput[]
+    delete?: BillSourceConfigWhereUniqueInput | BillSourceConfigWhereUniqueInput[]
+    connect?: BillSourceConfigWhereUniqueInput | BillSourceConfigWhereUniqueInput[]
+    update?: BillSourceConfigUpdateWithWhereUniqueWithoutBillerInput | BillSourceConfigUpdateWithWhereUniqueWithoutBillerInput[]
+    updateMany?: BillSourceConfigUpdateManyWithWhereWithoutBillerInput | BillSourceConfigUpdateManyWithWhereWithoutBillerInput[]
+    deleteMany?: BillSourceConfigScalarWhereInput | BillSourceConfigScalarWhereInput[]
+  }
+
+  export type BillerCollectionRailConfigUncheckedUpdateManyWithoutBillerNestedInput = {
+    create?: XOR<BillerCollectionRailConfigCreateWithoutBillerInput, BillerCollectionRailConfigUncheckedCreateWithoutBillerInput> | BillerCollectionRailConfigCreateWithoutBillerInput[] | BillerCollectionRailConfigUncheckedCreateWithoutBillerInput[]
+    connectOrCreate?: BillerCollectionRailConfigCreateOrConnectWithoutBillerInput | BillerCollectionRailConfigCreateOrConnectWithoutBillerInput[]
+    upsert?: BillerCollectionRailConfigUpsertWithWhereUniqueWithoutBillerInput | BillerCollectionRailConfigUpsertWithWhereUniqueWithoutBillerInput[]
+    createMany?: BillerCollectionRailConfigCreateManyBillerInputEnvelope
+    set?: BillerCollectionRailConfigWhereUniqueInput | BillerCollectionRailConfigWhereUniqueInput[]
+    disconnect?: BillerCollectionRailConfigWhereUniqueInput | BillerCollectionRailConfigWhereUniqueInput[]
+    delete?: BillerCollectionRailConfigWhereUniqueInput | BillerCollectionRailConfigWhereUniqueInput[]
+    connect?: BillerCollectionRailConfigWhereUniqueInput | BillerCollectionRailConfigWhereUniqueInput[]
+    update?: BillerCollectionRailConfigUpdateWithWhereUniqueWithoutBillerInput | BillerCollectionRailConfigUpdateWithWhereUniqueWithoutBillerInput[]
+    updateMany?: BillerCollectionRailConfigUpdateManyWithWhereWithoutBillerInput | BillerCollectionRailConfigUpdateManyWithWhereWithoutBillerInput[]
+    deleteMany?: BillerCollectionRailConfigScalarWhereInput | BillerCollectionRailConfigScalarWhereInput[]
+  }
+
+  export type BillerCreateNestedOneWithoutSourceConfigsInput = {
+    create?: XOR<BillerCreateWithoutSourceConfigsInput, BillerUncheckedCreateWithoutSourceConfigsInput>
+    connectOrCreate?: BillerCreateOrConnectWithoutSourceConfigsInput
+    connect?: BillerWhereUniqueInput
+  }
+
+  export type BillerUpdateOneRequiredWithoutSourceConfigsNestedInput = {
+    create?: XOR<BillerCreateWithoutSourceConfigsInput, BillerUncheckedCreateWithoutSourceConfigsInput>
+    connectOrCreate?: BillerCreateOrConnectWithoutSourceConfigsInput
+    upsert?: BillerUpsertWithoutSourceConfigsInput
+    connect?: BillerWhereUniqueInput
+    update?: XOR<XOR<BillerUpdateToOneWithWhereWithoutSourceConfigsInput, BillerUpdateWithoutSourceConfigsInput>, BillerUncheckedUpdateWithoutSourceConfigsInput>
+  }
+
+  export type BillerCreateNestedOneWithoutRailConfigsInput = {
+    create?: XOR<BillerCreateWithoutRailConfigsInput, BillerUncheckedCreateWithoutRailConfigsInput>
+    connectOrCreate?: BillerCreateOrConnectWithoutRailConfigsInput
+    connect?: BillerWhereUniqueInput
+  }
+
+  export type EnumCollectionRailFieldUpdateOperationsInput = {
+    set?: $Enums.CollectionRail
+  }
+
+  export type BillerUpdateOneRequiredWithoutRailConfigsNestedInput = {
+    create?: XOR<BillerCreateWithoutRailConfigsInput, BillerUncheckedCreateWithoutRailConfigsInput>
+    connectOrCreate?: BillerCreateOrConnectWithoutRailConfigsInput
+    upsert?: BillerUpsertWithoutRailConfigsInput
+    connect?: BillerWhereUniqueInput
+    update?: XOR<XOR<BillerUpdateToOneWithWhereWithoutRailConfigsInput, BillerUpdateWithoutRailConfigsInput>, BillerUncheckedUpdateWithoutRailConfigsInput>
   }
 
   export type OrganizationCreateNestedOneWithoutBillsInput = {
@@ -39583,6 +42332,62 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type NestedEnumBillSourceMethodFilter<$PrismaModel = never> = {
+    equals?: $Enums.BillSourceMethod | EnumBillSourceMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.BillSourceMethod[] | ListEnumBillSourceMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BillSourceMethod[] | ListEnumBillSourceMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumBillSourceMethodFilter<$PrismaModel> | $Enums.BillSourceMethod
+  }
+
+  export type NestedEnumBillSourceMethodWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.BillSourceMethod | EnumBillSourceMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.BillSourceMethod[] | ListEnumBillSourceMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BillSourceMethod[] | ListEnumBillSourceMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumBillSourceMethodWithAggregatesFilter<$PrismaModel> | $Enums.BillSourceMethod
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumBillSourceMethodFilter<$PrismaModel>
+    _max?: NestedEnumBillSourceMethodFilter<$PrismaModel>
+  }
+  export type NestedJsonFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedEnumCollectionRailFilter<$PrismaModel = never> = {
+    equals?: $Enums.CollectionRail | EnumCollectionRailFieldRefInput<$PrismaModel>
+    in?: $Enums.CollectionRail[] | ListEnumCollectionRailFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CollectionRail[] | ListEnumCollectionRailFieldRefInput<$PrismaModel>
+    not?: NestedEnumCollectionRailFilter<$PrismaModel> | $Enums.CollectionRail
+  }
+
+  export type NestedEnumCollectionRailWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CollectionRail | EnumCollectionRailFieldRefInput<$PrismaModel>
+    in?: $Enums.CollectionRail[] | ListEnumCollectionRailFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CollectionRail[] | ListEnumCollectionRailFieldRefInput<$PrismaModel>
+    not?: NestedEnumCollectionRailWithAggregatesFilter<$PrismaModel> | $Enums.CollectionRail
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCollectionRailFilter<$PrismaModel>
+    _max?: NestedEnumCollectionRailFilter<$PrismaModel>
+  }
+
   export type NestedEnumGolinkProductFilter<$PrismaModel = never> = {
     equals?: $Enums.GolinkProduct | EnumGolinkProductFieldRefInput<$PrismaModel>
     in?: $Enums.GolinkProduct[] | ListEnumGolinkProductFieldRefInput<$PrismaModel>
@@ -39761,28 +42566,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumKycCaseStatusFilter<$PrismaModel>
     _max?: NestedEnumKycCaseStatusFilter<$PrismaModel>
-  }
-  export type NestedJsonFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedEnumOrganizationReadinessStatusFilter<$PrismaModel = never> = {
@@ -40520,10 +43303,13 @@ export namespace Prisma {
     type?: string | null
     defaultCurrency?: string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: $Enums.BillSourceMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     bills?: BillCreateNestedManyWithoutBillerInput
     usageEvents?: OrganizationUsageEventCreateNestedManyWithoutBillerInput
+    sourceConfigs?: BillSourceConfigCreateNestedManyWithoutBillerInput
+    railConfigs?: BillerCollectionRailConfigCreateNestedManyWithoutBillerInput
   }
 
   export type BillerUncheckedCreateWithoutOrganizationInput = {
@@ -40535,10 +43321,13 @@ export namespace Prisma {
     type?: string | null
     defaultCurrency?: string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: $Enums.BillSourceMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     bills?: BillUncheckedCreateNestedManyWithoutBillerInput
     usageEvents?: OrganizationUsageEventUncheckedCreateNestedManyWithoutBillerInput
+    sourceConfigs?: BillSourceConfigUncheckedCreateNestedManyWithoutBillerInput
+    railConfigs?: BillerCollectionRailConfigUncheckedCreateNestedManyWithoutBillerInput
   }
 
   export type BillerCreateOrConnectWithoutOrganizationInput = {
@@ -41009,6 +43798,7 @@ export namespace Prisma {
     type?: StringNullableFilter<"Biller"> | string | null
     defaultCurrency?: StringNullableFilter<"Biller"> | string | null
     meta?: JsonNullableFilter<"Biller">
+    activeSourceMethod?: EnumBillSourceMethodFilter<"Biller"> | $Enums.BillSourceMethod
     createdAt?: DateTimeFilter<"Biller"> | Date | string
     updatedAt?: DateTimeFilter<"Biller"> | Date | string
   }
@@ -41504,6 +44294,62 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type BillSourceConfigCreateWithoutBillerInput = {
+    id?: string
+    method: $Enums.BillSourceMethod
+    isActive?: boolean
+    config: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BillSourceConfigUncheckedCreateWithoutBillerInput = {
+    id?: string
+    method: $Enums.BillSourceMethod
+    isActive?: boolean
+    config: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BillSourceConfigCreateOrConnectWithoutBillerInput = {
+    where: BillSourceConfigWhereUniqueInput
+    create: XOR<BillSourceConfigCreateWithoutBillerInput, BillSourceConfigUncheckedCreateWithoutBillerInput>
+  }
+
+  export type BillSourceConfigCreateManyBillerInputEnvelope = {
+    data: BillSourceConfigCreateManyBillerInput | BillSourceConfigCreateManyBillerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BillerCollectionRailConfigCreateWithoutBillerInput = {
+    id?: string
+    rail: $Enums.CollectionRail
+    isActive?: boolean
+    config?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BillerCollectionRailConfigUncheckedCreateWithoutBillerInput = {
+    id?: string
+    rail: $Enums.CollectionRail
+    isActive?: boolean
+    config?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BillerCollectionRailConfigCreateOrConnectWithoutBillerInput = {
+    where: BillerCollectionRailConfigWhereUniqueInput
+    create: XOR<BillerCollectionRailConfigCreateWithoutBillerInput, BillerCollectionRailConfigUncheckedCreateWithoutBillerInput>
+  }
+
+  export type BillerCollectionRailConfigCreateManyBillerInputEnvelope = {
+    data: BillerCollectionRailConfigCreateManyBillerInput | BillerCollectionRailConfigCreateManyBillerInput[]
+    skipDuplicates?: boolean
+  }
+
   export type OrganizationUpsertWithoutBillersInput = {
     update: XOR<OrganizationUpdateWithoutBillersInput, OrganizationUncheckedUpdateWithoutBillersInput>
     create: XOR<OrganizationCreateWithoutBillersInput, OrganizationUncheckedCreateWithoutBillersInput>
@@ -41591,6 +44437,240 @@ export namespace Prisma {
     data: XOR<OrganizationUsageEventUpdateManyMutationInput, OrganizationUsageEventUncheckedUpdateManyWithoutBillerInput>
   }
 
+  export type BillSourceConfigUpsertWithWhereUniqueWithoutBillerInput = {
+    where: BillSourceConfigWhereUniqueInput
+    update: XOR<BillSourceConfigUpdateWithoutBillerInput, BillSourceConfigUncheckedUpdateWithoutBillerInput>
+    create: XOR<BillSourceConfigCreateWithoutBillerInput, BillSourceConfigUncheckedCreateWithoutBillerInput>
+  }
+
+  export type BillSourceConfigUpdateWithWhereUniqueWithoutBillerInput = {
+    where: BillSourceConfigWhereUniqueInput
+    data: XOR<BillSourceConfigUpdateWithoutBillerInput, BillSourceConfigUncheckedUpdateWithoutBillerInput>
+  }
+
+  export type BillSourceConfigUpdateManyWithWhereWithoutBillerInput = {
+    where: BillSourceConfigScalarWhereInput
+    data: XOR<BillSourceConfigUpdateManyMutationInput, BillSourceConfigUncheckedUpdateManyWithoutBillerInput>
+  }
+
+  export type BillSourceConfigScalarWhereInput = {
+    AND?: BillSourceConfigScalarWhereInput | BillSourceConfigScalarWhereInput[]
+    OR?: BillSourceConfigScalarWhereInput[]
+    NOT?: BillSourceConfigScalarWhereInput | BillSourceConfigScalarWhereInput[]
+    id?: StringFilter<"BillSourceConfig"> | string
+    billerId?: StringFilter<"BillSourceConfig"> | string
+    method?: EnumBillSourceMethodFilter<"BillSourceConfig"> | $Enums.BillSourceMethod
+    isActive?: BoolFilter<"BillSourceConfig"> | boolean
+    config?: JsonFilter<"BillSourceConfig">
+    createdAt?: DateTimeFilter<"BillSourceConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"BillSourceConfig"> | Date | string
+  }
+
+  export type BillerCollectionRailConfigUpsertWithWhereUniqueWithoutBillerInput = {
+    where: BillerCollectionRailConfigWhereUniqueInput
+    update: XOR<BillerCollectionRailConfigUpdateWithoutBillerInput, BillerCollectionRailConfigUncheckedUpdateWithoutBillerInput>
+    create: XOR<BillerCollectionRailConfigCreateWithoutBillerInput, BillerCollectionRailConfigUncheckedCreateWithoutBillerInput>
+  }
+
+  export type BillerCollectionRailConfigUpdateWithWhereUniqueWithoutBillerInput = {
+    where: BillerCollectionRailConfigWhereUniqueInput
+    data: XOR<BillerCollectionRailConfigUpdateWithoutBillerInput, BillerCollectionRailConfigUncheckedUpdateWithoutBillerInput>
+  }
+
+  export type BillerCollectionRailConfigUpdateManyWithWhereWithoutBillerInput = {
+    where: BillerCollectionRailConfigScalarWhereInput
+    data: XOR<BillerCollectionRailConfigUpdateManyMutationInput, BillerCollectionRailConfigUncheckedUpdateManyWithoutBillerInput>
+  }
+
+  export type BillerCollectionRailConfigScalarWhereInput = {
+    AND?: BillerCollectionRailConfigScalarWhereInput | BillerCollectionRailConfigScalarWhereInput[]
+    OR?: BillerCollectionRailConfigScalarWhereInput[]
+    NOT?: BillerCollectionRailConfigScalarWhereInput | BillerCollectionRailConfigScalarWhereInput[]
+    id?: StringFilter<"BillerCollectionRailConfig"> | string
+    billerId?: StringFilter<"BillerCollectionRailConfig"> | string
+    rail?: EnumCollectionRailFilter<"BillerCollectionRailConfig"> | $Enums.CollectionRail
+    isActive?: BoolFilter<"BillerCollectionRailConfig"> | boolean
+    config?: JsonNullableFilter<"BillerCollectionRailConfig">
+    createdAt?: DateTimeFilter<"BillerCollectionRailConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"BillerCollectionRailConfig"> | Date | string
+  }
+
+  export type BillerCreateWithoutSourceConfigsInput = {
+    id?: string
+    name: string
+    code: string
+    profile?: string | null
+    callbackUrl?: string | null
+    type?: string | null
+    defaultCurrency?: string | null
+    meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: $Enums.BillSourceMethod
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organization: OrganizationCreateNestedOneWithoutBillersInput
+    bills?: BillCreateNestedManyWithoutBillerInput
+    usageEvents?: OrganizationUsageEventCreateNestedManyWithoutBillerInput
+    railConfigs?: BillerCollectionRailConfigCreateNestedManyWithoutBillerInput
+  }
+
+  export type BillerUncheckedCreateWithoutSourceConfigsInput = {
+    id?: string
+    organizationId: string
+    name: string
+    code: string
+    profile?: string | null
+    callbackUrl?: string | null
+    type?: string | null
+    defaultCurrency?: string | null
+    meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: $Enums.BillSourceMethod
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bills?: BillUncheckedCreateNestedManyWithoutBillerInput
+    usageEvents?: OrganizationUsageEventUncheckedCreateNestedManyWithoutBillerInput
+    railConfigs?: BillerCollectionRailConfigUncheckedCreateNestedManyWithoutBillerInput
+  }
+
+  export type BillerCreateOrConnectWithoutSourceConfigsInput = {
+    where: BillerWhereUniqueInput
+    create: XOR<BillerCreateWithoutSourceConfigsInput, BillerUncheckedCreateWithoutSourceConfigsInput>
+  }
+
+  export type BillerUpsertWithoutSourceConfigsInput = {
+    update: XOR<BillerUpdateWithoutSourceConfigsInput, BillerUncheckedUpdateWithoutSourceConfigsInput>
+    create: XOR<BillerCreateWithoutSourceConfigsInput, BillerUncheckedCreateWithoutSourceConfigsInput>
+    where?: BillerWhereInput
+  }
+
+  export type BillerUpdateToOneWithWhereWithoutSourceConfigsInput = {
+    where?: BillerWhereInput
+    data: XOR<BillerUpdateWithoutSourceConfigsInput, BillerUncheckedUpdateWithoutSourceConfigsInput>
+  }
+
+  export type BillerUpdateWithoutSourceConfigsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    profile?: NullableStringFieldUpdateOperationsInput | string | null
+    callbackUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
+    meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutBillersNestedInput
+    bills?: BillUpdateManyWithoutBillerNestedInput
+    usageEvents?: OrganizationUsageEventUpdateManyWithoutBillerNestedInput
+    railConfigs?: BillerCollectionRailConfigUpdateManyWithoutBillerNestedInput
+  }
+
+  export type BillerUncheckedUpdateWithoutSourceConfigsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    profile?: NullableStringFieldUpdateOperationsInput | string | null
+    callbackUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
+    meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bills?: BillUncheckedUpdateManyWithoutBillerNestedInput
+    usageEvents?: OrganizationUsageEventUncheckedUpdateManyWithoutBillerNestedInput
+    railConfigs?: BillerCollectionRailConfigUncheckedUpdateManyWithoutBillerNestedInput
+  }
+
+  export type BillerCreateWithoutRailConfigsInput = {
+    id?: string
+    name: string
+    code: string
+    profile?: string | null
+    callbackUrl?: string | null
+    type?: string | null
+    defaultCurrency?: string | null
+    meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: $Enums.BillSourceMethod
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organization: OrganizationCreateNestedOneWithoutBillersInput
+    bills?: BillCreateNestedManyWithoutBillerInput
+    usageEvents?: OrganizationUsageEventCreateNestedManyWithoutBillerInput
+    sourceConfigs?: BillSourceConfigCreateNestedManyWithoutBillerInput
+  }
+
+  export type BillerUncheckedCreateWithoutRailConfigsInput = {
+    id?: string
+    organizationId: string
+    name: string
+    code: string
+    profile?: string | null
+    callbackUrl?: string | null
+    type?: string | null
+    defaultCurrency?: string | null
+    meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: $Enums.BillSourceMethod
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bills?: BillUncheckedCreateNestedManyWithoutBillerInput
+    usageEvents?: OrganizationUsageEventUncheckedCreateNestedManyWithoutBillerInput
+    sourceConfigs?: BillSourceConfigUncheckedCreateNestedManyWithoutBillerInput
+  }
+
+  export type BillerCreateOrConnectWithoutRailConfigsInput = {
+    where: BillerWhereUniqueInput
+    create: XOR<BillerCreateWithoutRailConfigsInput, BillerUncheckedCreateWithoutRailConfigsInput>
+  }
+
+  export type BillerUpsertWithoutRailConfigsInput = {
+    update: XOR<BillerUpdateWithoutRailConfigsInput, BillerUncheckedUpdateWithoutRailConfigsInput>
+    create: XOR<BillerCreateWithoutRailConfigsInput, BillerUncheckedCreateWithoutRailConfigsInput>
+    where?: BillerWhereInput
+  }
+
+  export type BillerUpdateToOneWithWhereWithoutRailConfigsInput = {
+    where?: BillerWhereInput
+    data: XOR<BillerUpdateWithoutRailConfigsInput, BillerUncheckedUpdateWithoutRailConfigsInput>
+  }
+
+  export type BillerUpdateWithoutRailConfigsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    profile?: NullableStringFieldUpdateOperationsInput | string | null
+    callbackUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
+    meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutBillersNestedInput
+    bills?: BillUpdateManyWithoutBillerNestedInput
+    usageEvents?: OrganizationUsageEventUpdateManyWithoutBillerNestedInput
+    sourceConfigs?: BillSourceConfigUpdateManyWithoutBillerNestedInput
+  }
+
+  export type BillerUncheckedUpdateWithoutRailConfigsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    profile?: NullableStringFieldUpdateOperationsInput | string | null
+    callbackUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
+    meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bills?: BillUncheckedUpdateManyWithoutBillerNestedInput
+    usageEvents?: OrganizationUsageEventUncheckedUpdateManyWithoutBillerNestedInput
+    sourceConfigs?: BillSourceConfigUncheckedUpdateManyWithoutBillerNestedInput
+  }
+
   export type OrganizationCreateWithoutBillsInput = {
     id?: string
     type: $Enums.OrganizationType
@@ -41649,10 +44729,13 @@ export namespace Prisma {
     type?: string | null
     defaultCurrency?: string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: $Enums.BillSourceMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     organization: OrganizationCreateNestedOneWithoutBillersInput
     usageEvents?: OrganizationUsageEventCreateNestedManyWithoutBillerInput
+    sourceConfigs?: BillSourceConfigCreateNestedManyWithoutBillerInput
+    railConfigs?: BillerCollectionRailConfigCreateNestedManyWithoutBillerInput
   }
 
   export type BillerUncheckedCreateWithoutBillsInput = {
@@ -41665,9 +44748,12 @@ export namespace Prisma {
     type?: string | null
     defaultCurrency?: string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: $Enums.BillSourceMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     usageEvents?: OrganizationUsageEventUncheckedCreateNestedManyWithoutBillerInput
+    sourceConfigs?: BillSourceConfigUncheckedCreateNestedManyWithoutBillerInput
+    railConfigs?: BillerCollectionRailConfigUncheckedCreateNestedManyWithoutBillerInput
   }
 
   export type BillerCreateOrConnectWithoutBillsInput = {
@@ -41843,10 +44929,13 @@ export namespace Prisma {
     type?: NullableStringFieldUpdateOperationsInput | string | null
     defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organization?: OrganizationUpdateOneRequiredWithoutBillersNestedInput
     usageEvents?: OrganizationUsageEventUpdateManyWithoutBillerNestedInput
+    sourceConfigs?: BillSourceConfigUpdateManyWithoutBillerNestedInput
+    railConfigs?: BillerCollectionRailConfigUpdateManyWithoutBillerNestedInput
   }
 
   export type BillerUncheckedUpdateWithoutBillsInput = {
@@ -41859,9 +44948,12 @@ export namespace Prisma {
     type?: NullableStringFieldUpdateOperationsInput | string | null
     defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     usageEvents?: OrganizationUsageEventUncheckedUpdateManyWithoutBillerNestedInput
+    sourceConfigs?: BillSourceConfigUncheckedUpdateManyWithoutBillerNestedInput
+    railConfigs?: BillerCollectionRailConfigUncheckedUpdateManyWithoutBillerNestedInput
   }
 
   export type CustomerUpsertWithoutBillsInput = {
@@ -44655,10 +47747,13 @@ export namespace Prisma {
     type?: string | null
     defaultCurrency?: string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: $Enums.BillSourceMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     organization: OrganizationCreateNestedOneWithoutBillersInput
     bills?: BillCreateNestedManyWithoutBillerInput
+    sourceConfigs?: BillSourceConfigCreateNestedManyWithoutBillerInput
+    railConfigs?: BillerCollectionRailConfigCreateNestedManyWithoutBillerInput
   }
 
   export type BillerUncheckedCreateWithoutUsageEventsInput = {
@@ -44671,9 +47766,12 @@ export namespace Prisma {
     type?: string | null
     defaultCurrency?: string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: $Enums.BillSourceMethod
     createdAt?: Date | string
     updatedAt?: Date | string
     bills?: BillUncheckedCreateNestedManyWithoutBillerInput
+    sourceConfigs?: BillSourceConfigUncheckedCreateNestedManyWithoutBillerInput
+    railConfigs?: BillerCollectionRailConfigUncheckedCreateNestedManyWithoutBillerInput
   }
 
   export type BillerCreateOrConnectWithoutUsageEventsInput = {
@@ -44756,10 +47854,13 @@ export namespace Prisma {
     type?: NullableStringFieldUpdateOperationsInput | string | null
     defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organization?: OrganizationUpdateOneRequiredWithoutBillersNestedInput
     bills?: BillUpdateManyWithoutBillerNestedInput
+    sourceConfigs?: BillSourceConfigUpdateManyWithoutBillerNestedInput
+    railConfigs?: BillerCollectionRailConfigUpdateManyWithoutBillerNestedInput
   }
 
   export type BillerUncheckedUpdateWithoutUsageEventsInput = {
@@ -44772,9 +47873,12 @@ export namespace Prisma {
     type?: NullableStringFieldUpdateOperationsInput | string | null
     defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bills?: BillUncheckedUpdateManyWithoutBillerNestedInput
+    sourceConfigs?: BillSourceConfigUncheckedUpdateManyWithoutBillerNestedInput
+    railConfigs?: BillerCollectionRailConfigUncheckedUpdateManyWithoutBillerNestedInput
   }
 
   export type OrganizationMembershipCreateWithoutUserInput = {
@@ -45329,6 +48433,7 @@ export namespace Prisma {
     type?: string | null
     defaultCurrency?: string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: $Enums.BillSourceMethod
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -45431,10 +48536,13 @@ export namespace Prisma {
     type?: NullableStringFieldUpdateOperationsInput | string | null
     defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bills?: BillUpdateManyWithoutBillerNestedInput
     usageEvents?: OrganizationUsageEventUpdateManyWithoutBillerNestedInput
+    sourceConfigs?: BillSourceConfigUpdateManyWithoutBillerNestedInput
+    railConfigs?: BillerCollectionRailConfigUpdateManyWithoutBillerNestedInput
   }
 
   export type BillerUncheckedUpdateWithoutOrganizationInput = {
@@ -45446,10 +48554,13 @@ export namespace Prisma {
     type?: NullableStringFieldUpdateOperationsInput | string | null
     defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bills?: BillUncheckedUpdateManyWithoutBillerNestedInput
     usageEvents?: OrganizationUsageEventUncheckedUpdateManyWithoutBillerNestedInput
+    sourceConfigs?: BillSourceConfigUncheckedUpdateManyWithoutBillerNestedInput
+    railConfigs?: BillerCollectionRailConfigUncheckedUpdateManyWithoutBillerNestedInput
   }
 
   export type BillerUncheckedUpdateManyWithoutOrganizationInput = {
@@ -45461,6 +48572,7 @@ export namespace Prisma {
     type?: NullableStringFieldUpdateOperationsInput | string | null
     defaultCurrency?: NullableStringFieldUpdateOperationsInput | string | null
     meta?: NullableJsonNullValueInput | InputJsonValue
+    activeSourceMethod?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -45787,6 +48899,24 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type BillSourceConfigCreateManyBillerInput = {
+    id?: string
+    method: $Enums.BillSourceMethod
+    isActive?: boolean
+    config: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type BillerCollectionRailConfigCreateManyBillerInput = {
+    id?: string
+    rail: $Enums.CollectionRail
+    isActive?: boolean
+    config?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type BillUpdateWithoutBillerInput = {
     id?: StringFieldUpdateOperationsInput | string
     externalBillId?: StringFieldUpdateOperationsInput | string
@@ -45902,6 +49032,60 @@ export namespace Prisma {
     lagoTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
     lastSyncError?: NullableStringFieldUpdateOperationsInput | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BillSourceConfigUpdateWithoutBillerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    method?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    config?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BillSourceConfigUncheckedUpdateWithoutBillerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    method?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    config?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BillSourceConfigUncheckedUpdateManyWithoutBillerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    method?: EnumBillSourceMethodFieldUpdateOperationsInput | $Enums.BillSourceMethod
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    config?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BillerCollectionRailConfigUpdateWithoutBillerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    rail?: EnumCollectionRailFieldUpdateOperationsInput | $Enums.CollectionRail
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    config?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BillerCollectionRailConfigUncheckedUpdateWithoutBillerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    rail?: EnumCollectionRailFieldUpdateOperationsInput | $Enums.CollectionRail
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    config?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BillerCollectionRailConfigUncheckedUpdateManyWithoutBillerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    rail?: EnumCollectionRailFieldUpdateOperationsInput | $Enums.CollectionRail
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    config?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -46431,6 +49615,14 @@ export namespace Prisma {
      * @deprecated Use BillerDefaultArgs instead
      */
     export type BillerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = BillerDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use BillSourceConfigDefaultArgs instead
+     */
+    export type BillSourceConfigArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = BillSourceConfigDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use BillerCollectionRailConfigDefaultArgs instead
+     */
+    export type BillerCollectionRailConfigArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = BillerCollectionRailConfigDefaultArgs<ExtArgs>
     /**
      * @deprecated Use BillDefaultArgs instead
      */

@@ -47,6 +47,14 @@ enum BillType {
   CONTRACT
 }
 
+// How a Biller's bills get into Collect. Distinct from CollectionRail, which is
+// the payment channel used to pay a bill, not how the bill data itself arrives.
+enum BillSourceMethod {
+  COLLECT_UPLOAD // default: manual entry / file upload by PSO or Biller staff
+  QUERY_API // on-demand pull from the Biller's own Query Bill API
+  SFTP_FILE // Biller drops bill files via SFTP
+}
+
 enum OrganizationType {
   PSO
   BILLER
@@ -232,14 +240,53 @@ model Biller {
   defaultCurrency String?
   meta            Json?
 
-  bills       Bill[]
-  usageEvents OrganizationUsageEvent[]
+  activeSourceMethod BillSourceMethod @default(COLLECT_UPLOAD)
+
+  bills         Bill[]
+  usageEvents   OrganizationUsageEvent[]
+  sourceConfigs BillSourceConfig[]
+  railConfigs   BillerCollectionRailConfig[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([organizationId])
   @@index([code])
+}
+
+// Per-method sourcing config for a Biller. A biller may have configs on file for
+// more than one method, but only Biller.activeSourceMethod is used at a time.
+model BillSourceConfig {
+  id       String           @id @default(cuid())
+  biller   Biller           @relation(fields: [billerId], references: [id])
+  billerId String
+  method   BillSourceMethod
+  isActive Boolean          @default(true)
+  config   Json
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([billerId, method])
+  @@index([billerId])
+}
+
+// Which payment/collection rails a Biller supports overall. Synced to Transact
+// so it can maintain a matching Merchant(type: BILLER) profile with PSP configs.
+// Distinct from Bill.collectionRail, which is one bill's chosen payment channel.
+model BillerCollectionRailConfig {
+  id       String         @id @default(cuid())
+  biller   Biller         @relation(fields: [billerId], references: [id])
+  billerId String
+  rail     CollectionRail
+  isActive Boolean        @default(true)
+  config   Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([billerId, rail])
+  @@index([billerId])
 }
 
 model Bill {
@@ -308,7 +355,7 @@ model CustomerKycProfile {
   lastName              String?
   dateOfBirth           DateTime?
   nationality           String?
-  nationalIdNumber      String?
+  nationalIdNumber      String?   @unique
   passportNumber        String?
   idDocumentType        String?
   idDocumentNumber      String?

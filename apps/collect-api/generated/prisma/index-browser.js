@@ -165,6 +165,27 @@ exports.Prisma.BillerScalarFieldEnum = {
   type: 'type',
   defaultCurrency: 'defaultCurrency',
   meta: 'meta',
+  activeSourceMethod: 'activeSourceMethod',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.BillSourceConfigScalarFieldEnum = {
+  id: 'id',
+  billerId: 'billerId',
+  method: 'method',
+  isActive: 'isActive',
+  config: 'config',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.BillerCollectionRailConfigScalarFieldEnum = {
+  id: 'id',
+  billerId: 'billerId',
+  rail: 'rail',
+  isActive: 'isActive',
+  config: 'config',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -580,15 +601,10 @@ exports.OrganizationType = exports.$Enums.OrganizationType = {
   INTERNAL: 'INTERNAL'
 };
 
-exports.GolinkProduct = exports.$Enums.GolinkProduct = {
-  TRANSACT: 'TRANSACT',
-  COLLECT: 'COLLECT'
-};
-
-exports.BillType = exports.$Enums.BillType = {
-  ADHOC: 'ADHOC',
-  RECURRING: 'RECURRING',
-  CONTRACT: 'CONTRACT'
+exports.BillSourceMethod = exports.$Enums.BillSourceMethod = {
+  COLLECT_UPLOAD: 'COLLECT_UPLOAD',
+  QUERY_API: 'QUERY_API',
+  SFTP_FILE: 'SFTP_FILE'
 };
 
 exports.CollectionRail = exports.$Enums.CollectionRail = {
@@ -598,6 +614,17 @@ exports.CollectionRail = exports.$Enums.CollectionRail = {
   ECOCASH: 'ECOCASH',
   PAYSLIP: 'PAYSLIP',
   EMPLOYER: 'EMPLOYER'
+};
+
+exports.GolinkProduct = exports.$Enums.GolinkProduct = {
+  TRANSACT: 'TRANSACT',
+  COLLECT: 'COLLECT'
+};
+
+exports.BillType = exports.$Enums.BillType = {
+  ADHOC: 'ADHOC',
+  RECURRING: 'RECURRING',
+  CONTRACT: 'CONTRACT'
 };
 
 exports.SubscriptionInterval = exports.$Enums.SubscriptionInterval = {
@@ -706,6 +733,8 @@ exports.Prisma.ModelName = {
   Customer: 'Customer',
   Organization: 'Organization',
   Biller: 'Biller',
+  BillSourceConfig: 'BillSourceConfig',
+  BillerCollectionRailConfig: 'BillerCollectionRailConfig',
   Bill: 'Bill',
   PaymentProjection: 'PaymentProjection',
   CustomerKycProfile: 'CustomerKycProfile',
