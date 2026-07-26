@@ -5,6 +5,15 @@
   "nx": {
     "name": "collect-api",
     "targets": {
+      "test": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{workspaceRoot}/coverage/apps/collect-api"
+        ],
+        "options": {
+          "jestConfig": "apps/collect-api/jest.config.js"
+        }
+      },
       "build": {
         "executor": "nx:run-commands",
         "options": {

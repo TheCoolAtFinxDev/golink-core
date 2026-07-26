@@ -5,6 +5,15 @@
   "nx": {
     "name": "transact-api",
     "targets": {
+      "test": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{workspaceRoot}/coverage/apps/transact-api"
+        ],
+        "options": {
+          "jestConfig": "apps/transact-api/jest.config.js"
+        }
+      },
       "build": {
         "executor": "nx:run-commands",
         "options": {

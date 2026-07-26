@@ -1,0 +1,244 @@
+import axios from 'axios';
+import * as crypto from 'crypto';
+import { CpayPaymentProvider } from './cpay.provider';
+import type { ConfirmOtpParams, ExecuteParams } from '../payment-provider.interface';
+import type { CpayConfig } from './cpay.types';
+
+jest.mock('axios');
+const mockedAxios = axios as jest.Mocked<typeof axios>;
+
+const config: CpayConfig = {
+  clientCode: 'CLIENT-1',
+  apiKey: 'test-api-key',
+  merchantCode: 'MERCHANT-1',
+  clientSecret: 'test-secret',
+  baseUrl: 'https://cpay.test',
+  callbackBaseUrl: 'https://transact.golink.co.ls',
+};
+
+function expectedChecksum(extTransactionId: string, amount: string, msisdn: string, otp?: string): string {
+  const data = `${extTransactionId}${config.clientCode}${amount}${msisdn}${otp ?? ''}`;
+  return crypto.createHmac('sha256', config.clientSecret).update(data).digest('hex');
+}
+
+function baseParams(overrides: Partial<ExecuteParams> = {}): ExecuteParams {
+  return {
+    paymentId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+    merchantId: 'merchant-1',
+    direction: 'DEBIT',
+    transactionType: 'C2B',
+    amountMinor: 15099,
+    currency: 'LSL',
+    payer: { phone: '+26663607190' },
+    payee: {},
+    merchantReference: 'ref-1',
+    pspConfig: config as unknown as Record<string, unknown>,
+    ...overrides,
+  };
+}
+
+describe('CpayPaymentProvider', () => {
+  let provider: CpayPaymentProvider;
+
+  beforeEach(() => {
+    provider = new CpayPaymentProvider();
+    jest.clearAllMocks();
+  });
+
+  describe('capabilities', () => {
+    it('declares C2B and B2C, not the old payroll-only type', () => {
+      expect(provider.rail).toBe('CPAY');
+      expect(provider.capabilities.has('C2B')).toBe(true);
+      expect(provider.capabilities.has('B2C')).toBe(true);
+    });
+  });
+
+  describe('execute — USSD push collection (DEBIT, no otpMedium)', () => {
+    it('sends a checksum matching the documented HMAC formula and normalizes the msisdn', async () => {
+      mockedAxios.post.mockResolvedValue({
+        data: { return: { statusCode: '200', cPayTransactionId: 'CPT-1', description: 'OK' } },
+      });
+
+      const result = await provider.execute(baseParams());
+
+      expect(mockedAxios.post).toHaveBeenCalledTimes(1);
+      const [url, body] = mockedAxios.post.mock.calls[0];
+      expect(url).toBe('https://cpay.test/api/cpaypayments/paymentrequest/async/transactions');
+
+      const req = (body as { transactionRequest: Record<string, unknown> }).transactionRequest;
+      expect(req.msisdn).toBe('63607190'); // +266 prefix stripped
+      expect(req.amount).toBe('150.99'); // minor units -> decimal
+      expect(req.extTransactionId).toMatch(/^GLNK-/);
+      expect(req.checksum).toBe(
+        expectedChecksum(req.extTransactionId as string, '150.99', '63607190'),
+      );
+
+      expect(result).toEqual({
+        status: 'PENDING',
+        pspReference: 'CPT-1',
+        failureReason: null,
+        rawResponse: { return: { statusCode: '200', cPayTransactionId: 'CPT-1', description: 'OK' } },
+      });
+    });
+
+    it('fails without hitting the network when payer.phone/mobileNumber is missing', async () => {
+      const result = await provider.execute(baseParams({ payer: {} }));
+
+      expect(mockedAxios.post).not.toHaveBeenCalled();
+      expect(result.status).toBe('FAILED');
+      expect(result.failureReason).toMatch(/payer\.phone required/);
+    });
+
+    it('surfaces the PSP-reported description when C-Pay declines the request', async () => {
+      mockedAxios.post.mockResolvedValue({
+        data: { return: { statusCode: '400', description: 'Insufficient funds' } },
+      });
+
+      const result = await provider.execute(baseParams());
+
+      expect(result).toEqual({
+        status: 'FAILED',
+        pspReference: null,
+        failureReason: 'Insufficient funds',
+        rawResponse: { return: { statusCode: '400', description: 'Insufficient funds' } },
+      });
+    });
+
+    it('extracts the description from a thrown axios error response body', async () => {
+      mockedAxios.post.mockRejectedValue({
+        response: { data: { return: { Description: 'Timeout at gateway' } } },
+        message: 'Request failed with status code 504',
+      });
+
+      const result = await provider.execute(baseParams());
+
+      expect(result.status).toBe('FAILED');
+      expect(result.failureReason).toBe('Timeout at gateway');
+    });
+  });
+
+  describe('execute — OTP-confirmed collection (DEBIT, payer.otpMedium set)', () => {
+    it('hits the OTP-initiate endpoint and returns the extTransactionId as pspReference', async () => {
+      mockedAxios.post.mockResolvedValue({
+        data: { statusCode: '200', extTransactionId: 'GLNK-abc123' },
+      });
+
+      const result = await provider.execute(
+        baseParams({ payer: { phone: '063607190', otpMedium: 'SMS' } }),
+      );
+
+      const [url, body] = mockedAxios.post.mock.calls[0];
+      expect(url).toBe('https://cpay.test/api/cpaypayments/payment');
+      const req = (body as { transactionRequest: Record<string, unknown> }).transactionRequest;
+      expect(req.otpMedium).toBe('SMS');
+      expect(req.msisdn).toBe('63607190'); // leading 0 stripped
+
+      expect(result.status).toBe('PENDING');
+      expect(result.pspReference).toBe('GLNK-abc123');
+    });
+  });
+
+  describe('confirmOtp', () => {
+    function confirmParams(overrides: Partial<ConfirmOtpParams> = {}): ConfirmOtpParams {
+      return {
+        paymentId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+        merchantId: 'merchant-1',
+        pspReference: 'GLNK-abc123',
+        otp: '000000',
+        amountMinor: 15099,
+        currency: 'LSL',
+        payer: { phone: '+26663607190' },
+        pspConfig: config as unknown as Record<string, unknown>,
+        ...overrides,
+      };
+    }
+
+    it('includes the OTP in the checksum and reports SUCCESS on paymentSuccessful', async () => {
+      mockedAxios.post.mockResolvedValue({
+        data: { return: { statusCode: '0000', reasonCode: 'paymentSuccessful', cPayTransactionId: 'CPT-2' } },
+      });
+
+      const result = await provider.confirmOtp(confirmParams());
+
+      const [url, body] = mockedAxios.post.mock.calls[0];
+      expect(url).toBe('https://cpay.test/api/cpaypayments/confirm');
+      const req = (body as { transactionRequest: Record<string, unknown> }).transactionRequest;
+      expect(req.checksum).toBe(expectedChecksum('GLNK-abc123', '150.99', '63607190', '000000'));
+
+      expect(result).toEqual({
+        status: 'SUCCESS',
+        pspReference: 'CPT-2',
+        failureReason: null,
+        rawResponse: { return: { statusCode: '0000', reasonCode: 'paymentSuccessful', cPayTransactionId: 'CPT-2' } },
+      });
+    });
+
+    it('reports FAILED with the PSP description when the OTP is rejected', async () => {
+      mockedAxios.post.mockResolvedValue({
+        data: { return: { statusCode: '1001', description: 'Invalid OTP' } },
+      });
+
+      const result = await provider.confirmOtp(confirmParams());
+
+      expect(result.status).toBe('FAILED');
+      expect(result.failureReason).toBe('Invalid OTP');
+      expect(result.pspReference).toBe('GLNK-abc123'); // falls back to the reference we sent
+    });
+  });
+
+  describe('execute — disbursement (CREDIT)', () => {
+    it('passes destinationOperator as a query param for cross-wallet payouts', async () => {
+      mockedAxios.post.mockResolvedValue({
+        data: { return: { statusCode: '0000', paymentRequestStatus: 'ACCEPTED', cPayTransactionId: 'CPT-3' } },
+      });
+
+      const result = await provider.execute(
+        baseParams({
+          direction: 'CREDIT',
+          transactionType: 'B2C',
+          payee: { phone: '+26663607190', walletOperator: 'mpesa' },
+        }),
+      );
+
+      const [url, , axiosOptions] = mockedAxios.post.mock.calls[0];
+      expect(url).toBe('https://cpay.test/api/disbursements/wallet-topup-advance');
+      expect((axiosOptions as { params: Record<string, unknown> }).params).toMatchObject({
+        destinationWalletNumber: '63607190',
+        destinationOperator: 'mpesa',
+      });
+      expect(result.status).toBe('PENDING');
+      expect(result.pspReference).toBe('CPT-3');
+    });
+
+    it('fails without hitting the network when payee.phone/mobileNumber is missing', async () => {
+      const result = await provider.execute(baseParams({ direction: 'CREDIT', transactionType: 'B2C', payee: {} }));
+
+      expect(mockedAxios.post).not.toHaveBeenCalled();
+      expect(result.status).toBe('FAILED');
+      expect(result.failureReason).toMatch(/payee\.phone required/);
+    });
+  });
+
+  describe('refund', () => {
+    it('always fails — C-Pay refunds are not supported via API', async () => {
+      const result = await provider.refund({} as never);
+      expect(result.status).toBe('FAILED');
+      expect(result.failureReason).toMatch(/C-Pay merchant portal/);
+    });
+  });
+
+  describe('resolveStatus', () => {
+    it.each([
+      ['processed', 'SUCCESS'],
+      ['success', 'SUCCESS'],
+      ['denied', 'FAILED'],
+      ['cancelled', 'FAILED'],
+      ['reversed', 'FAILED'],
+      ['pending', 'PENDING'],
+      ['', 'PENDING'],
+      ['some-unknown-status', 'PENDING'],
+    ])('maps %s -> %s', (input, expected) => {
+      expect(provider.resolveStatus(input)).toBe(expected);
+    });
+  });
+});

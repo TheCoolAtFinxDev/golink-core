@@ -86,7 +86,8 @@ export class RedisConsumerService implements OnModuleInit, OnModuleDestroy {
   }
 
   private async handleMessage(id: string, fields: string[]) {
-    const raw = fields[fields.indexOf('event') + 1];
+    const fieldIndex = fields.indexOf('event');
+    const raw = fieldIndex === -1 ? undefined : fields[fieldIndex + 1];
     if (!raw) {
       await this.redis.xack(GOLINK_STREAM_NAMES.TRANSACT, CONSUMER_GROUP, id);
       return;

@@ -11,7 +11,7 @@
     "resolveJsonModule": true
   },
   "include": ["src/**/*.ts"],
-  "exclude": [],
+  "exclude": ["src/**/*.spec.ts"],
   "references": [
     {
       "path": "../../libs/domain-events/tsconfig.lib.json"

@@ -50,7 +50,7 @@ export class CpayPaymentProvider implements PaymentProvider {
 
   /**
    * C-Pay expects the short 8-digit local format (no country code, no leading 0).
-   * e.g. +26663607190 → 63607190, 26663607190 → 63607190, 0663607190 → 63607190
+   * e.g. +26663607190 → 63607190, 26663607190 → 63607190, 063607190 → 63607190
    */
   private normalizeMsisdn(msisdn: string): string {
     return msisdn.replace(/^\+?266/, '').replace(/^0/, '');
