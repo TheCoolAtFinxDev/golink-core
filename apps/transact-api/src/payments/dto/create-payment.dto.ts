@@ -110,24 +110,28 @@ export class CreatePaymentDto {
 **MPESA Direct Debit:** \`{}\` — identity is held in the mandate (use \`storedPaymentMethodId\`)
 **MPESA B2C/B2B (CREDIT):** \`{ "name": "Merchant Name" }\`
 **ECOCASH (DEBIT):** \`{ "phone": "26361234567", "name": "Customer Name" }\`
+**CPAY (DEBIT, USSD push):** \`{ "phone": "26650123456", "name": "Customer Name" }\`
+**CPAY (DEBIT, OTP):** \`{ "phone": "26650123456", "name": "Customer Name", "otpMedium": "sms" }\` — then \`POST /payments/:id/confirm-otp\`
 **CARD (DEBIT):** \`{ "name": "Cardholder Name", "email": "card@example.com" }\``,
     example: { name: 'Mohau Ramakhula', phone: '26662227190' },
   })
   @IsObject()
   payer!: Record<string, unknown>;
 
-  @ApiProperty({
-    description: `Who is being paid. Required fields vary by rail and direction.
+  @ApiPropertyOptional({
+    description: `Who is being paid.
 
-**MPESA C2B (DEBIT):** \`{ "name": "Merchant Name" }\`
-**MPESA B2C (CREDIT to phone):** \`{ "phone": "26662227190", "name": "Customer Name" }\`
-**MPESA B2B (CREDIT to shortcode):** \`{ "shortCode": "200200", "name": "Provider Name" }\`
-**ECOCASH / CARD:** \`{ "name": "Merchant Name" }\`
-**EFT (CREDIT):** \`{ "name": "Employee Name", "accountNumber": "123456789", "bankCode": "NEDZ" }\``,
-    example: { name: 'IthembaHealth' },
+**DEBIT (collections):** Omit — the gateway automatically sets this to your registered merchant name. Any value supplied is ignored.
+
+**CREDIT (disbursements) — required:**
+- MPESA B2C (phone wallet): \`{ "phone": "26662227190", "name": "Customer Name" }\`
+- MPESA B2B (shortcode): \`{ "shortCode": "200200", "name": "Provider Name" }\`
+- CPAY B2C (wallet, optionally cross-network): \`{ "phone": "26662227190", "name": "Customer Name", "walletOperator": "mpesa" }\` — omit \`walletOperator\` for C-Pay's own wallet, or set \`mpesa\`/\`ecocash\`/\`mywallet\`/\`khetsi\`
+- EFT: \`{ "name": "Employee", "accountNumber": "123456789", "bankCode": "NEDZ" }\``,
+    example: { phone: '26662227190', name: 'Mohau Ramakhula' },
   })
-  @IsObject()
-  payee!: Record<string, unknown>;
+  @IsObject() @IsOptional()
+  payee?: Record<string, unknown>;
 
   @ApiPropertyOptional({
     description: 'Your internal reference for this payment (bill ID, order number, etc.)',

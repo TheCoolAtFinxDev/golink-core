@@ -34,7 +34,7 @@ class ListPaymentsQueryDto {
   @IsOptional() @IsString()
   to?: string;
 
-  @IsOptional() @IsEnum(['CARD','MPESA','ECOCASH','EFT'])
+  @IsOptional() @IsEnum(['CARD','MPESA','ECOCASH','EFT','CPAY','PAYSLIP'])
   rail?: string;
 
   @IsOptional() @IsNumberString()
@@ -70,10 +70,14 @@ class AdminPaymentActionDto {
   @IsOptional() @IsString() reason?: string;
 }
 
+class ConfirmOtpDto {
+  @IsNotEmpty() @IsString() otp!: string;
+}
+
 class AdminCreatePaymentDto {
   @IsNotEmpty() @IsString() merchantId!: string;
   @IsEnum(['DEBIT', 'CREDIT']) direction!: 'DEBIT' | 'CREDIT';
-  @IsEnum(['CARD', 'MPESA', 'ECOCASH', 'EFT']) rail!: 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT';
+  @IsEnum(['CARD', 'MPESA', 'ECOCASH', 'EFT', 'CPAY', 'PAYSLIP']) rail!: 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT' | 'CPAY' | 'PAYSLIP';
   @IsInt() @Min(1) amountMinor!: number;
   @IsNotEmpty() @IsString() currency!: string;
   @IsObject() payer!: Record<string, unknown>;
@@ -110,6 +114,8 @@ export class PaymentsController {
 | MPESA CREDIT, payee.shortCode | B2B | Pay to business shortcode |
 | CARD DEBIT, cardData | CARD_CIT | Card-present / e-commerce |
 | CARD DEBIT, storedPaymentMethodId | CARD_MIT | Merchant-initiated (subscription) |
+| CPAY DEBIT | C2B | USSD push, or OTP if \`payer.otpMedium\` is set (then call \`POST /payments/:id/confirm-otp\`) |
+| CPAY CREDIT, payee.phone | B2C | Wallet disbursement — optionally cross-network via \`payee.walletOperator\` |
 
 **Response status lifecycle:** \`PENDING\` → \`PROCESSING\` → \`SUCCEEDED\` | \`FAILED\`
 
@@ -148,6 +154,24 @@ iVeri CARD and M-PESA Direct Debit are synchronous — the final status is in th
     return this.paymentsService.submit(dto, client);
   }
 
+  @Post(':id/confirm-otp')
+  @ApiOperation({
+    summary: 'Confirm an OTP-collected payment (C-Pay)',
+    description: `Second step of a C-Pay OTP collection. Only applies when the original \`POST /payments\` call used \`payer.otpMedium\` (sms/email/ussd) and returned \`PROCESSING\`.
+
+Once the customer reads back the OTP they received, submit it here to complete the charge. The response is the final \`SUCCEEDED\`/\`FAILED\` payment instruction.`,
+  })
+  @ApiParam({ name: 'id', description: 'Payment instruction UUID' })
+  @ApiResponse({ status: 200, description: 'Final payment status after OTP verification' })
+  @ApiResponse({ status: 422, description: 'Payment not awaiting OTP confirmation, or rail does not support OTP confirmation' })
+  confirmOtp(
+    @Param('id') id: string,
+    @Body() dto: ConfirmOtpDto,
+    @ApiClient() client: ApiClientContext,
+  ) {
+    return this.paymentsService.confirmOtp(id, dto.otp, client.merchantId);
+  }
+
   @Get()
   @ApiOperation({
     summary: 'List payment instructions',
@@ -158,7 +182,7 @@ iVeri CARD and M-PESA Direct Debit are synchronous — the final status is in th
 **CSV export:** Set \`format=csv\` to receive a plain-text CSV for reconciliation. The response \`Content-Type\` will be \`text/csv\` and triggers a file download.`,
   })
   @ApiQuery({ name: 'status', required: false, enum: ['PENDING','PROCESSING','SUCCEEDED','FAILED','CANCELLED'] })
-  @ApiQuery({ name: 'rail', required: false, enum: ['CARD','MPESA','ECOCASH','EFT'] })
+  @ApiQuery({ name: 'rail', required: false, enum: ['CARD','MPESA','ECOCASH','EFT','CPAY','PAYSLIP'] })
   @ApiQuery({ name: 'from', required: false, description: 'ISO 8601 start date (inclusive), e.g. 2026-06-01T00:00:00Z' })
   @ApiQuery({ name: 'to', required: false, description: 'ISO 8601 end date (inclusive), e.g. 2026-06-30T23:59:59Z' })
   @ApiQuery({ name: 'limit', required: false, description: 'Max results (default 50, max 200)' })
@@ -272,7 +296,7 @@ export class AdminPaymentsController {
   @ApiOperation({ summary: 'List payments (admin)' })
   @ApiQuery({ name: 'merchantId', required: false })
   @ApiQuery({ name: 'status', required: false, enum: ['PENDING','PROCESSING','SUCCEEDED','FAILED','CANCELLED'] })
-  @ApiQuery({ name: 'rail', required: false, enum: ['CARD','MPESA','ECOCASH','EFT'] })
+  @ApiQuery({ name: 'rail', required: false, enum: ['CARD','MPESA','ECOCASH','EFT','CPAY','PAYSLIP'] })
   @ApiQuery({ name: 'from', required: false, description: 'ISO 8601 start date' })
   @ApiQuery({ name: 'to', required: false, description: 'ISO 8601 end date' })
   @ApiQuery({ name: 'limit', required: false, description: 'Max results (default 100, max 500)' })

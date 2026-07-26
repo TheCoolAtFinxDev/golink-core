@@ -57,7 +57,8 @@ export class MerchantsService {
   async generateApiKey(merchantId: string, dto: CreateApiClientDto): Promise<{ client: object; rawKey: string }> {
     await this.findOne(merchantId);
     const randomPart = randomBytes(20).toString('base64url').slice(0, 32);
-    const rawKey = `glk_live_${randomPart}`;
+    const prefix = process.env['NODE_ENV'] === 'production' ? 'glk_live_' : 'glk_test_';
+    const rawKey = `${prefix}${randomPart}`;
     const keyPrefix = randomPart.slice(0, 8);
     const keyHash = await bcrypt.hash(rawKey, 10);
 

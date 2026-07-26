@@ -136,6 +136,14 @@ export namespace $Enums {
 export type MerchantStatus = (typeof MerchantStatus)[keyof typeof MerchantStatus]
 
 
+export const MerchantType: {
+  MERCHANT: 'MERCHANT',
+  BILLER: 'BILLER'
+};
+
+export type MerchantType = (typeof MerchantType)[keyof typeof MerchantType]
+
+
 export const PspRail: {
   CARD: 'CARD',
   MPESA: 'MPESA',
@@ -286,6 +294,10 @@ export type ApprovalStatus = (typeof ApprovalStatus)[keyof typeof ApprovalStatus
 export type MerchantStatus = $Enums.MerchantStatus
 
 export const MerchantStatus: typeof $Enums.MerchantStatus
+
+export type MerchantType = $Enums.MerchantType
+
+export const MerchantType: typeof $Enums.MerchantType
 
 export type PspRail = $Enums.PspRail
 
@@ -3434,6 +3446,9 @@ export namespace Prisma {
     name: string | null
     slug: string | null
     status: $Enums.MerchantStatus | null
+    type: $Enums.MerchantType | null
+    collectBillerId: string | null
+    collectOrganizationId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3443,6 +3458,9 @@ export namespace Prisma {
     name: string | null
     slug: string | null
     status: $Enums.MerchantStatus | null
+    type: $Enums.MerchantType | null
+    collectBillerId: string | null
+    collectOrganizationId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3452,6 +3470,9 @@ export namespace Prisma {
     name: number
     slug: number
     status: number
+    type: number
+    collectBillerId: number
+    collectOrganizationId: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -3463,6 +3484,9 @@ export namespace Prisma {
     name?: true
     slug?: true
     status?: true
+    type?: true
+    collectBillerId?: true
+    collectOrganizationId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3472,6 +3496,9 @@ export namespace Prisma {
     name?: true
     slug?: true
     status?: true
+    type?: true
+    collectBillerId?: true
+    collectOrganizationId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3481,6 +3508,9 @@ export namespace Prisma {
     name?: true
     slug?: true
     status?: true
+    type?: true
+    collectBillerId?: true
+    collectOrganizationId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -3563,6 +3593,9 @@ export namespace Prisma {
     name: string
     slug: string
     status: $Enums.MerchantStatus
+    type: $Enums.MerchantType
+    collectBillerId: string | null
+    collectOrganizationId: string | null
     createdAt: Date
     updatedAt: Date
     _count: MerchantCountAggregateOutputType | null
@@ -3589,6 +3622,9 @@ export namespace Prisma {
     name?: boolean
     slug?: boolean
     status?: boolean
+    type?: boolean
+    collectBillerId?: boolean
+    collectOrganizationId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     pspConfigs?: boolean | Merchant$pspConfigsArgs<ExtArgs>
@@ -3611,6 +3647,9 @@ export namespace Prisma {
     name?: boolean
     slug?: boolean
     status?: boolean
+    type?: boolean
+    collectBillerId?: boolean
+    collectOrganizationId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["merchant"]>
@@ -3620,6 +3659,9 @@ export namespace Prisma {
     name?: boolean
     slug?: boolean
     status?: boolean
+    type?: boolean
+    collectBillerId?: boolean
+    collectOrganizationId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -3662,6 +3704,9 @@ export namespace Prisma {
       name: string
       slug: string
       status: $Enums.MerchantStatus
+      type: $Enums.MerchantType
+      collectBillerId: string | null
+      collectOrganizationId: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["merchant"]>
@@ -4073,6 +4118,9 @@ export namespace Prisma {
     readonly name: FieldRef<"Merchant", 'String'>
     readonly slug: FieldRef<"Merchant", 'String'>
     readonly status: FieldRef<"Merchant", 'MerchantStatus'>
+    readonly type: FieldRef<"Merchant", 'MerchantType'>
+    readonly collectBillerId: FieldRef<"Merchant", 'String'>
+    readonly collectOrganizationId: FieldRef<"Merchant", 'String'>
     readonly createdAt: FieldRef<"Merchant", 'DateTime'>
     readonly updatedAt: FieldRef<"Merchant", 'DateTime'>
   }
@@ -26789,6 +26837,9 @@ export namespace Prisma {
     name: 'name',
     slug: 'slug',
     status: 'status',
+    type: 'type',
+    collectBillerId: 'collectBillerId',
+    collectOrganizationId: 'collectOrganizationId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -27184,6 +27235,14 @@ export namespace Prisma {
   export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
+  export const NullsOrder: {
+    first: 'first',
+    last: 'last'
+  };
+
+  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
   export const JsonNullValueFilter: {
     DbNull: typeof DbNull,
     JsonNull: typeof JsonNull,
@@ -27191,14 +27250,6 @@ export namespace Prisma {
   };
 
   export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
-
-
-  export const NullsOrder: {
-    first: 'first',
-    last: 'last'
-  };
-
-  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
   /**
@@ -27231,6 +27282,20 @@ export namespace Prisma {
    * Reference to a field of type 'MerchantStatus[]'
    */
   export type ListEnumMerchantStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MerchantStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'MerchantType'
+   */
+  export type EnumMerchantTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MerchantType'>
+    
+
+
+  /**
+   * Reference to a field of type 'MerchantType[]'
+   */
+  export type ListEnumMerchantTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MerchantType[]'>
     
 
 
@@ -27525,6 +27590,9 @@ export namespace Prisma {
     name?: StringFilter<"Merchant"> | string
     slug?: StringFilter<"Merchant"> | string
     status?: EnumMerchantStatusFilter<"Merchant"> | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFilter<"Merchant"> | $Enums.MerchantType
+    collectBillerId?: StringNullableFilter<"Merchant"> | string | null
+    collectOrganizationId?: StringNullableFilter<"Merchant"> | string | null
     createdAt?: DateTimeFilter<"Merchant"> | Date | string
     updatedAt?: DateTimeFilter<"Merchant"> | Date | string
     pspConfigs?: MerchantPspConfigListRelationFilter
@@ -27546,6 +27614,9 @@ export namespace Prisma {
     name?: SortOrder
     slug?: SortOrder
     status?: SortOrder
+    type?: SortOrder
+    collectBillerId?: SortOrderInput | SortOrder
+    collectOrganizationId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     pspConfigs?: MerchantPspConfigOrderByRelationAggregateInput
@@ -27565,11 +27636,14 @@ export namespace Prisma {
   export type MerchantWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     slug?: string
+    collectBillerId?: string
     AND?: MerchantWhereInput | MerchantWhereInput[]
     OR?: MerchantWhereInput[]
     NOT?: MerchantWhereInput | MerchantWhereInput[]
     name?: StringFilter<"Merchant"> | string
     status?: EnumMerchantStatusFilter<"Merchant"> | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFilter<"Merchant"> | $Enums.MerchantType
+    collectOrganizationId?: StringNullableFilter<"Merchant"> | string | null
     createdAt?: DateTimeFilter<"Merchant"> | Date | string
     updatedAt?: DateTimeFilter<"Merchant"> | Date | string
     pspConfigs?: MerchantPspConfigListRelationFilter
@@ -27584,13 +27658,16 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipListRelationFilter
     paymentLinks?: PaymentLinkListRelationFilter
     receivedSplits?: PaymentSplitListRelationFilter
-  }, "id" | "slug">
+  }, "id" | "slug" | "collectBillerId">
 
   export type MerchantOrderByWithAggregationInput = {
     id?: SortOrder
     name?: SortOrder
     slug?: SortOrder
     status?: SortOrder
+    type?: SortOrder
+    collectBillerId?: SortOrderInput | SortOrder
+    collectOrganizationId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: MerchantCountOrderByAggregateInput
@@ -27606,6 +27683,9 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"Merchant"> | string
     slug?: StringWithAggregatesFilter<"Merchant"> | string
     status?: EnumMerchantStatusWithAggregatesFilter<"Merchant"> | $Enums.MerchantStatus
+    type?: EnumMerchantTypeWithAggregatesFilter<"Merchant"> | $Enums.MerchantType
+    collectBillerId?: StringNullableWithAggregatesFilter<"Merchant"> | string | null
+    collectOrganizationId?: StringNullableWithAggregatesFilter<"Merchant"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Merchant"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Merchant"> | Date | string
   }
@@ -29535,6 +29615,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -29556,6 +29639,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -29577,6 +29663,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -29598,6 +29687,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -29619,6 +29711,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -29628,6 +29723,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -29637,6 +29735,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -31778,6 +31879,28 @@ export namespace Prisma {
     not?: NestedEnumMerchantStatusFilter<$PrismaModel> | $Enums.MerchantStatus
   }
 
+  export type EnumMerchantTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantType | EnumMerchantTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantType[] | ListEnumMerchantTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantType[] | ListEnumMerchantTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantTypeFilter<$PrismaModel> | $Enums.MerchantType
+  }
+
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -31861,6 +31984,11 @@ export namespace Prisma {
     none?: PaymentSplitWhereInput
   }
 
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
   export type MerchantPspConfigOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -31914,6 +32042,9 @@ export namespace Prisma {
     name?: SortOrder
     slug?: SortOrder
     status?: SortOrder
+    type?: SortOrder
+    collectBillerId?: SortOrder
+    collectOrganizationId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -31923,6 +32054,9 @@ export namespace Prisma {
     name?: SortOrder
     slug?: SortOrder
     status?: SortOrder
+    type?: SortOrder
+    collectBillerId?: SortOrder
+    collectOrganizationId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -31932,6 +32066,9 @@ export namespace Prisma {
     name?: SortOrder
     slug?: SortOrder
     status?: SortOrder
+    type?: SortOrder
+    collectBillerId?: SortOrder
+    collectOrganizationId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -31962,6 +32099,34 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumMerchantStatusFilter<$PrismaModel>
     _max?: NestedEnumMerchantStatusFilter<$PrismaModel>
+  }
+
+  export type EnumMerchantTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantType | EnumMerchantTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantType[] | ListEnumMerchantTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantType[] | ListEnumMerchantTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantTypeWithAggregatesFilter<$PrismaModel> | $Enums.MerchantType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMerchantTypeFilter<$PrismaModel>
+    _max?: NestedEnumMerchantTypeFilter<$PrismaModel>
+  }
+
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -32127,11 +32292,6 @@ export namespace Prisma {
     none?: ApiLogWhereInput
   }
 
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
-  }
-
   export type ApiLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -32204,21 +32364,6 @@ export namespace Prisma {
     in?: $Enums.PaymentDirection[] | ListEnumPaymentDirectionFieldRefInput<$PrismaModel>
     notIn?: $Enums.PaymentDirection[] | ListEnumPaymentDirectionFieldRefInput<$PrismaModel>
     not?: NestedEnumPaymentDirectionFilter<$PrismaModel> | $Enums.PaymentDirection
-  }
-
-  export type StringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type DecimalFilter<$PrismaModel = never> = {
@@ -32377,24 +32522,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentDirectionFilter<$PrismaModel>
     _max?: NestedEnumPaymentDirectionFilter<$PrismaModel>
-  }
-
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
@@ -33802,6 +33929,14 @@ export namespace Prisma {
     set?: $Enums.MerchantStatus
   }
 
+  export type EnumMerchantTypeFieldUpdateOperationsInput = {
+    set?: $Enums.MerchantType
+  }
+
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
+  }
+
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
   }
@@ -34448,10 +34583,6 @@ export namespace Prisma {
 
   export type EnumPaymentDirectionFieldUpdateOperationsInput = {
     set?: $Enums.PaymentDirection
-  }
-
-  export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null
   }
 
   export type DecimalFieldUpdateOperationsInput = {
@@ -35752,6 +35883,27 @@ export namespace Prisma {
     not?: NestedEnumMerchantStatusFilter<$PrismaModel> | $Enums.MerchantStatus
   }
 
+  export type NestedEnumMerchantTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantType | EnumMerchantTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantType[] | ListEnumMerchantTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantType[] | ListEnumMerchantTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantTypeFilter<$PrismaModel> | $Enums.MerchantType
+  }
+
+  export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -35799,6 +35951,44 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumMerchantStatusFilter<$PrismaModel>
     _max?: NestedEnumMerchantStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumMerchantTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantType | EnumMerchantTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantType[] | ListEnumMerchantTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantType[] | ListEnumMerchantTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantTypeWithAggregatesFilter<$PrismaModel> | $Enums.MerchantType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMerchantTypeFilter<$PrismaModel>
+    _max?: NestedEnumMerchantTypeFilter<$PrismaModel>
+  }
+
+  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -35909,36 +36099,11 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
   export type NestedEnumPaymentDirectionFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentDirection | EnumPaymentDirectionFieldRefInput<$PrismaModel>
     in?: $Enums.PaymentDirection[] | ListEnumPaymentDirectionFieldRefInput<$PrismaModel>
     notIn?: $Enums.PaymentDirection[] | ListEnumPaymentDirectionFieldRefInput<$PrismaModel>
     not?: NestedEnumPaymentDirectionFilter<$PrismaModel> | $Enums.PaymentDirection
-  }
-
-  export type NestedStringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type NestedDecimalFilter<$PrismaModel = never> = {
@@ -35967,23 +36132,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentDirectionFilter<$PrismaModel>
     _max?: NestedEnumPaymentDirectionFilter<$PrismaModel>
-  }
-
-  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
@@ -37222,6 +37370,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     apiClients?: ApiClientCreateNestedManyWithoutMerchantInput
@@ -37242,6 +37393,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     apiClients?: ApiClientUncheckedCreateNestedManyWithoutMerchantInput
@@ -37366,6 +37520,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     apiClients?: ApiClientUpdateManyWithoutMerchantNestedInput
@@ -37386,6 +37543,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     apiClients?: ApiClientUncheckedUpdateManyWithoutMerchantNestedInput
@@ -37456,6 +37616,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -37476,6 +37639,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -37606,6 +37772,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -37626,6 +37795,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -37693,6 +37865,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -37713,6 +37888,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -38049,6 +38227,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -38069,6 +38250,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -38625,6 +38809,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -38645,6 +38832,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -38849,6 +39039,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -38869,6 +39062,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -38937,6 +39133,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -38957,6 +39156,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -39126,6 +39328,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -39146,6 +39351,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -39317,6 +39525,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -39337,6 +39548,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -39540,6 +39754,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -39560,6 +39777,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -39673,6 +39893,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -39693,6 +39916,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -39729,6 +39955,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -39749,6 +39978,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -39769,6 +40001,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -39789,6 +40024,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -39891,6 +40129,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -39911,6 +40152,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -40155,6 +40399,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -40175,6 +40422,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -40247,6 +40497,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -40267,6 +40520,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -40540,6 +40796,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -40560,6 +40819,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -40716,6 +40978,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -40736,6 +41001,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -40819,6 +41087,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -40839,6 +41110,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -40875,6 +41149,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -40895,6 +41172,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -41444,6 +41724,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -41464,6 +41747,9 @@ export namespace Prisma {
     name: string
     slug: string
     status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -41564,6 +41850,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -41584,6 +41873,9 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput

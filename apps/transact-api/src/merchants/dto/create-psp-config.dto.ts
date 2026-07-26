@@ -5,6 +5,8 @@ export enum PspRailDto {
   MPESA = 'MPESA',
   ECOCASH = 'ECOCASH',
   EFT = 'EFT',
+  CPAY = 'CPAY',
+  PAYSLIP = 'PAYSLIP',
 }
 
 export class CreatePspConfigDto {

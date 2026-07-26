@@ -127,6 +127,9 @@ exports.Prisma.MerchantScalarFieldEnum = {
   name: 'name',
   slug: 'slug',
   status: 'status',
+  type: 'type',
+  collectBillerId: 'collectBillerId',
+  collectOrganizationId: 'collectOrganizationId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -444,19 +447,24 @@ exports.Prisma.QueryMode = {
   insensitive: 'insensitive'
 };
 
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
+};
+
 exports.Prisma.JsonNullValueFilter = {
   DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull,
   AnyNull: Prisma.AnyNull
 };
-
-exports.Prisma.NullsOrder = {
-  first: 'first',
-  last: 'last'
-};
 exports.MerchantStatus = exports.$Enums.MerchantStatus = {
   ACTIVE: 'ACTIVE',
   SUSPENDED: 'SUSPENDED'
+};
+
+exports.MerchantType = exports.$Enums.MerchantType = {
+  MERCHANT: 'MERCHANT',
+  BILLER: 'BILLER'
 };
 
 exports.PspRail = exports.$Enums.PspRail = {

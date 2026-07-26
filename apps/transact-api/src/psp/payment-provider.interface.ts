@@ -7,14 +7,13 @@ export type ExecutionStatus = 'SUCCESS' | 'FAILED' | 'PENDING';
  * Each PSP declares which of these it supports via `capabilities`.
  */
 export type TransactionType =
-  | 'C2B'              // Customer pays merchant via USSD push (M-PESA, EcoCash)
-  | 'B2C'              // Merchant disburses to customer mobile wallet (M-PESA B2C)
+  | 'C2B'              // Customer pays merchant via USSD push or OTP (M-PESA, EcoCash, C-Pay)
+  | 'B2C'              // Merchant disburses to customer mobile wallet (M-PESA B2C, C-Pay wallet top-up)
   | 'B2B'              // Merchant pays business via shortcode (M-PESA B2B)
   | 'DIRECT_DEBIT'     // Silent mandate-based debit — no customer USSD (M-PESA)
   | 'CARD_CIT'         // Card payment, customer-initiated with full PAN (iVeri)
   | 'CARD_MIT'         // Card payment, merchant-initiated via stored token (iVeri)
   | 'EFT_BATCH'        // Bank EFT via Nedbank CPS SFTP batch
-  | 'PAYROLL_CPAY'     // Payroll disbursement via C-Pay
   | 'PAYROLL_PAYSLIP'; // Payslip distribution batch
 
 export interface ThreeDsData {
@@ -67,12 +66,11 @@ export interface ExecuteParams {
 export function resolveTransactionType(params: Omit<ExecuteParams, 'transactionType'>, rail: PspRail): TransactionType {
   switch (rail) {
     case 'EFT':     return 'EFT_BATCH';
-    case 'CPAY':    return 'PAYROLL_CPAY';
     case 'PAYSLIP': return 'PAYROLL_PAYSLIP';
     case 'CARD':
       return params.storedToken?.transactionIndex ? 'CARD_MIT' : 'CARD_CIT';
     default: {
-      // MPESA, ECOCASH — distinguish by direction and payload shape
+      // MPESA, ECOCASH, CPAY — distinguish by direction and payload shape
       if (params.direction === 'DEBIT') {
         if (params.storedToken?.mandateId) return 'DIRECT_DEBIT';
         return 'C2B';
@@ -93,6 +91,7 @@ export interface GetStatusParams {
 
 export interface RefundParams {
   paymentId: string;
+  merchantId: string;
   originalPspReference: string;
   amountMinor: number;
   currency: string;
@@ -150,6 +149,7 @@ export interface QueryDirectDebitParams {
   currency: string;
   checkBalance?: boolean;
   balanceAmount?: number;
+  customerMsisdn?: string;
   pspConfig: Record<string, unknown>;
 }
 
@@ -171,12 +171,28 @@ export interface CancelDirectDebitParams {
   mandateId: string;
   msisdnToken: string;
   mandateReference: string;
+  customerMsisdn?: string;
   pspConfig: Record<string, unknown>;
 }
 
 export interface CancelDirectDebitResult {
   success: boolean;
   failureReason?: string;
+}
+
+/**
+ * Second step of an OTP-confirmed collection (C-Pay `payment` + `confirm` flow).
+ * `pspReference` is the extTransactionId/cPayTransactionId returned by the initiating execute() call.
+ */
+export interface ConfirmOtpParams {
+  paymentId: string;
+  merchantId: string;
+  pspReference: string;
+  otp: string;
+  amountMinor: number;
+  currency: string;
+  payer: Record<string, unknown>;
+  pspConfig: Record<string, unknown>;
 }
 
 export interface PaymentProvider {
@@ -189,4 +205,5 @@ export interface PaymentProvider {
   queryBeneficiary?(params: QueryBeneficiaryParams): Promise<QueryBeneficiaryResult>;
   queryDirectDebit?(params: QueryDirectDebitParams): Promise<QueryDirectDebitResult>;
   cancelDirectDebit?(params: CancelDirectDebitParams): Promise<CancelDirectDebitResult>;
+  confirmOtp?(params: ConfirmOtpParams): Promise<PaymentExecutionResult>;
 }

@@ -65,7 +65,7 @@ Which PSP network to use. Set once per instruction; the merchant must have an ac
 | \`ECOCASH\` | Econet EcoCash | DEBIT (C2B) |
 | \`CARD\` | iVeri card acquiring | DEBIT (card-present and MIT) |
 | \`EFT\` | Nedbank CPS batch | CREDIT (bulk bank transfer) |
-| \`CPAY\` | C-Pay payroll | CREDIT (salary disbursement) |
+| \`CPAY\` | C-Pay (Chaperone) wallet gateway | DEBIT (C2B, via OTP or USSD push) + CREDIT (B2C, can cross-wallet into MPESA/EcoCash) |
 | \`PAYSLIP\` | Payslip employer deduction | CREDIT (payslip-based deduction) |
 
 ### Transaction Types (resolved automatically)
@@ -73,12 +73,38 @@ The gateway derives the transaction type from your \`direction\`, \`storedPaymen
 
 | Type | Condition | PSP endpoint |
 |---|---|---|
-| \`C2B\` | DEBIT, MPESA/ECOCASH, no mandate | USSD push to customer |
+| \`C2B\` | DEBIT, MPESA/ECOCASH/CPAY, no mandate | USSD push (or OTP, CPAY only) to customer |
 | \`DIRECT_DEBIT\` | DEBIT, MPESA, \`storedPaymentMethodId\` with mandate | Silent mandate charge |
-| \`B2C\` | CREDIT, MPESA, \`payee.phone\` | Disburse to phone wallet |
+| \`B2C\` | CREDIT, MPESA/CPAY, \`payee.phone\` | Disburse to phone wallet |
 | \`B2B\` | CREDIT, MPESA, \`payee.shortCode\` | Pay to business shortcode |
 | \`CARD_CIT\` | DEBIT, CARD, \`cardData\` present | Card-present / e-commerce |
 | \`CARD_MIT\` | DEBIT, CARD, \`storedPaymentMethodId\` | Merchant-initiated, stored token |
+
+CPAY does not support \`B2B\` — it is a wallet-to-wallet gateway with no business-shortcode concept.
+
+---
+
+## Synchronous vs Asynchronous Rails
+
+This is the single most important thing to understand before integrating.
+
+| Rail | Behaviour | What you get back from \`POST /payments\` |
+|---|---|---|
+| \`CARD\` | **Synchronous** | Final \`SUCCEEDED\`/\`FAILED\` in the response body, immediately |
+| \`MPESA\` — Direct Debit | **Synchronous** | Final \`SUCCEEDED\`/\`FAILED\` in the response body, immediately |
+| \`MPESA\` — C2B / B2C / B2B | **Asynchronous** | \`PROCESSING\` — final status arrives later (see below) |
+| \`ECOCASH\` | **Asynchronous** | \`PROCESSING\` — final status arrives later |
+| \`CPAY\` — C2B (USSD push) | **Asynchronous** | \`PROCESSING\` — final status arrives later |
+| \`CPAY\` — C2B (OTP) | **Two-step** | \`PROCESSING\`, then call \`POST /payments/:id/confirm-otp\` with the code the customer reads back — that call returns the final status synchronously |
+| \`CPAY\` — B2C (disbursement) | **Asynchronous** | \`PROCESSING\` — final status arrives later |
+| \`EFT\` | **Asynchronous** (batch) | \`PENDING\` until included in a CPS batch submission |
+
+For async rails, **two independent mechanisms** resolve the final status, and only one of them involves you:
+
+1. **PSP-to-platform callback** (internal): Vodacom / EcoCash / C-Pay call Golink directly on a webhook URL registered with the PSP, not with you. This is not part of the merchant-facing API and is not documented here — you never see or configure it.
+2. **Golink-to-merchant webhook** (this is the one you integrate with): once Golink resolves the final status — from the PSP callback above, or from the background poller if the callback never arrives — Golink delivers a \`payment.succeeded\` / \`payment.failed\` event to **your** registered webhook URL (see Webhooks section).
+
+If neither callback nor poller resolves a payment within 24 hours, the platform marks it \`FAILED\` with reason \`"PSP callback not received within 24 hours"\` and fires \`payment.failed\` to you. The poller checks PROCESSING payments on async rails every 5 minutes once they're 10+ minutes old, so in practice almost all stuck payments resolve well under that window.
 
 ---
 
@@ -129,6 +155,27 @@ Pass \`cardData\` (PAN + expiryMMYY + optional 3DS) alongside \`payer\`/\`payee\
   "payee": { "name": "Employee Name", "accountNumber": "123456789", "bankCode": "NEDZ" } }
 \`\`\`
 
+### CPAY — DEBIT, C2B via USSD push (default)
+\`\`\`json
+{ "payer": { "phone": "26650123456", "name": "Customer Name" },
+  "payee": { "name": "Merchant Name" } }
+\`\`\`
+Customer dials C-Pay USSD or receives a push prompt and selects "Pay Merchant." Asynchronous — response is \`PROCESSING\`; final status arrives via webhook.
+
+### CPAY — DEBIT, C2B via OTP (two-step)
+\`\`\`json
+{ "payer": { "phone": "26650123456", "name": "Customer Name", "otpMedium": "sms" },
+  "payee": { "name": "Merchant Name" } }
+\`\`\`
+Set \`payer.otpMedium\` (\`sms\` / \`email\` / \`ussd\`) to use the OTP flow instead. The customer receives a one-time code; call \`POST /payments/:id/confirm-otp\` with \`{ "otp": "123456" }\` to complete the charge — that call returns the final \`SUCCEEDED\`/\`FAILED\` status directly, no webhook needed for this leg.
+
+### CPAY — CREDIT, B2C (wallet disbursement)
+\`\`\`json
+{ "payer": { "name": "Merchant Name" },
+  "payee": { "phone": "26662227190", "name": "Recipient Name", "walletOperator": "mpesa" } }
+\`\`\`
+\`payee.phone\` is the recipient's wallet number. \`payee.walletOperator\` is optional — omit to credit the recipient's C-Pay wallet directly, or set \`mpesa\` / \`ecocash\` / \`mywallet\` / \`khetsi\` to cross-disburse into that network. For first-time recipients without a C-Pay account, pass KYC details as \`payee.kyc\` (idDocument, fullName, etc. — see C-Pay docs). Asynchronous — response is \`PROCESSING\`; final status arrives via webhook. C-Pay refunds are not supported via API — process them through the C-Pay merchant portal directly.
+
 ---
 
 ## Idempotency
@@ -137,11 +184,15 @@ All \`POST /payments\` calls require an \`idempotencyKey\` (string, scoped per m
 
 ---
 
-## Webhooks
+## Webhooks (Golink → your application)
 
-Register a URL via \`POST /webhooks\`. The delivery body is signed with \`X-Golink-Signature: sha256=<hmac>\` using the \`secret\` returned at registration time. Verify before processing.
+This section covers **outbound delivery from Golink to you** — the only webhook mechanism merchants interact with. It is unrelated to the inbound PSP-to-Golink callbacks described above, which Vodacom/EcoCash/C-Pay call directly and which you never see.
+
+Register your endpoint via \`POST /webhooks\`. The delivery body is signed with \`X-Golink-Signature: sha256=<hmac>\` using the \`secret\` returned at registration time (shown once — store it). Verify the signature before processing.
 
 Events: \`payment.created\`, \`payment.succeeded\`, \`payment.failed\`, \`payment.cancelled\`, \`payment.refunded\`
+
+For DEBIT/CREDIT payments on async rails (\`MPESA\` C2B/B2C/B2B, \`ECOCASH\`, \`CPAY\`), \`payment.succeeded\`/\`payment.failed\` is how you learn the final outcome — the \`POST /payments\` response only ever tells you \`PROCESSING\` for these. Respond 2xx to acknowledge; failed deliveries retry up to 5 times with exponential back-off (1m → 5m → 30m → 2h → 8h).
 
 ---
 

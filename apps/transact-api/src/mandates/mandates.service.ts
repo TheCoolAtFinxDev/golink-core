@@ -131,6 +131,7 @@ export class MandatesService {
       currency,
       checkBalance: balanceAmount !== undefined,
       balanceAmount,
+      customerMsisdn: mandate.mobileNumber ?? undefined,
       pspConfig: config,
     });
   }
@@ -153,6 +154,7 @@ export class MandatesService {
           mandateId: mandate.mandateId,
           msisdnToken: mandate.msisdnToken,
           mandateReference: mandate.mandateReference,
+          customerMsisdn: mandate.mobileNumber ?? undefined,
           pspConfig: pspConfig.config as Record<string, unknown>,
         });
 

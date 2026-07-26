@@ -15,6 +15,14 @@ enum MerchantStatus {
   SUSPENDED
 }
 
+// MERCHANT: adhoc-pay profile (existing use case). BILLER: mirrors a Biller
+// onboarded in Collect, kept in sync via the collect.biller.rail_configured event.
+// A single partner may have one row of each type, or only a BILLER row.
+enum MerchantType {
+  MERCHANT
+  BILLER
+}
+
 enum PspRail {
   CARD
   MPESA
@@ -116,6 +124,12 @@ model Merchant {
   name      String
   slug      String         @unique
   status    MerchantStatus @default(ACTIVE)
+  type      MerchantType   @default(MERCHANT)
+
+  // Soft link to a Biller/Organization in collect-api. Cross-service — not a real FK.
+  collectBillerId       String? @unique
+  collectOrganizationId String?
+
   createdAt DateTime       @default(now())
   updatedAt DateTime       @updatedAt
 

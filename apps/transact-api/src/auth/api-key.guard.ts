@@ -32,9 +32,9 @@ export class ApiKeyGuard implements CanActivate {
       throw new UnauthorizedException('Missing X-Api-Key header');
     }
 
-    // Key format: glk_live_PPPPPPPP<random>
-    //                       ^---8 char prefix starts at index 9
-    if (!apiKey.startsWith('glk_live_') || apiKey.length < 17) {
+    // Key format: glk_live_PPPPPPPP<random> (production) or glk_test_PPPPPPPP<random> (sandbox)
+    //                       ^---8 char prefix starts at index 9 — same length for both prefixes
+    if ((!apiKey.startsWith('glk_live_') && !apiKey.startsWith('glk_test_')) || apiKey.length < 17) {
       throw new UnauthorizedException('Invalid API key format');
     }
 

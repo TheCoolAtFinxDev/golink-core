@@ -17,7 +17,7 @@ All merchant API endpoints require an API key in the request header:
 X-Api-Key: glk_live_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 ```
 
-Key format: `glk_live_<32-char alphanumeric>`. Keys are issued per merchant via the Golink Transact portal or by the Golink team during onboarding.
+Key format: `glk_live_<32-char alphanumeric>` in production, `glk_test_<32-char alphanumeric>` in sandbox — the prefix is determined automatically by which environment issues the key. Keys are issued per merchant via the Golink Transact portal or by the Golink team during onboarding.
 
 - Keys are **scoped to a single merchant** — all requests are automatically isolated to that merchant's data.
 - Keys can be revoked and reissued without affecting existing payment records.
@@ -37,6 +37,7 @@ Sandbox is a fully isolated environment — separate database, separate containe
 - **Card:** iVeri test mode — use test PANs `4111111111111111` (Visa) / `5500005555555559` (Mastercard)
 - **M-PESA:** Vodacom sandbox — USSD pushes simulate approval
 - **EcoCash:** ETL UAT environment (`dt-externalproxy-1.etl.co.ls`)
+- **C-Pay:** Chaperone UAT environment — supports collection (USSD push or OTP) and wallet disbursement, including cross-network payout into MPESA/EcoCash wallets. See Section 5.1 for request shapes.
 
 To get sandbox access, contact `integrations@golink.co.ls` with your application name and expected integration type. A merchant record and API key will be provisioned within one business day.
 
@@ -80,7 +81,7 @@ POST /payments
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `direction` | `DEBIT` \| `CREDIT` | Yes | DEBIT = collect from payer. CREDIT = send to payee. |
-| `rail` | `CARD` \| `MPESA` \| `ECOCASH` \| `EFT` | Yes | Payment rail |
+| `rail` | `CARD` \| `MPESA` \| `ECOCASH` \| `EFT` \| `CPAY` \| `PAYSLIP` | Yes | Payment rail |
 | `idempotencyKey` | string | Yes | Your unique key for this payment attempt |
 | `amountMinor` | integer | Yes | Amount in minor units (≥ 1) |
 | `currency` | string | Yes | 3-letter ISO 4217 code, e.g. `LSL` |
@@ -122,6 +123,40 @@ POST /payments
 | `CANCELLED` | Cancelled before execution |
 
 M-PESA and EcoCash return `PROCESSING` immediately — the customer receives a USSD prompt. Final status arrives via webhook (Section 10) or polling `GET /payments/:id`.
+
+**Example — C-Pay collection (USSD push):**
+
+```json
+POST /payments
+{
+  "direction": "DEBIT",
+  "rail": "CPAY",
+  "idempotencyKey": "tsela-fee-jan-2026-child-43",
+  "amountMinor": 95000,
+  "currency": "LSL",
+  "payer": { "name": "Lineo Mokoena", "phone": "26650123456" },
+  "payee": { "name": "City Express Buses" }
+}
+```
+
+Async — `PROCESSING`, final status via webhook. To use OTP confirmation instead of USSD push, add `"otpMedium": "sms"` (or `email`/`ussd`) to `payer`, then complete the charge with `POST /payments/:id/confirm-otp` and `{ "otp": "123456" }` once the customer reads back their code — that call returns the final status directly.
+
+**Example — C-Pay disbursement (wallet payout, optionally cross-network):**
+
+```json
+POST /payments
+{
+  "direction": "CREDIT",
+  "rail": "CPAY",
+  "idempotencyKey": "tsela-driver-payout-jan-2026-7",
+  "amountMinor": 50000,
+  "currency": "LSL",
+  "payer": { "name": "City Express Buses" },
+  "payee": { "phone": "26650123456", "name": "Driver Name", "walletOperator": "mpesa" }
+}
+```
+
+`payee.walletOperator` is optional — omit it to credit the recipient's C-Pay wallet directly, or set `mpesa`/`ecocash`/`mywallet`/`khetsi` to land the payout in that network's wallet instead. C-Pay has no business-shortcode (`B2B`) concept — disbursement to any recipient, individual or business, always uses `payee.phone`. C-Pay refunds are not available via API; process them through the C-Pay merchant portal.
 
 ### 5.2 Get payment status
 
