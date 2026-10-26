@@ -1,5 +1,11 @@
 import type {
+  ChecklistItem,
   CreateKycCaseInput,
+  DecideKycCaseInput,
+  KycCaseDecision,
+  RequirementLevel,
+  UpsertVerificationTierInput,
+  VerificationTier,
   DocumentRequirement,
   KybEntityType,
   KycCase,
@@ -100,6 +106,79 @@ export class VetxClient {
   ): Promise<DocumentRequirement[]> {
     const qs = entityType ? `?entityType=${entityType}` : '';
     return this.request('GET', `/api/document-requirements${qs}`);
+  }
+
+  /**
+   * Record APPROVE / REJECT / MANUAL_REVIEW. APPROVE fails with a 409
+   * VetxClientError (body.blocking lists the documents) while any
+   * MANDATORY_BLOCKING document is not VERIFIED.
+   */
+  decideKycCase(
+    caseId: string,
+    input: DecideKycCaseInput,
+  ): Promise<KycCase & { decision: KycCaseDecision }> {
+    return this.request(
+      'POST',
+      `/api/kyc-cases/${encodeURIComponent(caseId)}/decision`,
+      input,
+    );
+  }
+
+  changeKycCaseTier(caseId: string, tierCode: string): Promise<KycCase> {
+    return this.request(
+      'PATCH',
+      `/api/kyc-cases/${encodeURIComponent(caseId)}/tier`,
+      { tierCode },
+    );
+  }
+
+  upsertVerificationTier(
+    input: UpsertVerificationTierInput,
+  ): Promise<VerificationTier> {
+    return this.request('POST', '/api/verification-tiers', input);
+  }
+
+  listVerificationTiers(): Promise<VerificationTier[]> {
+    return this.request('GET', '/api/verification-tiers');
+  }
+
+  deleteVerificationTier(id: string): Promise<{ id: string; deleted: true }> {
+    return this.request(
+      'DELETE',
+      `/api/verification-tiers/${encodeURIComponent(id)}`,
+    );
+  }
+
+  setRequirementTierLevel(
+    requirementId: string,
+    tierId: string,
+    level: RequirementLevel,
+  ): Promise<DocumentRequirement> {
+    return this.request(
+      'PUT',
+      `/api/document-requirements/${encodeURIComponent(requirementId)}/tier-levels/${encodeURIComponent(tierId)}`,
+      { level },
+    );
+  }
+
+  clearRequirementTierLevel(
+    requirementId: string,
+    tierId: string,
+  ): Promise<DocumentRequirement> {
+    return this.request(
+      'DELETE',
+      `/api/document-requirements/${encodeURIComponent(requirementId)}/tier-levels/${encodeURIComponent(tierId)}`,
+    );
+  }
+
+  /** Preview the checklist a new case would get for this entity type and tier. */
+  previewChecklist(
+    entityType: KybEntityType,
+    tierCode?: string,
+  ): Promise<ChecklistItem[]> {
+    const query = new URLSearchParams({ entityType });
+    if (tierCode) query.set('tierCode', tierCode);
+    return this.request('GET', `/api/document-requirements/checklist?${query}`);
   }
 
   createWebhookEndpoint(

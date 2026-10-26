@@ -4,6 +4,8 @@ export const WEBHOOK_EVENT_TYPES = [
   'kyc_case.created',
   'kyc_case.document_submitted',
   'kyc_case.document_reviewed',
+  'kyc_case.tier_changed',
+  'kyc_case.decided',
   'webhook.test',
 ] as const;
 

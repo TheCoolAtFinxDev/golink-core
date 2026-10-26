@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import {
+  CaseDecision,
   DocumentStatus,
   InviteResult,
   KycCase,
@@ -52,5 +53,9 @@ export class AdminService {
 
   reviewDocument(caseId: string, documentType: KycDocumentType, status: Extract<DocumentStatus, 'VERIFIED' | 'REJECTED'>, notes?: string) {
     return firstValueFrom(this.http.patch(`/api/admin/kyc-cases/${caseId}/documents/${documentType}`, { status, notes }));
+  }
+
+  decide(caseId: string, decision: CaseDecision, reason?: string, riskScore?: number) {
+    return firstValueFrom(this.http.post(`/api/admin/kyc-cases/${caseId}/decision`, { decision, reason, riskScore }));
   }
 }

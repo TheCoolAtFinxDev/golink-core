@@ -1,7 +1,17 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { DocumentRequirement, KybEntityType, KycCase, KycCaseStatus, KycDocumentType, PagedResult } from '../models/vetx.models';
+import {
+  CaseDecision,
+  DocumentRequirement,
+  DocumentStatus,
+  KybEntityType,
+  KycCase,
+  KycCaseStatus,
+  KycDocumentType,
+  PagedResult,
+  VerificationTier,
+} from '../models/vetx.models';
 
 @Injectable({ providedIn: 'root' })
 export class ClientPortalService {
@@ -26,5 +36,17 @@ export class ClientPortalService {
 
   submitDocument(caseId: string, documentType: KycDocumentType, fileRef: string, notes?: string) {
     return firstValueFrom(this.http.post(`/api/client-portal/kyc-cases/${caseId}/documents/${documentType}`, { fileRef, notes }));
+  }
+
+  listTiers(): Promise<VerificationTier[]> {
+    return firstValueFrom(this.http.get<VerificationTier[]>('/api/client-portal/verification-tiers'));
+  }
+
+  reviewDocument(caseId: string, documentType: KycDocumentType, status: Extract<DocumentStatus, 'VERIFIED' | 'REJECTED'>, notes?: string) {
+    return firstValueFrom(this.http.post(`/api/client-portal/kyc-cases/${caseId}/documents/${documentType}/review`, { status, notes }));
+  }
+
+  decide(caseId: string, decision: CaseDecision, reason?: string, riskScore?: number) {
+    return firstValueFrom(this.http.post(`/api/client-portal/kyc-cases/${caseId}/decision`, { decision, reason, riskScore }));
   }
 }

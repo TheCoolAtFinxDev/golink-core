@@ -91,6 +91,22 @@ enum DocumentStatus {
   REJECTED
 }
 
+// How a checklist item weighs on approval. Set per requirement, optionally
+// overridden per VerificationTier.
+enum RequirementLevel {
+  NOT_REQUIRED // not put on the case's checklist at all
+  OPTIONAL // listed; submitting it is up to the subject
+  MANDATORY_NON_BLOCKING // expected, but approval may proceed without it (recorded on the decision)
+  MANDATORY_BLOCKING // approval is refused until this document is VERIFIED
+}
+
+enum DecisionActorType {
+  CLIENT_API // a client's machine caller, via API key
+  CLIENT_USER // a client's team member, via the client portal
+  STAFF // Golink VetX staff
+  SYSTEM // automated decisioning (future in-house engines)
+}
+
 enum WebhookDeliveryStatus {
   PENDING // queued or awaiting a retry
   SUCCEEDED
@@ -116,6 +132,7 @@ model VetxClient {
   webhookEndpoints     WebhookEndpoint[]
   documentRequirements DocumentRequirement[]
   users                VetxUser[]
+  verificationTiers    VerificationTier[]
 
   @@index([keyPrefix])
 }
@@ -159,18 +176,55 @@ model VetxUser {
 // entity type — configurable per client, not a fixed global list, since a
 // different customer (bank, fintech) may require a different set.
 model DocumentRequirement {
-  id           String          @id @default(cuid())
-  client       VetxClient      @relation(fields: [clientId], references: [id])
+  id           String           @id @default(cuid())
+  client       VetxClient       @relation(fields: [clientId], references: [id])
   clientId     String
   entityType   KybEntityType
   documentType KycDocumentType
   label        String
   description  String?
-  isMandatory  Boolean         @default(true)
-  createdAt    DateTime        @default(now())
+  // Default level, used for cases with no tier and tiers with no override.
+  level        RequirementLevel @default(MANDATORY_BLOCKING)
+  createdAt    DateTime         @default(now())
+
+  tierLevels DocumentRequirementTierLevel[]
 
   @@unique([clientId, entityType, documentType])
   @@index([clientId, entityType])
+}
+
+// A client-defined verification tier (e.g. Tier 1 = basic, low limits;
+// Tier 3 = full due diligence). Rank orders tiers; what each tier means is
+// entirely the client's call.
+model VerificationTier {
+  id          String     @id @default(cuid())
+  client      VetxClient @relation(fields: [clientId], references: [id])
+  clientId    String
+  code        String
+  name        String
+  rank        Int
+  description String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  requirementLevels DocumentRequirementTierLevel[]
+  kycCases          KycCase[]
+
+  @@unique([clientId, code])
+  @@unique([clientId, rank])
+}
+
+// Per-tier override of a requirement's default level.
+model DocumentRequirementTierLevel {
+  id            String              @id @default(cuid())
+  requirement   DocumentRequirement @relation(fields: [requirementId], references: [id], onDelete: Cascade)
+  requirementId String
+  tier          VerificationTier    @relation(fields: [tierId], references: [id], onDelete: Cascade)
+  tierId        String
+  level         RequirementLevel
+
+  @@unique([requirementId, tierId])
+  @@index([tierId])
 }
 
 // A client's own outbound webhook target. `secret` is kept in plaintext
@@ -232,6 +286,10 @@ model KycCase {
   // Only set when subjectType is BUSINESS — selects which client-configured
   // DocumentRequirement checklist gets attached to this case on creation.
   kybEntityType    KybEntityType?
+  // Tier the case is being verified to; null means requirement defaults apply.
+  // Fixed once the case is decided — a tier upgrade is a new case.
+  tier             VerificationTier?   @relation(fields: [tierId], references: [id], onDelete: Restrict)
+  tierId           String?
   verificationType KycVerificationType
   provider         String              @default("BALLERINE")
   status           KycCaseStatus       @default(DRAFT)
@@ -255,6 +313,7 @@ model KycCase {
 
   webhookEvents KycWebhookEvent[]
   documents     KycCaseDocument[]
+  decisions     KycCaseDecision[]
 
   @@index([clientId])
   @@index([status])
@@ -277,18 +336,41 @@ model KycWebhookEvent {
 // created. VetX tracks submission/review state; it does not own file storage
 // — fileRef is a caller-supplied pointer (URL, external storage key, etc).
 model KycCaseDocument {
-  id           String          @id @default(cuid())
-  kycCase      KycCase         @relation(fields: [kycCaseId], references: [id])
+  id           String           @id @default(cuid())
+  kycCase      KycCase          @relation(fields: [kycCaseId], references: [id])
   kycCaseId    String
   documentType KycDocumentType
-  status       DocumentStatus  @default(REQUIRED)
+  // Snapshot of the effective level for the case's tier when the checklist
+  // was built, so later config changes never alter an in-flight decision.
+  level        RequirementLevel @default(MANDATORY_BLOCKING)
+  label        String?
+  status       DocumentStatus   @default(REQUIRED)
   fileRef      String?
   notes        String?
   submittedAt  DateTime?
   reviewedAt   DateTime?
-  createdAt    DateTime        @default(now())
-  updatedAt    DateTime        @updatedAt
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
 
   @@unique([kycCaseId, documentType])
+  @@index([kycCaseId])
+}
+
+// Append-only audit trail of every decision recorded on a case.
+model KycCaseDecision {
+  id          String            @id @default(cuid())
+  kycCase     KycCase           @relation(fields: [kycCaseId], references: [id])
+  kycCaseId   String
+  decision    KycDecisionStatus
+  reason      String?
+  actorType   DecisionActorType
+  // VetxUser / VetxSystemUser id, or the VetxClient id for CLIENT_API.
+  actorId     String?
+  tierId      String?
+  riskScore   Float?
+  // Mandatory-but-non-blocking documents still not VERIFIED at decision time.
+  outstanding Json?
+  createdAt   DateTime          @default(now())
+
   @@index([kycCaseId])
 }

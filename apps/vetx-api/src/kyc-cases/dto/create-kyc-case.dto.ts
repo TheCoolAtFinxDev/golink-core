@@ -26,7 +26,18 @@ export class CreateKycCaseDto {
   @IsObject()
   subject!: Record<string, unknown>;
 
-  @ApiPropertyOptional({ description: "Caller's own reference for this subject" })
+  @ApiPropertyOptional({
+    description:
+      "Code of one of the caller's verification tiers — selects per-tier requirement levels. Omit to use defaults.",
+    example: 'TIER_1',
+  })
+  @IsOptional()
+  @IsString()
+  tierCode?: string;
+
+  @ApiPropertyOptional({
+    description: "Caller's own reference for this subject",
+  })
   @IsOptional()
   @IsString()
   externalRef?: string;

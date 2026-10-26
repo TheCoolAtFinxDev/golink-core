@@ -34,6 +34,16 @@ export type VetxUser = $Result.DefaultSelection<Prisma.$VetxUserPayload>
  */
 export type DocumentRequirement = $Result.DefaultSelection<Prisma.$DocumentRequirementPayload>
 /**
+ * Model VerificationTier
+ * 
+ */
+export type VerificationTier = $Result.DefaultSelection<Prisma.$VerificationTierPayload>
+/**
+ * Model DocumentRequirementTierLevel
+ * 
+ */
+export type DocumentRequirementTierLevel = $Result.DefaultSelection<Prisma.$DocumentRequirementTierLevelPayload>
+/**
  * Model WebhookEndpoint
  * 
  */
@@ -58,6 +68,11 @@ export type KycWebhookEvent = $Result.DefaultSelection<Prisma.$KycWebhookEventPa
  * 
  */
 export type KycCaseDocument = $Result.DefaultSelection<Prisma.$KycCaseDocumentPayload>
+/**
+ * Model KycCaseDecision
+ * 
+ */
+export type KycCaseDecision = $Result.DefaultSelection<Prisma.$KycCaseDecisionPayload>
 
 /**
  * Enums
@@ -114,6 +129,16 @@ export const KycDocumentType: {
 };
 
 export type KycDocumentType = (typeof KycDocumentType)[keyof typeof KycDocumentType]
+
+
+export const RequirementLevel: {
+  NOT_REQUIRED: 'NOT_REQUIRED',
+  OPTIONAL: 'OPTIONAL',
+  MANDATORY_NON_BLOCKING: 'MANDATORY_NON_BLOCKING',
+  MANDATORY_BLOCKING: 'MANDATORY_BLOCKING'
+};
+
+export type RequirementLevel = (typeof RequirementLevel)[keyof typeof RequirementLevel]
 
 
 export const WebhookDeliveryStatus: {
@@ -176,6 +201,16 @@ export const DocumentStatus: {
 
 export type DocumentStatus = (typeof DocumentStatus)[keyof typeof DocumentStatus]
 
+
+export const DecisionActorType: {
+  CLIENT_API: 'CLIENT_API',
+  CLIENT_USER: 'CLIENT_USER',
+  STAFF: 'STAFF',
+  SYSTEM: 'SYSTEM'
+};
+
+export type DecisionActorType = (typeof DecisionActorType)[keyof typeof DecisionActorType]
+
 }
 
 export type VetxClientType = $Enums.VetxClientType
@@ -197,6 +232,10 @@ export const KybEntityType: typeof $Enums.KybEntityType
 export type KycDocumentType = $Enums.KycDocumentType
 
 export const KycDocumentType: typeof $Enums.KycDocumentType
+
+export type RequirementLevel = $Enums.RequirementLevel
+
+export const RequirementLevel: typeof $Enums.RequirementLevel
 
 export type WebhookDeliveryStatus = $Enums.WebhookDeliveryStatus
 
@@ -221,6 +260,10 @@ export const KycDecisionStatus: typeof $Enums.KycDecisionStatus
 export type DocumentStatus = $Enums.DocumentStatus
 
 export const DocumentStatus: typeof $Enums.DocumentStatus
+
+export type DecisionActorType = $Enums.DecisionActorType
+
+export const DecisionActorType: typeof $Enums.DecisionActorType
 
 /**
  * ##  Prisma Client ʲˢ
@@ -386,6 +429,26 @@ export class PrismaClient<
   get documentRequirement(): Prisma.DocumentRequirementDelegate<ExtArgs>;
 
   /**
+   * `prisma.verificationTier`: Exposes CRUD operations for the **VerificationTier** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more VerificationTiers
+    * const verificationTiers = await prisma.verificationTier.findMany()
+    * ```
+    */
+  get verificationTier(): Prisma.VerificationTierDelegate<ExtArgs>;
+
+  /**
+   * `prisma.documentRequirementTierLevel`: Exposes CRUD operations for the **DocumentRequirementTierLevel** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DocumentRequirementTierLevels
+    * const documentRequirementTierLevels = await prisma.documentRequirementTierLevel.findMany()
+    * ```
+    */
+  get documentRequirementTierLevel(): Prisma.DocumentRequirementTierLevelDelegate<ExtArgs>;
+
+  /**
    * `prisma.webhookEndpoint`: Exposes CRUD operations for the **WebhookEndpoint** model.
     * Example usage:
     * ```ts
@@ -434,6 +497,16 @@ export class PrismaClient<
     * ```
     */
   get kycCaseDocument(): Prisma.KycCaseDocumentDelegate<ExtArgs>;
+
+  /**
+   * `prisma.kycCaseDecision`: Exposes CRUD operations for the **KycCaseDecision** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more KycCaseDecisions
+    * const kycCaseDecisions = await prisma.kycCaseDecision.findMany()
+    * ```
+    */
+  get kycCaseDecision(): Prisma.KycCaseDecisionDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -879,11 +952,14 @@ export namespace Prisma {
     VetxSystemUser: 'VetxSystemUser',
     VetxUser: 'VetxUser',
     DocumentRequirement: 'DocumentRequirement',
+    VerificationTier: 'VerificationTier',
+    DocumentRequirementTierLevel: 'DocumentRequirementTierLevel',
     WebhookEndpoint: 'WebhookEndpoint',
     WebhookDelivery: 'WebhookDelivery',
     KycCase: 'KycCase',
     KycWebhookEvent: 'KycWebhookEvent',
-    KycCaseDocument: 'KycCaseDocument'
+    KycCaseDocument: 'KycCaseDocument',
+    KycCaseDecision: 'KycCaseDecision'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -899,7 +975,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "vetxClient" | "vetxSystemUser" | "vetxUser" | "documentRequirement" | "webhookEndpoint" | "webhookDelivery" | "kycCase" | "kycWebhookEvent" | "kycCaseDocument"
+      modelProps: "vetxClient" | "vetxSystemUser" | "vetxUser" | "documentRequirement" | "verificationTier" | "documentRequirementTierLevel" | "webhookEndpoint" | "webhookDelivery" | "kycCase" | "kycWebhookEvent" | "kycCaseDocument" | "kycCaseDecision"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1180,6 +1256,146 @@ export namespace Prisma {
           count: {
             args: Prisma.DocumentRequirementCountArgs<ExtArgs>
             result: $Utils.Optional<DocumentRequirementCountAggregateOutputType> | number
+          }
+        }
+      }
+      VerificationTier: {
+        payload: Prisma.$VerificationTierPayload<ExtArgs>
+        fields: Prisma.VerificationTierFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.VerificationTierFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTierPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.VerificationTierFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTierPayload>
+          }
+          findFirst: {
+            args: Prisma.VerificationTierFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTierPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.VerificationTierFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTierPayload>
+          }
+          findMany: {
+            args: Prisma.VerificationTierFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTierPayload>[]
+          }
+          create: {
+            args: Prisma.VerificationTierCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTierPayload>
+          }
+          createMany: {
+            args: Prisma.VerificationTierCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.VerificationTierCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTierPayload>[]
+          }
+          delete: {
+            args: Prisma.VerificationTierDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTierPayload>
+          }
+          update: {
+            args: Prisma.VerificationTierUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTierPayload>
+          }
+          deleteMany: {
+            args: Prisma.VerificationTierDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.VerificationTierUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.VerificationTierUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTierPayload>
+          }
+          aggregate: {
+            args: Prisma.VerificationTierAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVerificationTier>
+          }
+          groupBy: {
+            args: Prisma.VerificationTierGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VerificationTierGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.VerificationTierCountArgs<ExtArgs>
+            result: $Utils.Optional<VerificationTierCountAggregateOutputType> | number
+          }
+        }
+      }
+      DocumentRequirementTierLevel: {
+        payload: Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>
+        fields: Prisma.DocumentRequirementTierLevelFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DocumentRequirementTierLevelFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequirementTierLevelPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DocumentRequirementTierLevelFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequirementTierLevelPayload>
+          }
+          findFirst: {
+            args: Prisma.DocumentRequirementTierLevelFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequirementTierLevelPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DocumentRequirementTierLevelFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequirementTierLevelPayload>
+          }
+          findMany: {
+            args: Prisma.DocumentRequirementTierLevelFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequirementTierLevelPayload>[]
+          }
+          create: {
+            args: Prisma.DocumentRequirementTierLevelCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequirementTierLevelPayload>
+          }
+          createMany: {
+            args: Prisma.DocumentRequirementTierLevelCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DocumentRequirementTierLevelCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequirementTierLevelPayload>[]
+          }
+          delete: {
+            args: Prisma.DocumentRequirementTierLevelDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequirementTierLevelPayload>
+          }
+          update: {
+            args: Prisma.DocumentRequirementTierLevelUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequirementTierLevelPayload>
+          }
+          deleteMany: {
+            args: Prisma.DocumentRequirementTierLevelDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DocumentRequirementTierLevelUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.DocumentRequirementTierLevelUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequirementTierLevelPayload>
+          }
+          aggregate: {
+            args: Prisma.DocumentRequirementTierLevelAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDocumentRequirementTierLevel>
+          }
+          groupBy: {
+            args: Prisma.DocumentRequirementTierLevelGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DocumentRequirementTierLevelGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DocumentRequirementTierLevelCountArgs<ExtArgs>
+            result: $Utils.Optional<DocumentRequirementTierLevelCountAggregateOutputType> | number
           }
         }
       }
@@ -1533,6 +1749,76 @@ export namespace Prisma {
           }
         }
       }
+      KycCaseDecision: {
+        payload: Prisma.$KycCaseDecisionPayload<ExtArgs>
+        fields: Prisma.KycCaseDecisionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.KycCaseDecisionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KycCaseDecisionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.KycCaseDecisionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KycCaseDecisionPayload>
+          }
+          findFirst: {
+            args: Prisma.KycCaseDecisionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KycCaseDecisionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.KycCaseDecisionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KycCaseDecisionPayload>
+          }
+          findMany: {
+            args: Prisma.KycCaseDecisionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KycCaseDecisionPayload>[]
+          }
+          create: {
+            args: Prisma.KycCaseDecisionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KycCaseDecisionPayload>
+          }
+          createMany: {
+            args: Prisma.KycCaseDecisionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.KycCaseDecisionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KycCaseDecisionPayload>[]
+          }
+          delete: {
+            args: Prisma.KycCaseDecisionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KycCaseDecisionPayload>
+          }
+          update: {
+            args: Prisma.KycCaseDecisionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KycCaseDecisionPayload>
+          }
+          deleteMany: {
+            args: Prisma.KycCaseDecisionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.KycCaseDecisionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.KycCaseDecisionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KycCaseDecisionPayload>
+          }
+          aggregate: {
+            args: Prisma.KycCaseDecisionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateKycCaseDecision>
+          }
+          groupBy: {
+            args: Prisma.KycCaseDecisionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<KycCaseDecisionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.KycCaseDecisionCountArgs<ExtArgs>
+            result: $Utils.Optional<KycCaseDecisionCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1698,6 +1984,7 @@ export namespace Prisma {
     webhookEndpoints: number
     documentRequirements: number
     users: number
+    verificationTiers: number
   }
 
   export type VetxClientCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1705,6 +1992,7 @@ export namespace Prisma {
     webhookEndpoints?: boolean | VetxClientCountOutputTypeCountWebhookEndpointsArgs
     documentRequirements?: boolean | VetxClientCountOutputTypeCountDocumentRequirementsArgs
     users?: boolean | VetxClientCountOutputTypeCountUsersArgs
+    verificationTiers?: boolean | VetxClientCountOutputTypeCountVerificationTiersArgs
   }
 
   // Custom InputTypes
@@ -1746,6 +2034,84 @@ export namespace Prisma {
     where?: VetxUserWhereInput
   }
 
+  /**
+   * VetxClientCountOutputType without action
+   */
+  export type VetxClientCountOutputTypeCountVerificationTiersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VerificationTierWhereInput
+  }
+
+
+  /**
+   * Count Type DocumentRequirementCountOutputType
+   */
+
+  export type DocumentRequirementCountOutputType = {
+    tierLevels: number
+  }
+
+  export type DocumentRequirementCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tierLevels?: boolean | DocumentRequirementCountOutputTypeCountTierLevelsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * DocumentRequirementCountOutputType without action
+   */
+  export type DocumentRequirementCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequirementCountOutputType
+     */
+    select?: DocumentRequirementCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * DocumentRequirementCountOutputType without action
+   */
+  export type DocumentRequirementCountOutputTypeCountTierLevelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentRequirementTierLevelWhereInput
+  }
+
+
+  /**
+   * Count Type VerificationTierCountOutputType
+   */
+
+  export type VerificationTierCountOutputType = {
+    requirementLevels: number
+    kycCases: number
+  }
+
+  export type VerificationTierCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    requirementLevels?: boolean | VerificationTierCountOutputTypeCountRequirementLevelsArgs
+    kycCases?: boolean | VerificationTierCountOutputTypeCountKycCasesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * VerificationTierCountOutputType without action
+   */
+  export type VerificationTierCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationTierCountOutputType
+     */
+    select?: VerificationTierCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * VerificationTierCountOutputType without action
+   */
+  export type VerificationTierCountOutputTypeCountRequirementLevelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentRequirementTierLevelWhereInput
+  }
+
+  /**
+   * VerificationTierCountOutputType without action
+   */
+  export type VerificationTierCountOutputTypeCountKycCasesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KycCaseWhereInput
+  }
+
 
   /**
    * Count Type WebhookEndpointCountOutputType
@@ -1785,11 +2151,13 @@ export namespace Prisma {
   export type KycCaseCountOutputType = {
     webhookEvents: number
     documents: number
+    decisions: number
   }
 
   export type KycCaseCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     webhookEvents?: boolean | KycCaseCountOutputTypeCountWebhookEventsArgs
     documents?: boolean | KycCaseCountOutputTypeCountDocumentsArgs
+    decisions?: boolean | KycCaseCountOutputTypeCountDecisionsArgs
   }
 
   // Custom InputTypes
@@ -1815,6 +2183,13 @@ export namespace Prisma {
    */
   export type KycCaseCountOutputTypeCountDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: KycCaseDocumentWhereInput
+  }
+
+  /**
+   * KycCaseCountOutputType without action
+   */
+  export type KycCaseCountOutputTypeCountDecisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KycCaseDecisionWhereInput
   }
 
 
@@ -2022,6 +2397,7 @@ export namespace Prisma {
     webhookEndpoints?: boolean | VetxClient$webhookEndpointsArgs<ExtArgs>
     documentRequirements?: boolean | VetxClient$documentRequirementsArgs<ExtArgs>
     users?: boolean | VetxClient$usersArgs<ExtArgs>
+    verificationTiers?: boolean | VetxClient$verificationTiersArgs<ExtArgs>
     _count?: boolean | VetxClientCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["vetxClient"]>
 
@@ -2054,6 +2430,7 @@ export namespace Prisma {
     webhookEndpoints?: boolean | VetxClient$webhookEndpointsArgs<ExtArgs>
     documentRequirements?: boolean | VetxClient$documentRequirementsArgs<ExtArgs>
     users?: boolean | VetxClient$usersArgs<ExtArgs>
+    verificationTiers?: boolean | VetxClient$verificationTiersArgs<ExtArgs>
     _count?: boolean | VetxClientCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type VetxClientIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -2065,6 +2442,7 @@ export namespace Prisma {
       webhookEndpoints: Prisma.$WebhookEndpointPayload<ExtArgs>[]
       documentRequirements: Prisma.$DocumentRequirementPayload<ExtArgs>[]
       users: Prisma.$VetxUserPayload<ExtArgs>[]
+      verificationTiers: Prisma.$VerificationTierPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2444,6 +2822,7 @@ export namespace Prisma {
     webhookEndpoints<T extends VetxClient$webhookEndpointsArgs<ExtArgs> = {}>(args?: Subset<T, VetxClient$webhookEndpointsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WebhookEndpointPayload<ExtArgs>, T, "findMany"> | Null>
     documentRequirements<T extends VetxClient$documentRequirementsArgs<ExtArgs> = {}>(args?: Subset<T, VetxClient$documentRequirementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentRequirementPayload<ExtArgs>, T, "findMany"> | Null>
     users<T extends VetxClient$usersArgs<ExtArgs> = {}>(args?: Subset<T, VetxClient$usersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VetxUserPayload<ExtArgs>, T, "findMany"> | Null>
+    verificationTiers<T extends VetxClient$verificationTiersArgs<ExtArgs> = {}>(args?: Subset<T, VetxClient$verificationTiersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationTierPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2873,6 +3252,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: VetxUserScalarFieldEnum | VetxUserScalarFieldEnum[]
+  }
+
+  /**
+   * VetxClient.verificationTiers
+   */
+  export type VetxClient$verificationTiersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationTier
+     */
+    select?: VerificationTierSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VerificationTierInclude<ExtArgs> | null
+    where?: VerificationTierWhereInput
+    orderBy?: VerificationTierOrderByWithRelationInput | VerificationTierOrderByWithRelationInput[]
+    cursor?: VerificationTierWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: VerificationTierScalarFieldEnum | VerificationTierScalarFieldEnum[]
   }
 
   /**
@@ -4814,7 +5213,7 @@ export namespace Prisma {
     documentType: $Enums.KycDocumentType | null
     label: string | null
     description: string | null
-    isMandatory: boolean | null
+    level: $Enums.RequirementLevel | null
     createdAt: Date | null
   }
 
@@ -4825,7 +5224,7 @@ export namespace Prisma {
     documentType: $Enums.KycDocumentType | null
     label: string | null
     description: string | null
-    isMandatory: boolean | null
+    level: $Enums.RequirementLevel | null
     createdAt: Date | null
   }
 
@@ -4836,7 +5235,7 @@ export namespace Prisma {
     documentType: number
     label: number
     description: number
-    isMandatory: number
+    level: number
     createdAt: number
     _all: number
   }
@@ -4849,7 +5248,7 @@ export namespace Prisma {
     documentType?: true
     label?: true
     description?: true
-    isMandatory?: true
+    level?: true
     createdAt?: true
   }
 
@@ -4860,7 +5259,7 @@ export namespace Prisma {
     documentType?: true
     label?: true
     description?: true
-    isMandatory?: true
+    level?: true
     createdAt?: true
   }
 
@@ -4871,7 +5270,7 @@ export namespace Prisma {
     documentType?: true
     label?: true
     description?: true
-    isMandatory?: true
+    level?: true
     createdAt?: true
     _all?: true
   }
@@ -4955,7 +5354,7 @@ export namespace Prisma {
     documentType: $Enums.KycDocumentType
     label: string
     description: string | null
-    isMandatory: boolean
+    level: $Enums.RequirementLevel
     createdAt: Date
     _count: DocumentRequirementCountAggregateOutputType | null
     _min: DocumentRequirementMinAggregateOutputType | null
@@ -4983,9 +5382,11 @@ export namespace Prisma {
     documentType?: boolean
     label?: boolean
     description?: boolean
-    isMandatory?: boolean
+    level?: boolean
     createdAt?: boolean
     client?: boolean | VetxClientDefaultArgs<ExtArgs>
+    tierLevels?: boolean | DocumentRequirement$tierLevelsArgs<ExtArgs>
+    _count?: boolean | DocumentRequirementCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["documentRequirement"]>
 
   export type DocumentRequirementSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -4995,7 +5396,7 @@ export namespace Prisma {
     documentType?: boolean
     label?: boolean
     description?: boolean
-    isMandatory?: boolean
+    level?: boolean
     createdAt?: boolean
     client?: boolean | VetxClientDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["documentRequirement"]>
@@ -5007,12 +5408,14 @@ export namespace Prisma {
     documentType?: boolean
     label?: boolean
     description?: boolean
-    isMandatory?: boolean
+    level?: boolean
     createdAt?: boolean
   }
 
   export type DocumentRequirementInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     client?: boolean | VetxClientDefaultArgs<ExtArgs>
+    tierLevels?: boolean | DocumentRequirement$tierLevelsArgs<ExtArgs>
+    _count?: boolean | DocumentRequirementCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type DocumentRequirementIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     client?: boolean | VetxClientDefaultArgs<ExtArgs>
@@ -5022,6 +5425,7 @@ export namespace Prisma {
     name: "DocumentRequirement"
     objects: {
       client: Prisma.$VetxClientPayload<ExtArgs>
+      tierLevels: Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5030,7 +5434,7 @@ export namespace Prisma {
       documentType: $Enums.KycDocumentType
       label: string
       description: string | null
-      isMandatory: boolean
+      level: $Enums.RequirementLevel
       createdAt: Date
     }, ExtArgs["result"]["documentRequirement"]>
     composites: {}
@@ -5397,6 +5801,7 @@ export namespace Prisma {
   export interface Prisma__DocumentRequirementClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     client<T extends VetxClientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VetxClientDefaultArgs<ExtArgs>>): Prisma__VetxClientClient<$Result.GetResult<Prisma.$VetxClientPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    tierLevels<T extends DocumentRequirement$tierLevelsArgs<ExtArgs> = {}>(args?: Subset<T, DocumentRequirement$tierLevelsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5432,7 +5837,7 @@ export namespace Prisma {
     readonly documentType: FieldRef<"DocumentRequirement", 'KycDocumentType'>
     readonly label: FieldRef<"DocumentRequirement", 'String'>
     readonly description: FieldRef<"DocumentRequirement", 'String'>
-    readonly isMandatory: FieldRef<"DocumentRequirement", 'Boolean'>
+    readonly level: FieldRef<"DocumentRequirement", 'RequirementLevel'>
     readonly createdAt: FieldRef<"DocumentRequirement", 'DateTime'>
   }
     
@@ -5752,6 +6157,26 @@ export namespace Prisma {
   }
 
   /**
+   * DocumentRequirement.tierLevels
+   */
+  export type DocumentRequirement$tierLevelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequirementTierLevel
+     */
+    select?: DocumentRequirementTierLevelSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequirementTierLevelInclude<ExtArgs> | null
+    where?: DocumentRequirementTierLevelWhereInput
+    orderBy?: DocumentRequirementTierLevelOrderByWithRelationInput | DocumentRequirementTierLevelOrderByWithRelationInput[]
+    cursor?: DocumentRequirementTierLevelWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DocumentRequirementTierLevelScalarFieldEnum | DocumentRequirementTierLevelScalarFieldEnum[]
+  }
+
+  /**
    * DocumentRequirement without action
    */
   export type DocumentRequirementDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5763,6 +6188,1986 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: DocumentRequirementInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model VerificationTier
+   */
+
+  export type AggregateVerificationTier = {
+    _count: VerificationTierCountAggregateOutputType | null
+    _avg: VerificationTierAvgAggregateOutputType | null
+    _sum: VerificationTierSumAggregateOutputType | null
+    _min: VerificationTierMinAggregateOutputType | null
+    _max: VerificationTierMaxAggregateOutputType | null
+  }
+
+  export type VerificationTierAvgAggregateOutputType = {
+    rank: number | null
+  }
+
+  export type VerificationTierSumAggregateOutputType = {
+    rank: number | null
+  }
+
+  export type VerificationTierMinAggregateOutputType = {
+    id: string | null
+    clientId: string | null
+    code: string | null
+    name: string | null
+    rank: number | null
+    description: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type VerificationTierMaxAggregateOutputType = {
+    id: string | null
+    clientId: string | null
+    code: string | null
+    name: string | null
+    rank: number | null
+    description: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type VerificationTierCountAggregateOutputType = {
+    id: number
+    clientId: number
+    code: number
+    name: number
+    rank: number
+    description: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type VerificationTierAvgAggregateInputType = {
+    rank?: true
+  }
+
+  export type VerificationTierSumAggregateInputType = {
+    rank?: true
+  }
+
+  export type VerificationTierMinAggregateInputType = {
+    id?: true
+    clientId?: true
+    code?: true
+    name?: true
+    rank?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type VerificationTierMaxAggregateInputType = {
+    id?: true
+    clientId?: true
+    code?: true
+    name?: true
+    rank?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type VerificationTierCountAggregateInputType = {
+    id?: true
+    clientId?: true
+    code?: true
+    name?: true
+    rank?: true
+    description?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type VerificationTierAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VerificationTier to aggregate.
+     */
+    where?: VerificationTierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VerificationTiers to fetch.
+     */
+    orderBy?: VerificationTierOrderByWithRelationInput | VerificationTierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: VerificationTierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VerificationTiers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VerificationTiers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned VerificationTiers
+    **/
+    _count?: true | VerificationTierCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: VerificationTierAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: VerificationTierSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: VerificationTierMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: VerificationTierMaxAggregateInputType
+  }
+
+  export type GetVerificationTierAggregateType<T extends VerificationTierAggregateArgs> = {
+        [P in keyof T & keyof AggregateVerificationTier]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVerificationTier[P]>
+      : GetScalarType<T[P], AggregateVerificationTier[P]>
+  }
+
+
+
+
+  export type VerificationTierGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VerificationTierWhereInput
+    orderBy?: VerificationTierOrderByWithAggregationInput | VerificationTierOrderByWithAggregationInput[]
+    by: VerificationTierScalarFieldEnum[] | VerificationTierScalarFieldEnum
+    having?: VerificationTierScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: VerificationTierCountAggregateInputType | true
+    _avg?: VerificationTierAvgAggregateInputType
+    _sum?: VerificationTierSumAggregateInputType
+    _min?: VerificationTierMinAggregateInputType
+    _max?: VerificationTierMaxAggregateInputType
+  }
+
+  export type VerificationTierGroupByOutputType = {
+    id: string
+    clientId: string
+    code: string
+    name: string
+    rank: number
+    description: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: VerificationTierCountAggregateOutputType | null
+    _avg: VerificationTierAvgAggregateOutputType | null
+    _sum: VerificationTierSumAggregateOutputType | null
+    _min: VerificationTierMinAggregateOutputType | null
+    _max: VerificationTierMaxAggregateOutputType | null
+  }
+
+  type GetVerificationTierGroupByPayload<T extends VerificationTierGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VerificationTierGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VerificationTierGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VerificationTierGroupByOutputType[P]>
+            : GetScalarType<T[P], VerificationTierGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type VerificationTierSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientId?: boolean
+    code?: boolean
+    name?: boolean
+    rank?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    client?: boolean | VetxClientDefaultArgs<ExtArgs>
+    requirementLevels?: boolean | VerificationTier$requirementLevelsArgs<ExtArgs>
+    kycCases?: boolean | VerificationTier$kycCasesArgs<ExtArgs>
+    _count?: boolean | VerificationTierCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["verificationTier"]>
+
+  export type VerificationTierSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientId?: boolean
+    code?: boolean
+    name?: boolean
+    rank?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    client?: boolean | VetxClientDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["verificationTier"]>
+
+  export type VerificationTierSelectScalar = {
+    id?: boolean
+    clientId?: boolean
+    code?: boolean
+    name?: boolean
+    rank?: boolean
+    description?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type VerificationTierInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | VetxClientDefaultArgs<ExtArgs>
+    requirementLevels?: boolean | VerificationTier$requirementLevelsArgs<ExtArgs>
+    kycCases?: boolean | VerificationTier$kycCasesArgs<ExtArgs>
+    _count?: boolean | VerificationTierCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type VerificationTierIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | VetxClientDefaultArgs<ExtArgs>
+  }
+
+  export type $VerificationTierPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "VerificationTier"
+    objects: {
+      client: Prisma.$VetxClientPayload<ExtArgs>
+      requirementLevels: Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>[]
+      kycCases: Prisma.$KycCasePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clientId: string
+      code: string
+      name: string
+      rank: number
+      description: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["verificationTier"]>
+    composites: {}
+  }
+
+  type VerificationTierGetPayload<S extends boolean | null | undefined | VerificationTierDefaultArgs> = $Result.GetResult<Prisma.$VerificationTierPayload, S>
+
+  type VerificationTierCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<VerificationTierFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: VerificationTierCountAggregateInputType | true
+    }
+
+  export interface VerificationTierDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['VerificationTier'], meta: { name: 'VerificationTier' } }
+    /**
+     * Find zero or one VerificationTier that matches the filter.
+     * @param {VerificationTierFindUniqueArgs} args - Arguments to find a VerificationTier
+     * @example
+     * // Get one VerificationTier
+     * const verificationTier = await prisma.verificationTier.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends VerificationTierFindUniqueArgs>(args: SelectSubset<T, VerificationTierFindUniqueArgs<ExtArgs>>): Prisma__VerificationTierClient<$Result.GetResult<Prisma.$VerificationTierPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one VerificationTier that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {VerificationTierFindUniqueOrThrowArgs} args - Arguments to find a VerificationTier
+     * @example
+     * // Get one VerificationTier
+     * const verificationTier = await prisma.verificationTier.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends VerificationTierFindUniqueOrThrowArgs>(args: SelectSubset<T, VerificationTierFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VerificationTierClient<$Result.GetResult<Prisma.$VerificationTierPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first VerificationTier that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationTierFindFirstArgs} args - Arguments to find a VerificationTier
+     * @example
+     * // Get one VerificationTier
+     * const verificationTier = await prisma.verificationTier.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends VerificationTierFindFirstArgs>(args?: SelectSubset<T, VerificationTierFindFirstArgs<ExtArgs>>): Prisma__VerificationTierClient<$Result.GetResult<Prisma.$VerificationTierPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first VerificationTier that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationTierFindFirstOrThrowArgs} args - Arguments to find a VerificationTier
+     * @example
+     * // Get one VerificationTier
+     * const verificationTier = await prisma.verificationTier.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends VerificationTierFindFirstOrThrowArgs>(args?: SelectSubset<T, VerificationTierFindFirstOrThrowArgs<ExtArgs>>): Prisma__VerificationTierClient<$Result.GetResult<Prisma.$VerificationTierPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more VerificationTiers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationTierFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all VerificationTiers
+     * const verificationTiers = await prisma.verificationTier.findMany()
+     * 
+     * // Get first 10 VerificationTiers
+     * const verificationTiers = await prisma.verificationTier.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const verificationTierWithIdOnly = await prisma.verificationTier.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends VerificationTierFindManyArgs>(args?: SelectSubset<T, VerificationTierFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationTierPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a VerificationTier.
+     * @param {VerificationTierCreateArgs} args - Arguments to create a VerificationTier.
+     * @example
+     * // Create one VerificationTier
+     * const VerificationTier = await prisma.verificationTier.create({
+     *   data: {
+     *     // ... data to create a VerificationTier
+     *   }
+     * })
+     * 
+     */
+    create<T extends VerificationTierCreateArgs>(args: SelectSubset<T, VerificationTierCreateArgs<ExtArgs>>): Prisma__VerificationTierClient<$Result.GetResult<Prisma.$VerificationTierPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many VerificationTiers.
+     * @param {VerificationTierCreateManyArgs} args - Arguments to create many VerificationTiers.
+     * @example
+     * // Create many VerificationTiers
+     * const verificationTier = await prisma.verificationTier.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends VerificationTierCreateManyArgs>(args?: SelectSubset<T, VerificationTierCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many VerificationTiers and returns the data saved in the database.
+     * @param {VerificationTierCreateManyAndReturnArgs} args - Arguments to create many VerificationTiers.
+     * @example
+     * // Create many VerificationTiers
+     * const verificationTier = await prisma.verificationTier.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many VerificationTiers and only return the `id`
+     * const verificationTierWithIdOnly = await prisma.verificationTier.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends VerificationTierCreateManyAndReturnArgs>(args?: SelectSubset<T, VerificationTierCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationTierPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a VerificationTier.
+     * @param {VerificationTierDeleteArgs} args - Arguments to delete one VerificationTier.
+     * @example
+     * // Delete one VerificationTier
+     * const VerificationTier = await prisma.verificationTier.delete({
+     *   where: {
+     *     // ... filter to delete one VerificationTier
+     *   }
+     * })
+     * 
+     */
+    delete<T extends VerificationTierDeleteArgs>(args: SelectSubset<T, VerificationTierDeleteArgs<ExtArgs>>): Prisma__VerificationTierClient<$Result.GetResult<Prisma.$VerificationTierPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one VerificationTier.
+     * @param {VerificationTierUpdateArgs} args - Arguments to update one VerificationTier.
+     * @example
+     * // Update one VerificationTier
+     * const verificationTier = await prisma.verificationTier.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends VerificationTierUpdateArgs>(args: SelectSubset<T, VerificationTierUpdateArgs<ExtArgs>>): Prisma__VerificationTierClient<$Result.GetResult<Prisma.$VerificationTierPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more VerificationTiers.
+     * @param {VerificationTierDeleteManyArgs} args - Arguments to filter VerificationTiers to delete.
+     * @example
+     * // Delete a few VerificationTiers
+     * const { count } = await prisma.verificationTier.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends VerificationTierDeleteManyArgs>(args?: SelectSubset<T, VerificationTierDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VerificationTiers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationTierUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many VerificationTiers
+     * const verificationTier = await prisma.verificationTier.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends VerificationTierUpdateManyArgs>(args: SelectSubset<T, VerificationTierUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one VerificationTier.
+     * @param {VerificationTierUpsertArgs} args - Arguments to update or create a VerificationTier.
+     * @example
+     * // Update or create a VerificationTier
+     * const verificationTier = await prisma.verificationTier.upsert({
+     *   create: {
+     *     // ... data to create a VerificationTier
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the VerificationTier we want to update
+     *   }
+     * })
+     */
+    upsert<T extends VerificationTierUpsertArgs>(args: SelectSubset<T, VerificationTierUpsertArgs<ExtArgs>>): Prisma__VerificationTierClient<$Result.GetResult<Prisma.$VerificationTierPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of VerificationTiers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationTierCountArgs} args - Arguments to filter VerificationTiers to count.
+     * @example
+     * // Count the number of VerificationTiers
+     * const count = await prisma.verificationTier.count({
+     *   where: {
+     *     // ... the filter for the VerificationTiers we want to count
+     *   }
+     * })
+    **/
+    count<T extends VerificationTierCountArgs>(
+      args?: Subset<T, VerificationTierCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], VerificationTierCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a VerificationTier.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationTierAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends VerificationTierAggregateArgs>(args: Subset<T, VerificationTierAggregateArgs>): Prisma.PrismaPromise<GetVerificationTierAggregateType<T>>
+
+    /**
+     * Group by VerificationTier.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationTierGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends VerificationTierGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: VerificationTierGroupByArgs['orderBy'] }
+        : { orderBy?: VerificationTierGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, VerificationTierGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVerificationTierGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the VerificationTier model
+   */
+  readonly fields: VerificationTierFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for VerificationTier.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__VerificationTierClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    client<T extends VetxClientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VetxClientDefaultArgs<ExtArgs>>): Prisma__VetxClientClient<$Result.GetResult<Prisma.$VetxClientPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    requirementLevels<T extends VerificationTier$requirementLevelsArgs<ExtArgs> = {}>(args?: Subset<T, VerificationTier$requirementLevelsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>, T, "findMany"> | Null>
+    kycCases<T extends VerificationTier$kycCasesArgs<ExtArgs> = {}>(args?: Subset<T, VerificationTier$kycCasesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the VerificationTier model
+   */ 
+  interface VerificationTierFieldRefs {
+    readonly id: FieldRef<"VerificationTier", 'String'>
+    readonly clientId: FieldRef<"VerificationTier", 'String'>
+    readonly code: FieldRef<"VerificationTier", 'String'>
+    readonly name: FieldRef<"VerificationTier", 'String'>
+    readonly rank: FieldRef<"VerificationTier", 'Int'>
+    readonly description: FieldRef<"VerificationTier", 'String'>
+    readonly createdAt: FieldRef<"VerificationTier", 'DateTime'>
+    readonly updatedAt: FieldRef<"VerificationTier", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * VerificationTier findUnique
+   */
+  export type VerificationTierFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationTier
+     */
+    select?: VerificationTierSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VerificationTierInclude<ExtArgs> | null
+    /**
+     * Filter, which VerificationTier to fetch.
+     */
+    where: VerificationTierWhereUniqueInput
+  }
+
+  /**
+   * VerificationTier findUniqueOrThrow
+   */
+  export type VerificationTierFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationTier
+     */
+    select?: VerificationTierSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VerificationTierInclude<ExtArgs> | null
+    /**
+     * Filter, which VerificationTier to fetch.
+     */
+    where: VerificationTierWhereUniqueInput
+  }
+
+  /**
+   * VerificationTier findFirst
+   */
+  export type VerificationTierFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationTier
+     */
+    select?: VerificationTierSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VerificationTierInclude<ExtArgs> | null
+    /**
+     * Filter, which VerificationTier to fetch.
+     */
+    where?: VerificationTierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VerificationTiers to fetch.
+     */
+    orderBy?: VerificationTierOrderByWithRelationInput | VerificationTierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VerificationTiers.
+     */
+    cursor?: VerificationTierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VerificationTiers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VerificationTiers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VerificationTiers.
+     */
+    distinct?: VerificationTierScalarFieldEnum | VerificationTierScalarFieldEnum[]
+  }
+
+  /**
+   * VerificationTier findFirstOrThrow
+   */
+  export type VerificationTierFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationTier
+     */
+    select?: VerificationTierSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VerificationTierInclude<ExtArgs> | null
+    /**
+     * Filter, which VerificationTier to fetch.
+     */
+    where?: VerificationTierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VerificationTiers to fetch.
+     */
+    orderBy?: VerificationTierOrderByWithRelationInput | VerificationTierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VerificationTiers.
+     */
+    cursor?: VerificationTierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VerificationTiers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VerificationTiers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VerificationTiers.
+     */
+    distinct?: VerificationTierScalarFieldEnum | VerificationTierScalarFieldEnum[]
+  }
+
+  /**
+   * VerificationTier findMany
+   */
+  export type VerificationTierFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationTier
+     */
+    select?: VerificationTierSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VerificationTierInclude<ExtArgs> | null
+    /**
+     * Filter, which VerificationTiers to fetch.
+     */
+    where?: VerificationTierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VerificationTiers to fetch.
+     */
+    orderBy?: VerificationTierOrderByWithRelationInput | VerificationTierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing VerificationTiers.
+     */
+    cursor?: VerificationTierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VerificationTiers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VerificationTiers.
+     */
+    skip?: number
+    distinct?: VerificationTierScalarFieldEnum | VerificationTierScalarFieldEnum[]
+  }
+
+  /**
+   * VerificationTier create
+   */
+  export type VerificationTierCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationTier
+     */
+    select?: VerificationTierSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VerificationTierInclude<ExtArgs> | null
+    /**
+     * The data needed to create a VerificationTier.
+     */
+    data: XOR<VerificationTierCreateInput, VerificationTierUncheckedCreateInput>
+  }
+
+  /**
+   * VerificationTier createMany
+   */
+  export type VerificationTierCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many VerificationTiers.
+     */
+    data: VerificationTierCreateManyInput | VerificationTierCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * VerificationTier createManyAndReturn
+   */
+  export type VerificationTierCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationTier
+     */
+    select?: VerificationTierSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many VerificationTiers.
+     */
+    data: VerificationTierCreateManyInput | VerificationTierCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VerificationTierIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * VerificationTier update
+   */
+  export type VerificationTierUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationTier
+     */
+    select?: VerificationTierSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VerificationTierInclude<ExtArgs> | null
+    /**
+     * The data needed to update a VerificationTier.
+     */
+    data: XOR<VerificationTierUpdateInput, VerificationTierUncheckedUpdateInput>
+    /**
+     * Choose, which VerificationTier to update.
+     */
+    where: VerificationTierWhereUniqueInput
+  }
+
+  /**
+   * VerificationTier updateMany
+   */
+  export type VerificationTierUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update VerificationTiers.
+     */
+    data: XOR<VerificationTierUpdateManyMutationInput, VerificationTierUncheckedUpdateManyInput>
+    /**
+     * Filter which VerificationTiers to update
+     */
+    where?: VerificationTierWhereInput
+  }
+
+  /**
+   * VerificationTier upsert
+   */
+  export type VerificationTierUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationTier
+     */
+    select?: VerificationTierSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VerificationTierInclude<ExtArgs> | null
+    /**
+     * The filter to search for the VerificationTier to update in case it exists.
+     */
+    where: VerificationTierWhereUniqueInput
+    /**
+     * In case the VerificationTier found by the `where` argument doesn't exist, create a new VerificationTier with this data.
+     */
+    create: XOR<VerificationTierCreateInput, VerificationTierUncheckedCreateInput>
+    /**
+     * In case the VerificationTier was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<VerificationTierUpdateInput, VerificationTierUncheckedUpdateInput>
+  }
+
+  /**
+   * VerificationTier delete
+   */
+  export type VerificationTierDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationTier
+     */
+    select?: VerificationTierSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VerificationTierInclude<ExtArgs> | null
+    /**
+     * Filter which VerificationTier to delete.
+     */
+    where: VerificationTierWhereUniqueInput
+  }
+
+  /**
+   * VerificationTier deleteMany
+   */
+  export type VerificationTierDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VerificationTiers to delete
+     */
+    where?: VerificationTierWhereInput
+  }
+
+  /**
+   * VerificationTier.requirementLevels
+   */
+  export type VerificationTier$requirementLevelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequirementTierLevel
+     */
+    select?: DocumentRequirementTierLevelSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequirementTierLevelInclude<ExtArgs> | null
+    where?: DocumentRequirementTierLevelWhereInput
+    orderBy?: DocumentRequirementTierLevelOrderByWithRelationInput | DocumentRequirementTierLevelOrderByWithRelationInput[]
+    cursor?: DocumentRequirementTierLevelWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DocumentRequirementTierLevelScalarFieldEnum | DocumentRequirementTierLevelScalarFieldEnum[]
+  }
+
+  /**
+   * VerificationTier.kycCases
+   */
+  export type VerificationTier$kycCasesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KycCase
+     */
+    select?: KycCaseSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KycCaseInclude<ExtArgs> | null
+    where?: KycCaseWhereInput
+    orderBy?: KycCaseOrderByWithRelationInput | KycCaseOrderByWithRelationInput[]
+    cursor?: KycCaseWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: KycCaseScalarFieldEnum | KycCaseScalarFieldEnum[]
+  }
+
+  /**
+   * VerificationTier without action
+   */
+  export type VerificationTierDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationTier
+     */
+    select?: VerificationTierSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VerificationTierInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DocumentRequirementTierLevel
+   */
+
+  export type AggregateDocumentRequirementTierLevel = {
+    _count: DocumentRequirementTierLevelCountAggregateOutputType | null
+    _min: DocumentRequirementTierLevelMinAggregateOutputType | null
+    _max: DocumentRequirementTierLevelMaxAggregateOutputType | null
+  }
+
+  export type DocumentRequirementTierLevelMinAggregateOutputType = {
+    id: string | null
+    requirementId: string | null
+    tierId: string | null
+    level: $Enums.RequirementLevel | null
+  }
+
+  export type DocumentRequirementTierLevelMaxAggregateOutputType = {
+    id: string | null
+    requirementId: string | null
+    tierId: string | null
+    level: $Enums.RequirementLevel | null
+  }
+
+  export type DocumentRequirementTierLevelCountAggregateOutputType = {
+    id: number
+    requirementId: number
+    tierId: number
+    level: number
+    _all: number
+  }
+
+
+  export type DocumentRequirementTierLevelMinAggregateInputType = {
+    id?: true
+    requirementId?: true
+    tierId?: true
+    level?: true
+  }
+
+  export type DocumentRequirementTierLevelMaxAggregateInputType = {
+    id?: true
+    requirementId?: true
+    tierId?: true
+    level?: true
+  }
+
+  export type DocumentRequirementTierLevelCountAggregateInputType = {
+    id?: true
+    requirementId?: true
+    tierId?: true
+    level?: true
+    _all?: true
+  }
+
+  export type DocumentRequirementTierLevelAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DocumentRequirementTierLevel to aggregate.
+     */
+    where?: DocumentRequirementTierLevelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentRequirementTierLevels to fetch.
+     */
+    orderBy?: DocumentRequirementTierLevelOrderByWithRelationInput | DocumentRequirementTierLevelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DocumentRequirementTierLevelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentRequirementTierLevels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentRequirementTierLevels.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DocumentRequirementTierLevels
+    **/
+    _count?: true | DocumentRequirementTierLevelCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DocumentRequirementTierLevelMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DocumentRequirementTierLevelMaxAggregateInputType
+  }
+
+  export type GetDocumentRequirementTierLevelAggregateType<T extends DocumentRequirementTierLevelAggregateArgs> = {
+        [P in keyof T & keyof AggregateDocumentRequirementTierLevel]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDocumentRequirementTierLevel[P]>
+      : GetScalarType<T[P], AggregateDocumentRequirementTierLevel[P]>
+  }
+
+
+
+
+  export type DocumentRequirementTierLevelGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentRequirementTierLevelWhereInput
+    orderBy?: DocumentRequirementTierLevelOrderByWithAggregationInput | DocumentRequirementTierLevelOrderByWithAggregationInput[]
+    by: DocumentRequirementTierLevelScalarFieldEnum[] | DocumentRequirementTierLevelScalarFieldEnum
+    having?: DocumentRequirementTierLevelScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DocumentRequirementTierLevelCountAggregateInputType | true
+    _min?: DocumentRequirementTierLevelMinAggregateInputType
+    _max?: DocumentRequirementTierLevelMaxAggregateInputType
+  }
+
+  export type DocumentRequirementTierLevelGroupByOutputType = {
+    id: string
+    requirementId: string
+    tierId: string
+    level: $Enums.RequirementLevel
+    _count: DocumentRequirementTierLevelCountAggregateOutputType | null
+    _min: DocumentRequirementTierLevelMinAggregateOutputType | null
+    _max: DocumentRequirementTierLevelMaxAggregateOutputType | null
+  }
+
+  type GetDocumentRequirementTierLevelGroupByPayload<T extends DocumentRequirementTierLevelGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DocumentRequirementTierLevelGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DocumentRequirementTierLevelGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DocumentRequirementTierLevelGroupByOutputType[P]>
+            : GetScalarType<T[P], DocumentRequirementTierLevelGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DocumentRequirementTierLevelSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    requirementId?: boolean
+    tierId?: boolean
+    level?: boolean
+    requirement?: boolean | DocumentRequirementDefaultArgs<ExtArgs>
+    tier?: boolean | VerificationTierDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["documentRequirementTierLevel"]>
+
+  export type DocumentRequirementTierLevelSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    requirementId?: boolean
+    tierId?: boolean
+    level?: boolean
+    requirement?: boolean | DocumentRequirementDefaultArgs<ExtArgs>
+    tier?: boolean | VerificationTierDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["documentRequirementTierLevel"]>
+
+  export type DocumentRequirementTierLevelSelectScalar = {
+    id?: boolean
+    requirementId?: boolean
+    tierId?: boolean
+    level?: boolean
+  }
+
+  export type DocumentRequirementTierLevelInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    requirement?: boolean | DocumentRequirementDefaultArgs<ExtArgs>
+    tier?: boolean | VerificationTierDefaultArgs<ExtArgs>
+  }
+  export type DocumentRequirementTierLevelIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    requirement?: boolean | DocumentRequirementDefaultArgs<ExtArgs>
+    tier?: boolean | VerificationTierDefaultArgs<ExtArgs>
+  }
+
+  export type $DocumentRequirementTierLevelPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DocumentRequirementTierLevel"
+    objects: {
+      requirement: Prisma.$DocumentRequirementPayload<ExtArgs>
+      tier: Prisma.$VerificationTierPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      requirementId: string
+      tierId: string
+      level: $Enums.RequirementLevel
+    }, ExtArgs["result"]["documentRequirementTierLevel"]>
+    composites: {}
+  }
+
+  type DocumentRequirementTierLevelGetPayload<S extends boolean | null | undefined | DocumentRequirementTierLevelDefaultArgs> = $Result.GetResult<Prisma.$DocumentRequirementTierLevelPayload, S>
+
+  type DocumentRequirementTierLevelCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<DocumentRequirementTierLevelFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: DocumentRequirementTierLevelCountAggregateInputType | true
+    }
+
+  export interface DocumentRequirementTierLevelDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DocumentRequirementTierLevel'], meta: { name: 'DocumentRequirementTierLevel' } }
+    /**
+     * Find zero or one DocumentRequirementTierLevel that matches the filter.
+     * @param {DocumentRequirementTierLevelFindUniqueArgs} args - Arguments to find a DocumentRequirementTierLevel
+     * @example
+     * // Get one DocumentRequirementTierLevel
+     * const documentRequirementTierLevel = await prisma.documentRequirementTierLevel.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DocumentRequirementTierLevelFindUniqueArgs>(args: SelectSubset<T, DocumentRequirementTierLevelFindUniqueArgs<ExtArgs>>): Prisma__DocumentRequirementTierLevelClient<$Result.GetResult<Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one DocumentRequirementTierLevel that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {DocumentRequirementTierLevelFindUniqueOrThrowArgs} args - Arguments to find a DocumentRequirementTierLevel
+     * @example
+     * // Get one DocumentRequirementTierLevel
+     * const documentRequirementTierLevel = await prisma.documentRequirementTierLevel.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DocumentRequirementTierLevelFindUniqueOrThrowArgs>(args: SelectSubset<T, DocumentRequirementTierLevelFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DocumentRequirementTierLevelClient<$Result.GetResult<Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first DocumentRequirementTierLevel that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentRequirementTierLevelFindFirstArgs} args - Arguments to find a DocumentRequirementTierLevel
+     * @example
+     * // Get one DocumentRequirementTierLevel
+     * const documentRequirementTierLevel = await prisma.documentRequirementTierLevel.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DocumentRequirementTierLevelFindFirstArgs>(args?: SelectSubset<T, DocumentRequirementTierLevelFindFirstArgs<ExtArgs>>): Prisma__DocumentRequirementTierLevelClient<$Result.GetResult<Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first DocumentRequirementTierLevel that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentRequirementTierLevelFindFirstOrThrowArgs} args - Arguments to find a DocumentRequirementTierLevel
+     * @example
+     * // Get one DocumentRequirementTierLevel
+     * const documentRequirementTierLevel = await prisma.documentRequirementTierLevel.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DocumentRequirementTierLevelFindFirstOrThrowArgs>(args?: SelectSubset<T, DocumentRequirementTierLevelFindFirstOrThrowArgs<ExtArgs>>): Prisma__DocumentRequirementTierLevelClient<$Result.GetResult<Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more DocumentRequirementTierLevels that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentRequirementTierLevelFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DocumentRequirementTierLevels
+     * const documentRequirementTierLevels = await prisma.documentRequirementTierLevel.findMany()
+     * 
+     * // Get first 10 DocumentRequirementTierLevels
+     * const documentRequirementTierLevels = await prisma.documentRequirementTierLevel.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const documentRequirementTierLevelWithIdOnly = await prisma.documentRequirementTierLevel.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DocumentRequirementTierLevelFindManyArgs>(args?: SelectSubset<T, DocumentRequirementTierLevelFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a DocumentRequirementTierLevel.
+     * @param {DocumentRequirementTierLevelCreateArgs} args - Arguments to create a DocumentRequirementTierLevel.
+     * @example
+     * // Create one DocumentRequirementTierLevel
+     * const DocumentRequirementTierLevel = await prisma.documentRequirementTierLevel.create({
+     *   data: {
+     *     // ... data to create a DocumentRequirementTierLevel
+     *   }
+     * })
+     * 
+     */
+    create<T extends DocumentRequirementTierLevelCreateArgs>(args: SelectSubset<T, DocumentRequirementTierLevelCreateArgs<ExtArgs>>): Prisma__DocumentRequirementTierLevelClient<$Result.GetResult<Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many DocumentRequirementTierLevels.
+     * @param {DocumentRequirementTierLevelCreateManyArgs} args - Arguments to create many DocumentRequirementTierLevels.
+     * @example
+     * // Create many DocumentRequirementTierLevels
+     * const documentRequirementTierLevel = await prisma.documentRequirementTierLevel.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DocumentRequirementTierLevelCreateManyArgs>(args?: SelectSubset<T, DocumentRequirementTierLevelCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DocumentRequirementTierLevels and returns the data saved in the database.
+     * @param {DocumentRequirementTierLevelCreateManyAndReturnArgs} args - Arguments to create many DocumentRequirementTierLevels.
+     * @example
+     * // Create many DocumentRequirementTierLevels
+     * const documentRequirementTierLevel = await prisma.documentRequirementTierLevel.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DocumentRequirementTierLevels and only return the `id`
+     * const documentRequirementTierLevelWithIdOnly = await prisma.documentRequirementTierLevel.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DocumentRequirementTierLevelCreateManyAndReturnArgs>(args?: SelectSubset<T, DocumentRequirementTierLevelCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a DocumentRequirementTierLevel.
+     * @param {DocumentRequirementTierLevelDeleteArgs} args - Arguments to delete one DocumentRequirementTierLevel.
+     * @example
+     * // Delete one DocumentRequirementTierLevel
+     * const DocumentRequirementTierLevel = await prisma.documentRequirementTierLevel.delete({
+     *   where: {
+     *     // ... filter to delete one DocumentRequirementTierLevel
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DocumentRequirementTierLevelDeleteArgs>(args: SelectSubset<T, DocumentRequirementTierLevelDeleteArgs<ExtArgs>>): Prisma__DocumentRequirementTierLevelClient<$Result.GetResult<Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one DocumentRequirementTierLevel.
+     * @param {DocumentRequirementTierLevelUpdateArgs} args - Arguments to update one DocumentRequirementTierLevel.
+     * @example
+     * // Update one DocumentRequirementTierLevel
+     * const documentRequirementTierLevel = await prisma.documentRequirementTierLevel.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DocumentRequirementTierLevelUpdateArgs>(args: SelectSubset<T, DocumentRequirementTierLevelUpdateArgs<ExtArgs>>): Prisma__DocumentRequirementTierLevelClient<$Result.GetResult<Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more DocumentRequirementTierLevels.
+     * @param {DocumentRequirementTierLevelDeleteManyArgs} args - Arguments to filter DocumentRequirementTierLevels to delete.
+     * @example
+     * // Delete a few DocumentRequirementTierLevels
+     * const { count } = await prisma.documentRequirementTierLevel.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DocumentRequirementTierLevelDeleteManyArgs>(args?: SelectSubset<T, DocumentRequirementTierLevelDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DocumentRequirementTierLevels.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentRequirementTierLevelUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DocumentRequirementTierLevels
+     * const documentRequirementTierLevel = await prisma.documentRequirementTierLevel.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DocumentRequirementTierLevelUpdateManyArgs>(args: SelectSubset<T, DocumentRequirementTierLevelUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one DocumentRequirementTierLevel.
+     * @param {DocumentRequirementTierLevelUpsertArgs} args - Arguments to update or create a DocumentRequirementTierLevel.
+     * @example
+     * // Update or create a DocumentRequirementTierLevel
+     * const documentRequirementTierLevel = await prisma.documentRequirementTierLevel.upsert({
+     *   create: {
+     *     // ... data to create a DocumentRequirementTierLevel
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DocumentRequirementTierLevel we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DocumentRequirementTierLevelUpsertArgs>(args: SelectSubset<T, DocumentRequirementTierLevelUpsertArgs<ExtArgs>>): Prisma__DocumentRequirementTierLevelClient<$Result.GetResult<Prisma.$DocumentRequirementTierLevelPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of DocumentRequirementTierLevels.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentRequirementTierLevelCountArgs} args - Arguments to filter DocumentRequirementTierLevels to count.
+     * @example
+     * // Count the number of DocumentRequirementTierLevels
+     * const count = await prisma.documentRequirementTierLevel.count({
+     *   where: {
+     *     // ... the filter for the DocumentRequirementTierLevels we want to count
+     *   }
+     * })
+    **/
+    count<T extends DocumentRequirementTierLevelCountArgs>(
+      args?: Subset<T, DocumentRequirementTierLevelCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DocumentRequirementTierLevelCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DocumentRequirementTierLevel.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentRequirementTierLevelAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DocumentRequirementTierLevelAggregateArgs>(args: Subset<T, DocumentRequirementTierLevelAggregateArgs>): Prisma.PrismaPromise<GetDocumentRequirementTierLevelAggregateType<T>>
+
+    /**
+     * Group by DocumentRequirementTierLevel.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentRequirementTierLevelGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DocumentRequirementTierLevelGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DocumentRequirementTierLevelGroupByArgs['orderBy'] }
+        : { orderBy?: DocumentRequirementTierLevelGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DocumentRequirementTierLevelGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDocumentRequirementTierLevelGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DocumentRequirementTierLevel model
+   */
+  readonly fields: DocumentRequirementTierLevelFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DocumentRequirementTierLevel.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DocumentRequirementTierLevelClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    requirement<T extends DocumentRequirementDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DocumentRequirementDefaultArgs<ExtArgs>>): Prisma__DocumentRequirementClient<$Result.GetResult<Prisma.$DocumentRequirementPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    tier<T extends VerificationTierDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VerificationTierDefaultArgs<ExtArgs>>): Prisma__VerificationTierClient<$Result.GetResult<Prisma.$VerificationTierPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DocumentRequirementTierLevel model
+   */ 
+  interface DocumentRequirementTierLevelFieldRefs {
+    readonly id: FieldRef<"DocumentRequirementTierLevel", 'String'>
+    readonly requirementId: FieldRef<"DocumentRequirementTierLevel", 'String'>
+    readonly tierId: FieldRef<"DocumentRequirementTierLevel", 'String'>
+    readonly level: FieldRef<"DocumentRequirementTierLevel", 'RequirementLevel'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DocumentRequirementTierLevel findUnique
+   */
+  export type DocumentRequirementTierLevelFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequirementTierLevel
+     */
+    select?: DocumentRequirementTierLevelSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequirementTierLevelInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentRequirementTierLevel to fetch.
+     */
+    where: DocumentRequirementTierLevelWhereUniqueInput
+  }
+
+  /**
+   * DocumentRequirementTierLevel findUniqueOrThrow
+   */
+  export type DocumentRequirementTierLevelFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequirementTierLevel
+     */
+    select?: DocumentRequirementTierLevelSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequirementTierLevelInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentRequirementTierLevel to fetch.
+     */
+    where: DocumentRequirementTierLevelWhereUniqueInput
+  }
+
+  /**
+   * DocumentRequirementTierLevel findFirst
+   */
+  export type DocumentRequirementTierLevelFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequirementTierLevel
+     */
+    select?: DocumentRequirementTierLevelSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequirementTierLevelInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentRequirementTierLevel to fetch.
+     */
+    where?: DocumentRequirementTierLevelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentRequirementTierLevels to fetch.
+     */
+    orderBy?: DocumentRequirementTierLevelOrderByWithRelationInput | DocumentRequirementTierLevelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DocumentRequirementTierLevels.
+     */
+    cursor?: DocumentRequirementTierLevelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentRequirementTierLevels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentRequirementTierLevels.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DocumentRequirementTierLevels.
+     */
+    distinct?: DocumentRequirementTierLevelScalarFieldEnum | DocumentRequirementTierLevelScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentRequirementTierLevel findFirstOrThrow
+   */
+  export type DocumentRequirementTierLevelFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequirementTierLevel
+     */
+    select?: DocumentRequirementTierLevelSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequirementTierLevelInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentRequirementTierLevel to fetch.
+     */
+    where?: DocumentRequirementTierLevelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentRequirementTierLevels to fetch.
+     */
+    orderBy?: DocumentRequirementTierLevelOrderByWithRelationInput | DocumentRequirementTierLevelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DocumentRequirementTierLevels.
+     */
+    cursor?: DocumentRequirementTierLevelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentRequirementTierLevels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentRequirementTierLevels.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DocumentRequirementTierLevels.
+     */
+    distinct?: DocumentRequirementTierLevelScalarFieldEnum | DocumentRequirementTierLevelScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentRequirementTierLevel findMany
+   */
+  export type DocumentRequirementTierLevelFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequirementTierLevel
+     */
+    select?: DocumentRequirementTierLevelSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequirementTierLevelInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentRequirementTierLevels to fetch.
+     */
+    where?: DocumentRequirementTierLevelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentRequirementTierLevels to fetch.
+     */
+    orderBy?: DocumentRequirementTierLevelOrderByWithRelationInput | DocumentRequirementTierLevelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DocumentRequirementTierLevels.
+     */
+    cursor?: DocumentRequirementTierLevelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentRequirementTierLevels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentRequirementTierLevels.
+     */
+    skip?: number
+    distinct?: DocumentRequirementTierLevelScalarFieldEnum | DocumentRequirementTierLevelScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentRequirementTierLevel create
+   */
+  export type DocumentRequirementTierLevelCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequirementTierLevel
+     */
+    select?: DocumentRequirementTierLevelSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequirementTierLevelInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DocumentRequirementTierLevel.
+     */
+    data: XOR<DocumentRequirementTierLevelCreateInput, DocumentRequirementTierLevelUncheckedCreateInput>
+  }
+
+  /**
+   * DocumentRequirementTierLevel createMany
+   */
+  export type DocumentRequirementTierLevelCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DocumentRequirementTierLevels.
+     */
+    data: DocumentRequirementTierLevelCreateManyInput | DocumentRequirementTierLevelCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DocumentRequirementTierLevel createManyAndReturn
+   */
+  export type DocumentRequirementTierLevelCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequirementTierLevel
+     */
+    select?: DocumentRequirementTierLevelSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many DocumentRequirementTierLevels.
+     */
+    data: DocumentRequirementTierLevelCreateManyInput | DocumentRequirementTierLevelCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequirementTierLevelIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DocumentRequirementTierLevel update
+   */
+  export type DocumentRequirementTierLevelUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequirementTierLevel
+     */
+    select?: DocumentRequirementTierLevelSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequirementTierLevelInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DocumentRequirementTierLevel.
+     */
+    data: XOR<DocumentRequirementTierLevelUpdateInput, DocumentRequirementTierLevelUncheckedUpdateInput>
+    /**
+     * Choose, which DocumentRequirementTierLevel to update.
+     */
+    where: DocumentRequirementTierLevelWhereUniqueInput
+  }
+
+  /**
+   * DocumentRequirementTierLevel updateMany
+   */
+  export type DocumentRequirementTierLevelUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DocumentRequirementTierLevels.
+     */
+    data: XOR<DocumentRequirementTierLevelUpdateManyMutationInput, DocumentRequirementTierLevelUncheckedUpdateManyInput>
+    /**
+     * Filter which DocumentRequirementTierLevels to update
+     */
+    where?: DocumentRequirementTierLevelWhereInput
+  }
+
+  /**
+   * DocumentRequirementTierLevel upsert
+   */
+  export type DocumentRequirementTierLevelUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequirementTierLevel
+     */
+    select?: DocumentRequirementTierLevelSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequirementTierLevelInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DocumentRequirementTierLevel to update in case it exists.
+     */
+    where: DocumentRequirementTierLevelWhereUniqueInput
+    /**
+     * In case the DocumentRequirementTierLevel found by the `where` argument doesn't exist, create a new DocumentRequirementTierLevel with this data.
+     */
+    create: XOR<DocumentRequirementTierLevelCreateInput, DocumentRequirementTierLevelUncheckedCreateInput>
+    /**
+     * In case the DocumentRequirementTierLevel was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DocumentRequirementTierLevelUpdateInput, DocumentRequirementTierLevelUncheckedUpdateInput>
+  }
+
+  /**
+   * DocumentRequirementTierLevel delete
+   */
+  export type DocumentRequirementTierLevelDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequirementTierLevel
+     */
+    select?: DocumentRequirementTierLevelSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequirementTierLevelInclude<ExtArgs> | null
+    /**
+     * Filter which DocumentRequirementTierLevel to delete.
+     */
+    where: DocumentRequirementTierLevelWhereUniqueInput
+  }
+
+  /**
+   * DocumentRequirementTierLevel deleteMany
+   */
+  export type DocumentRequirementTierLevelDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DocumentRequirementTierLevels to delete
+     */
+    where?: DocumentRequirementTierLevelWhereInput
+  }
+
+  /**
+   * DocumentRequirementTierLevel without action
+   */
+  export type DocumentRequirementTierLevelDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequirementTierLevel
+     */
+    select?: DocumentRequirementTierLevelSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequirementTierLevelInclude<ExtArgs> | null
   }
 
 
@@ -7858,6 +10263,7 @@ export namespace Prisma {
     externalRef: string | null
     subjectType: $Enums.KycSubjectType | null
     kybEntityType: $Enums.KybEntityType | null
+    tierId: string | null
     verificationType: $Enums.KycVerificationType | null
     provider: string | null
     status: $Enums.KycCaseStatus | null
@@ -7879,6 +10285,7 @@ export namespace Prisma {
     externalRef: string | null
     subjectType: $Enums.KycSubjectType | null
     kybEntityType: $Enums.KybEntityType | null
+    tierId: string | null
     verificationType: $Enums.KycVerificationType | null
     provider: string | null
     status: $Enums.KycCaseStatus | null
@@ -7900,6 +10307,7 @@ export namespace Prisma {
     externalRef: number
     subjectType: number
     kybEntityType: number
+    tierId: number
     verificationType: number
     provider: number
     status: number
@@ -7935,6 +10343,7 @@ export namespace Prisma {
     externalRef?: true
     subjectType?: true
     kybEntityType?: true
+    tierId?: true
     verificationType?: true
     provider?: true
     status?: true
@@ -7956,6 +10365,7 @@ export namespace Prisma {
     externalRef?: true
     subjectType?: true
     kybEntityType?: true
+    tierId?: true
     verificationType?: true
     provider?: true
     status?: true
@@ -7977,6 +10387,7 @@ export namespace Prisma {
     externalRef?: true
     subjectType?: true
     kybEntityType?: true
+    tierId?: true
     verificationType?: true
     provider?: true
     status?: true
@@ -8089,6 +10500,7 @@ export namespace Prisma {
     externalRef: string | null
     subjectType: $Enums.KycSubjectType
     kybEntityType: $Enums.KybEntityType | null
+    tierId: string | null
     verificationType: $Enums.KycVerificationType
     provider: string
     status: $Enums.KycCaseStatus
@@ -8133,6 +10545,7 @@ export namespace Prisma {
     externalRef?: boolean
     subjectType?: boolean
     kybEntityType?: boolean
+    tierId?: boolean
     verificationType?: boolean
     provider?: boolean
     status?: boolean
@@ -8151,8 +10564,10 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     client?: boolean | VetxClientDefaultArgs<ExtArgs>
+    tier?: boolean | KycCase$tierArgs<ExtArgs>
     webhookEvents?: boolean | KycCase$webhookEventsArgs<ExtArgs>
     documents?: boolean | KycCase$documentsArgs<ExtArgs>
+    decisions?: boolean | KycCase$decisionsArgs<ExtArgs>
     _count?: boolean | KycCaseCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["kycCase"]>
 
@@ -8162,6 +10577,7 @@ export namespace Prisma {
     externalRef?: boolean
     subjectType?: boolean
     kybEntityType?: boolean
+    tierId?: boolean
     verificationType?: boolean
     provider?: boolean
     status?: boolean
@@ -8180,6 +10596,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     client?: boolean | VetxClientDefaultArgs<ExtArgs>
+    tier?: boolean | KycCase$tierArgs<ExtArgs>
   }, ExtArgs["result"]["kycCase"]>
 
   export type KycCaseSelectScalar = {
@@ -8188,6 +10605,7 @@ export namespace Prisma {
     externalRef?: boolean
     subjectType?: boolean
     kybEntityType?: boolean
+    tierId?: boolean
     verificationType?: boolean
     provider?: boolean
     status?: boolean
@@ -8209,20 +10627,25 @@ export namespace Prisma {
 
   export type KycCaseInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     client?: boolean | VetxClientDefaultArgs<ExtArgs>
+    tier?: boolean | KycCase$tierArgs<ExtArgs>
     webhookEvents?: boolean | KycCase$webhookEventsArgs<ExtArgs>
     documents?: boolean | KycCase$documentsArgs<ExtArgs>
+    decisions?: boolean | KycCase$decisionsArgs<ExtArgs>
     _count?: boolean | KycCaseCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type KycCaseIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     client?: boolean | VetxClientDefaultArgs<ExtArgs>
+    tier?: boolean | KycCase$tierArgs<ExtArgs>
   }
 
   export type $KycCasePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "KycCase"
     objects: {
       client: Prisma.$VetxClientPayload<ExtArgs>
+      tier: Prisma.$VerificationTierPayload<ExtArgs> | null
       webhookEvents: Prisma.$KycWebhookEventPayload<ExtArgs>[]
       documents: Prisma.$KycCaseDocumentPayload<ExtArgs>[]
+      decisions: Prisma.$KycCaseDecisionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -8230,6 +10653,7 @@ export namespace Prisma {
       externalRef: string | null
       subjectType: $Enums.KycSubjectType
       kybEntityType: $Enums.KybEntityType | null
+      tierId: string | null
       verificationType: $Enums.KycVerificationType
       provider: string
       status: $Enums.KycCaseStatus
@@ -8612,8 +11036,10 @@ export namespace Prisma {
   export interface Prisma__KycCaseClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     client<T extends VetxClientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VetxClientDefaultArgs<ExtArgs>>): Prisma__VetxClientClient<$Result.GetResult<Prisma.$VetxClientPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    tier<T extends KycCase$tierArgs<ExtArgs> = {}>(args?: Subset<T, KycCase$tierArgs<ExtArgs>>): Prisma__VerificationTierClient<$Result.GetResult<Prisma.$VerificationTierPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     webhookEvents<T extends KycCase$webhookEventsArgs<ExtArgs> = {}>(args?: Subset<T, KycCase$webhookEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KycWebhookEventPayload<ExtArgs>, T, "findMany"> | Null>
     documents<T extends KycCase$documentsArgs<ExtArgs> = {}>(args?: Subset<T, KycCase$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KycCaseDocumentPayload<ExtArgs>, T, "findMany"> | Null>
+    decisions<T extends KycCase$decisionsArgs<ExtArgs> = {}>(args?: Subset<T, KycCase$decisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KycCaseDecisionPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8648,6 +11074,7 @@ export namespace Prisma {
     readonly externalRef: FieldRef<"KycCase", 'String'>
     readonly subjectType: FieldRef<"KycCase", 'KycSubjectType'>
     readonly kybEntityType: FieldRef<"KycCase", 'KybEntityType'>
+    readonly tierId: FieldRef<"KycCase", 'String'>
     readonly verificationType: FieldRef<"KycCase", 'KycVerificationType'>
     readonly provider: FieldRef<"KycCase", 'String'>
     readonly status: FieldRef<"KycCase", 'KycCaseStatus'>
@@ -8983,6 +11410,21 @@ export namespace Prisma {
   }
 
   /**
+   * KycCase.tier
+   */
+  export type KycCase$tierArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationTier
+     */
+    select?: VerificationTierSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VerificationTierInclude<ExtArgs> | null
+    where?: VerificationTierWhereInput
+  }
+
+  /**
    * KycCase.webhookEvents
    */
   export type KycCase$webhookEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9020,6 +11462,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: KycCaseDocumentScalarFieldEnum | KycCaseDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * KycCase.decisions
+   */
+  export type KycCase$decisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KycCaseDecision
+     */
+    select?: KycCaseDecisionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KycCaseDecisionInclude<ExtArgs> | null
+    where?: KycCaseDecisionWhereInput
+    orderBy?: KycCaseDecisionOrderByWithRelationInput | KycCaseDecisionOrderByWithRelationInput[]
+    cursor?: KycCaseDecisionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: KycCaseDecisionScalarFieldEnum | KycCaseDecisionScalarFieldEnum[]
   }
 
   /**
@@ -9980,6 +12442,8 @@ export namespace Prisma {
     id: string | null
     kycCaseId: string | null
     documentType: $Enums.KycDocumentType | null
+    level: $Enums.RequirementLevel | null
+    label: string | null
     status: $Enums.DocumentStatus | null
     fileRef: string | null
     notes: string | null
@@ -9993,6 +12457,8 @@ export namespace Prisma {
     id: string | null
     kycCaseId: string | null
     documentType: $Enums.KycDocumentType | null
+    level: $Enums.RequirementLevel | null
+    label: string | null
     status: $Enums.DocumentStatus | null
     fileRef: string | null
     notes: string | null
@@ -10006,6 +12472,8 @@ export namespace Prisma {
     id: number
     kycCaseId: number
     documentType: number
+    level: number
+    label: number
     status: number
     fileRef: number
     notes: number
@@ -10021,6 +12489,8 @@ export namespace Prisma {
     id?: true
     kycCaseId?: true
     documentType?: true
+    level?: true
+    label?: true
     status?: true
     fileRef?: true
     notes?: true
@@ -10034,6 +12504,8 @@ export namespace Prisma {
     id?: true
     kycCaseId?: true
     documentType?: true
+    level?: true
+    label?: true
     status?: true
     fileRef?: true
     notes?: true
@@ -10047,6 +12519,8 @@ export namespace Prisma {
     id?: true
     kycCaseId?: true
     documentType?: true
+    level?: true
+    label?: true
     status?: true
     fileRef?: true
     notes?: true
@@ -10133,6 +12607,8 @@ export namespace Prisma {
     id: string
     kycCaseId: string
     documentType: $Enums.KycDocumentType
+    level: $Enums.RequirementLevel
+    label: string | null
     status: $Enums.DocumentStatus
     fileRef: string | null
     notes: string | null
@@ -10163,6 +12639,8 @@ export namespace Prisma {
     id?: boolean
     kycCaseId?: boolean
     documentType?: boolean
+    level?: boolean
+    label?: boolean
     status?: boolean
     fileRef?: boolean
     notes?: boolean
@@ -10177,6 +12655,8 @@ export namespace Prisma {
     id?: boolean
     kycCaseId?: boolean
     documentType?: boolean
+    level?: boolean
+    label?: boolean
     status?: boolean
     fileRef?: boolean
     notes?: boolean
@@ -10191,6 +12671,8 @@ export namespace Prisma {
     id?: boolean
     kycCaseId?: boolean
     documentType?: boolean
+    level?: boolean
+    label?: boolean
     status?: boolean
     fileRef?: boolean
     notes?: boolean
@@ -10216,6 +12698,8 @@ export namespace Prisma {
       id: string
       kycCaseId: string
       documentType: $Enums.KycDocumentType
+      level: $Enums.RequirementLevel
+      label: string | null
       status: $Enums.DocumentStatus
       fileRef: string | null
       notes: string | null
@@ -10620,6 +13104,8 @@ export namespace Prisma {
     readonly id: FieldRef<"KycCaseDocument", 'String'>
     readonly kycCaseId: FieldRef<"KycCaseDocument", 'String'>
     readonly documentType: FieldRef<"KycCaseDocument", 'KycDocumentType'>
+    readonly level: FieldRef<"KycCaseDocument", 'RequirementLevel'>
+    readonly label: FieldRef<"KycCaseDocument", 'String'>
     readonly status: FieldRef<"KycCaseDocument", 'DocumentStatus'>
     readonly fileRef: FieldRef<"KycCaseDocument", 'String'>
     readonly notes: FieldRef<"KycCaseDocument", 'String'>
@@ -10960,6 +13446,1029 @@ export namespace Prisma {
 
 
   /**
+   * Model KycCaseDecision
+   */
+
+  export type AggregateKycCaseDecision = {
+    _count: KycCaseDecisionCountAggregateOutputType | null
+    _avg: KycCaseDecisionAvgAggregateOutputType | null
+    _sum: KycCaseDecisionSumAggregateOutputType | null
+    _min: KycCaseDecisionMinAggregateOutputType | null
+    _max: KycCaseDecisionMaxAggregateOutputType | null
+  }
+
+  export type KycCaseDecisionAvgAggregateOutputType = {
+    riskScore: number | null
+  }
+
+  export type KycCaseDecisionSumAggregateOutputType = {
+    riskScore: number | null
+  }
+
+  export type KycCaseDecisionMinAggregateOutputType = {
+    id: string | null
+    kycCaseId: string | null
+    decision: $Enums.KycDecisionStatus | null
+    reason: string | null
+    actorType: $Enums.DecisionActorType | null
+    actorId: string | null
+    tierId: string | null
+    riskScore: number | null
+    createdAt: Date | null
+  }
+
+  export type KycCaseDecisionMaxAggregateOutputType = {
+    id: string | null
+    kycCaseId: string | null
+    decision: $Enums.KycDecisionStatus | null
+    reason: string | null
+    actorType: $Enums.DecisionActorType | null
+    actorId: string | null
+    tierId: string | null
+    riskScore: number | null
+    createdAt: Date | null
+  }
+
+  export type KycCaseDecisionCountAggregateOutputType = {
+    id: number
+    kycCaseId: number
+    decision: number
+    reason: number
+    actorType: number
+    actorId: number
+    tierId: number
+    riskScore: number
+    outstanding: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type KycCaseDecisionAvgAggregateInputType = {
+    riskScore?: true
+  }
+
+  export type KycCaseDecisionSumAggregateInputType = {
+    riskScore?: true
+  }
+
+  export type KycCaseDecisionMinAggregateInputType = {
+    id?: true
+    kycCaseId?: true
+    decision?: true
+    reason?: true
+    actorType?: true
+    actorId?: true
+    tierId?: true
+    riskScore?: true
+    createdAt?: true
+  }
+
+  export type KycCaseDecisionMaxAggregateInputType = {
+    id?: true
+    kycCaseId?: true
+    decision?: true
+    reason?: true
+    actorType?: true
+    actorId?: true
+    tierId?: true
+    riskScore?: true
+    createdAt?: true
+  }
+
+  export type KycCaseDecisionCountAggregateInputType = {
+    id?: true
+    kycCaseId?: true
+    decision?: true
+    reason?: true
+    actorType?: true
+    actorId?: true
+    tierId?: true
+    riskScore?: true
+    outstanding?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type KycCaseDecisionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which KycCaseDecision to aggregate.
+     */
+    where?: KycCaseDecisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KycCaseDecisions to fetch.
+     */
+    orderBy?: KycCaseDecisionOrderByWithRelationInput | KycCaseDecisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: KycCaseDecisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KycCaseDecisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KycCaseDecisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned KycCaseDecisions
+    **/
+    _count?: true | KycCaseDecisionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: KycCaseDecisionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: KycCaseDecisionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: KycCaseDecisionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: KycCaseDecisionMaxAggregateInputType
+  }
+
+  export type GetKycCaseDecisionAggregateType<T extends KycCaseDecisionAggregateArgs> = {
+        [P in keyof T & keyof AggregateKycCaseDecision]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateKycCaseDecision[P]>
+      : GetScalarType<T[P], AggregateKycCaseDecision[P]>
+  }
+
+
+
+
+  export type KycCaseDecisionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KycCaseDecisionWhereInput
+    orderBy?: KycCaseDecisionOrderByWithAggregationInput | KycCaseDecisionOrderByWithAggregationInput[]
+    by: KycCaseDecisionScalarFieldEnum[] | KycCaseDecisionScalarFieldEnum
+    having?: KycCaseDecisionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: KycCaseDecisionCountAggregateInputType | true
+    _avg?: KycCaseDecisionAvgAggregateInputType
+    _sum?: KycCaseDecisionSumAggregateInputType
+    _min?: KycCaseDecisionMinAggregateInputType
+    _max?: KycCaseDecisionMaxAggregateInputType
+  }
+
+  export type KycCaseDecisionGroupByOutputType = {
+    id: string
+    kycCaseId: string
+    decision: $Enums.KycDecisionStatus
+    reason: string | null
+    actorType: $Enums.DecisionActorType
+    actorId: string | null
+    tierId: string | null
+    riskScore: number | null
+    outstanding: JsonValue | null
+    createdAt: Date
+    _count: KycCaseDecisionCountAggregateOutputType | null
+    _avg: KycCaseDecisionAvgAggregateOutputType | null
+    _sum: KycCaseDecisionSumAggregateOutputType | null
+    _min: KycCaseDecisionMinAggregateOutputType | null
+    _max: KycCaseDecisionMaxAggregateOutputType | null
+  }
+
+  type GetKycCaseDecisionGroupByPayload<T extends KycCaseDecisionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<KycCaseDecisionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof KycCaseDecisionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], KycCaseDecisionGroupByOutputType[P]>
+            : GetScalarType<T[P], KycCaseDecisionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type KycCaseDecisionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    kycCaseId?: boolean
+    decision?: boolean
+    reason?: boolean
+    actorType?: boolean
+    actorId?: boolean
+    tierId?: boolean
+    riskScore?: boolean
+    outstanding?: boolean
+    createdAt?: boolean
+    kycCase?: boolean | KycCaseDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["kycCaseDecision"]>
+
+  export type KycCaseDecisionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    kycCaseId?: boolean
+    decision?: boolean
+    reason?: boolean
+    actorType?: boolean
+    actorId?: boolean
+    tierId?: boolean
+    riskScore?: boolean
+    outstanding?: boolean
+    createdAt?: boolean
+    kycCase?: boolean | KycCaseDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["kycCaseDecision"]>
+
+  export type KycCaseDecisionSelectScalar = {
+    id?: boolean
+    kycCaseId?: boolean
+    decision?: boolean
+    reason?: boolean
+    actorType?: boolean
+    actorId?: boolean
+    tierId?: boolean
+    riskScore?: boolean
+    outstanding?: boolean
+    createdAt?: boolean
+  }
+
+  export type KycCaseDecisionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    kycCase?: boolean | KycCaseDefaultArgs<ExtArgs>
+  }
+  export type KycCaseDecisionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    kycCase?: boolean | KycCaseDefaultArgs<ExtArgs>
+  }
+
+  export type $KycCaseDecisionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "KycCaseDecision"
+    objects: {
+      kycCase: Prisma.$KycCasePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      kycCaseId: string
+      decision: $Enums.KycDecisionStatus
+      reason: string | null
+      actorType: $Enums.DecisionActorType
+      actorId: string | null
+      tierId: string | null
+      riskScore: number | null
+      outstanding: Prisma.JsonValue | null
+      createdAt: Date
+    }, ExtArgs["result"]["kycCaseDecision"]>
+    composites: {}
+  }
+
+  type KycCaseDecisionGetPayload<S extends boolean | null | undefined | KycCaseDecisionDefaultArgs> = $Result.GetResult<Prisma.$KycCaseDecisionPayload, S>
+
+  type KycCaseDecisionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<KycCaseDecisionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: KycCaseDecisionCountAggregateInputType | true
+    }
+
+  export interface KycCaseDecisionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['KycCaseDecision'], meta: { name: 'KycCaseDecision' } }
+    /**
+     * Find zero or one KycCaseDecision that matches the filter.
+     * @param {KycCaseDecisionFindUniqueArgs} args - Arguments to find a KycCaseDecision
+     * @example
+     * // Get one KycCaseDecision
+     * const kycCaseDecision = await prisma.kycCaseDecision.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends KycCaseDecisionFindUniqueArgs>(args: SelectSubset<T, KycCaseDecisionFindUniqueArgs<ExtArgs>>): Prisma__KycCaseDecisionClient<$Result.GetResult<Prisma.$KycCaseDecisionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one KycCaseDecision that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {KycCaseDecisionFindUniqueOrThrowArgs} args - Arguments to find a KycCaseDecision
+     * @example
+     * // Get one KycCaseDecision
+     * const kycCaseDecision = await prisma.kycCaseDecision.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends KycCaseDecisionFindUniqueOrThrowArgs>(args: SelectSubset<T, KycCaseDecisionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__KycCaseDecisionClient<$Result.GetResult<Prisma.$KycCaseDecisionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first KycCaseDecision that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KycCaseDecisionFindFirstArgs} args - Arguments to find a KycCaseDecision
+     * @example
+     * // Get one KycCaseDecision
+     * const kycCaseDecision = await prisma.kycCaseDecision.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends KycCaseDecisionFindFirstArgs>(args?: SelectSubset<T, KycCaseDecisionFindFirstArgs<ExtArgs>>): Prisma__KycCaseDecisionClient<$Result.GetResult<Prisma.$KycCaseDecisionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first KycCaseDecision that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KycCaseDecisionFindFirstOrThrowArgs} args - Arguments to find a KycCaseDecision
+     * @example
+     * // Get one KycCaseDecision
+     * const kycCaseDecision = await prisma.kycCaseDecision.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends KycCaseDecisionFindFirstOrThrowArgs>(args?: SelectSubset<T, KycCaseDecisionFindFirstOrThrowArgs<ExtArgs>>): Prisma__KycCaseDecisionClient<$Result.GetResult<Prisma.$KycCaseDecisionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more KycCaseDecisions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KycCaseDecisionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all KycCaseDecisions
+     * const kycCaseDecisions = await prisma.kycCaseDecision.findMany()
+     * 
+     * // Get first 10 KycCaseDecisions
+     * const kycCaseDecisions = await prisma.kycCaseDecision.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const kycCaseDecisionWithIdOnly = await prisma.kycCaseDecision.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends KycCaseDecisionFindManyArgs>(args?: SelectSubset<T, KycCaseDecisionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KycCaseDecisionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a KycCaseDecision.
+     * @param {KycCaseDecisionCreateArgs} args - Arguments to create a KycCaseDecision.
+     * @example
+     * // Create one KycCaseDecision
+     * const KycCaseDecision = await prisma.kycCaseDecision.create({
+     *   data: {
+     *     // ... data to create a KycCaseDecision
+     *   }
+     * })
+     * 
+     */
+    create<T extends KycCaseDecisionCreateArgs>(args: SelectSubset<T, KycCaseDecisionCreateArgs<ExtArgs>>): Prisma__KycCaseDecisionClient<$Result.GetResult<Prisma.$KycCaseDecisionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many KycCaseDecisions.
+     * @param {KycCaseDecisionCreateManyArgs} args - Arguments to create many KycCaseDecisions.
+     * @example
+     * // Create many KycCaseDecisions
+     * const kycCaseDecision = await prisma.kycCaseDecision.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends KycCaseDecisionCreateManyArgs>(args?: SelectSubset<T, KycCaseDecisionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many KycCaseDecisions and returns the data saved in the database.
+     * @param {KycCaseDecisionCreateManyAndReturnArgs} args - Arguments to create many KycCaseDecisions.
+     * @example
+     * // Create many KycCaseDecisions
+     * const kycCaseDecision = await prisma.kycCaseDecision.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many KycCaseDecisions and only return the `id`
+     * const kycCaseDecisionWithIdOnly = await prisma.kycCaseDecision.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends KycCaseDecisionCreateManyAndReturnArgs>(args?: SelectSubset<T, KycCaseDecisionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KycCaseDecisionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a KycCaseDecision.
+     * @param {KycCaseDecisionDeleteArgs} args - Arguments to delete one KycCaseDecision.
+     * @example
+     * // Delete one KycCaseDecision
+     * const KycCaseDecision = await prisma.kycCaseDecision.delete({
+     *   where: {
+     *     // ... filter to delete one KycCaseDecision
+     *   }
+     * })
+     * 
+     */
+    delete<T extends KycCaseDecisionDeleteArgs>(args: SelectSubset<T, KycCaseDecisionDeleteArgs<ExtArgs>>): Prisma__KycCaseDecisionClient<$Result.GetResult<Prisma.$KycCaseDecisionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one KycCaseDecision.
+     * @param {KycCaseDecisionUpdateArgs} args - Arguments to update one KycCaseDecision.
+     * @example
+     * // Update one KycCaseDecision
+     * const kycCaseDecision = await prisma.kycCaseDecision.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends KycCaseDecisionUpdateArgs>(args: SelectSubset<T, KycCaseDecisionUpdateArgs<ExtArgs>>): Prisma__KycCaseDecisionClient<$Result.GetResult<Prisma.$KycCaseDecisionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more KycCaseDecisions.
+     * @param {KycCaseDecisionDeleteManyArgs} args - Arguments to filter KycCaseDecisions to delete.
+     * @example
+     * // Delete a few KycCaseDecisions
+     * const { count } = await prisma.kycCaseDecision.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends KycCaseDecisionDeleteManyArgs>(args?: SelectSubset<T, KycCaseDecisionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more KycCaseDecisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KycCaseDecisionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many KycCaseDecisions
+     * const kycCaseDecision = await prisma.kycCaseDecision.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends KycCaseDecisionUpdateManyArgs>(args: SelectSubset<T, KycCaseDecisionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one KycCaseDecision.
+     * @param {KycCaseDecisionUpsertArgs} args - Arguments to update or create a KycCaseDecision.
+     * @example
+     * // Update or create a KycCaseDecision
+     * const kycCaseDecision = await prisma.kycCaseDecision.upsert({
+     *   create: {
+     *     // ... data to create a KycCaseDecision
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the KycCaseDecision we want to update
+     *   }
+     * })
+     */
+    upsert<T extends KycCaseDecisionUpsertArgs>(args: SelectSubset<T, KycCaseDecisionUpsertArgs<ExtArgs>>): Prisma__KycCaseDecisionClient<$Result.GetResult<Prisma.$KycCaseDecisionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of KycCaseDecisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KycCaseDecisionCountArgs} args - Arguments to filter KycCaseDecisions to count.
+     * @example
+     * // Count the number of KycCaseDecisions
+     * const count = await prisma.kycCaseDecision.count({
+     *   where: {
+     *     // ... the filter for the KycCaseDecisions we want to count
+     *   }
+     * })
+    **/
+    count<T extends KycCaseDecisionCountArgs>(
+      args?: Subset<T, KycCaseDecisionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], KycCaseDecisionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a KycCaseDecision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KycCaseDecisionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends KycCaseDecisionAggregateArgs>(args: Subset<T, KycCaseDecisionAggregateArgs>): Prisma.PrismaPromise<GetKycCaseDecisionAggregateType<T>>
+
+    /**
+     * Group by KycCaseDecision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KycCaseDecisionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends KycCaseDecisionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: KycCaseDecisionGroupByArgs['orderBy'] }
+        : { orderBy?: KycCaseDecisionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, KycCaseDecisionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetKycCaseDecisionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the KycCaseDecision model
+   */
+  readonly fields: KycCaseDecisionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for KycCaseDecision.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__KycCaseDecisionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    kycCase<T extends KycCaseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, KycCaseDefaultArgs<ExtArgs>>): Prisma__KycCaseClient<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the KycCaseDecision model
+   */ 
+  interface KycCaseDecisionFieldRefs {
+    readonly id: FieldRef<"KycCaseDecision", 'String'>
+    readonly kycCaseId: FieldRef<"KycCaseDecision", 'String'>
+    readonly decision: FieldRef<"KycCaseDecision", 'KycDecisionStatus'>
+    readonly reason: FieldRef<"KycCaseDecision", 'String'>
+    readonly actorType: FieldRef<"KycCaseDecision", 'DecisionActorType'>
+    readonly actorId: FieldRef<"KycCaseDecision", 'String'>
+    readonly tierId: FieldRef<"KycCaseDecision", 'String'>
+    readonly riskScore: FieldRef<"KycCaseDecision", 'Float'>
+    readonly outstanding: FieldRef<"KycCaseDecision", 'Json'>
+    readonly createdAt: FieldRef<"KycCaseDecision", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * KycCaseDecision findUnique
+   */
+  export type KycCaseDecisionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KycCaseDecision
+     */
+    select?: KycCaseDecisionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KycCaseDecisionInclude<ExtArgs> | null
+    /**
+     * Filter, which KycCaseDecision to fetch.
+     */
+    where: KycCaseDecisionWhereUniqueInput
+  }
+
+  /**
+   * KycCaseDecision findUniqueOrThrow
+   */
+  export type KycCaseDecisionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KycCaseDecision
+     */
+    select?: KycCaseDecisionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KycCaseDecisionInclude<ExtArgs> | null
+    /**
+     * Filter, which KycCaseDecision to fetch.
+     */
+    where: KycCaseDecisionWhereUniqueInput
+  }
+
+  /**
+   * KycCaseDecision findFirst
+   */
+  export type KycCaseDecisionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KycCaseDecision
+     */
+    select?: KycCaseDecisionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KycCaseDecisionInclude<ExtArgs> | null
+    /**
+     * Filter, which KycCaseDecision to fetch.
+     */
+    where?: KycCaseDecisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KycCaseDecisions to fetch.
+     */
+    orderBy?: KycCaseDecisionOrderByWithRelationInput | KycCaseDecisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for KycCaseDecisions.
+     */
+    cursor?: KycCaseDecisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KycCaseDecisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KycCaseDecisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of KycCaseDecisions.
+     */
+    distinct?: KycCaseDecisionScalarFieldEnum | KycCaseDecisionScalarFieldEnum[]
+  }
+
+  /**
+   * KycCaseDecision findFirstOrThrow
+   */
+  export type KycCaseDecisionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KycCaseDecision
+     */
+    select?: KycCaseDecisionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KycCaseDecisionInclude<ExtArgs> | null
+    /**
+     * Filter, which KycCaseDecision to fetch.
+     */
+    where?: KycCaseDecisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KycCaseDecisions to fetch.
+     */
+    orderBy?: KycCaseDecisionOrderByWithRelationInput | KycCaseDecisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for KycCaseDecisions.
+     */
+    cursor?: KycCaseDecisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KycCaseDecisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KycCaseDecisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of KycCaseDecisions.
+     */
+    distinct?: KycCaseDecisionScalarFieldEnum | KycCaseDecisionScalarFieldEnum[]
+  }
+
+  /**
+   * KycCaseDecision findMany
+   */
+  export type KycCaseDecisionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KycCaseDecision
+     */
+    select?: KycCaseDecisionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KycCaseDecisionInclude<ExtArgs> | null
+    /**
+     * Filter, which KycCaseDecisions to fetch.
+     */
+    where?: KycCaseDecisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KycCaseDecisions to fetch.
+     */
+    orderBy?: KycCaseDecisionOrderByWithRelationInput | KycCaseDecisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing KycCaseDecisions.
+     */
+    cursor?: KycCaseDecisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KycCaseDecisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KycCaseDecisions.
+     */
+    skip?: number
+    distinct?: KycCaseDecisionScalarFieldEnum | KycCaseDecisionScalarFieldEnum[]
+  }
+
+  /**
+   * KycCaseDecision create
+   */
+  export type KycCaseDecisionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KycCaseDecision
+     */
+    select?: KycCaseDecisionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KycCaseDecisionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a KycCaseDecision.
+     */
+    data: XOR<KycCaseDecisionCreateInput, KycCaseDecisionUncheckedCreateInput>
+  }
+
+  /**
+   * KycCaseDecision createMany
+   */
+  export type KycCaseDecisionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many KycCaseDecisions.
+     */
+    data: KycCaseDecisionCreateManyInput | KycCaseDecisionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * KycCaseDecision createManyAndReturn
+   */
+  export type KycCaseDecisionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KycCaseDecision
+     */
+    select?: KycCaseDecisionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many KycCaseDecisions.
+     */
+    data: KycCaseDecisionCreateManyInput | KycCaseDecisionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KycCaseDecisionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * KycCaseDecision update
+   */
+  export type KycCaseDecisionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KycCaseDecision
+     */
+    select?: KycCaseDecisionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KycCaseDecisionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a KycCaseDecision.
+     */
+    data: XOR<KycCaseDecisionUpdateInput, KycCaseDecisionUncheckedUpdateInput>
+    /**
+     * Choose, which KycCaseDecision to update.
+     */
+    where: KycCaseDecisionWhereUniqueInput
+  }
+
+  /**
+   * KycCaseDecision updateMany
+   */
+  export type KycCaseDecisionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update KycCaseDecisions.
+     */
+    data: XOR<KycCaseDecisionUpdateManyMutationInput, KycCaseDecisionUncheckedUpdateManyInput>
+    /**
+     * Filter which KycCaseDecisions to update
+     */
+    where?: KycCaseDecisionWhereInput
+  }
+
+  /**
+   * KycCaseDecision upsert
+   */
+  export type KycCaseDecisionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KycCaseDecision
+     */
+    select?: KycCaseDecisionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KycCaseDecisionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the KycCaseDecision to update in case it exists.
+     */
+    where: KycCaseDecisionWhereUniqueInput
+    /**
+     * In case the KycCaseDecision found by the `where` argument doesn't exist, create a new KycCaseDecision with this data.
+     */
+    create: XOR<KycCaseDecisionCreateInput, KycCaseDecisionUncheckedCreateInput>
+    /**
+     * In case the KycCaseDecision was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<KycCaseDecisionUpdateInput, KycCaseDecisionUncheckedUpdateInput>
+  }
+
+  /**
+   * KycCaseDecision delete
+   */
+  export type KycCaseDecisionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KycCaseDecision
+     */
+    select?: KycCaseDecisionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KycCaseDecisionInclude<ExtArgs> | null
+    /**
+     * Filter which KycCaseDecision to delete.
+     */
+    where: KycCaseDecisionWhereUniqueInput
+  }
+
+  /**
+   * KycCaseDecision deleteMany
+   */
+  export type KycCaseDecisionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which KycCaseDecisions to delete
+     */
+    where?: KycCaseDecisionWhereInput
+  }
+
+  /**
+   * KycCaseDecision without action
+   */
+  export type KycCaseDecisionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KycCaseDecision
+     */
+    select?: KycCaseDecisionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KycCaseDecisionInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -11025,11 +14534,35 @@ export namespace Prisma {
     documentType: 'documentType',
     label: 'label',
     description: 'description',
-    isMandatory: 'isMandatory',
+    level: 'level',
     createdAt: 'createdAt'
   };
 
   export type DocumentRequirementScalarFieldEnum = (typeof DocumentRequirementScalarFieldEnum)[keyof typeof DocumentRequirementScalarFieldEnum]
+
+
+  export const VerificationTierScalarFieldEnum: {
+    id: 'id',
+    clientId: 'clientId',
+    code: 'code',
+    name: 'name',
+    rank: 'rank',
+    description: 'description',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type VerificationTierScalarFieldEnum = (typeof VerificationTierScalarFieldEnum)[keyof typeof VerificationTierScalarFieldEnum]
+
+
+  export const DocumentRequirementTierLevelScalarFieldEnum: {
+    id: 'id',
+    requirementId: 'requirementId',
+    tierId: 'tierId',
+    level: 'level'
+  };
+
+  export type DocumentRequirementTierLevelScalarFieldEnum = (typeof DocumentRequirementTierLevelScalarFieldEnum)[keyof typeof DocumentRequirementTierLevelScalarFieldEnum]
 
 
   export const WebhookEndpointScalarFieldEnum: {
@@ -11072,6 +14605,7 @@ export namespace Prisma {
     externalRef: 'externalRef',
     subjectType: 'subjectType',
     kybEntityType: 'kybEntityType',
+    tierId: 'tierId',
     verificationType: 'verificationType',
     provider: 'provider',
     status: 'status',
@@ -11109,6 +14643,8 @@ export namespace Prisma {
     id: 'id',
     kycCaseId: 'kycCaseId',
     documentType: 'documentType',
+    level: 'level',
+    label: 'label',
     status: 'status',
     fileRef: 'fileRef',
     notes: 'notes',
@@ -11119,6 +14655,22 @@ export namespace Prisma {
   };
 
   export type KycCaseDocumentScalarFieldEnum = (typeof KycCaseDocumentScalarFieldEnum)[keyof typeof KycCaseDocumentScalarFieldEnum]
+
+
+  export const KycCaseDecisionScalarFieldEnum: {
+    id: 'id',
+    kycCaseId: 'kycCaseId',
+    decision: 'decision',
+    reason: 'reason',
+    actorType: 'actorType',
+    actorId: 'actorId',
+    tierId: 'tierId',
+    riskScore: 'riskScore',
+    outstanding: 'outstanding',
+    createdAt: 'createdAt'
+  };
+
+  export type KycCaseDecisionScalarFieldEnum = (typeof KycCaseDecisionScalarFieldEnum)[keyof typeof KycCaseDecisionScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -11280,6 +14832,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'RequirementLevel'
+   */
+  export type EnumRequirementLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RequirementLevel'>
+    
+
+
+  /**
+   * Reference to a field of type 'RequirementLevel[]'
+   */
+  export type ListEnumRequirementLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RequirementLevel[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int'
+   */
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Json'
    */
   export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -11297,20 +14877,6 @@ export namespace Prisma {
    * Reference to a field of type 'WebhookDeliveryStatus[]'
    */
   export type ListEnumWebhookDeliveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WebhookDeliveryStatus[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int'
-   */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int[]'
-   */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -11396,6 +14962,20 @@ export namespace Prisma {
    */
   export type ListEnumDocumentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentStatus[]'>
     
+
+
+  /**
+   * Reference to a field of type 'DecisionActorType'
+   */
+  export type EnumDecisionActorTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DecisionActorType'>
+    
+
+
+  /**
+   * Reference to a field of type 'DecisionActorType[]'
+   */
+  export type ListEnumDecisionActorTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DecisionActorType[]'>
+    
   /**
    * Deep Input Types
    */
@@ -11418,6 +14998,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointListRelationFilter
     documentRequirements?: DocumentRequirementListRelationFilter
     users?: VetxUserListRelationFilter
+    verificationTiers?: VerificationTierListRelationFilter
   }
 
   export type VetxClientOrderByWithRelationInput = {
@@ -11434,6 +15015,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointOrderByRelationAggregateInput
     documentRequirements?: DocumentRequirementOrderByRelationAggregateInput
     users?: VetxUserOrderByRelationAggregateInput
+    verificationTiers?: VerificationTierOrderByRelationAggregateInput
   }
 
   export type VetxClientWhereUniqueInput = Prisma.AtLeast<{
@@ -11453,6 +15035,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointListRelationFilter
     documentRequirements?: DocumentRequirementListRelationFilter
     users?: VetxUserListRelationFilter
+    verificationTiers?: VerificationTierListRelationFilter
   }, "id">
 
   export type VetxClientOrderByWithAggregationInput = {
@@ -11642,9 +15225,10 @@ export namespace Prisma {
     documentType?: EnumKycDocumentTypeFilter<"DocumentRequirement"> | $Enums.KycDocumentType
     label?: StringFilter<"DocumentRequirement"> | string
     description?: StringNullableFilter<"DocumentRequirement"> | string | null
-    isMandatory?: BoolFilter<"DocumentRequirement"> | boolean
+    level?: EnumRequirementLevelFilter<"DocumentRequirement"> | $Enums.RequirementLevel
     createdAt?: DateTimeFilter<"DocumentRequirement"> | Date | string
     client?: XOR<VetxClientRelationFilter, VetxClientWhereInput>
+    tierLevels?: DocumentRequirementTierLevelListRelationFilter
   }
 
   export type DocumentRequirementOrderByWithRelationInput = {
@@ -11654,9 +15238,10 @@ export namespace Prisma {
     documentType?: SortOrder
     label?: SortOrder
     description?: SortOrderInput | SortOrder
-    isMandatory?: SortOrder
+    level?: SortOrder
     createdAt?: SortOrder
     client?: VetxClientOrderByWithRelationInput
+    tierLevels?: DocumentRequirementTierLevelOrderByRelationAggregateInput
   }
 
   export type DocumentRequirementWhereUniqueInput = Prisma.AtLeast<{
@@ -11670,9 +15255,10 @@ export namespace Prisma {
     documentType?: EnumKycDocumentTypeFilter<"DocumentRequirement"> | $Enums.KycDocumentType
     label?: StringFilter<"DocumentRequirement"> | string
     description?: StringNullableFilter<"DocumentRequirement"> | string | null
-    isMandatory?: BoolFilter<"DocumentRequirement"> | boolean
+    level?: EnumRequirementLevelFilter<"DocumentRequirement"> | $Enums.RequirementLevel
     createdAt?: DateTimeFilter<"DocumentRequirement"> | Date | string
     client?: XOR<VetxClientRelationFilter, VetxClientWhereInput>
+    tierLevels?: DocumentRequirementTierLevelListRelationFilter
   }, "id" | "clientId_entityType_documentType">
 
   export type DocumentRequirementOrderByWithAggregationInput = {
@@ -11682,7 +15268,7 @@ export namespace Prisma {
     documentType?: SortOrder
     label?: SortOrder
     description?: SortOrderInput | SortOrder
-    isMandatory?: SortOrder
+    level?: SortOrder
     createdAt?: SortOrder
     _count?: DocumentRequirementCountOrderByAggregateInput
     _max?: DocumentRequirementMaxOrderByAggregateInput
@@ -11699,8 +15285,142 @@ export namespace Prisma {
     documentType?: EnumKycDocumentTypeWithAggregatesFilter<"DocumentRequirement"> | $Enums.KycDocumentType
     label?: StringWithAggregatesFilter<"DocumentRequirement"> | string
     description?: StringNullableWithAggregatesFilter<"DocumentRequirement"> | string | null
-    isMandatory?: BoolWithAggregatesFilter<"DocumentRequirement"> | boolean
+    level?: EnumRequirementLevelWithAggregatesFilter<"DocumentRequirement"> | $Enums.RequirementLevel
     createdAt?: DateTimeWithAggregatesFilter<"DocumentRequirement"> | Date | string
+  }
+
+  export type VerificationTierWhereInput = {
+    AND?: VerificationTierWhereInput | VerificationTierWhereInput[]
+    OR?: VerificationTierWhereInput[]
+    NOT?: VerificationTierWhereInput | VerificationTierWhereInput[]
+    id?: StringFilter<"VerificationTier"> | string
+    clientId?: StringFilter<"VerificationTier"> | string
+    code?: StringFilter<"VerificationTier"> | string
+    name?: StringFilter<"VerificationTier"> | string
+    rank?: IntFilter<"VerificationTier"> | number
+    description?: StringNullableFilter<"VerificationTier"> | string | null
+    createdAt?: DateTimeFilter<"VerificationTier"> | Date | string
+    updatedAt?: DateTimeFilter<"VerificationTier"> | Date | string
+    client?: XOR<VetxClientRelationFilter, VetxClientWhereInput>
+    requirementLevels?: DocumentRequirementTierLevelListRelationFilter
+    kycCases?: KycCaseListRelationFilter
+  }
+
+  export type VerificationTierOrderByWithRelationInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    rank?: SortOrder
+    description?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    client?: VetxClientOrderByWithRelationInput
+    requirementLevels?: DocumentRequirementTierLevelOrderByRelationAggregateInput
+    kycCases?: KycCaseOrderByRelationAggregateInput
+  }
+
+  export type VerificationTierWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    clientId_code?: VerificationTierClientIdCodeCompoundUniqueInput
+    clientId_rank?: VerificationTierClientIdRankCompoundUniqueInput
+    AND?: VerificationTierWhereInput | VerificationTierWhereInput[]
+    OR?: VerificationTierWhereInput[]
+    NOT?: VerificationTierWhereInput | VerificationTierWhereInput[]
+    clientId?: StringFilter<"VerificationTier"> | string
+    code?: StringFilter<"VerificationTier"> | string
+    name?: StringFilter<"VerificationTier"> | string
+    rank?: IntFilter<"VerificationTier"> | number
+    description?: StringNullableFilter<"VerificationTier"> | string | null
+    createdAt?: DateTimeFilter<"VerificationTier"> | Date | string
+    updatedAt?: DateTimeFilter<"VerificationTier"> | Date | string
+    client?: XOR<VetxClientRelationFilter, VetxClientWhereInput>
+    requirementLevels?: DocumentRequirementTierLevelListRelationFilter
+    kycCases?: KycCaseListRelationFilter
+  }, "id" | "clientId_code" | "clientId_rank">
+
+  export type VerificationTierOrderByWithAggregationInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    rank?: SortOrder
+    description?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: VerificationTierCountOrderByAggregateInput
+    _avg?: VerificationTierAvgOrderByAggregateInput
+    _max?: VerificationTierMaxOrderByAggregateInput
+    _min?: VerificationTierMinOrderByAggregateInput
+    _sum?: VerificationTierSumOrderByAggregateInput
+  }
+
+  export type VerificationTierScalarWhereWithAggregatesInput = {
+    AND?: VerificationTierScalarWhereWithAggregatesInput | VerificationTierScalarWhereWithAggregatesInput[]
+    OR?: VerificationTierScalarWhereWithAggregatesInput[]
+    NOT?: VerificationTierScalarWhereWithAggregatesInput | VerificationTierScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"VerificationTier"> | string
+    clientId?: StringWithAggregatesFilter<"VerificationTier"> | string
+    code?: StringWithAggregatesFilter<"VerificationTier"> | string
+    name?: StringWithAggregatesFilter<"VerificationTier"> | string
+    rank?: IntWithAggregatesFilter<"VerificationTier"> | number
+    description?: StringNullableWithAggregatesFilter<"VerificationTier"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"VerificationTier"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"VerificationTier"> | Date | string
+  }
+
+  export type DocumentRequirementTierLevelWhereInput = {
+    AND?: DocumentRequirementTierLevelWhereInput | DocumentRequirementTierLevelWhereInput[]
+    OR?: DocumentRequirementTierLevelWhereInput[]
+    NOT?: DocumentRequirementTierLevelWhereInput | DocumentRequirementTierLevelWhereInput[]
+    id?: StringFilter<"DocumentRequirementTierLevel"> | string
+    requirementId?: StringFilter<"DocumentRequirementTierLevel"> | string
+    tierId?: StringFilter<"DocumentRequirementTierLevel"> | string
+    level?: EnumRequirementLevelFilter<"DocumentRequirementTierLevel"> | $Enums.RequirementLevel
+    requirement?: XOR<DocumentRequirementRelationFilter, DocumentRequirementWhereInput>
+    tier?: XOR<VerificationTierRelationFilter, VerificationTierWhereInput>
+  }
+
+  export type DocumentRequirementTierLevelOrderByWithRelationInput = {
+    id?: SortOrder
+    requirementId?: SortOrder
+    tierId?: SortOrder
+    level?: SortOrder
+    requirement?: DocumentRequirementOrderByWithRelationInput
+    tier?: VerificationTierOrderByWithRelationInput
+  }
+
+  export type DocumentRequirementTierLevelWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    requirementId_tierId?: DocumentRequirementTierLevelRequirementIdTierIdCompoundUniqueInput
+    AND?: DocumentRequirementTierLevelWhereInput | DocumentRequirementTierLevelWhereInput[]
+    OR?: DocumentRequirementTierLevelWhereInput[]
+    NOT?: DocumentRequirementTierLevelWhereInput | DocumentRequirementTierLevelWhereInput[]
+    requirementId?: StringFilter<"DocumentRequirementTierLevel"> | string
+    tierId?: StringFilter<"DocumentRequirementTierLevel"> | string
+    level?: EnumRequirementLevelFilter<"DocumentRequirementTierLevel"> | $Enums.RequirementLevel
+    requirement?: XOR<DocumentRequirementRelationFilter, DocumentRequirementWhereInput>
+    tier?: XOR<VerificationTierRelationFilter, VerificationTierWhereInput>
+  }, "id" | "requirementId_tierId">
+
+  export type DocumentRequirementTierLevelOrderByWithAggregationInput = {
+    id?: SortOrder
+    requirementId?: SortOrder
+    tierId?: SortOrder
+    level?: SortOrder
+    _count?: DocumentRequirementTierLevelCountOrderByAggregateInput
+    _max?: DocumentRequirementTierLevelMaxOrderByAggregateInput
+    _min?: DocumentRequirementTierLevelMinOrderByAggregateInput
+  }
+
+  export type DocumentRequirementTierLevelScalarWhereWithAggregatesInput = {
+    AND?: DocumentRequirementTierLevelScalarWhereWithAggregatesInput | DocumentRequirementTierLevelScalarWhereWithAggregatesInput[]
+    OR?: DocumentRequirementTierLevelScalarWhereWithAggregatesInput[]
+    NOT?: DocumentRequirementTierLevelScalarWhereWithAggregatesInput | DocumentRequirementTierLevelScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DocumentRequirementTierLevel"> | string
+    requirementId?: StringWithAggregatesFilter<"DocumentRequirementTierLevel"> | string
+    tierId?: StringWithAggregatesFilter<"DocumentRequirementTierLevel"> | string
+    level?: EnumRequirementLevelWithAggregatesFilter<"DocumentRequirementTierLevel"> | $Enums.RequirementLevel
   }
 
   export type WebhookEndpointWhereInput = {
@@ -11887,6 +15607,7 @@ export namespace Prisma {
     externalRef?: StringNullableFilter<"KycCase"> | string | null
     subjectType?: EnumKycSubjectTypeFilter<"KycCase"> | $Enums.KycSubjectType
     kybEntityType?: EnumKybEntityTypeNullableFilter<"KycCase"> | $Enums.KybEntityType | null
+    tierId?: StringNullableFilter<"KycCase"> | string | null
     verificationType?: EnumKycVerificationTypeFilter<"KycCase"> | $Enums.KycVerificationType
     provider?: StringFilter<"KycCase"> | string
     status?: EnumKycCaseStatusFilter<"KycCase"> | $Enums.KycCaseStatus
@@ -11905,8 +15626,10 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"KycCase"> | Date | string
     updatedAt?: DateTimeFilter<"KycCase"> | Date | string
     client?: XOR<VetxClientRelationFilter, VetxClientWhereInput>
+    tier?: XOR<VerificationTierNullableRelationFilter, VerificationTierWhereInput> | null
     webhookEvents?: KycWebhookEventListRelationFilter
     documents?: KycCaseDocumentListRelationFilter
+    decisions?: KycCaseDecisionListRelationFilter
   }
 
   export type KycCaseOrderByWithRelationInput = {
@@ -11915,6 +15638,7 @@ export namespace Prisma {
     externalRef?: SortOrderInput | SortOrder
     subjectType?: SortOrder
     kybEntityType?: SortOrderInput | SortOrder
+    tierId?: SortOrderInput | SortOrder
     verificationType?: SortOrder
     provider?: SortOrder
     status?: SortOrder
@@ -11933,8 +15657,10 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     client?: VetxClientOrderByWithRelationInput
+    tier?: VerificationTierOrderByWithRelationInput
     webhookEvents?: KycWebhookEventOrderByRelationAggregateInput
     documents?: KycCaseDocumentOrderByRelationAggregateInput
+    decisions?: KycCaseDecisionOrderByRelationAggregateInput
   }
 
   export type KycCaseWhereUniqueInput = Prisma.AtLeast<{
@@ -11948,6 +15674,7 @@ export namespace Prisma {
     externalRef?: StringNullableFilter<"KycCase"> | string | null
     subjectType?: EnumKycSubjectTypeFilter<"KycCase"> | $Enums.KycSubjectType
     kybEntityType?: EnumKybEntityTypeNullableFilter<"KycCase"> | $Enums.KybEntityType | null
+    tierId?: StringNullableFilter<"KycCase"> | string | null
     verificationType?: EnumKycVerificationTypeFilter<"KycCase"> | $Enums.KycVerificationType
     provider?: StringFilter<"KycCase"> | string
     status?: EnumKycCaseStatusFilter<"KycCase"> | $Enums.KycCaseStatus
@@ -11964,8 +15691,10 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"KycCase"> | Date | string
     updatedAt?: DateTimeFilter<"KycCase"> | Date | string
     client?: XOR<VetxClientRelationFilter, VetxClientWhereInput>
+    tier?: XOR<VerificationTierNullableRelationFilter, VerificationTierWhereInput> | null
     webhookEvents?: KycWebhookEventListRelationFilter
     documents?: KycCaseDocumentListRelationFilter
+    decisions?: KycCaseDecisionListRelationFilter
   }, "id" | "providerWorkflowRuntimeId" | "correlationId">
 
   export type KycCaseOrderByWithAggregationInput = {
@@ -11974,6 +15703,7 @@ export namespace Prisma {
     externalRef?: SortOrderInput | SortOrder
     subjectType?: SortOrder
     kybEntityType?: SortOrderInput | SortOrder
+    tierId?: SortOrderInput | SortOrder
     verificationType?: SortOrder
     provider?: SortOrder
     status?: SortOrder
@@ -12007,6 +15737,7 @@ export namespace Prisma {
     externalRef?: StringNullableWithAggregatesFilter<"KycCase"> | string | null
     subjectType?: EnumKycSubjectTypeWithAggregatesFilter<"KycCase"> | $Enums.KycSubjectType
     kybEntityType?: EnumKybEntityTypeNullableWithAggregatesFilter<"KycCase"> | $Enums.KybEntityType | null
+    tierId?: StringNullableWithAggregatesFilter<"KycCase"> | string | null
     verificationType?: EnumKycVerificationTypeWithAggregatesFilter<"KycCase"> | $Enums.KycVerificationType
     provider?: StringWithAggregatesFilter<"KycCase"> | string
     status?: EnumKycCaseStatusWithAggregatesFilter<"KycCase"> | $Enums.KycCaseStatus
@@ -12088,6 +15819,8 @@ export namespace Prisma {
     id?: StringFilter<"KycCaseDocument"> | string
     kycCaseId?: StringFilter<"KycCaseDocument"> | string
     documentType?: EnumKycDocumentTypeFilter<"KycCaseDocument"> | $Enums.KycDocumentType
+    level?: EnumRequirementLevelFilter<"KycCaseDocument"> | $Enums.RequirementLevel
+    label?: StringNullableFilter<"KycCaseDocument"> | string | null
     status?: EnumDocumentStatusFilter<"KycCaseDocument"> | $Enums.DocumentStatus
     fileRef?: StringNullableFilter<"KycCaseDocument"> | string | null
     notes?: StringNullableFilter<"KycCaseDocument"> | string | null
@@ -12102,6 +15835,8 @@ export namespace Prisma {
     id?: SortOrder
     kycCaseId?: SortOrder
     documentType?: SortOrder
+    level?: SortOrder
+    label?: SortOrderInput | SortOrder
     status?: SortOrder
     fileRef?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
@@ -12120,6 +15855,8 @@ export namespace Prisma {
     NOT?: KycCaseDocumentWhereInput | KycCaseDocumentWhereInput[]
     kycCaseId?: StringFilter<"KycCaseDocument"> | string
     documentType?: EnumKycDocumentTypeFilter<"KycCaseDocument"> | $Enums.KycDocumentType
+    level?: EnumRequirementLevelFilter<"KycCaseDocument"> | $Enums.RequirementLevel
+    label?: StringNullableFilter<"KycCaseDocument"> | string | null
     status?: EnumDocumentStatusFilter<"KycCaseDocument"> | $Enums.DocumentStatus
     fileRef?: StringNullableFilter<"KycCaseDocument"> | string | null
     notes?: StringNullableFilter<"KycCaseDocument"> | string | null
@@ -12134,6 +15871,8 @@ export namespace Prisma {
     id?: SortOrder
     kycCaseId?: SortOrder
     documentType?: SortOrder
+    level?: SortOrder
+    label?: SortOrderInput | SortOrder
     status?: SortOrder
     fileRef?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
@@ -12153,6 +15892,8 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"KycCaseDocument"> | string
     kycCaseId?: StringWithAggregatesFilter<"KycCaseDocument"> | string
     documentType?: EnumKycDocumentTypeWithAggregatesFilter<"KycCaseDocument"> | $Enums.KycDocumentType
+    level?: EnumRequirementLevelWithAggregatesFilter<"KycCaseDocument"> | $Enums.RequirementLevel
+    label?: StringNullableWithAggregatesFilter<"KycCaseDocument"> | string | null
     status?: EnumDocumentStatusWithAggregatesFilter<"KycCaseDocument"> | $Enums.DocumentStatus
     fileRef?: StringNullableWithAggregatesFilter<"KycCaseDocument"> | string | null
     notes?: StringNullableWithAggregatesFilter<"KycCaseDocument"> | string | null
@@ -12160,6 +15901,88 @@ export namespace Prisma {
     reviewedAt?: DateTimeNullableWithAggregatesFilter<"KycCaseDocument"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"KycCaseDocument"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"KycCaseDocument"> | Date | string
+  }
+
+  export type KycCaseDecisionWhereInput = {
+    AND?: KycCaseDecisionWhereInput | KycCaseDecisionWhereInput[]
+    OR?: KycCaseDecisionWhereInput[]
+    NOT?: KycCaseDecisionWhereInput | KycCaseDecisionWhereInput[]
+    id?: StringFilter<"KycCaseDecision"> | string
+    kycCaseId?: StringFilter<"KycCaseDecision"> | string
+    decision?: EnumKycDecisionStatusFilter<"KycCaseDecision"> | $Enums.KycDecisionStatus
+    reason?: StringNullableFilter<"KycCaseDecision"> | string | null
+    actorType?: EnumDecisionActorTypeFilter<"KycCaseDecision"> | $Enums.DecisionActorType
+    actorId?: StringNullableFilter<"KycCaseDecision"> | string | null
+    tierId?: StringNullableFilter<"KycCaseDecision"> | string | null
+    riskScore?: FloatNullableFilter<"KycCaseDecision"> | number | null
+    outstanding?: JsonNullableFilter<"KycCaseDecision">
+    createdAt?: DateTimeFilter<"KycCaseDecision"> | Date | string
+    kycCase?: XOR<KycCaseRelationFilter, KycCaseWhereInput>
+  }
+
+  export type KycCaseDecisionOrderByWithRelationInput = {
+    id?: SortOrder
+    kycCaseId?: SortOrder
+    decision?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    tierId?: SortOrderInput | SortOrder
+    riskScore?: SortOrderInput | SortOrder
+    outstanding?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    kycCase?: KycCaseOrderByWithRelationInput
+  }
+
+  export type KycCaseDecisionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: KycCaseDecisionWhereInput | KycCaseDecisionWhereInput[]
+    OR?: KycCaseDecisionWhereInput[]
+    NOT?: KycCaseDecisionWhereInput | KycCaseDecisionWhereInput[]
+    kycCaseId?: StringFilter<"KycCaseDecision"> | string
+    decision?: EnumKycDecisionStatusFilter<"KycCaseDecision"> | $Enums.KycDecisionStatus
+    reason?: StringNullableFilter<"KycCaseDecision"> | string | null
+    actorType?: EnumDecisionActorTypeFilter<"KycCaseDecision"> | $Enums.DecisionActorType
+    actorId?: StringNullableFilter<"KycCaseDecision"> | string | null
+    tierId?: StringNullableFilter<"KycCaseDecision"> | string | null
+    riskScore?: FloatNullableFilter<"KycCaseDecision"> | number | null
+    outstanding?: JsonNullableFilter<"KycCaseDecision">
+    createdAt?: DateTimeFilter<"KycCaseDecision"> | Date | string
+    kycCase?: XOR<KycCaseRelationFilter, KycCaseWhereInput>
+  }, "id">
+
+  export type KycCaseDecisionOrderByWithAggregationInput = {
+    id?: SortOrder
+    kycCaseId?: SortOrder
+    decision?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    tierId?: SortOrderInput | SortOrder
+    riskScore?: SortOrderInput | SortOrder
+    outstanding?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: KycCaseDecisionCountOrderByAggregateInput
+    _avg?: KycCaseDecisionAvgOrderByAggregateInput
+    _max?: KycCaseDecisionMaxOrderByAggregateInput
+    _min?: KycCaseDecisionMinOrderByAggregateInput
+    _sum?: KycCaseDecisionSumOrderByAggregateInput
+  }
+
+  export type KycCaseDecisionScalarWhereWithAggregatesInput = {
+    AND?: KycCaseDecisionScalarWhereWithAggregatesInput | KycCaseDecisionScalarWhereWithAggregatesInput[]
+    OR?: KycCaseDecisionScalarWhereWithAggregatesInput[]
+    NOT?: KycCaseDecisionScalarWhereWithAggregatesInput | KycCaseDecisionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"KycCaseDecision"> | string
+    kycCaseId?: StringWithAggregatesFilter<"KycCaseDecision"> | string
+    decision?: EnumKycDecisionStatusWithAggregatesFilter<"KycCaseDecision"> | $Enums.KycDecisionStatus
+    reason?: StringNullableWithAggregatesFilter<"KycCaseDecision"> | string | null
+    actorType?: EnumDecisionActorTypeWithAggregatesFilter<"KycCaseDecision"> | $Enums.DecisionActorType
+    actorId?: StringNullableWithAggregatesFilter<"KycCaseDecision"> | string | null
+    tierId?: StringNullableWithAggregatesFilter<"KycCaseDecision"> | string | null
+    riskScore?: FloatNullableWithAggregatesFilter<"KycCaseDecision"> | number | null
+    outstanding?: JsonNullableWithAggregatesFilter<"KycCaseDecision">
+    createdAt?: DateTimeWithAggregatesFilter<"KycCaseDecision"> | Date | string
   }
 
   export type VetxClientCreateInput = {
@@ -12176,6 +15999,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementCreateNestedManyWithoutClientInput
     users?: VetxUserCreateNestedManyWithoutClientInput
+    verificationTiers?: VerificationTierCreateNestedManyWithoutClientInput
   }
 
   export type VetxClientUncheckedCreateInput = {
@@ -12192,6 +16016,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementUncheckedCreateNestedManyWithoutClientInput
     users?: VetxUserUncheckedCreateNestedManyWithoutClientInput
+    verificationTiers?: VerificationTierUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type VetxClientUpdateInput = {
@@ -12208,6 +16033,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUpdateManyWithoutClientNestedInput
     users?: VetxUserUpdateManyWithoutClientNestedInput
+    verificationTiers?: VerificationTierUpdateManyWithoutClientNestedInput
   }
 
   export type VetxClientUncheckedUpdateInput = {
@@ -12224,6 +16050,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUncheckedUpdateManyWithoutClientNestedInput
     users?: VetxUserUncheckedUpdateManyWithoutClientNestedInput
+    verificationTiers?: VerificationTierUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type VetxClientCreateManyInput = {
@@ -12435,9 +16262,10 @@ export namespace Prisma {
     documentType: $Enums.KycDocumentType
     label: string
     description?: string | null
-    isMandatory?: boolean
+    level?: $Enums.RequirementLevel
     createdAt?: Date | string
     client: VetxClientCreateNestedOneWithoutDocumentRequirementsInput
+    tierLevels?: DocumentRequirementTierLevelCreateNestedManyWithoutRequirementInput
   }
 
   export type DocumentRequirementUncheckedCreateInput = {
@@ -12447,8 +16275,9 @@ export namespace Prisma {
     documentType: $Enums.KycDocumentType
     label: string
     description?: string | null
-    isMandatory?: boolean
+    level?: $Enums.RequirementLevel
     createdAt?: Date | string
+    tierLevels?: DocumentRequirementTierLevelUncheckedCreateNestedManyWithoutRequirementInput
   }
 
   export type DocumentRequirementUpdateInput = {
@@ -12457,9 +16286,10 @@ export namespace Prisma {
     documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: VetxClientUpdateOneRequiredWithoutDocumentRequirementsNestedInput
+    tierLevels?: DocumentRequirementTierLevelUpdateManyWithoutRequirementNestedInput
   }
 
   export type DocumentRequirementUncheckedUpdateInput = {
@@ -12469,8 +16299,9 @@ export namespace Prisma {
     documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tierLevels?: DocumentRequirementTierLevelUncheckedUpdateManyWithoutRequirementNestedInput
   }
 
   export type DocumentRequirementCreateManyInput = {
@@ -12480,7 +16311,7 @@ export namespace Prisma {
     documentType: $Enums.KycDocumentType
     label: string
     description?: string | null
-    isMandatory?: boolean
+    level?: $Enums.RequirementLevel
     createdAt?: Date | string
   }
 
@@ -12490,7 +16321,7 @@ export namespace Prisma {
     documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -12501,8 +16332,139 @@ export namespace Prisma {
     documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VerificationTierCreateInput = {
+    id?: string
+    code: string
+    name: string
+    rank: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client: VetxClientCreateNestedOneWithoutVerificationTiersInput
+    requirementLevels?: DocumentRequirementTierLevelCreateNestedManyWithoutTierInput
+    kycCases?: KycCaseCreateNestedManyWithoutTierInput
+  }
+
+  export type VerificationTierUncheckedCreateInput = {
+    id?: string
+    clientId: string
+    code: string
+    name: string
+    rank: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    requirementLevels?: DocumentRequirementTierLevelUncheckedCreateNestedManyWithoutTierInput
+    kycCases?: KycCaseUncheckedCreateNestedManyWithoutTierInput
+  }
+
+  export type VerificationTierUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: VetxClientUpdateOneRequiredWithoutVerificationTiersNestedInput
+    requirementLevels?: DocumentRequirementTierLevelUpdateManyWithoutTierNestedInput
+    kycCases?: KycCaseUpdateManyWithoutTierNestedInput
+  }
+
+  export type VerificationTierUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    requirementLevels?: DocumentRequirementTierLevelUncheckedUpdateManyWithoutTierNestedInput
+    kycCases?: KycCaseUncheckedUpdateManyWithoutTierNestedInput
+  }
+
+  export type VerificationTierCreateManyInput = {
+    id?: string
+    clientId: string
+    code: string
+    name: string
+    rank: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type VerificationTierUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VerificationTierUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentRequirementTierLevelCreateInput = {
+    id?: string
+    level: $Enums.RequirementLevel
+    requirement: DocumentRequirementCreateNestedOneWithoutTierLevelsInput
+    tier: VerificationTierCreateNestedOneWithoutRequirementLevelsInput
+  }
+
+  export type DocumentRequirementTierLevelUncheckedCreateInput = {
+    id?: string
+    requirementId: string
+    tierId: string
+    level: $Enums.RequirementLevel
+  }
+
+  export type DocumentRequirementTierLevelUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+    requirement?: DocumentRequirementUpdateOneRequiredWithoutTierLevelsNestedInput
+    tier?: VerificationTierUpdateOneRequiredWithoutRequirementLevelsNestedInput
+  }
+
+  export type DocumentRequirementTierLevelUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requirementId?: StringFieldUpdateOperationsInput | string
+    tierId?: StringFieldUpdateOperationsInput | string
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+  }
+
+  export type DocumentRequirementTierLevelCreateManyInput = {
+    id?: string
+    requirementId: string
+    tierId: string
+    level: $Enums.RequirementLevel
+  }
+
+  export type DocumentRequirementTierLevelUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+  }
+
+  export type DocumentRequirementTierLevelUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requirementId?: StringFieldUpdateOperationsInput | string
+    tierId?: StringFieldUpdateOperationsInput | string
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
   }
 
   export type WebhookEndpointCreateInput = {
@@ -12726,8 +16688,10 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     client: VetxClientCreateNestedOneWithoutKycCasesInput
+    tier?: VerificationTierCreateNestedOneWithoutKycCasesInput
     webhookEvents?: KycWebhookEventCreateNestedManyWithoutKycCaseInput
     documents?: KycCaseDocumentCreateNestedManyWithoutKycCaseInput
+    decisions?: KycCaseDecisionCreateNestedManyWithoutKycCaseInput
   }
 
   export type KycCaseUncheckedCreateInput = {
@@ -12736,6 +16700,7 @@ export namespace Prisma {
     externalRef?: string | null
     subjectType: $Enums.KycSubjectType
     kybEntityType?: $Enums.KybEntityType | null
+    tierId?: string | null
     verificationType: $Enums.KycVerificationType
     provider?: string
     status?: $Enums.KycCaseStatus
@@ -12755,6 +16720,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     webhookEvents?: KycWebhookEventUncheckedCreateNestedManyWithoutKycCaseInput
     documents?: KycCaseDocumentUncheckedCreateNestedManyWithoutKycCaseInput
+    decisions?: KycCaseDecisionUncheckedCreateNestedManyWithoutKycCaseInput
   }
 
   export type KycCaseUpdateInput = {
@@ -12780,8 +16746,10 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: VetxClientUpdateOneRequiredWithoutKycCasesNestedInput
+    tier?: VerificationTierUpdateOneWithoutKycCasesNestedInput
     webhookEvents?: KycWebhookEventUpdateManyWithoutKycCaseNestedInput
     documents?: KycCaseDocumentUpdateManyWithoutKycCaseNestedInput
+    decisions?: KycCaseDecisionUpdateManyWithoutKycCaseNestedInput
   }
 
   export type KycCaseUncheckedUpdateInput = {
@@ -12790,6 +16758,7 @@ export namespace Prisma {
     externalRef?: NullableStringFieldUpdateOperationsInput | string | null
     subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
     kybEntityType?: NullableEnumKybEntityTypeFieldUpdateOperationsInput | $Enums.KybEntityType | null
+    tierId?: NullableStringFieldUpdateOperationsInput | string | null
     verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
     provider?: StringFieldUpdateOperationsInput | string
     status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
@@ -12809,6 +16778,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     webhookEvents?: KycWebhookEventUncheckedUpdateManyWithoutKycCaseNestedInput
     documents?: KycCaseDocumentUncheckedUpdateManyWithoutKycCaseNestedInput
+    decisions?: KycCaseDecisionUncheckedUpdateManyWithoutKycCaseNestedInput
   }
 
   export type KycCaseCreateManyInput = {
@@ -12817,6 +16787,7 @@ export namespace Prisma {
     externalRef?: string | null
     subjectType: $Enums.KycSubjectType
     kybEntityType?: $Enums.KybEntityType | null
+    tierId?: string | null
     verificationType: $Enums.KycVerificationType
     provider?: string
     status?: $Enums.KycCaseStatus
@@ -12866,6 +16837,7 @@ export namespace Prisma {
     externalRef?: NullableStringFieldUpdateOperationsInput | string | null
     subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
     kybEntityType?: NullableEnumKybEntityTypeFieldUpdateOperationsInput | $Enums.KybEntityType | null
+    tierId?: NullableStringFieldUpdateOperationsInput | string | null
     verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
     provider?: StringFieldUpdateOperationsInput | string
     status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
@@ -12943,6 +16915,8 @@ export namespace Prisma {
   export type KycCaseDocumentCreateInput = {
     id?: string
     documentType: $Enums.KycDocumentType
+    level?: $Enums.RequirementLevel
+    label?: string | null
     status?: $Enums.DocumentStatus
     fileRef?: string | null
     notes?: string | null
@@ -12957,6 +16931,8 @@ export namespace Prisma {
     id?: string
     kycCaseId: string
     documentType: $Enums.KycDocumentType
+    level?: $Enums.RequirementLevel
+    label?: string | null
     status?: $Enums.DocumentStatus
     fileRef?: string | null
     notes?: string | null
@@ -12969,6 +16945,8 @@ export namespace Prisma {
   export type KycCaseDocumentUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+    label?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
     fileRef?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -12983,6 +16961,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     kycCaseId?: StringFieldUpdateOperationsInput | string
     documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+    label?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
     fileRef?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -12996,6 +16976,8 @@ export namespace Prisma {
     id?: string
     kycCaseId: string
     documentType: $Enums.KycDocumentType
+    level?: $Enums.RequirementLevel
+    label?: string | null
     status?: $Enums.DocumentStatus
     fileRef?: string | null
     notes?: string | null
@@ -13008,6 +16990,8 @@ export namespace Prisma {
   export type KycCaseDocumentUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+    label?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
     fileRef?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -13021,6 +17005,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     kycCaseId?: StringFieldUpdateOperationsInput | string
     documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+    label?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
     fileRef?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -13028,6 +17014,96 @@ export namespace Prisma {
     reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KycCaseDecisionCreateInput = {
+    id?: string
+    decision: $Enums.KycDecisionStatus
+    reason?: string | null
+    actorType: $Enums.DecisionActorType
+    actorId?: string | null
+    tierId?: string | null
+    riskScore?: number | null
+    outstanding?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    kycCase: KycCaseCreateNestedOneWithoutDecisionsInput
+  }
+
+  export type KycCaseDecisionUncheckedCreateInput = {
+    id?: string
+    kycCaseId: string
+    decision: $Enums.KycDecisionStatus
+    reason?: string | null
+    actorType: $Enums.DecisionActorType
+    actorId?: string | null
+    tierId?: string | null
+    riskScore?: number | null
+    outstanding?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type KycCaseDecisionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    decision?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    actorType?: EnumDecisionActorTypeFieldUpdateOperationsInput | $Enums.DecisionActorType
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    tierId?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    outstanding?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kycCase?: KycCaseUpdateOneRequiredWithoutDecisionsNestedInput
+  }
+
+  export type KycCaseDecisionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kycCaseId?: StringFieldUpdateOperationsInput | string
+    decision?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    actorType?: EnumDecisionActorTypeFieldUpdateOperationsInput | $Enums.DecisionActorType
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    tierId?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    outstanding?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KycCaseDecisionCreateManyInput = {
+    id?: string
+    kycCaseId: string
+    decision: $Enums.KycDecisionStatus
+    reason?: string | null
+    actorType: $Enums.DecisionActorType
+    actorId?: string | null
+    tierId?: string | null
+    riskScore?: number | null
+    outstanding?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type KycCaseDecisionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    decision?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    actorType?: EnumDecisionActorTypeFieldUpdateOperationsInput | $Enums.DecisionActorType
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    tierId?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    outstanding?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KycCaseDecisionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kycCaseId?: StringFieldUpdateOperationsInput | string
+    decision?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    actorType?: EnumDecisionActorTypeFieldUpdateOperationsInput | $Enums.DecisionActorType
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    tierId?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    outstanding?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -13103,6 +17179,12 @@ export namespace Prisma {
     none?: VetxUserWhereInput
   }
 
+  export type VerificationTierListRelationFilter = {
+    every?: VerificationTierWhereInput
+    some?: VerificationTierWhereInput
+    none?: VerificationTierWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -13121,6 +17203,10 @@ export namespace Prisma {
   }
 
   export type VetxUserOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type VerificationTierOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -13382,6 +17468,23 @@ export namespace Prisma {
     not?: NestedEnumKycDocumentTypeFilter<$PrismaModel> | $Enums.KycDocumentType
   }
 
+  export type EnumRequirementLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.RequirementLevel | EnumRequirementLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.RequirementLevel[] | ListEnumRequirementLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RequirementLevel[] | ListEnumRequirementLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumRequirementLevelFilter<$PrismaModel> | $Enums.RequirementLevel
+  }
+
+  export type DocumentRequirementTierLevelListRelationFilter = {
+    every?: DocumentRequirementTierLevelWhereInput
+    some?: DocumentRequirementTierLevelWhereInput
+    none?: DocumentRequirementTierLevelWhereInput
+  }
+
+  export type DocumentRequirementTierLevelOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type DocumentRequirementClientIdEntityTypeDocumentTypeCompoundUniqueInput = {
     clientId: string
     entityType: $Enums.KybEntityType
@@ -13395,7 +17498,7 @@ export namespace Prisma {
     documentType?: SortOrder
     label?: SortOrder
     description?: SortOrder
-    isMandatory?: SortOrder
+    level?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -13406,7 +17509,7 @@ export namespace Prisma {
     documentType?: SortOrder
     label?: SortOrder
     description?: SortOrder
-    isMandatory?: SortOrder
+    level?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -13417,7 +17520,7 @@ export namespace Prisma {
     documentType?: SortOrder
     label?: SortOrder
     description?: SortOrder
-    isMandatory?: SortOrder
+    level?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -13439,6 +17542,130 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumKycDocumentTypeFilter<$PrismaModel>
     _max?: NestedEnumKycDocumentTypeFilter<$PrismaModel>
+  }
+
+  export type EnumRequirementLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RequirementLevel | EnumRequirementLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.RequirementLevel[] | ListEnumRequirementLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RequirementLevel[] | ListEnumRequirementLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumRequirementLevelWithAggregatesFilter<$PrismaModel> | $Enums.RequirementLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRequirementLevelFilter<$PrismaModel>
+    _max?: NestedEnumRequirementLevelFilter<$PrismaModel>
+  }
+
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type VerificationTierClientIdCodeCompoundUniqueInput = {
+    clientId: string
+    code: string
+  }
+
+  export type VerificationTierClientIdRankCompoundUniqueInput = {
+    clientId: string
+    rank: number
+  }
+
+  export type VerificationTierCountOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    rank?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VerificationTierAvgOrderByAggregateInput = {
+    rank?: SortOrder
+  }
+
+  export type VerificationTierMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    rank?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VerificationTierMinOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    rank?: SortOrder
+    description?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type VerificationTierSumOrderByAggregateInput = {
+    rank?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type DocumentRequirementRelationFilter = {
+    is?: DocumentRequirementWhereInput
+    isNot?: DocumentRequirementWhereInput
+  }
+
+  export type VerificationTierRelationFilter = {
+    is?: VerificationTierWhereInput
+    isNot?: VerificationTierWhereInput
+  }
+
+  export type DocumentRequirementTierLevelRequirementIdTierIdCompoundUniqueInput = {
+    requirementId: string
+    tierId: string
+  }
+
+  export type DocumentRequirementTierLevelCountOrderByAggregateInput = {
+    id?: SortOrder
+    requirementId?: SortOrder
+    tierId?: SortOrder
+    level?: SortOrder
+  }
+
+  export type DocumentRequirementTierLevelMaxOrderByAggregateInput = {
+    id?: SortOrder
+    requirementId?: SortOrder
+    tierId?: SortOrder
+    level?: SortOrder
+  }
+
+  export type DocumentRequirementTierLevelMinOrderByAggregateInput = {
+    id?: SortOrder
+    requirementId?: SortOrder
+    tierId?: SortOrder
+    level?: SortOrder
   }
 
   export type StringNullableListFilter<$PrismaModel = never> = {
@@ -13520,17 +17747,6 @@ export namespace Prisma {
     in?: $Enums.WebhookDeliveryStatus[] | ListEnumWebhookDeliveryStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.WebhookDeliveryStatus[] | ListEnumWebhookDeliveryStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumWebhookDeliveryStatusFilter<$PrismaModel> | $Enums.WebhookDeliveryStatus
-  }
-
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type IntNullableFilter<$PrismaModel = never> = {
@@ -13640,22 +17856,6 @@ export namespace Prisma {
     _max?: NestedEnumWebhookDeliveryStatusFilter<$PrismaModel>
   }
 
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
-  }
-
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -13740,6 +17940,11 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type VerificationTierNullableRelationFilter = {
+    is?: VerificationTierWhereInput | null
+    isNot?: VerificationTierWhereInput | null
+  }
+
   export type KycWebhookEventListRelationFilter = {
     every?: KycWebhookEventWhereInput
     some?: KycWebhookEventWhereInput
@@ -13752,11 +17957,21 @@ export namespace Prisma {
     none?: KycCaseDocumentWhereInput
   }
 
+  export type KycCaseDecisionListRelationFilter = {
+    every?: KycCaseDecisionWhereInput
+    some?: KycCaseDecisionWhereInput
+    none?: KycCaseDecisionWhereInput
+  }
+
   export type KycWebhookEventOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type KycCaseDocumentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type KycCaseDecisionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -13766,6 +17981,7 @@ export namespace Prisma {
     externalRef?: SortOrder
     subjectType?: SortOrder
     kybEntityType?: SortOrder
+    tierId?: SortOrder
     verificationType?: SortOrder
     provider?: SortOrder
     status?: SortOrder
@@ -13795,6 +18011,7 @@ export namespace Prisma {
     externalRef?: SortOrder
     subjectType?: SortOrder
     kybEntityType?: SortOrder
+    tierId?: SortOrder
     verificationType?: SortOrder
     provider?: SortOrder
     status?: SortOrder
@@ -13816,6 +18033,7 @@ export namespace Prisma {
     externalRef?: SortOrder
     subjectType?: SortOrder
     kybEntityType?: SortOrder
+    tierId?: SortOrder
     verificationType?: SortOrder
     provider?: SortOrder
     status?: SortOrder
@@ -13969,6 +18187,8 @@ export namespace Prisma {
     id?: SortOrder
     kycCaseId?: SortOrder
     documentType?: SortOrder
+    level?: SortOrder
+    label?: SortOrder
     status?: SortOrder
     fileRef?: SortOrder
     notes?: SortOrder
@@ -13982,6 +18202,8 @@ export namespace Prisma {
     id?: SortOrder
     kycCaseId?: SortOrder
     documentType?: SortOrder
+    level?: SortOrder
+    label?: SortOrder
     status?: SortOrder
     fileRef?: SortOrder
     notes?: SortOrder
@@ -13995,6 +18217,8 @@ export namespace Prisma {
     id?: SortOrder
     kycCaseId?: SortOrder
     documentType?: SortOrder
+    level?: SortOrder
+    label?: SortOrder
     status?: SortOrder
     fileRef?: SortOrder
     notes?: SortOrder
@@ -14012,6 +18236,68 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumDocumentStatusFilter<$PrismaModel>
     _max?: NestedEnumDocumentStatusFilter<$PrismaModel>
+  }
+
+  export type EnumDecisionActorTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.DecisionActorType | EnumDecisionActorTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.DecisionActorType[] | ListEnumDecisionActorTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DecisionActorType[] | ListEnumDecisionActorTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumDecisionActorTypeFilter<$PrismaModel> | $Enums.DecisionActorType
+  }
+
+  export type KycCaseDecisionCountOrderByAggregateInput = {
+    id?: SortOrder
+    kycCaseId?: SortOrder
+    decision?: SortOrder
+    reason?: SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrder
+    tierId?: SortOrder
+    riskScore?: SortOrder
+    outstanding?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type KycCaseDecisionAvgOrderByAggregateInput = {
+    riskScore?: SortOrder
+  }
+
+  export type KycCaseDecisionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    kycCaseId?: SortOrder
+    decision?: SortOrder
+    reason?: SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrder
+    tierId?: SortOrder
+    riskScore?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type KycCaseDecisionMinOrderByAggregateInput = {
+    id?: SortOrder
+    kycCaseId?: SortOrder
+    decision?: SortOrder
+    reason?: SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrder
+    tierId?: SortOrder
+    riskScore?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type KycCaseDecisionSumOrderByAggregateInput = {
+    riskScore?: SortOrder
+  }
+
+  export type EnumDecisionActorTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.DecisionActorType | EnumDecisionActorTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.DecisionActorType[] | ListEnumDecisionActorTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DecisionActorType[] | ListEnumDecisionActorTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumDecisionActorTypeWithAggregatesFilter<$PrismaModel> | $Enums.DecisionActorType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumDecisionActorTypeFilter<$PrismaModel>
+    _max?: NestedEnumDecisionActorTypeFilter<$PrismaModel>
   }
 
   export type KycCaseCreateNestedManyWithoutClientInput = {
@@ -14042,6 +18328,13 @@ export namespace Prisma {
     connect?: VetxUserWhereUniqueInput | VetxUserWhereUniqueInput[]
   }
 
+  export type VerificationTierCreateNestedManyWithoutClientInput = {
+    create?: XOR<VerificationTierCreateWithoutClientInput, VerificationTierUncheckedCreateWithoutClientInput> | VerificationTierCreateWithoutClientInput[] | VerificationTierUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: VerificationTierCreateOrConnectWithoutClientInput | VerificationTierCreateOrConnectWithoutClientInput[]
+    createMany?: VerificationTierCreateManyClientInputEnvelope
+    connect?: VerificationTierWhereUniqueInput | VerificationTierWhereUniqueInput[]
+  }
+
   export type KycCaseUncheckedCreateNestedManyWithoutClientInput = {
     create?: XOR<KycCaseCreateWithoutClientInput, KycCaseUncheckedCreateWithoutClientInput> | KycCaseCreateWithoutClientInput[] | KycCaseUncheckedCreateWithoutClientInput[]
     connectOrCreate?: KycCaseCreateOrConnectWithoutClientInput | KycCaseCreateOrConnectWithoutClientInput[]
@@ -14068,6 +18361,13 @@ export namespace Prisma {
     connectOrCreate?: VetxUserCreateOrConnectWithoutClientInput | VetxUserCreateOrConnectWithoutClientInput[]
     createMany?: VetxUserCreateManyClientInputEnvelope
     connect?: VetxUserWhereUniqueInput | VetxUserWhereUniqueInput[]
+  }
+
+  export type VerificationTierUncheckedCreateNestedManyWithoutClientInput = {
+    create?: XOR<VerificationTierCreateWithoutClientInput, VerificationTierUncheckedCreateWithoutClientInput> | VerificationTierCreateWithoutClientInput[] | VerificationTierUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: VerificationTierCreateOrConnectWithoutClientInput | VerificationTierCreateOrConnectWithoutClientInput[]
+    createMany?: VerificationTierCreateManyClientInputEnvelope
+    connect?: VerificationTierWhereUniqueInput | VerificationTierWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -14146,6 +18446,20 @@ export namespace Prisma {
     deleteMany?: VetxUserScalarWhereInput | VetxUserScalarWhereInput[]
   }
 
+  export type VerificationTierUpdateManyWithoutClientNestedInput = {
+    create?: XOR<VerificationTierCreateWithoutClientInput, VerificationTierUncheckedCreateWithoutClientInput> | VerificationTierCreateWithoutClientInput[] | VerificationTierUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: VerificationTierCreateOrConnectWithoutClientInput | VerificationTierCreateOrConnectWithoutClientInput[]
+    upsert?: VerificationTierUpsertWithWhereUniqueWithoutClientInput | VerificationTierUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: VerificationTierCreateManyClientInputEnvelope
+    set?: VerificationTierWhereUniqueInput | VerificationTierWhereUniqueInput[]
+    disconnect?: VerificationTierWhereUniqueInput | VerificationTierWhereUniqueInput[]
+    delete?: VerificationTierWhereUniqueInput | VerificationTierWhereUniqueInput[]
+    connect?: VerificationTierWhereUniqueInput | VerificationTierWhereUniqueInput[]
+    update?: VerificationTierUpdateWithWhereUniqueWithoutClientInput | VerificationTierUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: VerificationTierUpdateManyWithWhereWithoutClientInput | VerificationTierUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: VerificationTierScalarWhereInput | VerificationTierScalarWhereInput[]
+  }
+
   export type KycCaseUncheckedUpdateManyWithoutClientNestedInput = {
     create?: XOR<KycCaseCreateWithoutClientInput, KycCaseUncheckedCreateWithoutClientInput> | KycCaseCreateWithoutClientInput[] | KycCaseUncheckedCreateWithoutClientInput[]
     connectOrCreate?: KycCaseCreateOrConnectWithoutClientInput | KycCaseCreateOrConnectWithoutClientInput[]
@@ -14202,6 +18516,20 @@ export namespace Prisma {
     deleteMany?: VetxUserScalarWhereInput | VetxUserScalarWhereInput[]
   }
 
+  export type VerificationTierUncheckedUpdateManyWithoutClientNestedInput = {
+    create?: XOR<VerificationTierCreateWithoutClientInput, VerificationTierUncheckedCreateWithoutClientInput> | VerificationTierCreateWithoutClientInput[] | VerificationTierUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: VerificationTierCreateOrConnectWithoutClientInput | VerificationTierCreateOrConnectWithoutClientInput[]
+    upsert?: VerificationTierUpsertWithWhereUniqueWithoutClientInput | VerificationTierUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: VerificationTierCreateManyClientInputEnvelope
+    set?: VerificationTierWhereUniqueInput | VerificationTierWhereUniqueInput[]
+    disconnect?: VerificationTierWhereUniqueInput | VerificationTierWhereUniqueInput[]
+    delete?: VerificationTierWhereUniqueInput | VerificationTierWhereUniqueInput[]
+    connect?: VerificationTierWhereUniqueInput | VerificationTierWhereUniqueInput[]
+    update?: VerificationTierUpdateWithWhereUniqueWithoutClientInput | VerificationTierUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: VerificationTierUpdateManyWithWhereWithoutClientInput | VerificationTierUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: VerificationTierScalarWhereInput | VerificationTierScalarWhereInput[]
+  }
+
   export type VetxClientCreateNestedOneWithoutUsersInput = {
     create?: XOR<VetxClientCreateWithoutUsersInput, VetxClientUncheckedCreateWithoutUsersInput>
     connectOrCreate?: VetxClientCreateOrConnectWithoutUsersInput
@@ -14234,6 +18562,20 @@ export namespace Prisma {
     connect?: VetxClientWhereUniqueInput
   }
 
+  export type DocumentRequirementTierLevelCreateNestedManyWithoutRequirementInput = {
+    create?: XOR<DocumentRequirementTierLevelCreateWithoutRequirementInput, DocumentRequirementTierLevelUncheckedCreateWithoutRequirementInput> | DocumentRequirementTierLevelCreateWithoutRequirementInput[] | DocumentRequirementTierLevelUncheckedCreateWithoutRequirementInput[]
+    connectOrCreate?: DocumentRequirementTierLevelCreateOrConnectWithoutRequirementInput | DocumentRequirementTierLevelCreateOrConnectWithoutRequirementInput[]
+    createMany?: DocumentRequirementTierLevelCreateManyRequirementInputEnvelope
+    connect?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+  }
+
+  export type DocumentRequirementTierLevelUncheckedCreateNestedManyWithoutRequirementInput = {
+    create?: XOR<DocumentRequirementTierLevelCreateWithoutRequirementInput, DocumentRequirementTierLevelUncheckedCreateWithoutRequirementInput> | DocumentRequirementTierLevelCreateWithoutRequirementInput[] | DocumentRequirementTierLevelUncheckedCreateWithoutRequirementInput[]
+    connectOrCreate?: DocumentRequirementTierLevelCreateOrConnectWithoutRequirementInput | DocumentRequirementTierLevelCreateOrConnectWithoutRequirementInput[]
+    createMany?: DocumentRequirementTierLevelCreateManyRequirementInputEnvelope
+    connect?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+  }
+
   export type EnumKybEntityTypeFieldUpdateOperationsInput = {
     set?: $Enums.KybEntityType
   }
@@ -14242,12 +18584,178 @@ export namespace Prisma {
     set?: $Enums.KycDocumentType
   }
 
+  export type EnumRequirementLevelFieldUpdateOperationsInput = {
+    set?: $Enums.RequirementLevel
+  }
+
   export type VetxClientUpdateOneRequiredWithoutDocumentRequirementsNestedInput = {
     create?: XOR<VetxClientCreateWithoutDocumentRequirementsInput, VetxClientUncheckedCreateWithoutDocumentRequirementsInput>
     connectOrCreate?: VetxClientCreateOrConnectWithoutDocumentRequirementsInput
     upsert?: VetxClientUpsertWithoutDocumentRequirementsInput
     connect?: VetxClientWhereUniqueInput
     update?: XOR<XOR<VetxClientUpdateToOneWithWhereWithoutDocumentRequirementsInput, VetxClientUpdateWithoutDocumentRequirementsInput>, VetxClientUncheckedUpdateWithoutDocumentRequirementsInput>
+  }
+
+  export type DocumentRequirementTierLevelUpdateManyWithoutRequirementNestedInput = {
+    create?: XOR<DocumentRequirementTierLevelCreateWithoutRequirementInput, DocumentRequirementTierLevelUncheckedCreateWithoutRequirementInput> | DocumentRequirementTierLevelCreateWithoutRequirementInput[] | DocumentRequirementTierLevelUncheckedCreateWithoutRequirementInput[]
+    connectOrCreate?: DocumentRequirementTierLevelCreateOrConnectWithoutRequirementInput | DocumentRequirementTierLevelCreateOrConnectWithoutRequirementInput[]
+    upsert?: DocumentRequirementTierLevelUpsertWithWhereUniqueWithoutRequirementInput | DocumentRequirementTierLevelUpsertWithWhereUniqueWithoutRequirementInput[]
+    createMany?: DocumentRequirementTierLevelCreateManyRequirementInputEnvelope
+    set?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    disconnect?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    delete?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    connect?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    update?: DocumentRequirementTierLevelUpdateWithWhereUniqueWithoutRequirementInput | DocumentRequirementTierLevelUpdateWithWhereUniqueWithoutRequirementInput[]
+    updateMany?: DocumentRequirementTierLevelUpdateManyWithWhereWithoutRequirementInput | DocumentRequirementTierLevelUpdateManyWithWhereWithoutRequirementInput[]
+    deleteMany?: DocumentRequirementTierLevelScalarWhereInput | DocumentRequirementTierLevelScalarWhereInput[]
+  }
+
+  export type DocumentRequirementTierLevelUncheckedUpdateManyWithoutRequirementNestedInput = {
+    create?: XOR<DocumentRequirementTierLevelCreateWithoutRequirementInput, DocumentRequirementTierLevelUncheckedCreateWithoutRequirementInput> | DocumentRequirementTierLevelCreateWithoutRequirementInput[] | DocumentRequirementTierLevelUncheckedCreateWithoutRequirementInput[]
+    connectOrCreate?: DocumentRequirementTierLevelCreateOrConnectWithoutRequirementInput | DocumentRequirementTierLevelCreateOrConnectWithoutRequirementInput[]
+    upsert?: DocumentRequirementTierLevelUpsertWithWhereUniqueWithoutRequirementInput | DocumentRequirementTierLevelUpsertWithWhereUniqueWithoutRequirementInput[]
+    createMany?: DocumentRequirementTierLevelCreateManyRequirementInputEnvelope
+    set?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    disconnect?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    delete?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    connect?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    update?: DocumentRequirementTierLevelUpdateWithWhereUniqueWithoutRequirementInput | DocumentRequirementTierLevelUpdateWithWhereUniqueWithoutRequirementInput[]
+    updateMany?: DocumentRequirementTierLevelUpdateManyWithWhereWithoutRequirementInput | DocumentRequirementTierLevelUpdateManyWithWhereWithoutRequirementInput[]
+    deleteMany?: DocumentRequirementTierLevelScalarWhereInput | DocumentRequirementTierLevelScalarWhereInput[]
+  }
+
+  export type VetxClientCreateNestedOneWithoutVerificationTiersInput = {
+    create?: XOR<VetxClientCreateWithoutVerificationTiersInput, VetxClientUncheckedCreateWithoutVerificationTiersInput>
+    connectOrCreate?: VetxClientCreateOrConnectWithoutVerificationTiersInput
+    connect?: VetxClientWhereUniqueInput
+  }
+
+  export type DocumentRequirementTierLevelCreateNestedManyWithoutTierInput = {
+    create?: XOR<DocumentRequirementTierLevelCreateWithoutTierInput, DocumentRequirementTierLevelUncheckedCreateWithoutTierInput> | DocumentRequirementTierLevelCreateWithoutTierInput[] | DocumentRequirementTierLevelUncheckedCreateWithoutTierInput[]
+    connectOrCreate?: DocumentRequirementTierLevelCreateOrConnectWithoutTierInput | DocumentRequirementTierLevelCreateOrConnectWithoutTierInput[]
+    createMany?: DocumentRequirementTierLevelCreateManyTierInputEnvelope
+    connect?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+  }
+
+  export type KycCaseCreateNestedManyWithoutTierInput = {
+    create?: XOR<KycCaseCreateWithoutTierInput, KycCaseUncheckedCreateWithoutTierInput> | KycCaseCreateWithoutTierInput[] | KycCaseUncheckedCreateWithoutTierInput[]
+    connectOrCreate?: KycCaseCreateOrConnectWithoutTierInput | KycCaseCreateOrConnectWithoutTierInput[]
+    createMany?: KycCaseCreateManyTierInputEnvelope
+    connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
+  }
+
+  export type DocumentRequirementTierLevelUncheckedCreateNestedManyWithoutTierInput = {
+    create?: XOR<DocumentRequirementTierLevelCreateWithoutTierInput, DocumentRequirementTierLevelUncheckedCreateWithoutTierInput> | DocumentRequirementTierLevelCreateWithoutTierInput[] | DocumentRequirementTierLevelUncheckedCreateWithoutTierInput[]
+    connectOrCreate?: DocumentRequirementTierLevelCreateOrConnectWithoutTierInput | DocumentRequirementTierLevelCreateOrConnectWithoutTierInput[]
+    createMany?: DocumentRequirementTierLevelCreateManyTierInputEnvelope
+    connect?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+  }
+
+  export type KycCaseUncheckedCreateNestedManyWithoutTierInput = {
+    create?: XOR<KycCaseCreateWithoutTierInput, KycCaseUncheckedCreateWithoutTierInput> | KycCaseCreateWithoutTierInput[] | KycCaseUncheckedCreateWithoutTierInput[]
+    connectOrCreate?: KycCaseCreateOrConnectWithoutTierInput | KycCaseCreateOrConnectWithoutTierInput[]
+    createMany?: KycCaseCreateManyTierInputEnvelope
+    connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type VetxClientUpdateOneRequiredWithoutVerificationTiersNestedInput = {
+    create?: XOR<VetxClientCreateWithoutVerificationTiersInput, VetxClientUncheckedCreateWithoutVerificationTiersInput>
+    connectOrCreate?: VetxClientCreateOrConnectWithoutVerificationTiersInput
+    upsert?: VetxClientUpsertWithoutVerificationTiersInput
+    connect?: VetxClientWhereUniqueInput
+    update?: XOR<XOR<VetxClientUpdateToOneWithWhereWithoutVerificationTiersInput, VetxClientUpdateWithoutVerificationTiersInput>, VetxClientUncheckedUpdateWithoutVerificationTiersInput>
+  }
+
+  export type DocumentRequirementTierLevelUpdateManyWithoutTierNestedInput = {
+    create?: XOR<DocumentRequirementTierLevelCreateWithoutTierInput, DocumentRequirementTierLevelUncheckedCreateWithoutTierInput> | DocumentRequirementTierLevelCreateWithoutTierInput[] | DocumentRequirementTierLevelUncheckedCreateWithoutTierInput[]
+    connectOrCreate?: DocumentRequirementTierLevelCreateOrConnectWithoutTierInput | DocumentRequirementTierLevelCreateOrConnectWithoutTierInput[]
+    upsert?: DocumentRequirementTierLevelUpsertWithWhereUniqueWithoutTierInput | DocumentRequirementTierLevelUpsertWithWhereUniqueWithoutTierInput[]
+    createMany?: DocumentRequirementTierLevelCreateManyTierInputEnvelope
+    set?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    disconnect?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    delete?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    connect?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    update?: DocumentRequirementTierLevelUpdateWithWhereUniqueWithoutTierInput | DocumentRequirementTierLevelUpdateWithWhereUniqueWithoutTierInput[]
+    updateMany?: DocumentRequirementTierLevelUpdateManyWithWhereWithoutTierInput | DocumentRequirementTierLevelUpdateManyWithWhereWithoutTierInput[]
+    deleteMany?: DocumentRequirementTierLevelScalarWhereInput | DocumentRequirementTierLevelScalarWhereInput[]
+  }
+
+  export type KycCaseUpdateManyWithoutTierNestedInput = {
+    create?: XOR<KycCaseCreateWithoutTierInput, KycCaseUncheckedCreateWithoutTierInput> | KycCaseCreateWithoutTierInput[] | KycCaseUncheckedCreateWithoutTierInput[]
+    connectOrCreate?: KycCaseCreateOrConnectWithoutTierInput | KycCaseCreateOrConnectWithoutTierInput[]
+    upsert?: KycCaseUpsertWithWhereUniqueWithoutTierInput | KycCaseUpsertWithWhereUniqueWithoutTierInput[]
+    createMany?: KycCaseCreateManyTierInputEnvelope
+    set?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
+    disconnect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
+    delete?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
+    connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
+    update?: KycCaseUpdateWithWhereUniqueWithoutTierInput | KycCaseUpdateWithWhereUniqueWithoutTierInput[]
+    updateMany?: KycCaseUpdateManyWithWhereWithoutTierInput | KycCaseUpdateManyWithWhereWithoutTierInput[]
+    deleteMany?: KycCaseScalarWhereInput | KycCaseScalarWhereInput[]
+  }
+
+  export type DocumentRequirementTierLevelUncheckedUpdateManyWithoutTierNestedInput = {
+    create?: XOR<DocumentRequirementTierLevelCreateWithoutTierInput, DocumentRequirementTierLevelUncheckedCreateWithoutTierInput> | DocumentRequirementTierLevelCreateWithoutTierInput[] | DocumentRequirementTierLevelUncheckedCreateWithoutTierInput[]
+    connectOrCreate?: DocumentRequirementTierLevelCreateOrConnectWithoutTierInput | DocumentRequirementTierLevelCreateOrConnectWithoutTierInput[]
+    upsert?: DocumentRequirementTierLevelUpsertWithWhereUniqueWithoutTierInput | DocumentRequirementTierLevelUpsertWithWhereUniqueWithoutTierInput[]
+    createMany?: DocumentRequirementTierLevelCreateManyTierInputEnvelope
+    set?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    disconnect?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    delete?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    connect?: DocumentRequirementTierLevelWhereUniqueInput | DocumentRequirementTierLevelWhereUniqueInput[]
+    update?: DocumentRequirementTierLevelUpdateWithWhereUniqueWithoutTierInput | DocumentRequirementTierLevelUpdateWithWhereUniqueWithoutTierInput[]
+    updateMany?: DocumentRequirementTierLevelUpdateManyWithWhereWithoutTierInput | DocumentRequirementTierLevelUpdateManyWithWhereWithoutTierInput[]
+    deleteMany?: DocumentRequirementTierLevelScalarWhereInput | DocumentRequirementTierLevelScalarWhereInput[]
+  }
+
+  export type KycCaseUncheckedUpdateManyWithoutTierNestedInput = {
+    create?: XOR<KycCaseCreateWithoutTierInput, KycCaseUncheckedCreateWithoutTierInput> | KycCaseCreateWithoutTierInput[] | KycCaseUncheckedCreateWithoutTierInput[]
+    connectOrCreate?: KycCaseCreateOrConnectWithoutTierInput | KycCaseCreateOrConnectWithoutTierInput[]
+    upsert?: KycCaseUpsertWithWhereUniqueWithoutTierInput | KycCaseUpsertWithWhereUniqueWithoutTierInput[]
+    createMany?: KycCaseCreateManyTierInputEnvelope
+    set?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
+    disconnect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
+    delete?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
+    connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
+    update?: KycCaseUpdateWithWhereUniqueWithoutTierInput | KycCaseUpdateWithWhereUniqueWithoutTierInput[]
+    updateMany?: KycCaseUpdateManyWithWhereWithoutTierInput | KycCaseUpdateManyWithWhereWithoutTierInput[]
+    deleteMany?: KycCaseScalarWhereInput | KycCaseScalarWhereInput[]
+  }
+
+  export type DocumentRequirementCreateNestedOneWithoutTierLevelsInput = {
+    create?: XOR<DocumentRequirementCreateWithoutTierLevelsInput, DocumentRequirementUncheckedCreateWithoutTierLevelsInput>
+    connectOrCreate?: DocumentRequirementCreateOrConnectWithoutTierLevelsInput
+    connect?: DocumentRequirementWhereUniqueInput
+  }
+
+  export type VerificationTierCreateNestedOneWithoutRequirementLevelsInput = {
+    create?: XOR<VerificationTierCreateWithoutRequirementLevelsInput, VerificationTierUncheckedCreateWithoutRequirementLevelsInput>
+    connectOrCreate?: VerificationTierCreateOrConnectWithoutRequirementLevelsInput
+    connect?: VerificationTierWhereUniqueInput
+  }
+
+  export type DocumentRequirementUpdateOneRequiredWithoutTierLevelsNestedInput = {
+    create?: XOR<DocumentRequirementCreateWithoutTierLevelsInput, DocumentRequirementUncheckedCreateWithoutTierLevelsInput>
+    connectOrCreate?: DocumentRequirementCreateOrConnectWithoutTierLevelsInput
+    upsert?: DocumentRequirementUpsertWithoutTierLevelsInput
+    connect?: DocumentRequirementWhereUniqueInput
+    update?: XOR<XOR<DocumentRequirementUpdateToOneWithWhereWithoutTierLevelsInput, DocumentRequirementUpdateWithoutTierLevelsInput>, DocumentRequirementUncheckedUpdateWithoutTierLevelsInput>
+  }
+
+  export type VerificationTierUpdateOneRequiredWithoutRequirementLevelsNestedInput = {
+    create?: XOR<VerificationTierCreateWithoutRequirementLevelsInput, VerificationTierUncheckedCreateWithoutRequirementLevelsInput>
+    connectOrCreate?: VerificationTierCreateOrConnectWithoutRequirementLevelsInput
+    upsert?: VerificationTierUpsertWithoutRequirementLevelsInput
+    connect?: VerificationTierWhereUniqueInput
+    update?: XOR<XOR<VerificationTierUpdateToOneWithWhereWithoutRequirementLevelsInput, VerificationTierUpdateWithoutRequirementLevelsInput>, VerificationTierUncheckedUpdateWithoutRequirementLevelsInput>
   }
 
   export type WebhookEndpointCreateeventsInput = {
@@ -14325,14 +18833,6 @@ export namespace Prisma {
     set?: $Enums.WebhookDeliveryStatus
   }
 
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
   export type NullableIntFieldUpdateOperationsInput = {
     set?: number | null
     increment?: number
@@ -14355,6 +18855,12 @@ export namespace Prisma {
     connect?: VetxClientWhereUniqueInput
   }
 
+  export type VerificationTierCreateNestedOneWithoutKycCasesInput = {
+    create?: XOR<VerificationTierCreateWithoutKycCasesInput, VerificationTierUncheckedCreateWithoutKycCasesInput>
+    connectOrCreate?: VerificationTierCreateOrConnectWithoutKycCasesInput
+    connect?: VerificationTierWhereUniqueInput
+  }
+
   export type KycWebhookEventCreateNestedManyWithoutKycCaseInput = {
     create?: XOR<KycWebhookEventCreateWithoutKycCaseInput, KycWebhookEventUncheckedCreateWithoutKycCaseInput> | KycWebhookEventCreateWithoutKycCaseInput[] | KycWebhookEventUncheckedCreateWithoutKycCaseInput[]
     connectOrCreate?: KycWebhookEventCreateOrConnectWithoutKycCaseInput | KycWebhookEventCreateOrConnectWithoutKycCaseInput[]
@@ -14369,6 +18875,13 @@ export namespace Prisma {
     connect?: KycCaseDocumentWhereUniqueInput | KycCaseDocumentWhereUniqueInput[]
   }
 
+  export type KycCaseDecisionCreateNestedManyWithoutKycCaseInput = {
+    create?: XOR<KycCaseDecisionCreateWithoutKycCaseInput, KycCaseDecisionUncheckedCreateWithoutKycCaseInput> | KycCaseDecisionCreateWithoutKycCaseInput[] | KycCaseDecisionUncheckedCreateWithoutKycCaseInput[]
+    connectOrCreate?: KycCaseDecisionCreateOrConnectWithoutKycCaseInput | KycCaseDecisionCreateOrConnectWithoutKycCaseInput[]
+    createMany?: KycCaseDecisionCreateManyKycCaseInputEnvelope
+    connect?: KycCaseDecisionWhereUniqueInput | KycCaseDecisionWhereUniqueInput[]
+  }
+
   export type KycWebhookEventUncheckedCreateNestedManyWithoutKycCaseInput = {
     create?: XOR<KycWebhookEventCreateWithoutKycCaseInput, KycWebhookEventUncheckedCreateWithoutKycCaseInput> | KycWebhookEventCreateWithoutKycCaseInput[] | KycWebhookEventUncheckedCreateWithoutKycCaseInput[]
     connectOrCreate?: KycWebhookEventCreateOrConnectWithoutKycCaseInput | KycWebhookEventCreateOrConnectWithoutKycCaseInput[]
@@ -14381,6 +18894,13 @@ export namespace Prisma {
     connectOrCreate?: KycCaseDocumentCreateOrConnectWithoutKycCaseInput | KycCaseDocumentCreateOrConnectWithoutKycCaseInput[]
     createMany?: KycCaseDocumentCreateManyKycCaseInputEnvelope
     connect?: KycCaseDocumentWhereUniqueInput | KycCaseDocumentWhereUniqueInput[]
+  }
+
+  export type KycCaseDecisionUncheckedCreateNestedManyWithoutKycCaseInput = {
+    create?: XOR<KycCaseDecisionCreateWithoutKycCaseInput, KycCaseDecisionUncheckedCreateWithoutKycCaseInput> | KycCaseDecisionCreateWithoutKycCaseInput[] | KycCaseDecisionUncheckedCreateWithoutKycCaseInput[]
+    connectOrCreate?: KycCaseDecisionCreateOrConnectWithoutKycCaseInput | KycCaseDecisionCreateOrConnectWithoutKycCaseInput[]
+    createMany?: KycCaseDecisionCreateManyKycCaseInputEnvelope
+    connect?: KycCaseDecisionWhereUniqueInput | KycCaseDecisionWhereUniqueInput[]
   }
 
   export type EnumKycSubjectTypeFieldUpdateOperationsInput = {
@@ -14419,6 +18939,16 @@ export namespace Prisma {
     update?: XOR<XOR<VetxClientUpdateToOneWithWhereWithoutKycCasesInput, VetxClientUpdateWithoutKycCasesInput>, VetxClientUncheckedUpdateWithoutKycCasesInput>
   }
 
+  export type VerificationTierUpdateOneWithoutKycCasesNestedInput = {
+    create?: XOR<VerificationTierCreateWithoutKycCasesInput, VerificationTierUncheckedCreateWithoutKycCasesInput>
+    connectOrCreate?: VerificationTierCreateOrConnectWithoutKycCasesInput
+    upsert?: VerificationTierUpsertWithoutKycCasesInput
+    disconnect?: VerificationTierWhereInput | boolean
+    delete?: VerificationTierWhereInput | boolean
+    connect?: VerificationTierWhereUniqueInput
+    update?: XOR<XOR<VerificationTierUpdateToOneWithWhereWithoutKycCasesInput, VerificationTierUpdateWithoutKycCasesInput>, VerificationTierUncheckedUpdateWithoutKycCasesInput>
+  }
+
   export type KycWebhookEventUpdateManyWithoutKycCaseNestedInput = {
     create?: XOR<KycWebhookEventCreateWithoutKycCaseInput, KycWebhookEventUncheckedCreateWithoutKycCaseInput> | KycWebhookEventCreateWithoutKycCaseInput[] | KycWebhookEventUncheckedCreateWithoutKycCaseInput[]
     connectOrCreate?: KycWebhookEventCreateOrConnectWithoutKycCaseInput | KycWebhookEventCreateOrConnectWithoutKycCaseInput[]
@@ -14447,6 +18977,20 @@ export namespace Prisma {
     deleteMany?: KycCaseDocumentScalarWhereInput | KycCaseDocumentScalarWhereInput[]
   }
 
+  export type KycCaseDecisionUpdateManyWithoutKycCaseNestedInput = {
+    create?: XOR<KycCaseDecisionCreateWithoutKycCaseInput, KycCaseDecisionUncheckedCreateWithoutKycCaseInput> | KycCaseDecisionCreateWithoutKycCaseInput[] | KycCaseDecisionUncheckedCreateWithoutKycCaseInput[]
+    connectOrCreate?: KycCaseDecisionCreateOrConnectWithoutKycCaseInput | KycCaseDecisionCreateOrConnectWithoutKycCaseInput[]
+    upsert?: KycCaseDecisionUpsertWithWhereUniqueWithoutKycCaseInput | KycCaseDecisionUpsertWithWhereUniqueWithoutKycCaseInput[]
+    createMany?: KycCaseDecisionCreateManyKycCaseInputEnvelope
+    set?: KycCaseDecisionWhereUniqueInput | KycCaseDecisionWhereUniqueInput[]
+    disconnect?: KycCaseDecisionWhereUniqueInput | KycCaseDecisionWhereUniqueInput[]
+    delete?: KycCaseDecisionWhereUniqueInput | KycCaseDecisionWhereUniqueInput[]
+    connect?: KycCaseDecisionWhereUniqueInput | KycCaseDecisionWhereUniqueInput[]
+    update?: KycCaseDecisionUpdateWithWhereUniqueWithoutKycCaseInput | KycCaseDecisionUpdateWithWhereUniqueWithoutKycCaseInput[]
+    updateMany?: KycCaseDecisionUpdateManyWithWhereWithoutKycCaseInput | KycCaseDecisionUpdateManyWithWhereWithoutKycCaseInput[]
+    deleteMany?: KycCaseDecisionScalarWhereInput | KycCaseDecisionScalarWhereInput[]
+  }
+
   export type KycWebhookEventUncheckedUpdateManyWithoutKycCaseNestedInput = {
     create?: XOR<KycWebhookEventCreateWithoutKycCaseInput, KycWebhookEventUncheckedCreateWithoutKycCaseInput> | KycWebhookEventCreateWithoutKycCaseInput[] | KycWebhookEventUncheckedCreateWithoutKycCaseInput[]
     connectOrCreate?: KycWebhookEventCreateOrConnectWithoutKycCaseInput | KycWebhookEventCreateOrConnectWithoutKycCaseInput[]
@@ -14473,6 +19017,20 @@ export namespace Prisma {
     update?: KycCaseDocumentUpdateWithWhereUniqueWithoutKycCaseInput | KycCaseDocumentUpdateWithWhereUniqueWithoutKycCaseInput[]
     updateMany?: KycCaseDocumentUpdateManyWithWhereWithoutKycCaseInput | KycCaseDocumentUpdateManyWithWhereWithoutKycCaseInput[]
     deleteMany?: KycCaseDocumentScalarWhereInput | KycCaseDocumentScalarWhereInput[]
+  }
+
+  export type KycCaseDecisionUncheckedUpdateManyWithoutKycCaseNestedInput = {
+    create?: XOR<KycCaseDecisionCreateWithoutKycCaseInput, KycCaseDecisionUncheckedCreateWithoutKycCaseInput> | KycCaseDecisionCreateWithoutKycCaseInput[] | KycCaseDecisionUncheckedCreateWithoutKycCaseInput[]
+    connectOrCreate?: KycCaseDecisionCreateOrConnectWithoutKycCaseInput | KycCaseDecisionCreateOrConnectWithoutKycCaseInput[]
+    upsert?: KycCaseDecisionUpsertWithWhereUniqueWithoutKycCaseInput | KycCaseDecisionUpsertWithWhereUniqueWithoutKycCaseInput[]
+    createMany?: KycCaseDecisionCreateManyKycCaseInputEnvelope
+    set?: KycCaseDecisionWhereUniqueInput | KycCaseDecisionWhereUniqueInput[]
+    disconnect?: KycCaseDecisionWhereUniqueInput | KycCaseDecisionWhereUniqueInput[]
+    delete?: KycCaseDecisionWhereUniqueInput | KycCaseDecisionWhereUniqueInput[]
+    connect?: KycCaseDecisionWhereUniqueInput | KycCaseDecisionWhereUniqueInput[]
+    update?: KycCaseDecisionUpdateWithWhereUniqueWithoutKycCaseInput | KycCaseDecisionUpdateWithWhereUniqueWithoutKycCaseInput[]
+    updateMany?: KycCaseDecisionUpdateManyWithWhereWithoutKycCaseInput | KycCaseDecisionUpdateManyWithWhereWithoutKycCaseInput[]
+    deleteMany?: KycCaseDecisionScalarWhereInput | KycCaseDecisionScalarWhereInput[]
   }
 
   export type KycCaseCreateNestedOneWithoutWebhookEventsInput = {
@@ -14505,6 +19063,24 @@ export namespace Prisma {
     upsert?: KycCaseUpsertWithoutDocumentsInput
     connect?: KycCaseWhereUniqueInput
     update?: XOR<XOR<KycCaseUpdateToOneWithWhereWithoutDocumentsInput, KycCaseUpdateWithoutDocumentsInput>, KycCaseUncheckedUpdateWithoutDocumentsInput>
+  }
+
+  export type KycCaseCreateNestedOneWithoutDecisionsInput = {
+    create?: XOR<KycCaseCreateWithoutDecisionsInput, KycCaseUncheckedCreateWithoutDecisionsInput>
+    connectOrCreate?: KycCaseCreateOrConnectWithoutDecisionsInput
+    connect?: KycCaseWhereUniqueInput
+  }
+
+  export type EnumDecisionActorTypeFieldUpdateOperationsInput = {
+    set?: $Enums.DecisionActorType
+  }
+
+  export type KycCaseUpdateOneRequiredWithoutDecisionsNestedInput = {
+    create?: XOR<KycCaseCreateWithoutDecisionsInput, KycCaseUncheckedCreateWithoutDecisionsInput>
+    connectOrCreate?: KycCaseCreateOrConnectWithoutDecisionsInput
+    upsert?: KycCaseUpsertWithoutDecisionsInput
+    connect?: KycCaseWhereUniqueInput
+    update?: XOR<XOR<KycCaseUpdateToOneWithWhereWithoutDecisionsInput, KycCaseUpdateWithoutDecisionsInput>, KycCaseUncheckedUpdateWithoutDecisionsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -14719,6 +19295,13 @@ export namespace Prisma {
     not?: NestedEnumKycDocumentTypeFilter<$PrismaModel> | $Enums.KycDocumentType
   }
 
+  export type NestedEnumRequirementLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.RequirementLevel | EnumRequirementLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.RequirementLevel[] | ListEnumRequirementLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RequirementLevel[] | ListEnumRequirementLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumRequirementLevelFilter<$PrismaModel> | $Enums.RequirementLevel
+  }
+
   export type NestedEnumKybEntityTypeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.KybEntityType | EnumKybEntityTypeFieldRefInput<$PrismaModel>
     in?: $Enums.KybEntityType[] | ListEnumKybEntityTypeFieldRefInput<$PrismaModel>
@@ -14737,6 +19320,43 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumKycDocumentTypeFilter<$PrismaModel>
     _max?: NestedEnumKycDocumentTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumRequirementLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RequirementLevel | EnumRequirementLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.RequirementLevel[] | ListEnumRequirementLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RequirementLevel[] | ListEnumRequirementLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumRequirementLevelWithAggregatesFilter<$PrismaModel> | $Enums.RequirementLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRequirementLevelFilter<$PrismaModel>
+    _max?: NestedEnumRequirementLevelFilter<$PrismaModel>
+  }
+
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type NestedEnumWebhookDeliveryStatusFilter<$PrismaModel = never> = {
@@ -14776,33 +19396,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumWebhookDeliveryStatusFilter<$PrismaModel>
     _max?: NestedEnumWebhookDeliveryStatusFilter<$PrismaModel>
-  }
-
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
-  }
-
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -14972,6 +19565,23 @@ export namespace Prisma {
     _max?: NestedEnumDocumentStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumDecisionActorTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.DecisionActorType | EnumDecisionActorTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.DecisionActorType[] | ListEnumDecisionActorTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DecisionActorType[] | ListEnumDecisionActorTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumDecisionActorTypeFilter<$PrismaModel> | $Enums.DecisionActorType
+  }
+
+  export type NestedEnumDecisionActorTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.DecisionActorType | EnumDecisionActorTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.DecisionActorType[] | ListEnumDecisionActorTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DecisionActorType[] | ListEnumDecisionActorTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumDecisionActorTypeWithAggregatesFilter<$PrismaModel> | $Enums.DecisionActorType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumDecisionActorTypeFilter<$PrismaModel>
+    _max?: NestedEnumDecisionActorTypeFilter<$PrismaModel>
+  }
+
   export type KycCaseCreateWithoutClientInput = {
     id?: string
     externalRef?: string | null
@@ -14994,8 +19604,10 @@ export namespace Prisma {
     completedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    tier?: VerificationTierCreateNestedOneWithoutKycCasesInput
     webhookEvents?: KycWebhookEventCreateNestedManyWithoutKycCaseInput
     documents?: KycCaseDocumentCreateNestedManyWithoutKycCaseInput
+    decisions?: KycCaseDecisionCreateNestedManyWithoutKycCaseInput
   }
 
   export type KycCaseUncheckedCreateWithoutClientInput = {
@@ -15003,6 +19615,7 @@ export namespace Prisma {
     externalRef?: string | null
     subjectType: $Enums.KycSubjectType
     kybEntityType?: $Enums.KybEntityType | null
+    tierId?: string | null
     verificationType: $Enums.KycVerificationType
     provider?: string
     status?: $Enums.KycCaseStatus
@@ -15022,6 +19635,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     webhookEvents?: KycWebhookEventUncheckedCreateNestedManyWithoutKycCaseInput
     documents?: KycCaseDocumentUncheckedCreateNestedManyWithoutKycCaseInput
+    decisions?: KycCaseDecisionUncheckedCreateNestedManyWithoutKycCaseInput
   }
 
   export type KycCaseCreateOrConnectWithoutClientInput = {
@@ -15074,8 +19688,9 @@ export namespace Prisma {
     documentType: $Enums.KycDocumentType
     label: string
     description?: string | null
-    isMandatory?: boolean
+    level?: $Enums.RequirementLevel
     createdAt?: Date | string
+    tierLevels?: DocumentRequirementTierLevelCreateNestedManyWithoutRequirementInput
   }
 
   export type DocumentRequirementUncheckedCreateWithoutClientInput = {
@@ -15084,8 +19699,9 @@ export namespace Prisma {
     documentType: $Enums.KycDocumentType
     label: string
     description?: string | null
-    isMandatory?: boolean
+    level?: $Enums.RequirementLevel
     createdAt?: Date | string
+    tierLevels?: DocumentRequirementTierLevelUncheckedCreateNestedManyWithoutRequirementInput
   }
 
   export type DocumentRequirementCreateOrConnectWithoutClientInput = {
@@ -15132,6 +19748,40 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type VerificationTierCreateWithoutClientInput = {
+    id?: string
+    code: string
+    name: string
+    rank: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    requirementLevels?: DocumentRequirementTierLevelCreateNestedManyWithoutTierInput
+    kycCases?: KycCaseCreateNestedManyWithoutTierInput
+  }
+
+  export type VerificationTierUncheckedCreateWithoutClientInput = {
+    id?: string
+    code: string
+    name: string
+    rank: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    requirementLevels?: DocumentRequirementTierLevelUncheckedCreateNestedManyWithoutTierInput
+    kycCases?: KycCaseUncheckedCreateNestedManyWithoutTierInput
+  }
+
+  export type VerificationTierCreateOrConnectWithoutClientInput = {
+    where: VerificationTierWhereUniqueInput
+    create: XOR<VerificationTierCreateWithoutClientInput, VerificationTierUncheckedCreateWithoutClientInput>
+  }
+
+  export type VerificationTierCreateManyClientInputEnvelope = {
+    data: VerificationTierCreateManyClientInput | VerificationTierCreateManyClientInput[]
+    skipDuplicates?: boolean
+  }
+
   export type KycCaseUpsertWithWhereUniqueWithoutClientInput = {
     where: KycCaseWhereUniqueInput
     update: XOR<KycCaseUpdateWithoutClientInput, KycCaseUncheckedUpdateWithoutClientInput>
@@ -15157,6 +19807,7 @@ export namespace Prisma {
     externalRef?: StringNullableFilter<"KycCase"> | string | null
     subjectType?: EnumKycSubjectTypeFilter<"KycCase"> | $Enums.KycSubjectType
     kybEntityType?: EnumKybEntityTypeNullableFilter<"KycCase"> | $Enums.KybEntityType | null
+    tierId?: StringNullableFilter<"KycCase"> | string | null
     verificationType?: EnumKycVerificationTypeFilter<"KycCase"> | $Enums.KycVerificationType
     provider?: StringFilter<"KycCase"> | string
     status?: EnumKycCaseStatusFilter<"KycCase"> | $Enums.KycCaseStatus
@@ -15233,7 +19884,7 @@ export namespace Prisma {
     documentType?: EnumKycDocumentTypeFilter<"DocumentRequirement"> | $Enums.KycDocumentType
     label?: StringFilter<"DocumentRequirement"> | string
     description?: StringNullableFilter<"DocumentRequirement"> | string | null
-    isMandatory?: BoolFilter<"DocumentRequirement"> | boolean
+    level?: EnumRequirementLevelFilter<"DocumentRequirement"> | $Enums.RequirementLevel
     createdAt?: DateTimeFilter<"DocumentRequirement"> | Date | string
   }
 
@@ -15269,6 +19920,36 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"VetxUser"> | Date | string
   }
 
+  export type VerificationTierUpsertWithWhereUniqueWithoutClientInput = {
+    where: VerificationTierWhereUniqueInput
+    update: XOR<VerificationTierUpdateWithoutClientInput, VerificationTierUncheckedUpdateWithoutClientInput>
+    create: XOR<VerificationTierCreateWithoutClientInput, VerificationTierUncheckedCreateWithoutClientInput>
+  }
+
+  export type VerificationTierUpdateWithWhereUniqueWithoutClientInput = {
+    where: VerificationTierWhereUniqueInput
+    data: XOR<VerificationTierUpdateWithoutClientInput, VerificationTierUncheckedUpdateWithoutClientInput>
+  }
+
+  export type VerificationTierUpdateManyWithWhereWithoutClientInput = {
+    where: VerificationTierScalarWhereInput
+    data: XOR<VerificationTierUpdateManyMutationInput, VerificationTierUncheckedUpdateManyWithoutClientInput>
+  }
+
+  export type VerificationTierScalarWhereInput = {
+    AND?: VerificationTierScalarWhereInput | VerificationTierScalarWhereInput[]
+    OR?: VerificationTierScalarWhereInput[]
+    NOT?: VerificationTierScalarWhereInput | VerificationTierScalarWhereInput[]
+    id?: StringFilter<"VerificationTier"> | string
+    clientId?: StringFilter<"VerificationTier"> | string
+    code?: StringFilter<"VerificationTier"> | string
+    name?: StringFilter<"VerificationTier"> | string
+    rank?: IntFilter<"VerificationTier"> | number
+    description?: StringNullableFilter<"VerificationTier"> | string | null
+    createdAt?: DateTimeFilter<"VerificationTier"> | Date | string
+    updatedAt?: DateTimeFilter<"VerificationTier"> | Date | string
+  }
+
   export type VetxClientCreateWithoutUsersInput = {
     id?: string
     name: string
@@ -15282,6 +19963,7 @@ export namespace Prisma {
     kycCases?: KycCaseCreateNestedManyWithoutClientInput
     webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementCreateNestedManyWithoutClientInput
+    verificationTiers?: VerificationTierCreateNestedManyWithoutClientInput
   }
 
   export type VetxClientUncheckedCreateWithoutUsersInput = {
@@ -15297,6 +19979,7 @@ export namespace Prisma {
     kycCases?: KycCaseUncheckedCreateNestedManyWithoutClientInput
     webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementUncheckedCreateNestedManyWithoutClientInput
+    verificationTiers?: VerificationTierUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type VetxClientCreateOrConnectWithoutUsersInput = {
@@ -15328,6 +20011,7 @@ export namespace Prisma {
     kycCases?: KycCaseUpdateManyWithoutClientNestedInput
     webhookEndpoints?: WebhookEndpointUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUpdateManyWithoutClientNestedInput
+    verificationTiers?: VerificationTierUpdateManyWithoutClientNestedInput
   }
 
   export type VetxClientUncheckedUpdateWithoutUsersInput = {
@@ -15343,6 +20027,7 @@ export namespace Prisma {
     kycCases?: KycCaseUncheckedUpdateManyWithoutClientNestedInput
     webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUncheckedUpdateManyWithoutClientNestedInput
+    verificationTiers?: VerificationTierUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type VetxClientCreateWithoutDocumentRequirementsInput = {
@@ -15358,6 +20043,7 @@ export namespace Prisma {
     kycCases?: KycCaseCreateNestedManyWithoutClientInput
     webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutClientInput
     users?: VetxUserCreateNestedManyWithoutClientInput
+    verificationTiers?: VerificationTierCreateNestedManyWithoutClientInput
   }
 
   export type VetxClientUncheckedCreateWithoutDocumentRequirementsInput = {
@@ -15373,11 +20059,34 @@ export namespace Prisma {
     kycCases?: KycCaseUncheckedCreateNestedManyWithoutClientInput
     webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutClientInput
     users?: VetxUserUncheckedCreateNestedManyWithoutClientInput
+    verificationTiers?: VerificationTierUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type VetxClientCreateOrConnectWithoutDocumentRequirementsInput = {
     where: VetxClientWhereUniqueInput
     create: XOR<VetxClientCreateWithoutDocumentRequirementsInput, VetxClientUncheckedCreateWithoutDocumentRequirementsInput>
+  }
+
+  export type DocumentRequirementTierLevelCreateWithoutRequirementInput = {
+    id?: string
+    level: $Enums.RequirementLevel
+    tier: VerificationTierCreateNestedOneWithoutRequirementLevelsInput
+  }
+
+  export type DocumentRequirementTierLevelUncheckedCreateWithoutRequirementInput = {
+    id?: string
+    tierId: string
+    level: $Enums.RequirementLevel
+  }
+
+  export type DocumentRequirementTierLevelCreateOrConnectWithoutRequirementInput = {
+    where: DocumentRequirementTierLevelWhereUniqueInput
+    create: XOR<DocumentRequirementTierLevelCreateWithoutRequirementInput, DocumentRequirementTierLevelUncheckedCreateWithoutRequirementInput>
+  }
+
+  export type DocumentRequirementTierLevelCreateManyRequirementInputEnvelope = {
+    data: DocumentRequirementTierLevelCreateManyRequirementInput | DocumentRequirementTierLevelCreateManyRequirementInput[]
+    skipDuplicates?: boolean
   }
 
   export type VetxClientUpsertWithoutDocumentRequirementsInput = {
@@ -15404,6 +20113,7 @@ export namespace Prisma {
     kycCases?: KycCaseUpdateManyWithoutClientNestedInput
     webhookEndpoints?: WebhookEndpointUpdateManyWithoutClientNestedInput
     users?: VetxUserUpdateManyWithoutClientNestedInput
+    verificationTiers?: VerificationTierUpdateManyWithoutClientNestedInput
   }
 
   export type VetxClientUncheckedUpdateWithoutDocumentRequirementsInput = {
@@ -15419,6 +20129,357 @@ export namespace Prisma {
     kycCases?: KycCaseUncheckedUpdateManyWithoutClientNestedInput
     webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutClientNestedInput
     users?: VetxUserUncheckedUpdateManyWithoutClientNestedInput
+    verificationTiers?: VerificationTierUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type DocumentRequirementTierLevelUpsertWithWhereUniqueWithoutRequirementInput = {
+    where: DocumentRequirementTierLevelWhereUniqueInput
+    update: XOR<DocumentRequirementTierLevelUpdateWithoutRequirementInput, DocumentRequirementTierLevelUncheckedUpdateWithoutRequirementInput>
+    create: XOR<DocumentRequirementTierLevelCreateWithoutRequirementInput, DocumentRequirementTierLevelUncheckedCreateWithoutRequirementInput>
+  }
+
+  export type DocumentRequirementTierLevelUpdateWithWhereUniqueWithoutRequirementInput = {
+    where: DocumentRequirementTierLevelWhereUniqueInput
+    data: XOR<DocumentRequirementTierLevelUpdateWithoutRequirementInput, DocumentRequirementTierLevelUncheckedUpdateWithoutRequirementInput>
+  }
+
+  export type DocumentRequirementTierLevelUpdateManyWithWhereWithoutRequirementInput = {
+    where: DocumentRequirementTierLevelScalarWhereInput
+    data: XOR<DocumentRequirementTierLevelUpdateManyMutationInput, DocumentRequirementTierLevelUncheckedUpdateManyWithoutRequirementInput>
+  }
+
+  export type DocumentRequirementTierLevelScalarWhereInput = {
+    AND?: DocumentRequirementTierLevelScalarWhereInput | DocumentRequirementTierLevelScalarWhereInput[]
+    OR?: DocumentRequirementTierLevelScalarWhereInput[]
+    NOT?: DocumentRequirementTierLevelScalarWhereInput | DocumentRequirementTierLevelScalarWhereInput[]
+    id?: StringFilter<"DocumentRequirementTierLevel"> | string
+    requirementId?: StringFilter<"DocumentRequirementTierLevel"> | string
+    tierId?: StringFilter<"DocumentRequirementTierLevel"> | string
+    level?: EnumRequirementLevelFilter<"DocumentRequirementTierLevel"> | $Enums.RequirementLevel
+  }
+
+  export type VetxClientCreateWithoutVerificationTiersInput = {
+    id?: string
+    name: string
+    type?: $Enums.VetxClientType
+    keyHash: string
+    keyPrefix: string
+    isActive?: boolean
+    lastUsedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    kycCases?: KycCaseCreateNestedManyWithoutClientInput
+    webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutClientInput
+    documentRequirements?: DocumentRequirementCreateNestedManyWithoutClientInput
+    users?: VetxUserCreateNestedManyWithoutClientInput
+  }
+
+  export type VetxClientUncheckedCreateWithoutVerificationTiersInput = {
+    id?: string
+    name: string
+    type?: $Enums.VetxClientType
+    keyHash: string
+    keyPrefix: string
+    isActive?: boolean
+    lastUsedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    kycCases?: KycCaseUncheckedCreateNestedManyWithoutClientInput
+    webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutClientInput
+    documentRequirements?: DocumentRequirementUncheckedCreateNestedManyWithoutClientInput
+    users?: VetxUserUncheckedCreateNestedManyWithoutClientInput
+  }
+
+  export type VetxClientCreateOrConnectWithoutVerificationTiersInput = {
+    where: VetxClientWhereUniqueInput
+    create: XOR<VetxClientCreateWithoutVerificationTiersInput, VetxClientUncheckedCreateWithoutVerificationTiersInput>
+  }
+
+  export type DocumentRequirementTierLevelCreateWithoutTierInput = {
+    id?: string
+    level: $Enums.RequirementLevel
+    requirement: DocumentRequirementCreateNestedOneWithoutTierLevelsInput
+  }
+
+  export type DocumentRequirementTierLevelUncheckedCreateWithoutTierInput = {
+    id?: string
+    requirementId: string
+    level: $Enums.RequirementLevel
+  }
+
+  export type DocumentRequirementTierLevelCreateOrConnectWithoutTierInput = {
+    where: DocumentRequirementTierLevelWhereUniqueInput
+    create: XOR<DocumentRequirementTierLevelCreateWithoutTierInput, DocumentRequirementTierLevelUncheckedCreateWithoutTierInput>
+  }
+
+  export type DocumentRequirementTierLevelCreateManyTierInputEnvelope = {
+    data: DocumentRequirementTierLevelCreateManyTierInput | DocumentRequirementTierLevelCreateManyTierInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type KycCaseCreateWithoutTierInput = {
+    id?: string
+    externalRef?: string | null
+    subjectType: $Enums.KycSubjectType
+    kybEntityType?: $Enums.KybEntityType | null
+    verificationType: $Enums.KycVerificationType
+    provider?: string
+    status?: $Enums.KycCaseStatus
+    decisionStatus?: $Enums.KycDecisionStatus
+    subject: JsonNullValueInput | InputJsonValue
+    providerEntityId?: string | null
+    providerWorkflowRuntimeId?: string | null
+    correlationId?: string | null
+    collectionFlowUrl?: string | null
+    riskScore?: number | null
+    riskLabels?: NullableJsonNullValueInput | InputJsonValue
+    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastWebhookAt?: Date | string | null
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client: VetxClientCreateNestedOneWithoutKycCasesInput
+    webhookEvents?: KycWebhookEventCreateNestedManyWithoutKycCaseInput
+    documents?: KycCaseDocumentCreateNestedManyWithoutKycCaseInput
+    decisions?: KycCaseDecisionCreateNestedManyWithoutKycCaseInput
+  }
+
+  export type KycCaseUncheckedCreateWithoutTierInput = {
+    id?: string
+    clientId: string
+    externalRef?: string | null
+    subjectType: $Enums.KycSubjectType
+    kybEntityType?: $Enums.KybEntityType | null
+    verificationType: $Enums.KycVerificationType
+    provider?: string
+    status?: $Enums.KycCaseStatus
+    decisionStatus?: $Enums.KycDecisionStatus
+    subject: JsonNullValueInput | InputJsonValue
+    providerEntityId?: string | null
+    providerWorkflowRuntimeId?: string | null
+    correlationId?: string | null
+    collectionFlowUrl?: string | null
+    riskScore?: number | null
+    riskLabels?: NullableJsonNullValueInput | InputJsonValue
+    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastWebhookAt?: Date | string | null
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    webhookEvents?: KycWebhookEventUncheckedCreateNestedManyWithoutKycCaseInput
+    documents?: KycCaseDocumentUncheckedCreateNestedManyWithoutKycCaseInput
+    decisions?: KycCaseDecisionUncheckedCreateNestedManyWithoutKycCaseInput
+  }
+
+  export type KycCaseCreateOrConnectWithoutTierInput = {
+    where: KycCaseWhereUniqueInput
+    create: XOR<KycCaseCreateWithoutTierInput, KycCaseUncheckedCreateWithoutTierInput>
+  }
+
+  export type KycCaseCreateManyTierInputEnvelope = {
+    data: KycCaseCreateManyTierInput | KycCaseCreateManyTierInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type VetxClientUpsertWithoutVerificationTiersInput = {
+    update: XOR<VetxClientUpdateWithoutVerificationTiersInput, VetxClientUncheckedUpdateWithoutVerificationTiersInput>
+    create: XOR<VetxClientCreateWithoutVerificationTiersInput, VetxClientUncheckedCreateWithoutVerificationTiersInput>
+    where?: VetxClientWhereInput
+  }
+
+  export type VetxClientUpdateToOneWithWhereWithoutVerificationTiersInput = {
+    where?: VetxClientWhereInput
+    data: XOR<VetxClientUpdateWithoutVerificationTiersInput, VetxClientUncheckedUpdateWithoutVerificationTiersInput>
+  }
+
+  export type VetxClientUpdateWithoutVerificationTiersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: EnumVetxClientTypeFieldUpdateOperationsInput | $Enums.VetxClientType
+    keyHash?: StringFieldUpdateOperationsInput | string
+    keyPrefix?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kycCases?: KycCaseUpdateManyWithoutClientNestedInput
+    webhookEndpoints?: WebhookEndpointUpdateManyWithoutClientNestedInput
+    documentRequirements?: DocumentRequirementUpdateManyWithoutClientNestedInput
+    users?: VetxUserUpdateManyWithoutClientNestedInput
+  }
+
+  export type VetxClientUncheckedUpdateWithoutVerificationTiersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: EnumVetxClientTypeFieldUpdateOperationsInput | $Enums.VetxClientType
+    keyHash?: StringFieldUpdateOperationsInput | string
+    keyPrefix?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kycCases?: KycCaseUncheckedUpdateManyWithoutClientNestedInput
+    webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutClientNestedInput
+    documentRequirements?: DocumentRequirementUncheckedUpdateManyWithoutClientNestedInput
+    users?: VetxUserUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type DocumentRequirementTierLevelUpsertWithWhereUniqueWithoutTierInput = {
+    where: DocumentRequirementTierLevelWhereUniqueInput
+    update: XOR<DocumentRequirementTierLevelUpdateWithoutTierInput, DocumentRequirementTierLevelUncheckedUpdateWithoutTierInput>
+    create: XOR<DocumentRequirementTierLevelCreateWithoutTierInput, DocumentRequirementTierLevelUncheckedCreateWithoutTierInput>
+  }
+
+  export type DocumentRequirementTierLevelUpdateWithWhereUniqueWithoutTierInput = {
+    where: DocumentRequirementTierLevelWhereUniqueInput
+    data: XOR<DocumentRequirementTierLevelUpdateWithoutTierInput, DocumentRequirementTierLevelUncheckedUpdateWithoutTierInput>
+  }
+
+  export type DocumentRequirementTierLevelUpdateManyWithWhereWithoutTierInput = {
+    where: DocumentRequirementTierLevelScalarWhereInput
+    data: XOR<DocumentRequirementTierLevelUpdateManyMutationInput, DocumentRequirementTierLevelUncheckedUpdateManyWithoutTierInput>
+  }
+
+  export type KycCaseUpsertWithWhereUniqueWithoutTierInput = {
+    where: KycCaseWhereUniqueInput
+    update: XOR<KycCaseUpdateWithoutTierInput, KycCaseUncheckedUpdateWithoutTierInput>
+    create: XOR<KycCaseCreateWithoutTierInput, KycCaseUncheckedCreateWithoutTierInput>
+  }
+
+  export type KycCaseUpdateWithWhereUniqueWithoutTierInput = {
+    where: KycCaseWhereUniqueInput
+    data: XOR<KycCaseUpdateWithoutTierInput, KycCaseUncheckedUpdateWithoutTierInput>
+  }
+
+  export type KycCaseUpdateManyWithWhereWithoutTierInput = {
+    where: KycCaseScalarWhereInput
+    data: XOR<KycCaseUpdateManyMutationInput, KycCaseUncheckedUpdateManyWithoutTierInput>
+  }
+
+  export type DocumentRequirementCreateWithoutTierLevelsInput = {
+    id?: string
+    entityType: $Enums.KybEntityType
+    documentType: $Enums.KycDocumentType
+    label: string
+    description?: string | null
+    level?: $Enums.RequirementLevel
+    createdAt?: Date | string
+    client: VetxClientCreateNestedOneWithoutDocumentRequirementsInput
+  }
+
+  export type DocumentRequirementUncheckedCreateWithoutTierLevelsInput = {
+    id?: string
+    clientId: string
+    entityType: $Enums.KybEntityType
+    documentType: $Enums.KycDocumentType
+    label: string
+    description?: string | null
+    level?: $Enums.RequirementLevel
+    createdAt?: Date | string
+  }
+
+  export type DocumentRequirementCreateOrConnectWithoutTierLevelsInput = {
+    where: DocumentRequirementWhereUniqueInput
+    create: XOR<DocumentRequirementCreateWithoutTierLevelsInput, DocumentRequirementUncheckedCreateWithoutTierLevelsInput>
+  }
+
+  export type VerificationTierCreateWithoutRequirementLevelsInput = {
+    id?: string
+    code: string
+    name: string
+    rank: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client: VetxClientCreateNestedOneWithoutVerificationTiersInput
+    kycCases?: KycCaseCreateNestedManyWithoutTierInput
+  }
+
+  export type VerificationTierUncheckedCreateWithoutRequirementLevelsInput = {
+    id?: string
+    clientId: string
+    code: string
+    name: string
+    rank: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    kycCases?: KycCaseUncheckedCreateNestedManyWithoutTierInput
+  }
+
+  export type VerificationTierCreateOrConnectWithoutRequirementLevelsInput = {
+    where: VerificationTierWhereUniqueInput
+    create: XOR<VerificationTierCreateWithoutRequirementLevelsInput, VerificationTierUncheckedCreateWithoutRequirementLevelsInput>
+  }
+
+  export type DocumentRequirementUpsertWithoutTierLevelsInput = {
+    update: XOR<DocumentRequirementUpdateWithoutTierLevelsInput, DocumentRequirementUncheckedUpdateWithoutTierLevelsInput>
+    create: XOR<DocumentRequirementCreateWithoutTierLevelsInput, DocumentRequirementUncheckedCreateWithoutTierLevelsInput>
+    where?: DocumentRequirementWhereInput
+  }
+
+  export type DocumentRequirementUpdateToOneWithWhereWithoutTierLevelsInput = {
+    where?: DocumentRequirementWhereInput
+    data: XOR<DocumentRequirementUpdateWithoutTierLevelsInput, DocumentRequirementUncheckedUpdateWithoutTierLevelsInput>
+  }
+
+  export type DocumentRequirementUpdateWithoutTierLevelsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    entityType?: EnumKybEntityTypeFieldUpdateOperationsInput | $Enums.KybEntityType
+    documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
+    label?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: VetxClientUpdateOneRequiredWithoutDocumentRequirementsNestedInput
+  }
+
+  export type DocumentRequirementUncheckedUpdateWithoutTierLevelsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    entityType?: EnumKybEntityTypeFieldUpdateOperationsInput | $Enums.KybEntityType
+    documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
+    label?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VerificationTierUpsertWithoutRequirementLevelsInput = {
+    update: XOR<VerificationTierUpdateWithoutRequirementLevelsInput, VerificationTierUncheckedUpdateWithoutRequirementLevelsInput>
+    create: XOR<VerificationTierCreateWithoutRequirementLevelsInput, VerificationTierUncheckedCreateWithoutRequirementLevelsInput>
+    where?: VerificationTierWhereInput
+  }
+
+  export type VerificationTierUpdateToOneWithWhereWithoutRequirementLevelsInput = {
+    where?: VerificationTierWhereInput
+    data: XOR<VerificationTierUpdateWithoutRequirementLevelsInput, VerificationTierUncheckedUpdateWithoutRequirementLevelsInput>
+  }
+
+  export type VerificationTierUpdateWithoutRequirementLevelsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: VetxClientUpdateOneRequiredWithoutVerificationTiersNestedInput
+    kycCases?: KycCaseUpdateManyWithoutTierNestedInput
+  }
+
+  export type VerificationTierUncheckedUpdateWithoutRequirementLevelsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kycCases?: KycCaseUncheckedUpdateManyWithoutTierNestedInput
   }
 
   export type VetxClientCreateWithoutWebhookEndpointsInput = {
@@ -15434,6 +20495,7 @@ export namespace Prisma {
     kycCases?: KycCaseCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementCreateNestedManyWithoutClientInput
     users?: VetxUserCreateNestedManyWithoutClientInput
+    verificationTiers?: VerificationTierCreateNestedManyWithoutClientInput
   }
 
   export type VetxClientUncheckedCreateWithoutWebhookEndpointsInput = {
@@ -15449,6 +20511,7 @@ export namespace Prisma {
     kycCases?: KycCaseUncheckedCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementUncheckedCreateNestedManyWithoutClientInput
     users?: VetxUserUncheckedCreateNestedManyWithoutClientInput
+    verificationTiers?: VerificationTierUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type VetxClientCreateOrConnectWithoutWebhookEndpointsInput = {
@@ -15520,6 +20583,7 @@ export namespace Prisma {
     kycCases?: KycCaseUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUpdateManyWithoutClientNestedInput
     users?: VetxUserUpdateManyWithoutClientNestedInput
+    verificationTiers?: VerificationTierUpdateManyWithoutClientNestedInput
   }
 
   export type VetxClientUncheckedUpdateWithoutWebhookEndpointsInput = {
@@ -15535,6 +20599,7 @@ export namespace Prisma {
     kycCases?: KycCaseUncheckedUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUncheckedUpdateManyWithoutClientNestedInput
     users?: VetxUserUncheckedUpdateManyWithoutClientNestedInput
+    verificationTiers?: VerificationTierUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type WebhookDeliveryUpsertWithWhereUniqueWithoutEndpointInput = {
@@ -15649,6 +20714,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementCreateNestedManyWithoutClientInput
     users?: VetxUserCreateNestedManyWithoutClientInput
+    verificationTiers?: VerificationTierCreateNestedManyWithoutClientInput
   }
 
   export type VetxClientUncheckedCreateWithoutKycCasesInput = {
@@ -15664,11 +20730,41 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementUncheckedCreateNestedManyWithoutClientInput
     users?: VetxUserUncheckedCreateNestedManyWithoutClientInput
+    verificationTiers?: VerificationTierUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type VetxClientCreateOrConnectWithoutKycCasesInput = {
     where: VetxClientWhereUniqueInput
     create: XOR<VetxClientCreateWithoutKycCasesInput, VetxClientUncheckedCreateWithoutKycCasesInput>
+  }
+
+  export type VerificationTierCreateWithoutKycCasesInput = {
+    id?: string
+    code: string
+    name: string
+    rank: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client: VetxClientCreateNestedOneWithoutVerificationTiersInput
+    requirementLevels?: DocumentRequirementTierLevelCreateNestedManyWithoutTierInput
+  }
+
+  export type VerificationTierUncheckedCreateWithoutKycCasesInput = {
+    id?: string
+    clientId: string
+    code: string
+    name: string
+    rank: number
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    requirementLevels?: DocumentRequirementTierLevelUncheckedCreateNestedManyWithoutTierInput
+  }
+
+  export type VerificationTierCreateOrConnectWithoutKycCasesInput = {
+    where: VerificationTierWhereUniqueInput
+    create: XOR<VerificationTierCreateWithoutKycCasesInput, VerificationTierUncheckedCreateWithoutKycCasesInput>
   }
 
   export type KycWebhookEventCreateWithoutKycCaseInput = {
@@ -15698,6 +20794,8 @@ export namespace Prisma {
   export type KycCaseDocumentCreateWithoutKycCaseInput = {
     id?: string
     documentType: $Enums.KycDocumentType
+    level?: $Enums.RequirementLevel
+    label?: string | null
     status?: $Enums.DocumentStatus
     fileRef?: string | null
     notes?: string | null
@@ -15710,6 +20808,8 @@ export namespace Prisma {
   export type KycCaseDocumentUncheckedCreateWithoutKycCaseInput = {
     id?: string
     documentType: $Enums.KycDocumentType
+    level?: $Enums.RequirementLevel
+    label?: string | null
     status?: $Enums.DocumentStatus
     fileRef?: string | null
     notes?: string | null
@@ -15726,6 +20826,40 @@ export namespace Prisma {
 
   export type KycCaseDocumentCreateManyKycCaseInputEnvelope = {
     data: KycCaseDocumentCreateManyKycCaseInput | KycCaseDocumentCreateManyKycCaseInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type KycCaseDecisionCreateWithoutKycCaseInput = {
+    id?: string
+    decision: $Enums.KycDecisionStatus
+    reason?: string | null
+    actorType: $Enums.DecisionActorType
+    actorId?: string | null
+    tierId?: string | null
+    riskScore?: number | null
+    outstanding?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type KycCaseDecisionUncheckedCreateWithoutKycCaseInput = {
+    id?: string
+    decision: $Enums.KycDecisionStatus
+    reason?: string | null
+    actorType: $Enums.DecisionActorType
+    actorId?: string | null
+    tierId?: string | null
+    riskScore?: number | null
+    outstanding?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type KycCaseDecisionCreateOrConnectWithoutKycCaseInput = {
+    where: KycCaseDecisionWhereUniqueInput
+    create: XOR<KycCaseDecisionCreateWithoutKycCaseInput, KycCaseDecisionUncheckedCreateWithoutKycCaseInput>
+  }
+
+  export type KycCaseDecisionCreateManyKycCaseInputEnvelope = {
+    data: KycCaseDecisionCreateManyKycCaseInput | KycCaseDecisionCreateManyKycCaseInput[]
     skipDuplicates?: boolean
   }
 
@@ -15753,6 +20887,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUpdateManyWithoutClientNestedInput
     users?: VetxUserUpdateManyWithoutClientNestedInput
+    verificationTiers?: VerificationTierUpdateManyWithoutClientNestedInput
   }
 
   export type VetxClientUncheckedUpdateWithoutKycCasesInput = {
@@ -15768,6 +20903,42 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUncheckedUpdateManyWithoutClientNestedInput
     users?: VetxUserUncheckedUpdateManyWithoutClientNestedInput
+    verificationTiers?: VerificationTierUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type VerificationTierUpsertWithoutKycCasesInput = {
+    update: XOR<VerificationTierUpdateWithoutKycCasesInput, VerificationTierUncheckedUpdateWithoutKycCasesInput>
+    create: XOR<VerificationTierCreateWithoutKycCasesInput, VerificationTierUncheckedCreateWithoutKycCasesInput>
+    where?: VerificationTierWhereInput
+  }
+
+  export type VerificationTierUpdateToOneWithWhereWithoutKycCasesInput = {
+    where?: VerificationTierWhereInput
+    data: XOR<VerificationTierUpdateWithoutKycCasesInput, VerificationTierUncheckedUpdateWithoutKycCasesInput>
+  }
+
+  export type VerificationTierUpdateWithoutKycCasesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: VetxClientUpdateOneRequiredWithoutVerificationTiersNestedInput
+    requirementLevels?: DocumentRequirementTierLevelUpdateManyWithoutTierNestedInput
+  }
+
+  export type VerificationTierUncheckedUpdateWithoutKycCasesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    requirementLevels?: DocumentRequirementTierLevelUncheckedUpdateManyWithoutTierNestedInput
   }
 
   export type KycWebhookEventUpsertWithWhereUniqueWithoutKycCaseInput = {
@@ -15820,6 +20991,8 @@ export namespace Prisma {
     id?: StringFilter<"KycCaseDocument"> | string
     kycCaseId?: StringFilter<"KycCaseDocument"> | string
     documentType?: EnumKycDocumentTypeFilter<"KycCaseDocument"> | $Enums.KycDocumentType
+    level?: EnumRequirementLevelFilter<"KycCaseDocument"> | $Enums.RequirementLevel
+    label?: StringNullableFilter<"KycCaseDocument"> | string | null
     status?: EnumDocumentStatusFilter<"KycCaseDocument"> | $Enums.DocumentStatus
     fileRef?: StringNullableFilter<"KycCaseDocument"> | string | null
     notes?: StringNullableFilter<"KycCaseDocument"> | string | null
@@ -15827,6 +21000,38 @@ export namespace Prisma {
     reviewedAt?: DateTimeNullableFilter<"KycCaseDocument"> | Date | string | null
     createdAt?: DateTimeFilter<"KycCaseDocument"> | Date | string
     updatedAt?: DateTimeFilter<"KycCaseDocument"> | Date | string
+  }
+
+  export type KycCaseDecisionUpsertWithWhereUniqueWithoutKycCaseInput = {
+    where: KycCaseDecisionWhereUniqueInput
+    update: XOR<KycCaseDecisionUpdateWithoutKycCaseInput, KycCaseDecisionUncheckedUpdateWithoutKycCaseInput>
+    create: XOR<KycCaseDecisionCreateWithoutKycCaseInput, KycCaseDecisionUncheckedCreateWithoutKycCaseInput>
+  }
+
+  export type KycCaseDecisionUpdateWithWhereUniqueWithoutKycCaseInput = {
+    where: KycCaseDecisionWhereUniqueInput
+    data: XOR<KycCaseDecisionUpdateWithoutKycCaseInput, KycCaseDecisionUncheckedUpdateWithoutKycCaseInput>
+  }
+
+  export type KycCaseDecisionUpdateManyWithWhereWithoutKycCaseInput = {
+    where: KycCaseDecisionScalarWhereInput
+    data: XOR<KycCaseDecisionUpdateManyMutationInput, KycCaseDecisionUncheckedUpdateManyWithoutKycCaseInput>
+  }
+
+  export type KycCaseDecisionScalarWhereInput = {
+    AND?: KycCaseDecisionScalarWhereInput | KycCaseDecisionScalarWhereInput[]
+    OR?: KycCaseDecisionScalarWhereInput[]
+    NOT?: KycCaseDecisionScalarWhereInput | KycCaseDecisionScalarWhereInput[]
+    id?: StringFilter<"KycCaseDecision"> | string
+    kycCaseId?: StringFilter<"KycCaseDecision"> | string
+    decision?: EnumKycDecisionStatusFilter<"KycCaseDecision"> | $Enums.KycDecisionStatus
+    reason?: StringNullableFilter<"KycCaseDecision"> | string | null
+    actorType?: EnumDecisionActorTypeFilter<"KycCaseDecision"> | $Enums.DecisionActorType
+    actorId?: StringNullableFilter<"KycCaseDecision"> | string | null
+    tierId?: StringNullableFilter<"KycCaseDecision"> | string | null
+    riskScore?: FloatNullableFilter<"KycCaseDecision"> | number | null
+    outstanding?: JsonNullableFilter<"KycCaseDecision">
+    createdAt?: DateTimeFilter<"KycCaseDecision"> | Date | string
   }
 
   export type KycCaseCreateWithoutWebhookEventsInput = {
@@ -15852,7 +21057,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     client: VetxClientCreateNestedOneWithoutKycCasesInput
+    tier?: VerificationTierCreateNestedOneWithoutKycCasesInput
     documents?: KycCaseDocumentCreateNestedManyWithoutKycCaseInput
+    decisions?: KycCaseDecisionCreateNestedManyWithoutKycCaseInput
   }
 
   export type KycCaseUncheckedCreateWithoutWebhookEventsInput = {
@@ -15861,6 +21068,7 @@ export namespace Prisma {
     externalRef?: string | null
     subjectType: $Enums.KycSubjectType
     kybEntityType?: $Enums.KybEntityType | null
+    tierId?: string | null
     verificationType: $Enums.KycVerificationType
     provider?: string
     status?: $Enums.KycCaseStatus
@@ -15879,6 +21087,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     documents?: KycCaseDocumentUncheckedCreateNestedManyWithoutKycCaseInput
+    decisions?: KycCaseDecisionUncheckedCreateNestedManyWithoutKycCaseInput
   }
 
   export type KycCaseCreateOrConnectWithoutWebhookEventsInput = {
@@ -15920,7 +21129,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: VetxClientUpdateOneRequiredWithoutKycCasesNestedInput
+    tier?: VerificationTierUpdateOneWithoutKycCasesNestedInput
     documents?: KycCaseDocumentUpdateManyWithoutKycCaseNestedInput
+    decisions?: KycCaseDecisionUpdateManyWithoutKycCaseNestedInput
   }
 
   export type KycCaseUncheckedUpdateWithoutWebhookEventsInput = {
@@ -15929,6 +21140,7 @@ export namespace Prisma {
     externalRef?: NullableStringFieldUpdateOperationsInput | string | null
     subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
     kybEntityType?: NullableEnumKybEntityTypeFieldUpdateOperationsInput | $Enums.KybEntityType | null
+    tierId?: NullableStringFieldUpdateOperationsInput | string | null
     verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
     provider?: StringFieldUpdateOperationsInput | string
     status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
@@ -15947,6 +21159,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     documents?: KycCaseDocumentUncheckedUpdateManyWithoutKycCaseNestedInput
+    decisions?: KycCaseDecisionUncheckedUpdateManyWithoutKycCaseNestedInput
   }
 
   export type KycCaseCreateWithoutDocumentsInput = {
@@ -15972,7 +21185,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     client: VetxClientCreateNestedOneWithoutKycCasesInput
+    tier?: VerificationTierCreateNestedOneWithoutKycCasesInput
     webhookEvents?: KycWebhookEventCreateNestedManyWithoutKycCaseInput
+    decisions?: KycCaseDecisionCreateNestedManyWithoutKycCaseInput
   }
 
   export type KycCaseUncheckedCreateWithoutDocumentsInput = {
@@ -15981,6 +21196,7 @@ export namespace Prisma {
     externalRef?: string | null
     subjectType: $Enums.KycSubjectType
     kybEntityType?: $Enums.KybEntityType | null
+    tierId?: string | null
     verificationType: $Enums.KycVerificationType
     provider?: string
     status?: $Enums.KycCaseStatus
@@ -15999,6 +21215,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     webhookEvents?: KycWebhookEventUncheckedCreateNestedManyWithoutKycCaseInput
+    decisions?: KycCaseDecisionUncheckedCreateNestedManyWithoutKycCaseInput
   }
 
   export type KycCaseCreateOrConnectWithoutDocumentsInput = {
@@ -16040,12 +21257,113 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: VetxClientUpdateOneRequiredWithoutKycCasesNestedInput
+    tier?: VerificationTierUpdateOneWithoutKycCasesNestedInput
     webhookEvents?: KycWebhookEventUpdateManyWithoutKycCaseNestedInput
+    decisions?: KycCaseDecisionUpdateManyWithoutKycCaseNestedInput
   }
 
   export type KycCaseUncheckedUpdateWithoutDocumentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     clientId?: StringFieldUpdateOperationsInput | string
+    externalRef?: NullableStringFieldUpdateOperationsInput | string | null
+    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
+    kybEntityType?: NullableEnumKybEntityTypeFieldUpdateOperationsInput | $Enums.KybEntityType | null
+    tierId?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
+    provider?: StringFieldUpdateOperationsInput | string
+    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
+    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
+    subject?: JsonNullValueInput | InputJsonValue
+    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
+    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
+    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    riskLabels?: NullableJsonNullValueInput | InputJsonValue
+    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    webhookEvents?: KycWebhookEventUncheckedUpdateManyWithoutKycCaseNestedInput
+    decisions?: KycCaseDecisionUncheckedUpdateManyWithoutKycCaseNestedInput
+  }
+
+  export type KycCaseCreateWithoutDecisionsInput = {
+    id?: string
+    externalRef?: string | null
+    subjectType: $Enums.KycSubjectType
+    kybEntityType?: $Enums.KybEntityType | null
+    verificationType: $Enums.KycVerificationType
+    provider?: string
+    status?: $Enums.KycCaseStatus
+    decisionStatus?: $Enums.KycDecisionStatus
+    subject: JsonNullValueInput | InputJsonValue
+    providerEntityId?: string | null
+    providerWorkflowRuntimeId?: string | null
+    correlationId?: string | null
+    collectionFlowUrl?: string | null
+    riskScore?: number | null
+    riskLabels?: NullableJsonNullValueInput | InputJsonValue
+    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastWebhookAt?: Date | string | null
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client: VetxClientCreateNestedOneWithoutKycCasesInput
+    tier?: VerificationTierCreateNestedOneWithoutKycCasesInput
+    webhookEvents?: KycWebhookEventCreateNestedManyWithoutKycCaseInput
+    documents?: KycCaseDocumentCreateNestedManyWithoutKycCaseInput
+  }
+
+  export type KycCaseUncheckedCreateWithoutDecisionsInput = {
+    id?: string
+    clientId: string
+    externalRef?: string | null
+    subjectType: $Enums.KycSubjectType
+    kybEntityType?: $Enums.KybEntityType | null
+    tierId?: string | null
+    verificationType: $Enums.KycVerificationType
+    provider?: string
+    status?: $Enums.KycCaseStatus
+    decisionStatus?: $Enums.KycDecisionStatus
+    subject: JsonNullValueInput | InputJsonValue
+    providerEntityId?: string | null
+    providerWorkflowRuntimeId?: string | null
+    correlationId?: string | null
+    collectionFlowUrl?: string | null
+    riskScore?: number | null
+    riskLabels?: NullableJsonNullValueInput | InputJsonValue
+    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastWebhookAt?: Date | string | null
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    webhookEvents?: KycWebhookEventUncheckedCreateNestedManyWithoutKycCaseInput
+    documents?: KycCaseDocumentUncheckedCreateNestedManyWithoutKycCaseInput
+  }
+
+  export type KycCaseCreateOrConnectWithoutDecisionsInput = {
+    where: KycCaseWhereUniqueInput
+    create: XOR<KycCaseCreateWithoutDecisionsInput, KycCaseUncheckedCreateWithoutDecisionsInput>
+  }
+
+  export type KycCaseUpsertWithoutDecisionsInput = {
+    update: XOR<KycCaseUpdateWithoutDecisionsInput, KycCaseUncheckedUpdateWithoutDecisionsInput>
+    create: XOR<KycCaseCreateWithoutDecisionsInput, KycCaseUncheckedCreateWithoutDecisionsInput>
+    where?: KycCaseWhereInput
+  }
+
+  export type KycCaseUpdateToOneWithWhereWithoutDecisionsInput = {
+    where?: KycCaseWhereInput
+    data: XOR<KycCaseUpdateWithoutDecisionsInput, KycCaseUncheckedUpdateWithoutDecisionsInput>
+  }
+
+  export type KycCaseUpdateWithoutDecisionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
     externalRef?: NullableStringFieldUpdateOperationsInput | string | null
     subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
     kybEntityType?: NullableEnumKybEntityTypeFieldUpdateOperationsInput | $Enums.KybEntityType | null
@@ -16066,7 +21384,38 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: VetxClientUpdateOneRequiredWithoutKycCasesNestedInput
+    tier?: VerificationTierUpdateOneWithoutKycCasesNestedInput
+    webhookEvents?: KycWebhookEventUpdateManyWithoutKycCaseNestedInput
+    documents?: KycCaseDocumentUpdateManyWithoutKycCaseNestedInput
+  }
+
+  export type KycCaseUncheckedUpdateWithoutDecisionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    externalRef?: NullableStringFieldUpdateOperationsInput | string | null
+    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
+    kybEntityType?: NullableEnumKybEntityTypeFieldUpdateOperationsInput | $Enums.KybEntityType | null
+    tierId?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
+    provider?: StringFieldUpdateOperationsInput | string
+    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
+    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
+    subject?: JsonNullValueInput | InputJsonValue
+    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
+    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
+    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    riskLabels?: NullableJsonNullValueInput | InputJsonValue
+    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     webhookEvents?: KycWebhookEventUncheckedUpdateManyWithoutKycCaseNestedInput
+    documents?: KycCaseDocumentUncheckedUpdateManyWithoutKycCaseNestedInput
   }
 
   export type KycCaseCreateManyClientInput = {
@@ -16074,6 +21423,7 @@ export namespace Prisma {
     externalRef?: string | null
     subjectType: $Enums.KycSubjectType
     kybEntityType?: $Enums.KybEntityType | null
+    tierId?: string | null
     verificationType: $Enums.KycVerificationType
     provider?: string
     status?: $Enums.KycCaseStatus
@@ -16110,7 +21460,7 @@ export namespace Prisma {
     documentType: $Enums.KycDocumentType
     label: string
     description?: string | null
-    isMandatory?: boolean
+    level?: $Enums.RequirementLevel
     createdAt?: Date | string
   }
 
@@ -16122,6 +21472,16 @@ export namespace Prisma {
     status?: $Enums.VetxUserStatus
     inviteTokenHash?: string | null
     inviteExpiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type VerificationTierCreateManyClientInput = {
+    id?: string
+    code: string
+    name: string
+    rank: number
+    description?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -16148,8 +21508,10 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tier?: VerificationTierUpdateOneWithoutKycCasesNestedInput
     webhookEvents?: KycWebhookEventUpdateManyWithoutKycCaseNestedInput
     documents?: KycCaseDocumentUpdateManyWithoutKycCaseNestedInput
+    decisions?: KycCaseDecisionUpdateManyWithoutKycCaseNestedInput
   }
 
   export type KycCaseUncheckedUpdateWithoutClientInput = {
@@ -16157,6 +21519,7 @@ export namespace Prisma {
     externalRef?: NullableStringFieldUpdateOperationsInput | string | null
     subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
     kybEntityType?: NullableEnumKybEntityTypeFieldUpdateOperationsInput | $Enums.KybEntityType | null
+    tierId?: NullableStringFieldUpdateOperationsInput | string | null
     verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
     provider?: StringFieldUpdateOperationsInput | string
     status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
@@ -16176,6 +21539,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     webhookEvents?: KycWebhookEventUncheckedUpdateManyWithoutKycCaseNestedInput
     documents?: KycCaseDocumentUncheckedUpdateManyWithoutKycCaseNestedInput
+    decisions?: KycCaseDecisionUncheckedUpdateManyWithoutKycCaseNestedInput
   }
 
   export type KycCaseUncheckedUpdateManyWithoutClientInput = {
@@ -16183,6 +21547,7 @@ export namespace Prisma {
     externalRef?: NullableStringFieldUpdateOperationsInput | string | null
     subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
     kybEntityType?: NullableEnumKybEntityTypeFieldUpdateOperationsInput | $Enums.KybEntityType | null
+    tierId?: NullableStringFieldUpdateOperationsInput | string | null
     verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
     provider?: StringFieldUpdateOperationsInput | string
     status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
@@ -16243,8 +21608,9 @@ export namespace Prisma {
     documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tierLevels?: DocumentRequirementTierLevelUpdateManyWithoutRequirementNestedInput
   }
 
   export type DocumentRequirementUncheckedUpdateWithoutClientInput = {
@@ -16253,8 +21619,9 @@ export namespace Prisma {
     documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tierLevels?: DocumentRequirementTierLevelUncheckedUpdateManyWithoutRequirementNestedInput
   }
 
   export type DocumentRequirementUncheckedUpdateManyWithoutClientInput = {
@@ -16263,7 +21630,7 @@ export namespace Prisma {
     documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
     label?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -16299,6 +21666,194 @@ export namespace Prisma {
     status?: EnumVetxUserStatusFieldUpdateOperationsInput | $Enums.VetxUserStatus
     inviteTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     inviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VerificationTierUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    requirementLevels?: DocumentRequirementTierLevelUpdateManyWithoutTierNestedInput
+    kycCases?: KycCaseUpdateManyWithoutTierNestedInput
+  }
+
+  export type VerificationTierUncheckedUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    requirementLevels?: DocumentRequirementTierLevelUncheckedUpdateManyWithoutTierNestedInput
+    kycCases?: KycCaseUncheckedUpdateManyWithoutTierNestedInput
+  }
+
+  export type VerificationTierUncheckedUpdateManyWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentRequirementTierLevelCreateManyRequirementInput = {
+    id?: string
+    tierId: string
+    level: $Enums.RequirementLevel
+  }
+
+  export type DocumentRequirementTierLevelUpdateWithoutRequirementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+    tier?: VerificationTierUpdateOneRequiredWithoutRequirementLevelsNestedInput
+  }
+
+  export type DocumentRequirementTierLevelUncheckedUpdateWithoutRequirementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tierId?: StringFieldUpdateOperationsInput | string
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+  }
+
+  export type DocumentRequirementTierLevelUncheckedUpdateManyWithoutRequirementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tierId?: StringFieldUpdateOperationsInput | string
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+  }
+
+  export type DocumentRequirementTierLevelCreateManyTierInput = {
+    id?: string
+    requirementId: string
+    level: $Enums.RequirementLevel
+  }
+
+  export type KycCaseCreateManyTierInput = {
+    id?: string
+    clientId: string
+    externalRef?: string | null
+    subjectType: $Enums.KycSubjectType
+    kybEntityType?: $Enums.KybEntityType | null
+    verificationType: $Enums.KycVerificationType
+    provider?: string
+    status?: $Enums.KycCaseStatus
+    decisionStatus?: $Enums.KycDecisionStatus
+    subject: JsonNullValueInput | InputJsonValue
+    providerEntityId?: string | null
+    providerWorkflowRuntimeId?: string | null
+    correlationId?: string | null
+    collectionFlowUrl?: string | null
+    riskScore?: number | null
+    riskLabels?: NullableJsonNullValueInput | InputJsonValue
+    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastWebhookAt?: Date | string | null
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentRequirementTierLevelUpdateWithoutTierInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+    requirement?: DocumentRequirementUpdateOneRequiredWithoutTierLevelsNestedInput
+  }
+
+  export type DocumentRequirementTierLevelUncheckedUpdateWithoutTierInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requirementId?: StringFieldUpdateOperationsInput | string
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+  }
+
+  export type DocumentRequirementTierLevelUncheckedUpdateManyWithoutTierInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    requirementId?: StringFieldUpdateOperationsInput | string
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+  }
+
+  export type KycCaseUpdateWithoutTierInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    externalRef?: NullableStringFieldUpdateOperationsInput | string | null
+    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
+    kybEntityType?: NullableEnumKybEntityTypeFieldUpdateOperationsInput | $Enums.KybEntityType | null
+    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
+    provider?: StringFieldUpdateOperationsInput | string
+    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
+    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
+    subject?: JsonNullValueInput | InputJsonValue
+    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
+    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
+    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    riskLabels?: NullableJsonNullValueInput | InputJsonValue
+    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: VetxClientUpdateOneRequiredWithoutKycCasesNestedInput
+    webhookEvents?: KycWebhookEventUpdateManyWithoutKycCaseNestedInput
+    documents?: KycCaseDocumentUpdateManyWithoutKycCaseNestedInput
+    decisions?: KycCaseDecisionUpdateManyWithoutKycCaseNestedInput
+  }
+
+  export type KycCaseUncheckedUpdateWithoutTierInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    externalRef?: NullableStringFieldUpdateOperationsInput | string | null
+    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
+    kybEntityType?: NullableEnumKybEntityTypeFieldUpdateOperationsInput | $Enums.KybEntityType | null
+    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
+    provider?: StringFieldUpdateOperationsInput | string
+    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
+    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
+    subject?: JsonNullValueInput | InputJsonValue
+    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
+    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
+    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    riskLabels?: NullableJsonNullValueInput | InputJsonValue
+    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    webhookEvents?: KycWebhookEventUncheckedUpdateManyWithoutKycCaseNestedInput
+    documents?: KycCaseDocumentUncheckedUpdateManyWithoutKycCaseNestedInput
+    decisions?: KycCaseDecisionUncheckedUpdateManyWithoutKycCaseNestedInput
+  }
+
+  export type KycCaseUncheckedUpdateManyWithoutTierInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    externalRef?: NullableStringFieldUpdateOperationsInput | string | null
+    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
+    kybEntityType?: NullableEnumKybEntityTypeFieldUpdateOperationsInput | $Enums.KybEntityType | null
+    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
+    provider?: StringFieldUpdateOperationsInput | string
+    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
+    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
+    subject?: JsonNullValueInput | InputJsonValue
+    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
+    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
+    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    riskLabels?: NullableJsonNullValueInput | InputJsonValue
+    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16373,6 +21928,8 @@ export namespace Prisma {
   export type KycCaseDocumentCreateManyKycCaseInput = {
     id?: string
     documentType: $Enums.KycDocumentType
+    level?: $Enums.RequirementLevel
+    label?: string | null
     status?: $Enums.DocumentStatus
     fileRef?: string | null
     notes?: string | null
@@ -16380,6 +21937,18 @@ export namespace Prisma {
     reviewedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type KycCaseDecisionCreateManyKycCaseInput = {
+    id?: string
+    decision: $Enums.KycDecisionStatus
+    reason?: string | null
+    actorType: $Enums.DecisionActorType
+    actorId?: string | null
+    tierId?: string | null
+    riskScore?: number | null
+    outstanding?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
   }
 
   export type KycWebhookEventUpdateWithoutKycCaseInput = {
@@ -16406,6 +21975,8 @@ export namespace Prisma {
   export type KycCaseDocumentUpdateWithoutKycCaseInput = {
     id?: StringFieldUpdateOperationsInput | string
     documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+    label?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
     fileRef?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -16418,6 +21989,8 @@ export namespace Prisma {
   export type KycCaseDocumentUncheckedUpdateWithoutKycCaseInput = {
     id?: StringFieldUpdateOperationsInput | string
     documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+    label?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
     fileRef?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -16430,6 +22003,8 @@ export namespace Prisma {
   export type KycCaseDocumentUncheckedUpdateManyWithoutKycCaseInput = {
     id?: StringFieldUpdateOperationsInput | string
     documentType?: EnumKycDocumentTypeFieldUpdateOperationsInput | $Enums.KycDocumentType
+    level?: EnumRequirementLevelFieldUpdateOperationsInput | $Enums.RequirementLevel
+    label?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
     fileRef?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -16437,6 +22012,42 @@ export namespace Prisma {
     reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KycCaseDecisionUpdateWithoutKycCaseInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    decision?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    actorType?: EnumDecisionActorTypeFieldUpdateOperationsInput | $Enums.DecisionActorType
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    tierId?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    outstanding?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KycCaseDecisionUncheckedUpdateWithoutKycCaseInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    decision?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    actorType?: EnumDecisionActorTypeFieldUpdateOperationsInput | $Enums.DecisionActorType
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    tierId?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    outstanding?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KycCaseDecisionUncheckedUpdateManyWithoutKycCaseInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    decision?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    actorType?: EnumDecisionActorTypeFieldUpdateOperationsInput | $Enums.DecisionActorType
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    tierId?: NullableStringFieldUpdateOperationsInput | string | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    outstanding?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 
@@ -16448,6 +22059,14 @@ export namespace Prisma {
      * @deprecated Use VetxClientCountOutputTypeDefaultArgs instead
      */
     export type VetxClientCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = VetxClientCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use DocumentRequirementCountOutputTypeDefaultArgs instead
+     */
+    export type DocumentRequirementCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DocumentRequirementCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use VerificationTierCountOutputTypeDefaultArgs instead
+     */
+    export type VerificationTierCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = VerificationTierCountOutputTypeDefaultArgs<ExtArgs>
     /**
      * @deprecated Use WebhookEndpointCountOutputTypeDefaultArgs instead
      */
@@ -16473,6 +22092,14 @@ export namespace Prisma {
      */
     export type DocumentRequirementArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DocumentRequirementDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use VerificationTierDefaultArgs instead
+     */
+    export type VerificationTierArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = VerificationTierDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use DocumentRequirementTierLevelDefaultArgs instead
+     */
+    export type DocumentRequirementTierLevelArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DocumentRequirementTierLevelDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use WebhookEndpointDefaultArgs instead
      */
     export type WebhookEndpointArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = WebhookEndpointDefaultArgs<ExtArgs>
@@ -16492,6 +22119,10 @@ export namespace Prisma {
      * @deprecated Use KycCaseDocumentDefaultArgs instead
      */
     export type KycCaseDocumentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = KycCaseDocumentDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use KycCaseDecisionDefaultArgs instead
+     */
+    export type KycCaseDecisionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = KycCaseDecisionDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

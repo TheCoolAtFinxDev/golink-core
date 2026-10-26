@@ -165,8 +165,26 @@ exports.Prisma.DocumentRequirementScalarFieldEnum = {
   documentType: 'documentType',
   label: 'label',
   description: 'description',
-  isMandatory: 'isMandatory',
+  level: 'level',
   createdAt: 'createdAt'
+};
+
+exports.Prisma.VerificationTierScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  code: 'code',
+  name: 'name',
+  rank: 'rank',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.DocumentRequirementTierLevelScalarFieldEnum = {
+  id: 'id',
+  requirementId: 'requirementId',
+  tierId: 'tierId',
+  level: 'level'
 };
 
 exports.Prisma.WebhookEndpointScalarFieldEnum = {
@@ -203,6 +221,7 @@ exports.Prisma.KycCaseScalarFieldEnum = {
   externalRef: 'externalRef',
   subjectType: 'subjectType',
   kybEntityType: 'kybEntityType',
+  tierId: 'tierId',
   verificationType: 'verificationType',
   provider: 'provider',
   status: 'status',
@@ -234,6 +253,8 @@ exports.Prisma.KycCaseDocumentScalarFieldEnum = {
   id: 'id',
   kycCaseId: 'kycCaseId',
   documentType: 'documentType',
+  level: 'level',
+  label: 'label',
   status: 'status',
   fileRef: 'fileRef',
   notes: 'notes',
@@ -241,6 +262,19 @@ exports.Prisma.KycCaseDocumentScalarFieldEnum = {
   reviewedAt: 'reviewedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.KycCaseDecisionScalarFieldEnum = {
+  id: 'id',
+  kycCaseId: 'kycCaseId',
+  decision: 'decision',
+  reason: 'reason',
+  actorType: 'actorType',
+  actorId: 'actorId',
+  tierId: 'tierId',
+  riskScore: 'riskScore',
+  outstanding: 'outstanding',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -310,6 +344,13 @@ exports.KycDocumentType = exports.$Enums.KycDocumentType = {
   PARTNERSHIP_AGREEMENT: 'PARTNERSHIP_AGREEMENT'
 };
 
+exports.RequirementLevel = exports.$Enums.RequirementLevel = {
+  NOT_REQUIRED: 'NOT_REQUIRED',
+  OPTIONAL: 'OPTIONAL',
+  MANDATORY_NON_BLOCKING: 'MANDATORY_NON_BLOCKING',
+  MANDATORY_BLOCKING: 'MANDATORY_BLOCKING'
+};
+
 exports.WebhookDeliveryStatus = exports.$Enums.WebhookDeliveryStatus = {
   PENDING: 'PENDING',
   SUCCEEDED: 'SUCCEEDED',
@@ -353,16 +394,26 @@ exports.DocumentStatus = exports.$Enums.DocumentStatus = {
   REJECTED: 'REJECTED'
 };
 
+exports.DecisionActorType = exports.$Enums.DecisionActorType = {
+  CLIENT_API: 'CLIENT_API',
+  CLIENT_USER: 'CLIENT_USER',
+  STAFF: 'STAFF',
+  SYSTEM: 'SYSTEM'
+};
+
 exports.Prisma.ModelName = {
   VetxClient: 'VetxClient',
   VetxSystemUser: 'VetxSystemUser',
   VetxUser: 'VetxUser',
   DocumentRequirement: 'DocumentRequirement',
+  VerificationTier: 'VerificationTier',
+  DocumentRequirementTierLevel: 'DocumentRequirementTierLevel',
   WebhookEndpoint: 'WebhookEndpoint',
   WebhookDelivery: 'WebhookDelivery',
   KycCase: 'KycCase',
   KycWebhookEvent: 'KycWebhookEvent',
-  KycCaseDocument: 'KycCaseDocument'
+  KycCaseDocument: 'KycCaseDocument',
+  KycCaseDecision: 'KycCaseDecision'
 };
 
 /**

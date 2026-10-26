@@ -28,6 +28,25 @@ export type KycDocumentType =
 
 export type DocumentStatus = 'REQUIRED' | 'SUBMITTED' | 'VERIFIED' | 'REJECTED';
 
+export type RequirementLevel = 'NOT_REQUIRED' | 'OPTIONAL' | 'MANDATORY_NON_BLOCKING' | 'MANDATORY_BLOCKING';
+
+export const REQUIREMENT_LEVEL_LABELS: Record<RequirementLevel, string> = {
+  NOT_REQUIRED: 'Not required',
+  OPTIONAL: 'Optional',
+  MANDATORY_NON_BLOCKING: 'Mandatory (non-blocking)',
+  MANDATORY_BLOCKING: 'Mandatory (blocking)',
+};
+
+export type CaseDecision = 'APPROVE' | 'REJECT' | 'MANUAL_REVIEW';
+
+export interface VerificationTier {
+  id: string;
+  code: string;
+  name: string;
+  rank: number;
+  description?: string | null;
+}
+
 export type KycCaseStatus = 'DRAFT' | 'PENDING' | 'IN_REVIEW' | 'APPROVED' | 'REJECTED' | 'EXPIRED';
 export type KycDecisionStatus = 'UNKNOWN' | 'APPROVE' | 'REJECT' | 'MANUAL_REVIEW';
 export type KycSubjectType = 'INDIVIDUAL' | 'BUSINESS';
@@ -36,6 +55,8 @@ export interface KycCaseDocument {
   id: string;
   kycCaseId: string;
   documentType: KycDocumentType;
+  level: RequirementLevel;
+  label: string | null;
   status: DocumentStatus;
   fileRef: string | null;
   notes: string | null;
@@ -50,6 +71,7 @@ export interface KycCase {
   externalRef: string | null;
   subjectType: KycSubjectType;
   kybEntityType: KybEntityType | null;
+  tier?: VerificationTier | null;
   verificationType: string;
   provider: string;
   status: KycCaseStatus;
@@ -58,6 +80,20 @@ export interface KycCase {
   createdAt: string;
   updatedAt: string;
   documents?: KycCaseDocument[];
+  decisions?: KycCaseDecision[];
+  riskScore?: number | null;
+  completedAt?: string | null;
+}
+
+export interface KycCaseDecision {
+  id: string;
+  decision: CaseDecision;
+  reason: string | null;
+  actorType: 'CLIENT_API' | 'CLIENT_USER' | 'STAFF' | 'SYSTEM';
+  actorId: string | null;
+  riskScore: number | null;
+  outstanding: { documentType: KycDocumentType; label: string | null }[] | null;
+  createdAt: string;
 }
 
 export interface PagedResult<T> {
@@ -74,7 +110,8 @@ export interface DocumentRequirement {
   documentType: KycDocumentType;
   label: string;
   description: string | null;
-  isMandatory: boolean;
+  level: RequirementLevel;
+  tierLevels: { tierId: string; level: RequirementLevel; tier: { code: string; name: string; rank: number } }[];
 }
 
 export type VetxUserRole = 'ADMIN' | 'VIEWER';

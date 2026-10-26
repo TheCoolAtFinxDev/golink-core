@@ -10,6 +10,7 @@ import { ClientAuthModule } from '../client-auth/client-auth.module';
 import { AdminModule } from '../admin/admin.module';
 import { ClientPortalModule } from '../client-portal/client-portal.module';
 import { WebhooksModule } from '../webhooks/webhooks.module';
+import { VerificationTiersModule } from '../verification-tiers/verification-tiers.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { WebhooksModule } from '../webhooks/webhooks.module';
     AdminModule,
     ClientPortalModule,
     WebhooksModule,
+    VerificationTiersModule,
   ],
 })
 export class AppModule {}

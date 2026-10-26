@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsEnum, IsOptional, IsString } from 'class-validator';
-import { KybEntityType, KycDocumentType } from '../../../generated/prisma';
+import { IsEnum, IsOptional, IsString } from 'class-validator';
+import { KybEntityType, KycDocumentType, RequirementLevel } from '../../../generated/prisma';
 
 export class UpsertDocumentRequirementDto {
   @ApiProperty({ enum: KybEntityType })
@@ -11,7 +11,9 @@ export class UpsertDocumentRequirementDto {
   @IsEnum(KycDocumentType)
   documentType!: KycDocumentType;
 
-  @ApiProperty({ example: 'Valid Passport of individual (identity with passport size photo)' })
+  @ApiProperty({
+    example: 'Valid Passport of individual (identity with passport size photo)',
+  })
   @IsString()
   label!: string;
 
@@ -20,8 +22,18 @@ export class UpsertDocumentRequirementDto {
   @IsString()
   description?: string;
 
-  @ApiPropertyOptional({ default: true })
+  @ApiPropertyOptional({
+    enum: RequirementLevel,
+    default: RequirementLevel.MANDATORY_BLOCKING,
+    description: 'Default level — applies to cases with no tier, and to tiers without their own override',
+  })
   @IsOptional()
-  @IsBoolean()
-  isMandatory?: boolean;
+  @IsEnum(RequirementLevel)
+  level?: RequirementLevel;
+}
+
+export class SetTierLevelDto {
+  @ApiProperty({ enum: RequirementLevel })
+  @IsEnum(RequirementLevel)
+  level!: RequirementLevel;
 }

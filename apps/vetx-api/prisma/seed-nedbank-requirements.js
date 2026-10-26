@@ -24,7 +24,7 @@ const REQUIREMENTS = [
   { entityType: 'SOLE_TRADER', documentType: 'ID_OR_PASSPORT', label: 'Valid Passport of individual (identity with passport size photo)' },
   { entityType: 'SOLE_TRADER', documentType: 'TRADERS_LICENSE', label: 'Traders Licence or Registration certificate' },
   { entityType: 'SOLE_TRADER', documentType: 'TAX_CLEARANCE', label: 'Tax clearance' },
-  { entityType: 'SOLE_TRADER', documentType: 'RESIDENT_WORK_PERMIT', label: 'Resident and Work permit for Temporary Resident', description: 'Foreign business people ONLY residing in Lesotho', isMandatory: false },
+  { entityType: 'SOLE_TRADER', documentType: 'RESIDENT_WORK_PERMIT', label: 'Resident and Work permit for Temporary Resident', description: 'Foreign business people ONLY residing in Lesotho', level: 'OPTIONAL' },
   { entityType: 'SOLE_TRADER', documentType: 'BANK_STATEMENTS', label: 'Latest six (6) months statement from current bankers' },
   { entityType: 'SOLE_TRADER', documentType: 'PROOF_OF_TRADING_ADDRESS', label: 'Proof of trading address', description: 'Lease, sub-lease, rental agreement, chief declaration, or utility bill' },
   { entityType: 'SOLE_TRADER', documentType: 'PROOF_OF_RESIDENTIAL_ADDRESS', label: 'Proof of residential address', description: 'Lease, sub-lease, rental agreement, chief declaration, or utility bill' },
@@ -75,7 +75,7 @@ async function main() {
       update: {
         label: req.label,
         description: req.description ?? null,
-        isMandatory: req.isMandatory ?? true,
+        level: req.level ?? 'MANDATORY_BLOCKING',
       },
       create: {
         clientId: client.id,
@@ -83,7 +83,7 @@ async function main() {
         documentType: req.documentType,
         label: req.label,
         description: req.description ?? null,
-        isMandatory: req.isMandatory ?? true,
+        level: req.level ?? 'MANDATORY_BLOCKING',
       },
     });
   }

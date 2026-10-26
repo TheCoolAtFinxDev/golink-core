@@ -41,10 +41,41 @@ export type KycDocumentType =
 
 export type DocumentStatus = 'REQUIRED' | 'SUBMITTED' | 'VERIFIED' | 'REJECTED';
 
+/** How a checklist item weighs on approval. Only MANDATORY_BLOCKING items gate APPROVE. */
+export type RequirementLevel =
+  | 'NOT_REQUIRED'
+  | 'OPTIONAL'
+  | 'MANDATORY_NON_BLOCKING'
+  | 'MANDATORY_BLOCKING';
+
+export type DecisionActorType =
+  | 'CLIENT_API'
+  | 'CLIENT_USER'
+  | 'STAFF'
+  | 'SYSTEM';
+
+export interface VerificationTier {
+  id: string;
+  code: string;
+  name: string;
+  rank: number;
+  description?: string | null;
+}
+
+export interface UpsertVerificationTierInput {
+  code: string;
+  name: string;
+  rank: number;
+  description?: string;
+}
+
 export interface KycCaseDocument {
   id: string;
   kycCaseId: string;
   documentType: KycDocumentType;
+  /** Snapshot of the effective level for the case's tier. */
+  level: RequirementLevel;
+  label: string | null;
   status: DocumentStatus;
   fileRef: string | null;
   notes: string | null;
@@ -58,6 +89,8 @@ export interface KycCase {
   externalRef: string | null;
   subjectType: KycSubjectType;
   kybEntityType: KybEntityType | null;
+  tierId: string | null;
+  tier?: VerificationTier | null;
   verificationType: KycVerificationType;
   provider: string;
   status: KycCaseStatus;
@@ -70,6 +103,41 @@ export interface KycCase {
   createdAt: string;
   updatedAt: string;
   documents?: KycCaseDocument[];
+  decisions?: KycCaseDecision[];
+}
+
+export interface OutstandingDocument {
+  documentType: KycDocumentType;
+  label: string | null;
+  level: RequirementLevel;
+  status: DocumentStatus;
+}
+
+export interface KycCaseDecision {
+  id: string;
+  kycCaseId: string;
+  decision: Exclude<KycDecisionStatus, 'UNKNOWN'>;
+  reason: string | null;
+  actorType: DecisionActorType;
+  actorId: string | null;
+  tierId: string | null;
+  riskScore: number | null;
+  /** MANDATORY_NON_BLOCKING documents not VERIFIED when the decision was made. */
+  outstanding: OutstandingDocument[] | null;
+  createdAt: string;
+}
+
+export interface DecideKycCaseInput {
+  decision: 'APPROVE' | 'REJECT' | 'MANUAL_REVIEW';
+  /** Required when rejecting. */
+  reason?: string;
+  riskScore?: number;
+}
+
+export interface ChecklistItem {
+  documentType: KycDocumentType;
+  label: string;
+  level: RequirementLevel;
 }
 
 export interface CreateKycCaseInput {
@@ -80,6 +148,8 @@ export interface CreateKycCaseInput {
   provider?: string;
   /** Required to attach a document checklist — selects which entity-type checklist to seed the case with. */
   kybEntityType?: KybEntityType;
+  /** One of the caller's verification tier codes; selects per-tier requirement levels. */
+  tierCode?: string;
 }
 
 export interface DocumentRequirement {
@@ -89,7 +159,13 @@ export interface DocumentRequirement {
   documentType: KycDocumentType;
   label: string;
   description: string | null;
-  isMandatory: boolean;
+  /** Default level, for cases without a tier and tiers without an override. */
+  level: RequirementLevel;
+  tierLevels: {
+    tierId: string;
+    level: RequirementLevel;
+    tier: Pick<VerificationTier, 'code' | 'name' | 'rank'>;
+  }[];
 }
 
 export interface UpsertDocumentRequirementInput {
@@ -97,7 +173,7 @@ export interface UpsertDocumentRequirementInput {
   documentType: KycDocumentType;
   label: string;
   description?: string;
-  isMandatory?: boolean;
+  level?: RequirementLevel;
 }
 
 export interface ListKycCasesParams {
@@ -118,6 +194,8 @@ export type WebhookEventType =
   | 'kyc_case.created'
   | 'kyc_case.document_submitted'
   | 'kyc_case.document_reviewed'
+  | 'kyc_case.tier_changed'
+  | 'kyc_case.decided'
   | 'webhook.test';
 
 export interface WebhookEndpoint {
