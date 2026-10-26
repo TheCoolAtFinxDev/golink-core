@@ -1,6 +1,14 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
-import { DocumentStatus, KycCaseStatus, KycDocumentType, Prisma, RequirementLevel } from '../../generated/prisma';
+import {
+  DocumentStatus,
+  KybEntityType,
+  KycCaseStatus,
+  KycDocumentType,
+  KycSubjectType,
+  Prisma,
+  RequirementLevel,
+} from '../../generated/prisma';
 import { DocumentRequirementsService } from '../document-requirements/document-requirements.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { VerificationTiersService } from '../verification-tiers/verification-tiers.service';
@@ -29,13 +37,12 @@ export class KycCasesService {
   ) {}
 
   async create(clientId: string, dto: CreateKycCaseDto) {
+    const entityType = resolveEntityType(dto.subjectType, dto.kybEntityType);
     const tier = dto.tierCode ? await this.tiers.findByCode(clientId, dto.tierCode) : null;
-    // For a BUSINESS case with a kybEntityType, seed the case's document
-    // checklist from the calling client's own requirement config, resolved
-    // for the case's tier — the case is born knowing what's outstanding.
-    const checklist = dto.kybEntityType
-      ? await this.requirements.checklist(clientId, dto.kybEntityType, tier?.id ?? null)
-      : [];
+    // Seed the case's document checklist from the calling client's own
+    // requirement config for this entity type, resolved for the case's tier —
+    // the case is born knowing what's outstanding.
+    const checklist = entityType ? await this.requirements.checklist(clientId, entityType, tier?.id ?? null) : [];
 
     return this.prisma.$transaction(async (tx) => {
       const kycCase = await tx.kycCase.create({
@@ -43,7 +50,7 @@ export class KycCasesService {
           clientId,
           externalRef: dto.externalRef,
           subjectType: dto.subjectType,
-          kybEntityType: dto.kybEntityType,
+          kybEntityType: entityType,
           tierId: tier?.id,
           verificationType: dto.verificationType,
           provider: dto.provider ?? 'BALLERINE',
@@ -330,4 +337,19 @@ export class KycCasesService {
       throw err;
     }
   }
+}
+
+// INDIVIDUAL subjects always use the INDIVIDUAL checklist; BUSINESS subjects
+// need a business entity type to get one (none means no checklist).
+export function resolveEntityType(subjectType: KycSubjectType, entityType?: KybEntityType): KybEntityType | undefined {
+  if (subjectType === KycSubjectType.INDIVIDUAL) {
+    if (entityType && entityType !== KybEntityType.INDIVIDUAL) {
+      throw new BadRequestException(`kybEntityType ${entityType} is not valid for an INDIVIDUAL subject`);
+    }
+    return KybEntityType.INDIVIDUAL;
+  }
+  if (entityType === KybEntityType.INDIVIDUAL) {
+    throw new BadRequestException('kybEntityType INDIVIDUAL is only valid for an INDIVIDUAL subject');
+  }
+  return entityType;
 }

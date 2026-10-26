@@ -9,7 +9,7 @@ export interface VetxClientSummary {
   createdAt: string;
 }
 
-export type KybEntityType = 'SOLE_TRADER' | 'COMPANY' | 'TRUST' | 'PARTNERSHIP';
+export type KybEntityType = 'INDIVIDUAL' | 'SOLE_TRADER' | 'COMPANY' | 'TRUST' | 'PARTNERSHIP';
 
 export type KycDocumentType =
   | 'ID_OR_PASSPORT'
@@ -24,7 +24,9 @@ export type KycDocumentType =
   | 'BOARD_RESOLUTION'
   | 'TRUST_DEED'
   | 'TRUSTEE_RESOLUTION'
-  | 'PARTNERSHIP_AGREEMENT';
+  | 'PARTNERSHIP_AGREEMENT'
+  | 'SELFIE'
+  | 'PROOF_OF_INCOME';
 
 export type DocumentStatus = 'REQUIRED' | 'SUBMITTED' | 'VERIFIED' | 'REJECTED';
 

@@ -103,6 +103,7 @@ export type VetxUserStatus = (typeof VetxUserStatus)[keyof typeof VetxUserStatus
 
 
 export const KybEntityType: {
+  INDIVIDUAL: 'INDIVIDUAL',
   SOLE_TRADER: 'SOLE_TRADER',
   COMPANY: 'COMPANY',
   TRUST: 'TRUST',
@@ -125,7 +126,9 @@ export const KycDocumentType: {
   BOARD_RESOLUTION: 'BOARD_RESOLUTION',
   TRUST_DEED: 'TRUST_DEED',
   TRUSTEE_RESOLUTION: 'TRUSTEE_RESOLUTION',
-  PARTNERSHIP_AGREEMENT: 'PARTNERSHIP_AGREEMENT'
+  PARTNERSHIP_AGREEMENT: 'PARTNERSHIP_AGREEMENT',
+  SELFIE: 'SELFIE',
+  PROOF_OF_INCOME: 'PROOF_OF_INCOME'
 };
 
 export type KycDocumentType = (typeof KycDocumentType)[keyof typeof KycDocumentType]

@@ -9,7 +9,9 @@ export class CreateKycCaseDto {
 
   @ApiPropertyOptional({
     enum: KybEntityType,
-    description: 'Required when subjectType is BUSINESS — selects which document checklist to attach',
+    description:
+      'Selects which document checklist to attach. Defaults to INDIVIDUAL for INDIVIDUAL subjects; ' +
+      'for BUSINESS subjects pass the business type (omit for no checklist).',
   })
   @IsOptional()
   @IsEnum(KybEntityType)

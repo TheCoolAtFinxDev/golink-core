@@ -322,6 +322,7 @@ exports.VetxUserStatus = exports.$Enums.VetxUserStatus = {
 };
 
 exports.KybEntityType = exports.$Enums.KybEntityType = {
+  INDIVIDUAL: 'INDIVIDUAL',
   SOLE_TRADER: 'SOLE_TRADER',
   COMPANY: 'COMPANY',
   TRUST: 'TRUST',
@@ -341,7 +342,9 @@ exports.KycDocumentType = exports.$Enums.KycDocumentType = {
   BOARD_RESOLUTION: 'BOARD_RESOLUTION',
   TRUST_DEED: 'TRUST_DEED',
   TRUSTEE_RESOLUTION: 'TRUSTEE_RESOLUTION',
-  PARTNERSHIP_AGREEMENT: 'PARTNERSHIP_AGREEMENT'
+  PARTNERSHIP_AGREEMENT: 'PARTNERSHIP_AGREEMENT',
+  SELFIE: 'SELFIE',
+  PROOF_OF_INCOME: 'PROOF_OF_INCOME'
 };
 
 exports.RequirementLevel = exports.$Enums.RequirementLevel = {

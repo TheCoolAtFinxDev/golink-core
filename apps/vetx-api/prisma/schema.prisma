@@ -49,7 +49,11 @@ enum KycDecisionStatus {
 // Modelled on the categories banks (e.g. Nedbank business account onboarding)
 // actually split their KYB requirements by, since that's the real-world shape
 // callers need to satisfy, not an arbitrary internal taxonomy.
+// Despite the (historical, public-API) name, this is the subject's entity
+// type for checklist purposes — INDIVIDUAL covers plain KYC subjects so they
+// get tiered checklists through the same path as businesses.
 enum KybEntityType {
+  INDIVIDUAL
   SOLE_TRADER
   COMPANY
   TRUST
@@ -72,6 +76,8 @@ enum KycDocumentType {
   TRUST_DEED
   TRUSTEE_RESOLUTION
   PARTNERSHIP_AGREEMENT
+  SELFIE
+  PROOF_OF_INCOME
 }
 
 enum VetxUserRole {
@@ -283,8 +289,9 @@ model KycCase {
   // Transact's merchantId) — VetX never depends on any caller's own schema.
   externalRef      String?
   subjectType      KycSubjectType
-  // Only set when subjectType is BUSINESS — selects which client-configured
-  // DocumentRequirement checklist gets attached to this case on creation.
+  // Selects which client-configured DocumentRequirement checklist gets
+  // attached on creation. INDIVIDUAL for INDIVIDUAL subjects (defaulted);
+  // one of the business types for BUSINESS subjects.
   kybEntityType    KybEntityType?
   // Tier the case is being verified to; null means requirement defaults apply.
   // Fixed once the case is decided — a tier upgrade is a new case.
