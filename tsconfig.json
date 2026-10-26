@@ -32,6 +32,15 @@
     },
     {
       "path": "./apps/collect-portal"
+    },
+    {
+      "path": "./apps/vetx-api"
+    },
+    {
+      "path": "./libs/vetx-client"
+    },
+    {
+      "path": "./apps/vetx-portal"
     }
   ]
 }

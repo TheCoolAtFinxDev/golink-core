@@ -1,0 +1,62 @@
+import { Body, Controller, Get, Param, ParseEnumPipe, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { KybEntityType, KycCaseStatus, KycDocumentType } from '../../generated/prisma';
+import { ClientJwtGuard } from '../client-auth/client-jwt.guard';
+import { ClientAuthUser } from '../client-auth/client-auth.types';
+import { KycCasesService } from '../kyc-cases/kyc-cases.service';
+import { SubmitDocumentDto } from '../kyc-cases/dto/submit-document.dto';
+import { DocumentRequirementsService } from '../document-requirements/document-requirements.service';
+
+// Human-dashboard counterpart to the machine-facing /kyc-cases and
+// /document-requirements controllers — same underlying services, scoped by
+// the caller's client-portal session (ClientJwtGuard) instead of an API key.
+@ApiTags('client-portal')
+@ApiBearerAuth()
+@UseGuards(ClientJwtGuard)
+@Controller('client-portal')
+export class ClientPortalController {
+  constructor(
+    private readonly kycCases: KycCasesService,
+    private readonly documentRequirements: DocumentRequirementsService,
+  ) {}
+
+  @Get('kyc-cases')
+  @ApiOperation({ summary: "List the calling client's KYC cases" })
+  findAllCases(
+    @Req() req: { user: ClientAuthUser },
+    @Query('externalRef') externalRef?: string,
+    @Query('status') status?: KycCaseStatus,
+    @Query('page') page?: string,
+    @Query('pageSize') pageSize?: string,
+  ) {
+    return this.kycCases.findAll(req.user.clientId, {
+      externalRef,
+      status,
+      page: page ? Number(page) : undefined,
+      pageSize: pageSize ? Number(pageSize) : undefined,
+    });
+  }
+
+  @Get('kyc-cases/:id')
+  @ApiOperation({ summary: 'Get a KYC case, including its document checklist' })
+  findOneCase(@Req() req: { user: ClientAuthUser }, @Param('id') id: string) {
+    return this.kycCases.findOne(req.user.clientId, id);
+  }
+
+  @Get('document-requirements')
+  @ApiOperation({ summary: "List the calling client's document checklist configuration" })
+  listRequirements(@Req() req: { user: ClientAuthUser }, @Query('entityType') entityType?: KybEntityType) {
+    return this.documentRequirements.list(req.user.clientId, entityType);
+  }
+
+  @Post('kyc-cases/:id/documents/:documentType')
+  @ApiOperation({ summary: 'Submit a document against a required checklist item' })
+  submitDocument(
+    @Req() req: { user: ClientAuthUser },
+    @Param('id') id: string,
+    @Param('documentType', new ParseEnumPipe(KycDocumentType)) documentType: KycDocumentType,
+    @Body() dto: SubmitDocumentDto,
+  ) {
+    return this.kycCases.submitDocument(req.user.clientId, id, documentType, dto);
+  }
+}

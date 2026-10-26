@@ -1,0 +1,294 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum VetxClientType {
+  INTERNAL // Golink-owned callers: Transact, Collect (fronting Connect)
+  EXTERNAL // customers buying VetX as a standalone compliance product
+}
+
+enum KycSubjectType {
+  INDIVIDUAL
+  BUSINESS
+}
+
+enum KycVerificationType {
+  IDENTITY
+  DOCUMENT
+  LIVENESS
+  AML_SCREENING
+  ADDRESS
+  BUSINESS_VERIFICATION
+}
+
+enum KycCaseStatus {
+  DRAFT
+  PENDING
+  IN_REVIEW
+  APPROVED
+  REJECTED
+  EXPIRED
+}
+
+enum KycDecisionStatus {
+  UNKNOWN
+  APPROVE
+  REJECT
+  MANUAL_REVIEW
+}
+
+// Business structure being verified — drives which documents are required.
+// Modelled on the categories banks (e.g. Nedbank business account onboarding)
+// actually split their KYB requirements by, since that's the real-world shape
+// callers need to satisfy, not an arbitrary internal taxonomy.
+enum KybEntityType {
+  SOLE_TRADER
+  COMPANY
+  TRUST
+  PARTNERSHIP
+}
+
+// Generic document catalogue. Entity types share most of these (e.g. proof of
+// address, ID) rather than each having their own bespoke document names.
+enum KycDocumentType {
+  ID_OR_PASSPORT
+  RESIDENT_WORK_PERMIT
+  TRADERS_LICENSE
+  TAX_CLEARANCE
+  BANK_STATEMENTS
+  PROOF_OF_TRADING_ADDRESS
+  PROOF_OF_RESIDENTIAL_ADDRESS
+  COMPANY_EXTRACT
+  CERTIFICATE_OF_INCORPORATION
+  BOARD_RESOLUTION
+  TRUST_DEED
+  TRUSTEE_RESOLUTION
+  PARTNERSHIP_AGREEMENT
+}
+
+enum VetxUserRole {
+  ADMIN
+  VIEWER
+}
+
+enum VetxUserStatus {
+  PENDING
+  ACTIVE
+}
+
+enum DocumentStatus {
+  REQUIRED
+  SUBMITTED
+  VERIFIED
+  REJECTED
+}
+
+enum WebhookDeliveryStatus {
+  PENDING // queued or awaiting a retry
+  SUCCEEDED
+  FAILED // retries exhausted
+}
+
+// ─── Tenancy & Auth ──────────────────────────────────────────────────────────
+
+// One row per calling system (Transact, Collect) or per external customer.
+// Verification data and rules never cross a VetxClient boundary.
+model VetxClient {
+  id         String         @id @default(uuid())
+  name       String
+  type       VetxClientType @default(EXTERNAL)
+  keyHash    String
+  keyPrefix  String
+  isActive   Boolean        @default(true)
+  lastUsedAt DateTime?
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  kycCases             KycCase[]
+  webhookEndpoints     WebhookEndpoint[]
+  documentRequirements DocumentRequirement[]
+  users                VetxUser[]
+
+  @@index([keyPrefix])
+}
+
+// Golink staff who administer the VetX platform itself — provisioning
+// clients, issuing keys, cross-tenant support visibility. Separate from
+// VetxUser (a client's own team member) and from every other app's own
+// staff auth (each NestJS app here owns its auth independently).
+model VetxSystemUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  isActive     Boolean  @default(true)
+  isSuperAdmin Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// A human user belonging to one VetxClient — logs into the client
+// self-service dashboard via Golink Identity (WSO2 OIDC), same pattern as
+// Transact's merchant portal. No password field: identity is WSO2's job,
+// this table only maps an email to a client + role.
+model VetxUser {
+  id              String         @id @default(cuid())
+  client          VetxClient     @relation(fields: [clientId], references: [id])
+  clientId        String
+  email           String         @unique
+  name            String
+  role            VetxUserRole   @default(VIEWER)
+  status          VetxUserStatus @default(PENDING)
+  inviteTokenHash String?
+  inviteExpiresAt DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([clientId])
+}
+
+// A calling client's own checklist of which documents it needs per business
+// entity type — configurable per client, not a fixed global list, since a
+// different customer (bank, fintech) may require a different set.
+model DocumentRequirement {
+  id           String          @id @default(cuid())
+  client       VetxClient      @relation(fields: [clientId], references: [id])
+  clientId     String
+  entityType   KybEntityType
+  documentType KycDocumentType
+  label        String
+  description  String?
+  isMandatory  Boolean         @default(true)
+  createdAt    DateTime        @default(now())
+
+  @@unique([clientId, entityType, documentType])
+  @@index([clientId, entityType])
+}
+
+// A client's own outbound webhook target. `secret` is kept in plaintext
+// because it's an HMAC signing key (VetX must be able to sign with it), not a
+// credential VetX verifies — unlike VetxClient.keyHash.
+model WebhookEndpoint {
+  id          String     @id @default(uuid())
+  client      VetxClient @relation(fields: [clientId], references: [id])
+  clientId    String
+  url         String
+  secret      String
+  description String?
+  // Event types this endpoint subscribes to — empty means every event.
+  events      String[]   @default([])
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  deliveries WebhookDelivery[]
+
+  @@index([clientId])
+}
+
+// Outbox row: one per (event, endpoint). Written in the same transaction as
+// the change that produced the event, then picked up by the delivery worker —
+// so an event is never lost to a crash between commit and HTTP call.
+model WebhookDelivery {
+  id             String                @id @default(cuid())
+  endpoint       WebhookEndpoint       @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+  endpointId     String
+  // Shared by every delivery of the same event, sent as the payload's `id`
+  // so receivers can de-duplicate retries.
+  eventId        String
+  eventType      String
+  payload        Json
+  status         WebhookDeliveryStatus @default(PENDING)
+  attempts       Int                   @default(0)
+  nextAttemptAt  DateTime              @default(now())
+  lastStatusCode Int?
+  lastError      String?
+  deliveredAt    DateTime?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  @@index([status, nextAttemptAt])
+  @@index([endpointId, createdAt])
+}
+
+// ─── KYC / KYB Cases ─────────────────────────────────────────────────────────
+
+model KycCase {
+  id               String              @id @default(cuid())
+  client           VetxClient          @relation(fields: [clientId], references: [id])
+  clientId         String
+  // The caller's own reference for the subject (e.g. Collect's customerId,
+  // Transact's merchantId) — VetX never depends on any caller's own schema.
+  externalRef      String?
+  subjectType      KycSubjectType
+  // Only set when subjectType is BUSINESS — selects which client-configured
+  // DocumentRequirement checklist gets attached to this case on creation.
+  kybEntityType    KybEntityType?
+  verificationType KycVerificationType
+  provider         String              @default("BALLERINE")
+  status           KycCaseStatus       @default(DRAFT)
+  decisionStatus   KycDecisionStatus   @default(UNKNOWN)
+  // Name/DOB/ID number/etc — generic JSON so the case doesn't couple to any
+  // one caller's subject shape.
+  subject          Json
+
+  providerEntityId          String?
+  providerWorkflowRuntimeId String?   @unique
+  correlationId             String?   @unique
+  collectionFlowUrl         String?
+  riskScore                 Float?
+  riskLabels                Json?
+  decisionPayload           Json?
+  metadata                  Json?
+  lastWebhookAt             DateTime?
+  completedAt               DateTime?
+  createdAt                 DateTime  @default(now())
+  updatedAt                 DateTime  @updatedAt
+
+  webhookEvents KycWebhookEvent[]
+  documents     KycCaseDocument[]
+
+  @@index([clientId])
+  @@index([status])
+  @@index([externalRef])
+}
+
+model KycWebhookEvent {
+  id         String   @id @default(cuid())
+  kycCase    KycCase  @relation(fields: [kycCaseId], references: [id])
+  kycCaseId  String
+  provider   String
+  payload    Json
+  receivedAt DateTime @default(now())
+
+  @@index([kycCaseId])
+}
+
+// One row per required document on a case, seeded from the calling client's
+// DocumentRequirement checklist when a BUSINESS case with a kybEntityType is
+// created. VetX tracks submission/review state; it does not own file storage
+// — fileRef is a caller-supplied pointer (URL, external storage key, etc).
+model KycCaseDocument {
+  id           String          @id @default(cuid())
+  kycCase      KycCase         @relation(fields: [kycCaseId], references: [id])
+  kycCaseId    String
+  documentType KycDocumentType
+  status       DocumentStatus  @default(REQUIRED)
+  fileRef      String?
+  notes        String?
+  submittedAt  DateTime?
+  reviewedAt   DateTime?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@unique([kycCaseId, documentType])
+  @@index([kycCaseId])
+}
