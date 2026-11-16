@@ -15,7 +15,11 @@ describe('Execution classification at scheduler boundaries', () => {
       merchantPspConfig: { findUnique: jest.fn().mockResolvedValue({ id: 'config', isActive: true, config: {} }) },
       apiClient: { findFirst: jest.fn().mockResolvedValue({ id: 'client' }) },
       paymentExecution: { create: jest.fn().mockResolvedValue({ id: 'execution' }), update: jest.fn() },
+      $transaction: jest.fn(),
     };
+    // The mock doubles as the transaction client.
+    db.$transaction.mockImplementation((fn: (tx: unknown) => unknown) => fn(db));
+    Object.assign(db.subscription, { updateMany: jest.fn().mockResolvedValue({ count: 1 }) });
     const service = new SubscriptionsService(db as never, { get: () => ({ execute }) } as never, { recordPaymentOutcome: jest.fn() } as never, { dispatch: jest.fn() } as never);
     await service.runDue();
     expect(execute).toHaveBeenCalledWith(expect.objectContaining({ transactionType: expected, direction: 'DEBIT', amountMinor: 1200 }));

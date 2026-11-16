@@ -15,6 +15,9 @@ import type { ExecuteParams } from '../psp/payment-provider.interface';
 import type { PspRail, PaymentStatus, SubscriptionInterval } from '../../generated/prisma';
 import { extractBillIdFromMetadata } from '../payments/payment-bill-id.util';
 import { eligibleMerchantWhere } from '../merchants/merchant-eligibility';
+import { uncertainOutcome } from '../psp/uncertain-outcome';
+import { scheduleAfterCycle } from './cycle-outcome';
+import type { PaymentExecutionResult } from '../psp/payment-provider.interface';
 
 export interface CreateSubscriptionDto {
   storedPaymentMethodId: string;
@@ -29,13 +32,6 @@ export interface CreateSubscriptionDto {
   payer?: Record<string, unknown>;
 }
 
-function advanceDate(from: Date, interval: SubscriptionInterval): Date {
-  const d = new Date(from);
-  if (interval === 'DAILY') d.setDate(d.getDate() + 1);
-  else if (interval === 'WEEKLY') d.setDate(d.getDate() + 7);
-  else d.setMonth(d.getMonth() + 1);
-  return d;
-}
 
 @Injectable()
 export class SubscriptionsService {
@@ -165,7 +161,12 @@ export class SubscriptionsService {
     }
 
     for (const sub of due) {
-      await this.executeSubscriptionCycle(sub);
+      // One subscription's failure must not stop the rest of the run.
+      try {
+        await this.executeSubscriptionCycle(sub);
+      } catch (err) {
+        this.logger.error(`Subscription ${sub.id} cycle failed: ${(err as Error).message}`);
+      }
     }
   }
 
@@ -181,14 +182,11 @@ export class SubscriptionsService {
     const spm = sub.storedPaymentMethod;
     const idempotencyKey = `scheduled:${sub.id}:${sub.nextRunAt.toISOString()}`;
 
-    // Skip if this cycle was already fired (idempotency)
-    const alreadyFired = await this.prisma.paymentInstruction.findUnique({
-      where: { idempotencyKey },
-    });
-    if (alreadyFired) {
-      this.logger.warn(`Subscription ${sub.id} cycle already fired, skipping`);
-      return;
-    }
+    // Already fired (by an earlier run that stopped before advancing, or by a
+    // concurrent run): never charge again — move the schedule on from what the
+    // existing instruction says instead.
+    const alreadyFired = await this.prisma.paymentInstruction.findUnique({ where: { idempotencyKey } });
+    if (alreadyFired) return this.reconcileFiredCycle(sub, alreadyFired);
 
     const pspConfig = await this.prisma.merchantPspConfig.findUnique({
       where: { merchantId_rail: { merchantId: sub.merchantId, rail: sub.rail } },
@@ -206,38 +204,51 @@ export class SubscriptionsService {
     const payer = (sub.payer as Record<string, unknown>) ?? {};
     const payee = { name: 'Subscription' };
 
-    // Create PaymentInstruction
-    const instruction = await this.prisma.paymentInstruction.create({
-      data: {
-        merchantId: sub.merchantId,
-        apiClientId: apiClient?.id ?? '',
-        direction: 'DEBIT',
-        rail: sub.rail,
-        sourceSystem: 'OTHER',
-        sourceReference: sub.sourceReference ?? null,
-        idempotencyKey,
-        payer: payer as Prisma.InputJsonObject,
-        payee,
-        amount: sub.amount,
-        currency: sub.currency,
-        description: sub.description ?? `Subscription charge`,
-        metadata: { subscriptionId: sub.id, ...(sub.metadata as object ?? {}) },
-        subscriptionId: sub.id,
-        storedPaymentMethodId: spm.id,
-        status: 'PENDING',
-      },
-    });
-
-    const execution = await this.prisma.paymentExecution.create({
-      data: {
-        paymentInstructionId: instruction.id,
-        attempt: 1,
-        pspRail: sub.rail,
-        pspMerchantConfigId: pspConfig.id,
-        requestPayload: {},
-        status: 'PENDING',
-      },
-    });
+    // The instruction and its first attempt commit together; the unique
+    // idempotency key makes a concurrent run lose here instead of charging.
+    let instruction;
+    let execution;
+    try {
+      [instruction, execution] = await this.prisma.$transaction(async (tx) => {
+        const created = await tx.paymentInstruction.create({
+          data: {
+            merchantId: sub.merchantId,
+            apiClientId: apiClient?.id ?? '',
+            direction: 'DEBIT',
+            rail: sub.rail,
+            sourceSystem: 'OTHER',
+            sourceReference: sub.sourceReference ?? null,
+            idempotencyKey,
+            payer: payer as Prisma.InputJsonObject,
+            payee,
+            amount: sub.amount,
+            currency: sub.currency,
+            description: sub.description ?? `Subscription charge`,
+            metadata: { subscriptionId: sub.id, ...(sub.metadata as object ?? {}) },
+            subscriptionId: sub.id,
+            storedPaymentMethodId: spm.id,
+            status: 'PENDING',
+          },
+        });
+        const firstAttempt = await tx.paymentExecution.create({
+          data: {
+            paymentInstructionId: created.id,
+            attempt: 1,
+            pspRail: sub.rail,
+            pspMerchantConfigId: pspConfig.id,
+            requestPayload: {},
+            status: 'PENDING',
+          },
+        });
+        return [created, firstAttempt] as const;
+      });
+    } catch (err) {
+      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
+        const fired = await this.prisma.paymentInstruction.findUnique({ where: { idempotencyKey } });
+        if (fired) return this.reconcileFiredCycle(sub, fired);
+      }
+      throw err;
+    }
 
     // Build PSP execution params
     const storedToken: ExecuteParams['storedToken'] = spm.kind === 'CARD'
@@ -258,7 +269,9 @@ export class SubscriptionsService {
     };
 
     const provider = this.pspRegistry.get(sub.rail as PspRail);
-    const result = await provider.execute({ ...execParams, transactionType: resolveTransactionType(execParams, sub.rail) });
+    const result = await this.executeConservatively(() =>
+      provider.execute({ ...execParams, transactionType: resolveTransactionType(execParams, sub.rail) }),
+    );
 
     this.logger.log(`Subscription ${sub.id} cycle paymentId=${instruction.id} pspStatus=${result.status}`);
 
@@ -284,35 +297,9 @@ export class SubscriptionsService {
       data: { status: newStatus },
     });
 
-    // Advance subscription based on result
-    if (result.status === 'SUCCESS') {
-      // Card: synchronous success → advance to next cycle
-      await this.prisma.subscription.update({
-        where: { id: sub.id },
-        data: { nextRunAt: advanceDate(sub.nextRunAt, sub.interval), attempt: 0 },
-      });
-      await this.webhooks.dispatch(instruction.id, 'payment.succeeded');
-    } else if (result.status === 'PENDING') {
-      // Mobile money: async — advance optimistically; customer approves via USSD
-      await this.prisma.subscription.update({
-        where: { id: sub.id },
-        data: { nextRunAt: advanceDate(sub.nextRunAt, sub.interval) },
-      });
-    } else {
-      // Synchronous failure (card declined etc.)
-      const newAttempt = sub.attempt + 1;
-      const exhausted = newAttempt >= sub.maxAttempts;
-      await this.prisma.subscription.update({
-        where: { id: sub.id },
-        data: {
-          attempt: newAttempt,
-          status: exhausted ? 'EXHAUSTED' : 'ACTIVE',
-          // On failure, retry next day (not next interval)
-          nextRunAt: exhausted ? sub.nextRunAt : new Date(Date.now() + 24 * 60 * 60 * 1000),
-        },
-      });
-      await this.webhooks.dispatch(instruction.id, 'payment.failed');
-    }
+    await this.applySchedule(sub, newStatus, instruction.createdAt);
+    if (newStatus === 'SUCCEEDED') await this.safeWebhook(instruction.id, 'payment.succeeded');
+    else if (newStatus === 'FAILED') await this.safeWebhook(instruction.id, 'payment.failed');
 
     await this.publisher.recordPaymentOutcome({
       paymentId: instruction.id,
@@ -324,5 +311,50 @@ export class SubscriptionsService {
       pspReference: result.pspReference,
       failureReason: result.failureReason,
     });
+  }
+
+  private async reconcileFiredCycle(
+    sub: Prisma.SubscriptionGetPayload<{ include: { storedPaymentMethod: true } }>,
+    instruction: { id: string; status: PaymentStatus; createdAt: Date },
+  ): Promise<void> {
+    const moved = await this.applySchedule(sub, instruction.status, instruction.createdAt);
+    if (moved) {
+      this.logger.warn(
+        `Subscription ${sub.id}: cycle ${sub.nextRunAt.toISOString()} had already fired (payment ${instruction.id}, ${instruction.status}); schedule advanced`,
+      );
+    }
+  }
+
+  // Conditional on nextRunAt still being this cycle's, so two runs can never
+  // advance the same cycle twice. Returns whether this call moved it.
+  private async applySchedule(
+    sub: { id: string; nextRunAt: Date; interval: SubscriptionInterval; attempt: number; maxAttempts: number },
+    status: PaymentStatus,
+    instructionCreatedAt: Date,
+  ): Promise<boolean> {
+    const update = scheduleAfterCycle(sub, status, instructionCreatedAt);
+    if (!update) return false;
+    const { count } = await this.prisma.subscription.updateMany({
+      where: { id: sub.id, nextRunAt: sub.nextRunAt },
+      data: update,
+    });
+    return count > 0;
+  }
+
+  private async executeConservatively(work: () => Promise<PaymentExecutionResult>): Promise<PaymentExecutionResult> {
+    try {
+      return await work();
+    } catch {
+      this.logger.error('Subscription provider request interrupted; payment requires reconciliation');
+      return uncertainOutcome();
+    }
+  }
+
+  private async safeWebhook(id: string, event: 'payment.succeeded' | 'payment.failed') {
+    try {
+      await this.webhooks.dispatch(id, event);
+    } catch {
+      this.logger.error('Subscription payment committed but webhook dispatch failed; delivery requires recovery');
+    }
   }
 }

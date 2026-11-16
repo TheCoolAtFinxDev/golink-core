@@ -10,7 +10,7 @@ Every package is done when: committed on `dev`, Transact build + typecheck + tes
 |---|---|---|---|
 | T1 | Quality gates | transact-portal typecheck fails (TS5069) and 28 stock-theme specs fail on `HEAD`; `npm ci` needs `--legacy-peer-deps`, which isn't recorded anywhere | Done |
 | T2 | Merchant webhook delivery hardening | Immediate send and the 30 s retry job can both deliver a new event; signature has no timestamp (replayable); no SSRF guard; no delivery log or redeliver | Done |
-| T3 | Subscription scheduler robustness | A duplicate-cycle unique-key error aborts the rest of a run; a crash between creating a cycle and advancing `nextRunAt` leaves the subscription stuck | Planned |
+| T3 | Subscription scheduler robustness | A duplicate-cycle unique-key error aborts the rest of a run; a crash between creating a cycle and advancing `nextRunAt` leaves the subscription stuck | Done |
 | T4 | Staff portal: merchant KYB | KYB exists only as API; staff need to see status, open a case, submit documents and re-sync from the merchant screen | Planned |
 | T5 | Merchant portal shell (merchant WP2) | No merchant-facing UI exists; WSO2 OIDC backend (WP1) is done | Planned |
 | T6 | Merchant portal: transactions and reporting (merchant WP3) | Merchants can't see their own payments without the API | Planned |
@@ -38,7 +38,8 @@ Every package is done when: committed on `dev`, Transact build + typecheck + tes
 
 - Treat a duplicate-cycle unique-key violation as "already fired" instead of aborting the batch.
 - When a cycle's instruction already exists, reconcile from it: advance `nextRunAt` if it succeeded, apply retry rules if it failed, leave it alone while it's pending.
-- Claim due subscriptions (`SKIP LOCKED`) so overlapping runs or instances don't race.
+- Overlapping runs or instances: the per-cycle unique idempotency key already means only one run can create (and charge) a cycle, and every schedule advance is conditional on the cycle's `nextRunAt`, so no explicit claim (or lock held across a provider call) is needed.
+- Create the instruction and its first attempt atomically; treat a thrown provider call as an uncertain outcome (as core submission does), never as a failure to retry.
 - Acceptance: unit tests for each branch; a stuck subscription advances after the fix; no double instruction under concurrent runs.
 
 ## T4 — Staff portal: merchant KYB
