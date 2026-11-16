@@ -6,10 +6,13 @@ import {
   HttpCode,
   HttpStatus,
   Param,
+  ParseEnumPipe,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
-import { ApiHeader, ApiOperation, ApiParam, ApiProperty, ApiResponse, ApiSecurity, ApiTags } from '@nestjs/swagger';
+import { ApiHeader, ApiOperation, ApiParam, ApiProperty, ApiQuery, ApiResponse, ApiSecurity, ApiTags } from '@nestjs/swagger';
+import { WebhookDeliveryStatus } from '../../generated/prisma';
 import { IsArray, IsString, IsUrl, ArrayNotEmpty } from 'class-validator';
 import { ApiKeyGuard } from '../auth/api-key.guard';
 import { ApiClient } from '../auth/api-key-context.decorator';
@@ -18,7 +21,7 @@ import { WebhooksService, WEBHOOK_EVENTS } from './webhooks.service';
 
 class RegisterWebhookDto {
   @ApiProperty({
-    description: 'HTTPS URL that will receive POST requests for subscribed events. Must be reachable from the internet.',
+    description: 'HTTPS URL that will receive POST requests for subscribed events. Must be publicly reachable — private, loopback and link-local addresses are refused, and redirects are not followed.',
     example: 'https://yourapp.com/webhooks/golink',
   })
   @IsUrl({ require_tld: false }, { message: 'url must be a valid URL' })
@@ -51,19 +54,20 @@ export class WebhooksController {
     description: `Registers a URL to receive payment event notifications via HTTP POST.
 
 **Delivery:** Each event is delivered with a JSON body and the following headers:
-- \`X-Golink-Signature: sha256=<hmac>\` — HMAC-SHA256 of the raw body using your endpoint \`secret\`
+- \`X-Golink-Signature-V2: t=<unix seconds>,v1=<hmac>\` — HMAC-SHA256 of \`"<t>.<raw body>"\` using your endpoint \`secret\`. **Use this one**: the signed timestamp lets you reject replayed deliveries.
+- \`X-Golink-Signature: sha256=<hmac>\` — HMAC-SHA256 of the raw body alone. Deprecated; kept so existing integrations keep working.
 - \`X-Golink-Event: payment.succeeded\` — event type
+- \`X-Golink-Delivery: <uuid>\` — this delivery. The body's \`id\` is the same across retries and redeliveries; de-duplicate on it.
 
 **Verifying signatures (Node.js example):**
 \`\`\`js
-const sig = 'sha256=' + crypto
-  .createHmac('sha256', endpointSecret)
-  .update(rawBody)
-  .digest('hex');
-if (sig !== req.headers['x-golink-signature']) throw new Error('Invalid signature');
+const [t, v1] = req.headers['x-golink-signature-v2'].split(',').map(p => p.split('=')[1]);
+const expected = crypto.createHmac('sha256', endpointSecret).update(\`\${t}.\${rawBody}\`).digest('hex');
+if (!crypto.timingSafeEqual(Buffer.from(v1, 'hex'), Buffer.from(expected, 'hex'))) throw new Error('Invalid signature');
+if (Math.abs(Date.now() / 1000 - Number(t)) > 300) throw new Error('Stale delivery');
 \`\`\`
 
-**Retry policy:** Failed deliveries (non-2xx or timeout) are retried up to 5 times with exponential back-off (1m, 5m, 30m, 2h, 8h).
+**Retry policy:** Failed deliveries (non-2xx, timeout or redirect) are attempted up to 5 times in total, with delays of 1m, 5m, 30m and 2h between attempts. See \`GET /webhooks/:id/deliveries\` for the outcome of each event, and redeliver with \`POST /webhooks/:id/deliveries/:deliveryId/redeliver\`.
 
 **Secret:** The \`secret\` field in the response is shown **only once**. Store it securely — it cannot be retrieved again. If lost, deactivate and re-register the endpoint.`,
   })
@@ -103,5 +107,34 @@ if (sig !== req.headers['x-golink-signature']) throw new Error('Invalid signatur
   @ApiResponse({ status: 404, description: 'Endpoint not found or belongs to a different merchant' })
   deactivate(@Param('id') id: string, @ApiClient() client: ApiClientContext) {
     return this.webhooks.deactivate(id, client.merchantId);
+  }
+
+  @Get(':id/deliveries')
+  @ApiOperation({ summary: 'Delivery log for an endpoint', description: 'Most recent first. Includes the attempt count, last HTTP status and error, and when it was delivered.' })
+  @ApiParam({ name: 'id', description: 'Webhook endpoint UUID' })
+  @ApiQuery({ name: 'status', required: false, enum: WebhookDeliveryStatus })
+  @ApiQuery({ name: 'page', required: false })
+  @ApiQuery({ name: 'pageSize', required: false, description: 'Max 100' })
+  listDeliveries(
+    @Param('id') id: string,
+    @ApiClient() client: ApiClientContext,
+    @Query('status', new ParseEnumPipe(WebhookDeliveryStatus, { optional: true })) status?: WebhookDeliveryStatus,
+    @Query('page') page?: string,
+    @Query('pageSize') pageSize?: string,
+  ) {
+    return this.webhooks.listDeliveries(client.merchantId, id, {
+      status,
+      page: page ? Number(page) : undefined,
+      pageSize: pageSize ? Number(pageSize) : undefined,
+    });
+  }
+
+  @Post(':id/deliveries/:deliveryId/redeliver')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Redeliver an event', description: 'Sends the event again now, with a fresh set of retries. Works for delivered and failed events alike.' })
+  @ApiParam({ name: 'id', description: 'Webhook endpoint UUID' })
+  @ApiParam({ name: 'deliveryId', description: 'Delivery UUID (X-Golink-Delivery)' })
+  redeliver(@Param('id') id: string, @Param('deliveryId') deliveryId: string, @ApiClient() client: ApiClientContext) {
+    return this.webhooks.redeliver(client.merchantId, id, deliveryId);
   }
 }

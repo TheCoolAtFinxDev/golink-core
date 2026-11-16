@@ -9,7 +9,7 @@ Every package is done when: committed on `dev`, Transact build + typecheck + tes
 | WP | Title | Why | Status |
 |---|---|---|---|
 | T1 | Quality gates | transact-portal typecheck fails (TS5069) and 28 stock-theme specs fail on `HEAD`; `npm ci` needs `--legacy-peer-deps`, which isn't recorded anywhere | Done |
-| T2 | Merchant webhook delivery hardening | Immediate send and the 30 s retry job can both deliver a new event; signature has no timestamp (replayable); no SSRF guard; no delivery log or redeliver | Planned |
+| T2 | Merchant webhook delivery hardening | Immediate send and the 30 s retry job can both deliver a new event; signature has no timestamp (replayable); no SSRF guard; no delivery log or redeliver | Done |
 | T3 | Subscription scheduler robustness | A duplicate-cycle unique-key error aborts the rest of a run; a crash between creating a cycle and advancing `nextRunAt` leaves the subscription stuck | Planned |
 | T4 | Staff portal: merchant KYB | KYB exists only as API; staff need to see status, open a case, submit documents and re-sync from the merchant screen | Planned |
 | T5 | Merchant portal shell (merchant WP2) | No merchant-facing UI exists; WSO2 OIDC backend (WP1) is done | Planned |

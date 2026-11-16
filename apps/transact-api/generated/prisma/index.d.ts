@@ -22068,10 +22068,12 @@ export namespace Prisma {
 
   export type WebhookEventAvgAggregateOutputType = {
     attempts: number | null
+    lastStatusCode: number | null
   }
 
   export type WebhookEventSumAggregateOutputType = {
     attempts: number | null
+    lastStatusCode: number | null
   }
 
   export type WebhookEventMinAggregateOutputType = {
@@ -22083,6 +22085,9 @@ export namespace Prisma {
     attempts: number | null
     lastAttemptAt: Date | null
     nextRetryAt: Date | null
+    lastStatusCode: number | null
+    lastError: string | null
+    deliveredAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -22096,6 +22101,9 @@ export namespace Prisma {
     attempts: number | null
     lastAttemptAt: Date | null
     nextRetryAt: Date | null
+    lastStatusCode: number | null
+    lastError: string | null
+    deliveredAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -22110,6 +22118,9 @@ export namespace Prisma {
     attempts: number
     lastAttemptAt: number
     nextRetryAt: number
+    lastStatusCode: number
+    lastError: number
+    deliveredAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -22118,10 +22129,12 @@ export namespace Prisma {
 
   export type WebhookEventAvgAggregateInputType = {
     attempts?: true
+    lastStatusCode?: true
   }
 
   export type WebhookEventSumAggregateInputType = {
     attempts?: true
+    lastStatusCode?: true
   }
 
   export type WebhookEventMinAggregateInputType = {
@@ -22133,6 +22146,9 @@ export namespace Prisma {
     attempts?: true
     lastAttemptAt?: true
     nextRetryAt?: true
+    lastStatusCode?: true
+    lastError?: true
+    deliveredAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -22146,6 +22162,9 @@ export namespace Prisma {
     attempts?: true
     lastAttemptAt?: true
     nextRetryAt?: true
+    lastStatusCode?: true
+    lastError?: true
+    deliveredAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -22160,6 +22179,9 @@ export namespace Prisma {
     attempts?: true
     lastAttemptAt?: true
     nextRetryAt?: true
+    lastStatusCode?: true
+    lastError?: true
+    deliveredAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -22261,6 +22283,9 @@ export namespace Prisma {
     attempts: number
     lastAttemptAt: Date | null
     nextRetryAt: Date | null
+    lastStatusCode: number | null
+    lastError: string | null
+    deliveredAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: WebhookEventCountAggregateOutputType | null
@@ -22294,6 +22319,9 @@ export namespace Prisma {
     attempts?: boolean
     lastAttemptAt?: boolean
     nextRetryAt?: boolean
+    lastStatusCode?: boolean
+    lastError?: boolean
+    deliveredAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     endpoint?: boolean | WebhookEndpointDefaultArgs<ExtArgs>
@@ -22310,6 +22338,9 @@ export namespace Prisma {
     attempts?: boolean
     lastAttemptAt?: boolean
     nextRetryAt?: boolean
+    lastStatusCode?: boolean
+    lastError?: boolean
+    deliveredAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     endpoint?: boolean | WebhookEndpointDefaultArgs<ExtArgs>
@@ -22326,6 +22357,9 @@ export namespace Prisma {
     attempts?: boolean
     lastAttemptAt?: boolean
     nextRetryAt?: boolean
+    lastStatusCode?: boolean
+    lastError?: boolean
+    deliveredAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -22355,6 +22389,9 @@ export namespace Prisma {
       attempts: number
       lastAttemptAt: Date | null
       nextRetryAt: Date | null
+      lastStatusCode: number | null
+      lastError: string | null
+      deliveredAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["webhookEvent"]>
@@ -22761,6 +22798,9 @@ export namespace Prisma {
     readonly attempts: FieldRef<"WebhookEvent", 'Int'>
     readonly lastAttemptAt: FieldRef<"WebhookEvent", 'DateTime'>
     readonly nextRetryAt: FieldRef<"WebhookEvent", 'DateTime'>
+    readonly lastStatusCode: FieldRef<"WebhookEvent", 'Int'>
+    readonly lastError: FieldRef<"WebhookEvent", 'String'>
+    readonly deliveredAt: FieldRef<"WebhookEvent", 'DateTime'>
     readonly createdAt: FieldRef<"WebhookEvent", 'DateTime'>
     readonly updatedAt: FieldRef<"WebhookEvent", 'DateTime'>
   }
@@ -37197,6 +37237,9 @@ export namespace Prisma {
     attempts: 'attempts',
     lastAttemptAt: 'lastAttemptAt',
     nextRetryAt: 'nextRetryAt',
+    lastStatusCode: 'lastStatusCode',
+    lastError: 'lastError',
+    deliveredAt: 'deliveredAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -39635,6 +39678,9 @@ export namespace Prisma {
     attempts?: IntFilter<"WebhookEvent"> | number
     lastAttemptAt?: DateTimeNullableFilter<"WebhookEvent"> | Date | string | null
     nextRetryAt?: DateTimeNullableFilter<"WebhookEvent"> | Date | string | null
+    lastStatusCode?: IntNullableFilter<"WebhookEvent"> | number | null
+    lastError?: StringNullableFilter<"WebhookEvent"> | string | null
+    deliveredAt?: DateTimeNullableFilter<"WebhookEvent"> | Date | string | null
     createdAt?: DateTimeFilter<"WebhookEvent"> | Date | string
     updatedAt?: DateTimeFilter<"WebhookEvent"> | Date | string
     endpoint?: XOR<WebhookEndpointRelationFilter, WebhookEndpointWhereInput>
@@ -39651,6 +39697,9 @@ export namespace Prisma {
     attempts?: SortOrder
     lastAttemptAt?: SortOrderInput | SortOrder
     nextRetryAt?: SortOrderInput | SortOrder
+    lastStatusCode?: SortOrderInput | SortOrder
+    lastError?: SortOrderInput | SortOrder
+    deliveredAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     endpoint?: WebhookEndpointOrderByWithRelationInput
@@ -39670,6 +39719,9 @@ export namespace Prisma {
     attempts?: IntFilter<"WebhookEvent"> | number
     lastAttemptAt?: DateTimeNullableFilter<"WebhookEvent"> | Date | string | null
     nextRetryAt?: DateTimeNullableFilter<"WebhookEvent"> | Date | string | null
+    lastStatusCode?: IntNullableFilter<"WebhookEvent"> | number | null
+    lastError?: StringNullableFilter<"WebhookEvent"> | string | null
+    deliveredAt?: DateTimeNullableFilter<"WebhookEvent"> | Date | string | null
     createdAt?: DateTimeFilter<"WebhookEvent"> | Date | string
     updatedAt?: DateTimeFilter<"WebhookEvent"> | Date | string
     endpoint?: XOR<WebhookEndpointRelationFilter, WebhookEndpointWhereInput>
@@ -39686,6 +39738,9 @@ export namespace Prisma {
     attempts?: SortOrder
     lastAttemptAt?: SortOrderInput | SortOrder
     nextRetryAt?: SortOrderInput | SortOrder
+    lastStatusCode?: SortOrderInput | SortOrder
+    lastError?: SortOrderInput | SortOrder
+    deliveredAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: WebhookEventCountOrderByAggregateInput
@@ -39708,6 +39763,9 @@ export namespace Prisma {
     attempts?: IntWithAggregatesFilter<"WebhookEvent"> | number
     lastAttemptAt?: DateTimeNullableWithAggregatesFilter<"WebhookEvent"> | Date | string | null
     nextRetryAt?: DateTimeNullableWithAggregatesFilter<"WebhookEvent"> | Date | string | null
+    lastStatusCode?: IntNullableWithAggregatesFilter<"WebhookEvent"> | number | null
+    lastError?: StringNullableWithAggregatesFilter<"WebhookEvent"> | string | null
+    deliveredAt?: DateTimeNullableWithAggregatesFilter<"WebhookEvent"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"WebhookEvent"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"WebhookEvent"> | Date | string
   }
@@ -42684,6 +42742,9 @@ export namespace Prisma {
     attempts?: number
     lastAttemptAt?: Date | string | null
     nextRetryAt?: Date | string | null
+    lastStatusCode?: number | null
+    lastError?: string | null
+    deliveredAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     endpoint: WebhookEndpointCreateNestedOneWithoutWebhookEventsInput
@@ -42700,6 +42761,9 @@ export namespace Prisma {
     attempts?: number
     lastAttemptAt?: Date | string | null
     nextRetryAt?: Date | string | null
+    lastStatusCode?: number | null
+    lastError?: string | null
+    deliveredAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -42712,6 +42776,9 @@ export namespace Prisma {
     attempts?: IntFieldUpdateOperationsInput | number
     lastAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStatusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endpoint?: WebhookEndpointUpdateOneRequiredWithoutWebhookEventsNestedInput
@@ -42728,6 +42795,9 @@ export namespace Prisma {
     attempts?: IntFieldUpdateOperationsInput | number
     lastAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStatusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -42742,6 +42812,9 @@ export namespace Prisma {
     attempts?: number
     lastAttemptAt?: Date | string | null
     nextRetryAt?: Date | string | null
+    lastStatusCode?: number | null
+    lastError?: string | null
+    deliveredAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -42754,6 +42827,9 @@ export namespace Prisma {
     attempts?: IntFieldUpdateOperationsInput | number
     lastAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStatusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -42768,6 +42844,9 @@ export namespace Prisma {
     attempts?: IntFieldUpdateOperationsInput | number
     lastAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStatusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -45722,6 +45801,17 @@ export namespace Prisma {
     not?: NestedEnumWebhookDeliveryStatusFilter<$PrismaModel> | $Enums.WebhookDeliveryStatus
   }
 
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
   export type WebhookEndpointRelationFilter = {
     is?: WebhookEndpointWhereInput
     isNot?: WebhookEndpointWhereInput
@@ -45737,12 +45827,16 @@ export namespace Prisma {
     attempts?: SortOrder
     lastAttemptAt?: SortOrder
     nextRetryAt?: SortOrder
+    lastStatusCode?: SortOrder
+    lastError?: SortOrder
+    deliveredAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type WebhookEventAvgOrderByAggregateInput = {
     attempts?: SortOrder
+    lastStatusCode?: SortOrder
   }
 
   export type WebhookEventMaxOrderByAggregateInput = {
@@ -45754,6 +45848,9 @@ export namespace Prisma {
     attempts?: SortOrder
     lastAttemptAt?: SortOrder
     nextRetryAt?: SortOrder
+    lastStatusCode?: SortOrder
+    lastError?: SortOrder
+    deliveredAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -45767,12 +45864,16 @@ export namespace Prisma {
     attempts?: SortOrder
     lastAttemptAt?: SortOrder
     nextRetryAt?: SortOrder
+    lastStatusCode?: SortOrder
+    lastError?: SortOrder
+    deliveredAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type WebhookEventSumOrderByAggregateInput = {
     attempts?: SortOrder
+    lastStatusCode?: SortOrder
   }
 
   export type EnumWebhookDeliveryStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -45783,6 +45884,22 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumWebhookDeliveryStatusFilter<$PrismaModel>
     _max?: NestedEnumWebhookDeliveryStatusFilter<$PrismaModel>
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type EnumSplitStatusFilter<$PrismaModel = never> = {
@@ -45849,17 +45966,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumSplitStatusFilter<$PrismaModel>
     _max?: NestedEnumSplitStatusFilter<$PrismaModel>
-  }
-
-  export type IntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type EnumPspRailNullableListFilter<$PrismaModel = never> = {
@@ -45946,22 +46052,6 @@ export namespace Prisma {
     amountMinor?: SortOrder
     maxUses?: SortOrder
     useCount?: SortOrder
-  }
-
-  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type EnumPaymentLinkStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -48306,6 +48396,14 @@ export namespace Prisma {
     set?: $Enums.WebhookDeliveryStatus
   }
 
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type WebhookEndpointUpdateOneRequiredWithoutWebhookEventsNestedInput = {
     create?: XOR<WebhookEndpointCreateWithoutWebhookEventsInput, WebhookEndpointUncheckedCreateWithoutWebhookEventsInput>
     connectOrCreate?: WebhookEndpointCreateOrConnectWithoutWebhookEventsInput
@@ -48382,14 +48480,6 @@ export namespace Prisma {
     create?: XOR<MerchantCreateWithoutPaymentLinksInput, MerchantUncheckedCreateWithoutPaymentLinksInput>
     connectOrCreate?: MerchantCreateOrConnectWithoutPaymentLinksInput
     connect?: MerchantWhereUniqueInput
-  }
-
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type PaymentLinkUpdateallowedRailsInput = {
@@ -49509,6 +49599,22 @@ export namespace Prisma {
     _max?: NestedEnumWebhookDeliveryStatusFilter<$PrismaModel>
   }
 
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
   export type NestedEnumSplitStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.SplitStatus | EnumSplitStatusFieldRefInput<$PrismaModel>
     in?: $Enums.SplitStatus[] | ListEnumSplitStatusFieldRefInput<$PrismaModel>
@@ -49531,22 +49637,6 @@ export namespace Prisma {
     in?: $Enums.PaymentLinkStatus[] | ListEnumPaymentLinkStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.PaymentLinkStatus[] | ListEnumPaymentLinkStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumPaymentLinkStatusFilter<$PrismaModel> | $Enums.PaymentLinkStatus
-  }
-
-  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumPaymentLinkStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -51432,6 +51522,9 @@ export namespace Prisma {
     attempts?: number
     lastAttemptAt?: Date | string | null
     nextRetryAt?: Date | string | null
+    lastStatusCode?: number | null
+    lastError?: string | null
+    deliveredAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     endpoint: WebhookEndpointCreateNestedOneWithoutWebhookEventsInput
@@ -51446,6 +51539,9 @@ export namespace Prisma {
     attempts?: number
     lastAttemptAt?: Date | string | null
     nextRetryAt?: Date | string | null
+    lastStatusCode?: number | null
+    lastError?: string | null
+    deliveredAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -51788,6 +51884,9 @@ export namespace Prisma {
     attempts?: IntFilter<"WebhookEvent"> | number
     lastAttemptAt?: DateTimeNullableFilter<"WebhookEvent"> | Date | string | null
     nextRetryAt?: DateTimeNullableFilter<"WebhookEvent"> | Date | string | null
+    lastStatusCode?: IntNullableFilter<"WebhookEvent"> | number | null
+    lastError?: StringNullableFilter<"WebhookEvent"> | string | null
+    deliveredAt?: DateTimeNullableFilter<"WebhookEvent"> | Date | string | null
     createdAt?: DateTimeFilter<"WebhookEvent"> | Date | string
     updatedAt?: DateTimeFilter<"WebhookEvent"> | Date | string
   }
@@ -54460,6 +54559,9 @@ export namespace Prisma {
     attempts?: number
     lastAttemptAt?: Date | string | null
     nextRetryAt?: Date | string | null
+    lastStatusCode?: number | null
+    lastError?: string | null
+    deliveredAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     paymentInstruction: PaymentInstructionCreateNestedOneWithoutWebhookEventsInput
@@ -54474,6 +54576,9 @@ export namespace Prisma {
     attempts?: number
     lastAttemptAt?: Date | string | null
     nextRetryAt?: Date | string | null
+    lastStatusCode?: number | null
+    lastError?: string | null
+    deliveredAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -57448,6 +57553,9 @@ export namespace Prisma {
     attempts?: number
     lastAttemptAt?: Date | string | null
     nextRetryAt?: Date | string | null
+    lastStatusCode?: number | null
+    lastError?: string | null
+    deliveredAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -57513,6 +57621,9 @@ export namespace Prisma {
     attempts?: IntFieldUpdateOperationsInput | number
     lastAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStatusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endpoint?: WebhookEndpointUpdateOneRequiredWithoutWebhookEventsNestedInput
@@ -57527,6 +57638,9 @@ export namespace Prisma {
     attempts?: IntFieldUpdateOperationsInput | number
     lastAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStatusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -57540,6 +57654,9 @@ export namespace Prisma {
     attempts?: IntFieldUpdateOperationsInput | number
     lastAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStatusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58296,6 +58413,9 @@ export namespace Prisma {
     attempts?: number
     lastAttemptAt?: Date | string | null
     nextRetryAt?: Date | string | null
+    lastStatusCode?: number | null
+    lastError?: string | null
+    deliveredAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -58308,6 +58428,9 @@ export namespace Prisma {
     attempts?: IntFieldUpdateOperationsInput | number
     lastAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStatusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentInstruction?: PaymentInstructionUpdateOneRequiredWithoutWebhookEventsNestedInput
@@ -58322,6 +58445,9 @@ export namespace Prisma {
     attempts?: IntFieldUpdateOperationsInput | number
     lastAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStatusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58335,6 +58461,9 @@ export namespace Prisma {
     attempts?: IntFieldUpdateOperationsInput | number
     lastAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     nextRetryAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStatusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

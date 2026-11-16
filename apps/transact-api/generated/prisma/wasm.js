@@ -394,6 +394,9 @@ exports.Prisma.WebhookEventScalarFieldEnum = {
   attempts: 'attempts',
   lastAttemptAt: 'lastAttemptAt',
   nextRetryAt: 'nextRetryAt',
+  lastStatusCode: 'lastStatusCode',
+  lastError: 'lastError',
+  deliveredAt: 'deliveredAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

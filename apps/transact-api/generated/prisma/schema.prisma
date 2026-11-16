@@ -580,7 +580,12 @@ model WebhookEvent {
   status               WebhookDeliveryStatus @default(PENDING)
   attempts             Int                   @default(0)
   lastAttemptAt        DateTime?
+  // Doubles as the claim lease: a worker sets it into the future before
+  // sending, so no other worker picks the event up mid-delivery.
   nextRetryAt          DateTime?
+  lastStatusCode       Int?
+  lastError            String?
+  deliveredAt          DateTime?
   createdAt            DateTime              @default(now())
   updatedAt            DateTime              @updatedAt
 
@@ -588,6 +593,7 @@ model WebhookEvent {
   paymentInstruction PaymentInstruction @relation(fields: [paymentInstructionId], references: [id])
 
   @@index([status, nextRetryAt])
+  @@index([endpointId, createdAt])
 }
 
 model PaymentSplit {
