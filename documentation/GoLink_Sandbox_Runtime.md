@@ -1,0 +1,71 @@
+# GoLink Sandbox Runtime
+
+Last updated: 2026-11-16
+
+The sandbox is the environment that is promoted to production. Golink VetX runs here as a **test environment** in its first dev cycle and is promoted together with the Transact sandbox. Every merchant, biller and VetX client in it (including BeloEd) is test data.
+
+## Components
+
+All sandbox services are Docker containers on the `odoo_stack_default` network. None are managed by PM2. Each container runs the built `dist/` output straight from the `/home/developer/golink-suite` working tree, which is mounted at `/workspace`.
+
+| Container | Runs | Port | Reached by |
+|---|---|---|---|
+| `transact-api-sandbox` | `apps/transact-api/dist/main.js` | 4011 (not published) | `https://sandbox.transact.golink.co.ls/api` via NPM; `transact-api-sandbox:4011` on the network |
+| `transact-portal-sandbox` | `apps/transact-portal/portal-server.js` | 4211 | `https://sandbox.transact.golink.co.ls` via NPM |
+| `vetx-api-sandbox` | `apps/vetx-api/dist/main.js` | `127.0.0.1:4003` | `vetx-api-sandbox:4003` on the network; `localhost:4003` from host services (Collect) |
+| `vetx-portal-sandbox` | `apps/vetx-portal/portal-server.js` | `127.0.0.1:4203` | `localhost:4203` (no public hostname yet) |
+
+Shared dependencies: Postgres in the `pg` container (`golink_transact_sandbox`, `golink_vetx`), Redis in `golink-redis-v2` (sandbox uses database 1, with a password).
+
+VetX ports are published on loopback only. Containers can't reach host ports (the host firewall drops bridge-to-host traffic), which is why VetX runs as a container rather than under PM2.
+
+## Configuration
+
+| File | Used by |
+|---|---|
+| `/home/octoadmin/golink-secrets/transact-api-sandbox.env` | `transact-api-sandbox` (`--env-file`) |
+| `apps/transact-api/.env.sandbox` | also loaded by Transact when `NODE_ENV=sandbox`; container env wins |
+| `/home/octoadmin/golink-secrets/vetx-api-sandbox.env` | `vetx-api-sandbox` (`--env-file`); `apps/vetx-api/.env` supplies the rest |
+| `/home/octoadmin/golink-secrets/vetx/*-api-key.txt` | raw VetX client keys (Transact, BeloEd), mode 600 |
+
+Transact ↔ VetX: `VETX_API_URL=http://vetx-api-sandbox:4003`, `VETX_API_KEY` (Golink Transact's `vtx_test_` key) and `VETX_WEBHOOK_SECRET` (from the webhook endpoint registered on Transact's VetX client for `http://transact-api-sandbox:4011/api/vetx/webhooks`, event `kyc_case.decided`).
+
+The VetX test instance only accepts `vtx_test_` keys. Rotate a key with:
+
+```bash
+NODE_ENV=sandbox node apps/vetx-api/prisma/rotate-client-key.js "<client name>" /home/octoadmin/golink-secrets/vetx/<name>-api-key.txt
+```
+
+## Deploying a change
+
+1. Commit, then build: `npm exec nx -- run-many -t build -p transact-api transact-portal vetx-api vetx-portal`.
+2. Migrate the sandbox databases from the host (Transact: `golink_transact_sandbox`; VetX: `golink_vetx`) with `npx prisma migrate deploy`. Never run `migrate dev` against them.
+3. Code-only change: `docker restart <container>`. Env change: recreate the container (below), keeping the previous one as `<name>-prev-YYYYMMDD` (stopped, restart policy `no`) for rollback.
+4. Smoke-test: `/api/docs` returns 200; the startup log shows `Nest application successfully started`. For Transact, `Verified CPS SFTP connectivity` should also appear. One `Event processing interrupted` line at startup is normal; repeated ones aren't.
+
+## Recreate commands
+
+```bash
+SEC=/home/octoadmin/golink-secrets
+docker run -d --name transact-api-sandbox --restart unless-stopped --network odoo_stack_default \
+  --env-file $SEC/transact-api-sandbox.env \
+  -v $SEC:/secrets:ro -v /home/developer/golink-suite:/workspace \
+  -v /home/octoadmin/golink-data/cps-archive-sandbox:/var/lib/golink/cps-archive \
+  -w /workspace node:20 node /workspace/apps/transact-api/dist/main.js
+
+docker run -d --name vetx-api-sandbox --restart unless-stopped --network odoo_stack_default \
+  -p 127.0.0.1:4003:4003 --env-file $SEC/vetx-api-sandbox.env \
+  -v /home/developer/golink-suite:/workspace:ro -w /workspace node:20 node /workspace/apps/vetx-api/dist/main.js
+
+docker run -d --name vetx-portal-sandbox --restart unless-stopped --network odoo_stack_default \
+  -p 127.0.0.1:4203:4203 -e PORTAL_PORT=4203 -e API_TARGET=http://vetx-api-sandbox:4003 \
+  -v /home/developer/golink-suite:/workspace:ro node:20-alpine node /workspace/apps/vetx-portal/portal-server.js
+```
+
+## Rollback
+
+Stop the new container, rename it aside, `docker rename <name>-prev-YYYYMMDD <name>`, `docker update --restart unless-stopped <name>`, `docker start <name>`. Migrations are forward-only. Roll back code only when the previous build is compatible with the migrated schema.
+
+## Caveat: shared working tree
+
+The sandbox runs whatever is built in the working tree. Building uncommitted work changes what the sandbox runs on its next restart. Deploy from committed code.

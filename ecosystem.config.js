@@ -41,35 +41,10 @@ module.exports = {
         REDIS_URL: 'redis://localhost:6379',
       },
     },
-    {
-      name: 'glk-vetx-api',
-      script: 'apps/vetx-api/dist/main.js',
-      cwd: '/home/developer/golink-suite',
-      instances: 1,
-      autorestart: true,
-      watch: false,
-      env: {
-        // VetX is in its first dev cycle and runs as a test environment; it is
-        // promoted to production together with the Transact sandbox.
-        NODE_ENV: 'sandbox',
-        PORT: 4003,
-        DATABASE_URL: 'postgresql://DB_USER:DB_PASS@localhost:5432/golink_vetx?schema=public',
-      },
-    },
-    {
-      name: 'glk-vetx-portal',
-      script: 'apps/vetx-portal/portal-server.js',
-      cwd: '/home/developer/golink-suite',
-      autorestart: true,
-      watch: false,
-      env: {
-        NODE_ENV: 'sandbox',
-        PORTAL_PORT: 4203,
-        API_TARGET: 'http://localhost:4003',
-      },
-    },
-
-    // Note: sandbox runs as Docker containers (transact-api-sandbox, transact-portal-sandbox)
-    // on the odoo_stack_default network — not managed by PM2.
+    // Note: sandbox runs as Docker containers on the odoo_stack_default network —
+    // not managed by PM2: transact-api-sandbox, transact-portal-sandbox, and Golink
+    // VetX (vetx-api-sandbox, vetx-portal-sandbox — VetX is a test environment until
+    // it is promoted with the Transact sandbox). VetX ports are published on
+    // 127.0.0.1 only; see documentation/GoLink_Sandbox_Runtime.md.
   ],
 };
