@@ -9,6 +9,7 @@ import { EventsModule } from '../events/events.module';
 import { MerchantsModule } from '../merchants/merchants.module';
 import { KybModule } from '../kyb/kyb.module';
 import { MerchantPortalModule } from '../merchant-portal/merchant-portal.module';
+import { OpsModule } from '../ops/ops.module';
 import { PaymentsModule } from '../payments/payments.module';
 import { PspModule } from '../psp/psp.module';
 import { UsersModule } from '../users/users.module';
@@ -53,6 +54,7 @@ function validateEnvironment(config: Record<string, string | undefined>) {
     MerchantsModule,
     KybModule,
     MerchantPortalModule,
+    OpsModule,
     PaymentsModule,
     UsersModule,
     RolesModule,

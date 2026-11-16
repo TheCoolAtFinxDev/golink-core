@@ -17,7 +17,7 @@ Every package is done when: committed on `dev`, Transact build + typecheck + tes
 | T7 | Merchant portal: webhooks and API keys (merchant WP4 + WP5) | Self-service for keys and endpoints; backend needs merchant-JWT-scoped routes | Done |
 | T8 | Merchant portal: team management (merchant WP6) | Merchant admins can't invite or manage their own users | Done |
 | T9 | Payer page gaps | EFT shows no bank instructions; mobile-money result doesn't poll; open-amount links take cents; pay form lacks branding | Done — EFT is a CPS debit, so the page now collects the payer's account + authorisation (it previously always failed) |
-| T10 | Operational readiness | Swagger 200 is the only health signal; no readiness check for DB/Redis/SFTP or backlog metrics | Planned |
+| T10 | Operational readiness | Swagger 200 is the only health signal; no readiness check for DB/Redis/SFTP or backlog metrics | Done |
 
 ## T1 — Quality gates
 

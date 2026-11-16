@@ -45,7 +45,7 @@ NODE_ENV=sandbox node apps/vetx-api/prisma/rotate-client-key.js "<client name>" 
 1. Commit, then build: `npm exec nx -- run-many -t build -p transact-api transact-portal vetx-api vetx-portal`.
 2. Migrate the sandbox databases from the host (Transact: `golink_transact_sandbox`; VetX: `golink_vetx`) with `npx prisma migrate deploy`. Never run `migrate dev` against them.
 3. Code-only change: `docker restart <container>`. Env change: recreate the container (below), keeping the previous one as `<name>-prev-YYYYMMDD` (stopped, restart policy `no`) for rollback.
-4. Smoke-test: `/api/docs` returns 200; the startup log shows `Nest application successfully started`. For Transact, `Verified CPS SFTP connectivity` should also appear. One `Event processing interrupted` line at startup is normal; repeated ones aren't.
+4. Smoke-test: `/api/health/ready` returns `"status":"ready"` (`degraded` means Redis or CPS SFTP is down; 503 means the database is), and `/api/docs` returns 200; the startup log shows `Nest application successfully started`. For Transact, `Verified CPS SFTP connectivity` should also appear. One `Event processing interrupted` line at startup is normal; repeated ones aren't.
 
 ## Recreate commands
 
@@ -73,3 +73,10 @@ Stop the new container, rename it aside, `docker rename <name>-prev-YYYYMMDD <na
 ## Caveat: shared working tree
 
 The sandbox runs whatever is built in the working tree. Building uncommitted work changes what the sandbox runs on its next restart. Deploy from committed code.
+
+## Health and operations
+
+- `GET /api/health/live`: the process is serving.
+- `GET /api/health/ready`: database (required), Redis and CPS SFTP (reported, never fail the check; the SFTP result is cached for 5 minutes). Error text is summarised and never includes hostnames or credentials.
+- `GET /api/admin/ops/summary` (staff, `payments.read`): unresolved and stale payments, outbox backlog, dead letters, failed and pending merchant webhooks, unprocessed or failed CPS files, and CPS batches with no bank response after 48 h. It leads with an `attention` list.
+
