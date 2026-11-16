@@ -11,6 +11,7 @@ import { AdminModule } from '../admin/admin.module';
 import { ClientPortalModule } from '../client-portal/client-portal.module';
 import { WebhooksModule } from '../webhooks/webhooks.module';
 import { VerificationTiersModule } from '../verification-tiers/verification-tiers.module';
+import { HealthModule } from '../health/health.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { VerificationTiersModule } from '../verification-tiers/verification-tier
     ClientPortalModule,
     WebhooksModule,
     VerificationTiersModule,
+    HealthModule,
   ],
 })
 export class AppModule {}

@@ -2,7 +2,19 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "../../dist/out-tsc",
-    "types": ["vitest/globals"]
+    "types": [
+      "vitest/globals"
+    ],
+    "lib": [
+      "dom",
+      "es2022"
+    ],
+    "composite": false,
+    "declarationMap": false,
+    "emitDeclarationOnly": false
   },
-  "include": ["src/**/*.ts", "src/**/*.d.ts"]
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.d.ts"
+  ]
 }

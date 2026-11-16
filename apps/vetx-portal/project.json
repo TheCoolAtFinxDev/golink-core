@@ -8,7 +8,9 @@
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/apps/vetx-portal",
         "browser": "apps/vetx-portal/src/main.ts",
@@ -20,7 +22,9 @@
             "input": "apps/vetx-portal/public"
           }
         ],
-        "styles": ["apps/vetx-portal/src/styles.scss"]
+        "styles": [
+          "apps/vetx-portal/src/styles.scss"
+        ]
       },
       "configurations": {
         "production": {
@@ -68,7 +72,10 @@
     "test": {
       "executor": "@angular/build:unit-test",
       "options": {
-        "watch": false
+        "watch": false,
+        "setupFiles": [
+          "apps/vetx-portal/src/test-setup.ts"
+        ]
       }
     },
     "serve-static": {
@@ -78,6 +85,23 @@
         "buildTarget": "vetx-portal:build",
         "staticFilePath": "dist/apps/vetx-portal/browser",
         "spa": true
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{workspaceRoot}/tsconfig.base.json",
+        "{projectRoot}/tsconfig*.json",
+        "{projectRoot}/src/**/*.ts"
+      ],
+      "options": {
+        "cwd": "apps/vetx-portal",
+        "commands": [
+          "tsc --noEmit -p tsconfig.app.json",
+          "tsc --noEmit -p tsconfig.spec.json"
+        ],
+        "parallel": false
       }
     }
   }
