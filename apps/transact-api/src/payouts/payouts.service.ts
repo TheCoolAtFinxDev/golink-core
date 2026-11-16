@@ -1,9 +1,11 @@
+import { Prisma } from '../../generated/prisma';
 import { Injectable, Logger } from '@nestjs/common';
-import { Cron, CronExpression } from '@nestjs/schedule';
+import { Cron } from '@nestjs/schedule';
 import { PrismaService } from '../prisma/prisma.service';
 import { PspRegistryService } from '../psp/psp-registry.service';
 import { WebhooksService } from '../webhooks/webhooks.service';
 import { RedisPublisherService } from '../events/redis-publisher.service';
+import { resolveTransactionType } from '../psp/payment-provider.interface';
 import type { ExecuteParams } from '../psp/payment-provider.interface';
 
 export interface PayoutRunResult {
@@ -144,7 +146,7 @@ export class PayoutsService {
           // Update instruction with resolved payee and mark PROCESSING
           await this.prisma.paymentInstruction.update({
             where: { id: instruction.id },
-            data: { payee, rail, status: 'PROCESSING' },
+            data: { payee: payee as Prisma.InputJsonObject, rail, status: 'PROCESSING' },
           });
 
           // Create execution record
@@ -167,7 +169,7 @@ export class PayoutsService {
 
           // Execute via PSP
           const provider = this.pspRegistry.get(rail);
-          const params: ExecuteParams = {
+          const params: Omit<ExecuteParams, 'transactionType'> = {
             paymentId: instruction.id,
             merchantId: sourceMerchantId,
             direction: 'CREDIT',
@@ -179,7 +181,7 @@ export class PayoutsService {
             pspConfig: pspConfig.config as Record<string, unknown>,
           };
 
-          const execResult = await provider.execute(params);
+          const execResult = await provider.execute({ ...params, transactionType: resolveTransactionType(params, rail) });
 
           const finalStatus = execResult.status === 'SUCCESS' ? 'SUCCEEDED' : 'FAILED';
 
@@ -193,7 +195,7 @@ export class PayoutsService {
             },
           });
 
-          const updated = await this.prisma.paymentInstruction.update({
+          await this.prisma.paymentInstruction.update({
             where: { id: instruction.id },
             data: { status: finalStatus },
           });
@@ -203,8 +205,10 @@ export class PayoutsService {
             finalStatus === 'SUCCEEDED' ? 'payment.succeeded' : 'payment.failed',
           );
 
-          await this.publisher.publish('golink.transact.events', {
-            type: 'transact.payment.status_changed',
+          await this.publisher.recordPaymentOutcome({
+            billId: null,
+            pspReference: execResult.pspReference ?? null,
+            failureReason: execResult.failureReason ?? null,
             merchantId: instruction.merchantId,
             paymentId: instruction.id,
             previousStatus: 'PROCESSING',

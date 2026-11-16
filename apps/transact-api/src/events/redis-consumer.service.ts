@@ -1,148 +1,101 @@
 import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import Redis from 'ioredis';
-import {
-  GolinkDomainEvent,
-  GolinkEventType,
-  GOLINK_STREAM_NAMES,
-  CollectBillerRailConfiguredPayload,
-} from '@golink-suite/domain-events';
+import { DurableStreamConsumer, EventProcessingError, GolinkEventType, GOLINK_STREAM_NAMES } from '@golink-suite/domain-events';
+import type { EventDatabase, EventRedis, GolinkDomainEvent } from '@golink-suite/domain-events';
+import { Prisma } from '../../generated/prisma';
 import { PrismaService } from '../prisma/prisma.service';
 
-const CONSUMER_GROUP = 'transact-api';
-const CONSUMER_NAME = 'transact-api-1';
-const BLOCK_MS = 5000;
+type Event = GolinkDomainEvent<Record<string, unknown>>;
+function text(payload: Record<string, unknown>, key: string): string {
+  const value = payload[key];
+  if (typeof value !== 'string' || !value.trim()) throw new EventProcessingError(`Invalid ${key}`);
+  return value;
+}
 
-// Mirrors collect-api's RedisConsumerService (apps/collect-api/src/events/redis-consumer.service.ts),
-// reading the Collect stream instead of the Transact one. Keeps Merchant(type: BILLER) profiles
-// in sync with Billers onboarded in Collect — see documentation on Merchant.collectBillerId.
 @Injectable()
 export class RedisConsumerService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(RedisConsumerService.name);
   private redis!: Redis;
   private running = false;
-
-  constructor(
-    private readonly config: ConfigService,
-    private readonly prisma: PrismaService,
-  ) {}
+  private work?: Promise<void>;
+  constructor(private readonly config: ConfigService, private readonly prisma: PrismaService) {}
 
   async onModuleInit() {
-    const url = this.config.get<string>('REDIS_URL', 'redis://localhost:6379');
-    this.redis = new Redis(url);
-    await this.ensureConsumerGroup();
+    await this.prisma.$queryRawUnsafe('SELECT id FROM "DomainEventReceipt" LIMIT 0');
+    this.redis = new Redis(this.config.get<string>('REDIS_URL', 'redis://localhost:6379'), {
+      maxRetriesPerRequest: 1, enableOfflineQueue: false, commandTimeout: 3000,
+    });
+    this.redis.on('error', () => this.logger.warn('Redis unavailable; event processing will resume'));
     this.running = true;
-    this.poll();
+    this.work = this.run(this.createConsumer(this.redis as unknown as EventRedis));
+  }
+
+  private async run(consumer: DurableStreamConsumer) {
+    while (this.running) {
+      try { await consumer.tick(1000); }
+      catch { if (this.running) this.logger.error('Event processing interrupted; pending messages retained'); }
+      if (this.running) await new Promise(resolve => setTimeout(resolve, 250));
+    }
   }
 
   async onModuleDestroy() {
     this.running = false;
-    await this.redis.quit();
+    this.redis?.disconnect();
+    await this.work;
   }
 
-  private async ensureConsumerGroup() {
-    try {
-      await this.redis.xgroup(
-        'CREATE',
-        GOLINK_STREAM_NAMES.COLLECT,
-        CONSUMER_GROUP,
-        '$',
-        'MKSTREAM',
-      );
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
-      if (!msg.includes('BUSYGROUP')) throw err;
-    }
-  }
-
-  private async poll() {
-    while (this.running) {
-      try {
-        // ioredis' typed overloads don't model GROUP+BLOCK+COUNT+STREAMS together (only
-        // BLOCK+STREAMS or COUNT+STREAMS individually), though Redis itself supports it.
-        const results = await (this.redis.xreadgroup as (...args: unknown[]) => Promise<unknown>)(
-          'GROUP',
-          CONSUMER_GROUP,
-          CONSUMER_NAME,
-          'BLOCK',
-          BLOCK_MS,
-          'COUNT',
-          10,
-          'STREAMS',
-          GOLINK_STREAM_NAMES.COLLECT,
-          '>',
-        );
-
-        if (!results) continue;
-
-        for (const [, messages] of results as [string, [string, string[]][]][]) {
-          for (const [id, fields] of messages) {
-            await this.handleMessage(id, fields);
-          }
-        }
-      } catch (err) {
-        if (this.running) {
-          this.logger.error('Redis consumer error', err);
-          await new Promise((r) => setTimeout(r, 2000));
-        }
-      }
-    }
-  }
-
-  private async handleMessage(id: string, fields: string[]) {
-    const fieldIndex = fields.indexOf('event');
-    const raw = fieldIndex === -1 ? undefined : fields[fieldIndex + 1];
-    if (!raw) {
-      await this.redis.xack(GOLINK_STREAM_NAMES.COLLECT, CONSUMER_GROUP, id);
-      return;
-    }
-
-    try {
-      const event = JSON.parse(raw) as GolinkDomainEvent;
-
-      if (event.type === GolinkEventType.CollectBillerRailConfigured) {
-        await this.handleBillerRailConfigured(event as GolinkDomainEvent<CollectBillerRailConfiguredPayload>);
-      }
-
-      await this.redis.xack(GOLINK_STREAM_NAMES.COLLECT, CONSUMER_GROUP, id);
-    } catch (err) {
-      this.logger.error(`Failed to process message ${id}`, err);
-    }
-  }
-
-  private async handleBillerRailConfigured(event: GolinkDomainEvent<CollectBillerRailConfiguredPayload>) {
-    const p = event.payload;
-
-    const existing = await this.prisma.merchant.findUnique({ where: { collectBillerId: p.billerId } });
-    if (existing) {
-      await this.prisma.merchant.update({
-        where: { id: existing.id },
-        data: { name: p.billerName, collectOrganizationId: p.organizationId },
-      });
-      return;
-    }
-
-    // First time we hear about this Biller: create its Transact-side profile. Rail credentials
-    // (PSP config) are entered separately by an admin via POST /merchants/:id/psp-configs — this
-    // event only syncs which rails the Biller intends to use, not how to execute them.
-    const slug = await this.uniqueSlug(`biller-${p.billerCode.toLowerCase()}`);
-    await this.prisma.merchant.create({
-      data: {
-        name: p.billerName,
-        slug,
-        type: 'BILLER',
-        collectBillerId: p.billerId,
-        collectOrganizationId: p.organizationId,
+  createConsumer(redis: EventRedis, minIdleMs = 5000, maxAttempts = 5): DurableStreamConsumer {
+    return new DurableStreamConsumer(this.prisma as EventDatabase, redis, {
+      stream: GOLINK_STREAM_NAMES.COLLECT, group: 'transact-api', source: 'collect-api', minIdleMs, maxAttempts,
+      subject: event => {
+        if (event.type !== GolinkEventType.CollectBillerRailConfigured) throw new EventProcessingError('Unsupported Collect event type');
+        return `biller:${text(event.payload, 'billerId')}:rail:${text(event.payload, 'rail')}`;
       },
+      apply: (tx, event) => this.applyRail(tx as unknown as Prisma.TransactionClient, event),
     });
   }
 
-  private async uniqueSlug(base: string): Promise<string> {
-    let slug = base;
-    let suffix = 1;
-    while (await this.prisma.merchant.findUnique({ where: { slug } })) {
-      slug = `${base}-${suffix++}`;
+  private async applyRail(tx: Prisma.TransactionClient, event: Event) {
+    const p = event.payload;
+    const billerId = text(p, 'billerId');
+    const organizationId = text(p, 'organizationId');
+    const name = text(p, 'billerName');
+    const code = text(p, 'billerCode');
+    const rail = text(p, 'rail');
+    if (!['CARD', 'BANK', 'MPESA', 'ECOCASH', 'PAYSLIP', 'EMPLOYER'].includes(rail) || typeof p.isActive !== 'boolean') {
+      throw new EventProcessingError('Invalid biller rail');
     }
-    return slug;
+    const config = p.config;
+    if (rail === 'BANK' && p.isActive) {
+      if (!config || typeof config !== 'object' || Array.isArray(config)) throw new EventProcessingError('Missing active CPS config');
+      for (const key of ['clientProfileNumber', 'nominatedAccountNumber', 'fileNamePrefix', 'clientIndicator']) text(config as Record<string, unknown>, key);
+    }
+    // Different rails for the same biller must not race to create its merchant.
+    await tx.$executeRawUnsafe('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', `biller-profile:${billerId}`);
+    const existing = await tx.merchant.findUnique({ where: { collectBillerId: billerId } });
+    let merchantId: string;
+    if (existing) {
+      await tx.merchant.update({ where: { id: existing.id }, data: { name, collectOrganizationId: organizationId } });
+      merchantId = existing.id;
+    } else {
+      const base = `biller-${code.toLowerCase()}`;
+      let slug = base;
+      let suffix = 1;
+      while (await tx.merchant.findUnique({ where: { slug } })) slug = `${base}-${suffix++}`;
+      const merchant = await tx.merchant.create({ data: { name, slug, type: 'BILLER', collectBillerId: billerId, collectOrganizationId: organizationId } });
+      merchantId = merchant.id;
+    }
+    if (rail === 'BANK') {
+      if (!p.isActive) {
+        await tx.merchantPspConfig.updateMany({ where: { merchantId, rail: 'EFT' }, data: { isActive: false } });
+      } else {
+        await tx.merchantPspConfig.upsert({
+          where: { merchantId_rail: { merchantId, rail: 'EFT' } },
+          create: { merchantId, rail: 'EFT', isActive: true, config: config as Prisma.InputJsonValue },
+          update: { isActive: true, config: config as Prisma.InputJsonValue },
+        });
+      }
+    }
   }
 }

@@ -4,7 +4,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 export class ThreeDsReturnDto {
   @ApiProperty()
   @IsString()
-  MerchantReference: string;
+  MerchantReference!: string;
 
   @ApiPropertyOptional() @IsOptional() @IsString() ResultCode?: string;
   @ApiPropertyOptional() @IsOptional() @IsString() ResultDescription?: string;

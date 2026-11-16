@@ -64,10 +64,30 @@ export type PspSessionCache = $Result.DefaultSelection<Prisma.$PspSessionCachePa
  */
 export type CpsBatch = $Result.DefaultSelection<Prisma.$CpsBatchPayload>
 /**
- * Model CpsUnpaid
+ * Model CpsTransaction
  * 
  */
-export type CpsUnpaid = $Result.DefaultSelection<Prisma.$CpsUnpaidPayload>
+export type CpsTransaction = $Result.DefaultSelection<Prisma.$CpsTransactionPayload>
+/**
+ * Model CpsFileLog
+ * 
+ */
+export type CpsFileLog = $Result.DefaultSelection<Prisma.$CpsFileLogPayload>
+/**
+ * Model CpsStatusHistory
+ * 
+ */
+export type CpsStatusHistory = $Result.DefaultSelection<Prisma.$CpsStatusHistoryPayload>
+/**
+ * Model CpsReconciliation
+ * 
+ */
+export type CpsReconciliation = $Result.DefaultSelection<Prisma.$CpsReconciliationPayload>
+/**
+ * Model CpsFileSequence
+ * 
+ */
+export type CpsFileSequence = $Result.DefaultSelection<Prisma.$CpsFileSequencePayload>
 /**
  * Model WebhookEndpoint
  * 
@@ -93,6 +113,11 @@ export type PaymentLink = $Result.DefaultSelection<Prisma.$PaymentLinkPayload>
  * 
  */
 export type ApiLog = $Result.DefaultSelection<Prisma.$ApiLogPayload>
+/**
+ * Model MerchantUser
+ * 
+ */
+export type MerchantUser = $Result.DefaultSelection<Prisma.$MerchantUserPayload>
 /**
  * Model SystemUser
  * 
@@ -123,6 +148,26 @@ export type MerchantMembership = $Result.DefaultSelection<Prisma.$MerchantMember
  * 
  */
 export type ApprovalRequest = $Result.DefaultSelection<Prisma.$ApprovalRequestPayload>
+/**
+ * Model DomainEventOutbox
+ * 
+ */
+export type DomainEventOutbox = $Result.DefaultSelection<Prisma.$DomainEventOutboxPayload>
+/**
+ * Model DomainEventReceipt
+ * 
+ */
+export type DomainEventReceipt = $Result.DefaultSelection<Prisma.$DomainEventReceiptPayload>
+/**
+ * Model DomainEventCursor
+ * 
+ */
+export type DomainEventCursor = $Result.DefaultSelection<Prisma.$DomainEventCursorPayload>
+/**
+ * Model DomainEventFailure
+ * 
+ */
+export type DomainEventFailure = $Result.DefaultSelection<Prisma.$DomainEventFailurePayload>
 
 /**
  * Enums
@@ -142,6 +187,17 @@ export const MerchantType: {
 };
 
 export type MerchantType = (typeof MerchantType)[keyof typeof MerchantType]
+
+
+export const MerchantKybStatus: {
+  NOT_STARTED: 'NOT_STARTED',
+  PENDING: 'PENDING',
+  IN_REVIEW: 'IN_REVIEW',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+};
+
+export type MerchantKybStatus = (typeof MerchantKybStatus)[keyof typeof MerchantKybStatus]
 
 
 export const PspRail: {
@@ -241,15 +297,91 @@ export const SubscriptionStatus: {
 export type SubscriptionStatus = (typeof SubscriptionStatus)[keyof typeof SubscriptionStatus]
 
 
+export const CpsFileType: {
+  PAYMENTS: 'PAYMENTS',
+  COLLECTIONS: 'COLLECTIONS',
+  MIXED: 'MIXED'
+};
+
+export type CpsFileType = (typeof CpsFileType)[keyof typeof CpsFileType]
+
+
+export const CpsChannel: {
+  SFTP: 'SFTP',
+  CONNECT_DIRECT: 'CONNECT_DIRECT'
+};
+
+export type CpsChannel = (typeof CpsChannel)[keyof typeof CpsChannel]
+
+
 export const CpsBatchStatus: {
-  DRAFT: 'DRAFT',
-  SUBMITTED: 'SUBMITTED',
-  ACK: 'ACK',
-  NACK: 'NACK',
-  PARTIALLY_FAILED: 'PARTIALLY_FAILED'
+  PENDING: 'PENDING',
+  VALIDATED: 'VALIDATED',
+  FILE_GENERATED: 'FILE_GENERATED',
+  SENT: 'SENT',
+  ACK_RECEIVED: 'ACK_RECEIVED',
+  PARTIALLY_ACCEPTED: 'PARTIALLY_ACCEPTED',
+  REJECTED: 'REJECTED',
+  SETTLED: 'SETTLED',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  RESPONSE_PROCESSING_FAILED: 'RESPONSE_PROCESSING_FAILED'
 };
 
 export type CpsBatchStatus = (typeof CpsBatchStatus)[keyof typeof CpsBatchStatus]
+
+
+export const CpsTransactionType: {
+  DEBIT_0000: 'DEBIT_0000',
+  CREDIT_9999: 'CREDIT_9999'
+};
+
+export type CpsTransactionType = (typeof CpsTransactionType)[keyof typeof CpsTransactionType]
+
+
+export const CpsTransactionStatus: {
+  QUEUED: 'QUEUED',
+  PENDING: 'PENDING',
+  VALIDATED: 'VALIDATED',
+  SENT: 'SENT',
+  ACCEPTED: 'ACCEPTED',
+  REJECTED: 'REJECTED',
+  UNPAID: 'UNPAID',
+  REDIRECTED: 'REDIRECTED',
+  SETTLED: 'SETTLED',
+  FAILED: 'FAILED'
+};
+
+export type CpsTransactionStatus = (typeof CpsTransactionStatus)[keyof typeof CpsTransactionStatus]
+
+
+export const CpsFileDirection: {
+  OUTBOUND: 'OUTBOUND',
+  INBOUND: 'INBOUND'
+};
+
+export type CpsFileDirection = (typeof CpsFileDirection)[keyof typeof CpsFileDirection]
+
+
+export const CpsFileCategory: {
+  INPUT: 'INPUT',
+  ACK: 'ACK',
+  NACK: 'NACK',
+  UNPAID: 'UNPAID',
+  STATEMENT: 'STATEMENT'
+};
+
+export type CpsFileCategory = (typeof CpsFileCategory)[keyof typeof CpsFileCategory]
+
+
+export const CpsParseStatus: {
+  PENDING: 'PENDING',
+  SUCCESS: 'SUCCESS',
+  FAILED: 'FAILED',
+  QUARANTINED: 'QUARANTINED'
+};
+
+export type CpsParseStatus = (typeof CpsParseStatus)[keyof typeof CpsParseStatus]
 
 
 export const WebhookDeliveryStatus: {
@@ -280,6 +412,23 @@ export const PaymentLinkStatus: {
 export type PaymentLinkStatus = (typeof PaymentLinkStatus)[keyof typeof PaymentLinkStatus]
 
 
+export const MerchantUserRole: {
+  ADMIN: 'ADMIN',
+  VIEWER: 'VIEWER'
+};
+
+export type MerchantUserRole = (typeof MerchantUserRole)[keyof typeof MerchantUserRole]
+
+
+export const MerchantUserStatus: {
+  PENDING: 'PENDING',
+  ACTIVE: 'ACTIVE',
+  DISABLED: 'DISABLED'
+};
+
+export type MerchantUserStatus = (typeof MerchantUserStatus)[keyof typeof MerchantUserStatus]
+
+
 export const ApprovalStatus: {
   PENDING: 'PENDING',
   APPROVED: 'APPROVED',
@@ -298,6 +447,10 @@ export const MerchantStatus: typeof $Enums.MerchantStatus
 export type MerchantType = $Enums.MerchantType
 
 export const MerchantType: typeof $Enums.MerchantType
+
+export type MerchantKybStatus = $Enums.MerchantKybStatus
+
+export const MerchantKybStatus: typeof $Enums.MerchantKybStatus
 
 export type PspRail = $Enums.PspRail
 
@@ -339,9 +492,37 @@ export type SubscriptionStatus = $Enums.SubscriptionStatus
 
 export const SubscriptionStatus: typeof $Enums.SubscriptionStatus
 
+export type CpsFileType = $Enums.CpsFileType
+
+export const CpsFileType: typeof $Enums.CpsFileType
+
+export type CpsChannel = $Enums.CpsChannel
+
+export const CpsChannel: typeof $Enums.CpsChannel
+
 export type CpsBatchStatus = $Enums.CpsBatchStatus
 
 export const CpsBatchStatus: typeof $Enums.CpsBatchStatus
+
+export type CpsTransactionType = $Enums.CpsTransactionType
+
+export const CpsTransactionType: typeof $Enums.CpsTransactionType
+
+export type CpsTransactionStatus = $Enums.CpsTransactionStatus
+
+export const CpsTransactionStatus: typeof $Enums.CpsTransactionStatus
+
+export type CpsFileDirection = $Enums.CpsFileDirection
+
+export const CpsFileDirection: typeof $Enums.CpsFileDirection
+
+export type CpsFileCategory = $Enums.CpsFileCategory
+
+export const CpsFileCategory: typeof $Enums.CpsFileCategory
+
+export type CpsParseStatus = $Enums.CpsParseStatus
+
+export const CpsParseStatus: typeof $Enums.CpsParseStatus
 
 export type WebhookDeliveryStatus = $Enums.WebhookDeliveryStatus
 
@@ -354,6 +535,14 @@ export const SplitStatus: typeof $Enums.SplitStatus
 export type PaymentLinkStatus = $Enums.PaymentLinkStatus
 
 export const PaymentLinkStatus: typeof $Enums.PaymentLinkStatus
+
+export type MerchantUserRole = $Enums.MerchantUserRole
+
+export const MerchantUserRole: typeof $Enums.MerchantUserRole
+
+export type MerchantUserStatus = $Enums.MerchantUserStatus
+
+export const MerchantUserStatus: typeof $Enums.MerchantUserStatus
 
 export type ApprovalStatus = $Enums.ApprovalStatus
 
@@ -583,14 +772,54 @@ export class PrismaClient<
   get cpsBatch(): Prisma.CpsBatchDelegate<ExtArgs>;
 
   /**
-   * `prisma.cpsUnpaid`: Exposes CRUD operations for the **CpsUnpaid** model.
+   * `prisma.cpsTransaction`: Exposes CRUD operations for the **CpsTransaction** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more CpsUnpaids
-    * const cpsUnpaids = await prisma.cpsUnpaid.findMany()
+    * // Fetch zero or more CpsTransactions
+    * const cpsTransactions = await prisma.cpsTransaction.findMany()
     * ```
     */
-  get cpsUnpaid(): Prisma.CpsUnpaidDelegate<ExtArgs>;
+  get cpsTransaction(): Prisma.CpsTransactionDelegate<ExtArgs>;
+
+  /**
+   * `prisma.cpsFileLog`: Exposes CRUD operations for the **CpsFileLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CpsFileLogs
+    * const cpsFileLogs = await prisma.cpsFileLog.findMany()
+    * ```
+    */
+  get cpsFileLog(): Prisma.CpsFileLogDelegate<ExtArgs>;
+
+  /**
+   * `prisma.cpsStatusHistory`: Exposes CRUD operations for the **CpsStatusHistory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CpsStatusHistories
+    * const cpsStatusHistories = await prisma.cpsStatusHistory.findMany()
+    * ```
+    */
+  get cpsStatusHistory(): Prisma.CpsStatusHistoryDelegate<ExtArgs>;
+
+  /**
+   * `prisma.cpsReconciliation`: Exposes CRUD operations for the **CpsReconciliation** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CpsReconciliations
+    * const cpsReconciliations = await prisma.cpsReconciliation.findMany()
+    * ```
+    */
+  get cpsReconciliation(): Prisma.CpsReconciliationDelegate<ExtArgs>;
+
+  /**
+   * `prisma.cpsFileSequence`: Exposes CRUD operations for the **CpsFileSequence** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CpsFileSequences
+    * const cpsFileSequences = await prisma.cpsFileSequence.findMany()
+    * ```
+    */
+  get cpsFileSequence(): Prisma.CpsFileSequenceDelegate<ExtArgs>;
 
   /**
    * `prisma.webhookEndpoint`: Exposes CRUD operations for the **WebhookEndpoint** model.
@@ -641,6 +870,16 @@ export class PrismaClient<
     * ```
     */
   get apiLog(): Prisma.ApiLogDelegate<ExtArgs>;
+
+  /**
+   * `prisma.merchantUser`: Exposes CRUD operations for the **MerchantUser** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MerchantUsers
+    * const merchantUsers = await prisma.merchantUser.findMany()
+    * ```
+    */
+  get merchantUser(): Prisma.MerchantUserDelegate<ExtArgs>;
 
   /**
    * `prisma.systemUser`: Exposes CRUD operations for the **SystemUser** model.
@@ -701,6 +940,46 @@ export class PrismaClient<
     * ```
     */
   get approvalRequest(): Prisma.ApprovalRequestDelegate<ExtArgs>;
+
+  /**
+   * `prisma.domainEventOutbox`: Exposes CRUD operations for the **DomainEventOutbox** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DomainEventOutboxes
+    * const domainEventOutboxes = await prisma.domainEventOutbox.findMany()
+    * ```
+    */
+  get domainEventOutbox(): Prisma.DomainEventOutboxDelegate<ExtArgs>;
+
+  /**
+   * `prisma.domainEventReceipt`: Exposes CRUD operations for the **DomainEventReceipt** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DomainEventReceipts
+    * const domainEventReceipts = await prisma.domainEventReceipt.findMany()
+    * ```
+    */
+  get domainEventReceipt(): Prisma.DomainEventReceiptDelegate<ExtArgs>;
+
+  /**
+   * `prisma.domainEventCursor`: Exposes CRUD operations for the **DomainEventCursor** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DomainEventCursors
+    * const domainEventCursors = await prisma.domainEventCursor.findMany()
+    * ```
+    */
+  get domainEventCursor(): Prisma.DomainEventCursorDelegate<ExtArgs>;
+
+  /**
+   * `prisma.domainEventFailure`: Exposes CRUD operations for the **DomainEventFailure** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DomainEventFailures
+    * const domainEventFailures = await prisma.domainEventFailure.findMany()
+    * ```
+    */
+  get domainEventFailure(): Prisma.DomainEventFailureDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -1152,18 +1431,27 @@ export namespace Prisma {
     Subscription: 'Subscription',
     PspSessionCache: 'PspSessionCache',
     CpsBatch: 'CpsBatch',
-    CpsUnpaid: 'CpsUnpaid',
+    CpsTransaction: 'CpsTransaction',
+    CpsFileLog: 'CpsFileLog',
+    CpsStatusHistory: 'CpsStatusHistory',
+    CpsReconciliation: 'CpsReconciliation',
+    CpsFileSequence: 'CpsFileSequence',
     WebhookEndpoint: 'WebhookEndpoint',
     WebhookEvent: 'WebhookEvent',
     PaymentSplit: 'PaymentSplit',
     PaymentLink: 'PaymentLink',
     ApiLog: 'ApiLog',
+    MerchantUser: 'MerchantUser',
     SystemUser: 'SystemUser',
     SystemRole: 'SystemRole',
     Permission: 'Permission',
     RolePermission: 'RolePermission',
     MerchantMembership: 'MerchantMembership',
-    ApprovalRequest: 'ApprovalRequest'
+    ApprovalRequest: 'ApprovalRequest',
+    DomainEventOutbox: 'DomainEventOutbox',
+    DomainEventReceipt: 'DomainEventReceipt',
+    DomainEventCursor: 'DomainEventCursor',
+    DomainEventFailure: 'DomainEventFailure'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1179,7 +1467,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "merchant" | "merchantPspConfig" | "apiClient" | "paymentInstruction" | "paymentExecution" | "storedPaymentMethod" | "threeDsSession" | "subscription" | "pspSessionCache" | "cpsBatch" | "cpsUnpaid" | "webhookEndpoint" | "webhookEvent" | "paymentSplit" | "paymentLink" | "apiLog" | "systemUser" | "systemRole" | "permission" | "rolePermission" | "merchantMembership" | "approvalRequest"
+      modelProps: "merchant" | "merchantPspConfig" | "apiClient" | "paymentInstruction" | "paymentExecution" | "storedPaymentMethod" | "threeDsSession" | "subscription" | "pspSessionCache" | "cpsBatch" | "cpsTransaction" | "cpsFileLog" | "cpsStatusHistory" | "cpsReconciliation" | "cpsFileSequence" | "webhookEndpoint" | "webhookEvent" | "paymentSplit" | "paymentLink" | "apiLog" | "merchantUser" | "systemUser" | "systemRole" | "permission" | "rolePermission" | "merchantMembership" | "approvalRequest" | "domainEventOutbox" | "domainEventReceipt" | "domainEventCursor" | "domainEventFailure"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1883,73 +2171,353 @@ export namespace Prisma {
           }
         }
       }
-      CpsUnpaid: {
-        payload: Prisma.$CpsUnpaidPayload<ExtArgs>
-        fields: Prisma.CpsUnpaidFieldRefs
+      CpsTransaction: {
+        payload: Prisma.$CpsTransactionPayload<ExtArgs>
+        fields: Prisma.CpsTransactionFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.CpsUnpaidFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CpsUnpaidPayload> | null
+            args: Prisma.CpsTransactionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsTransactionPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.CpsUnpaidFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CpsUnpaidPayload>
+            args: Prisma.CpsTransactionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsTransactionPayload>
           }
           findFirst: {
-            args: Prisma.CpsUnpaidFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CpsUnpaidPayload> | null
+            args: Prisma.CpsTransactionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsTransactionPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.CpsUnpaidFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CpsUnpaidPayload>
+            args: Prisma.CpsTransactionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsTransactionPayload>
           }
           findMany: {
-            args: Prisma.CpsUnpaidFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CpsUnpaidPayload>[]
+            args: Prisma.CpsTransactionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsTransactionPayload>[]
           }
           create: {
-            args: Prisma.CpsUnpaidCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CpsUnpaidPayload>
+            args: Prisma.CpsTransactionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsTransactionPayload>
           }
           createMany: {
-            args: Prisma.CpsUnpaidCreateManyArgs<ExtArgs>
+            args: Prisma.CpsTransactionCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.CpsUnpaidCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CpsUnpaidPayload>[]
+            args: Prisma.CpsTransactionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsTransactionPayload>[]
           }
           delete: {
-            args: Prisma.CpsUnpaidDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CpsUnpaidPayload>
+            args: Prisma.CpsTransactionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsTransactionPayload>
           }
           update: {
-            args: Prisma.CpsUnpaidUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CpsUnpaidPayload>
+            args: Prisma.CpsTransactionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsTransactionPayload>
           }
           deleteMany: {
-            args: Prisma.CpsUnpaidDeleteManyArgs<ExtArgs>
+            args: Prisma.CpsTransactionDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.CpsUnpaidUpdateManyArgs<ExtArgs>
+            args: Prisma.CpsTransactionUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           upsert: {
-            args: Prisma.CpsUnpaidUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$CpsUnpaidPayload>
+            args: Prisma.CpsTransactionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsTransactionPayload>
           }
           aggregate: {
-            args: Prisma.CpsUnpaidAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateCpsUnpaid>
+            args: Prisma.CpsTransactionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCpsTransaction>
           }
           groupBy: {
-            args: Prisma.CpsUnpaidGroupByArgs<ExtArgs>
-            result: $Utils.Optional<CpsUnpaidGroupByOutputType>[]
+            args: Prisma.CpsTransactionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CpsTransactionGroupByOutputType>[]
           }
           count: {
-            args: Prisma.CpsUnpaidCountArgs<ExtArgs>
-            result: $Utils.Optional<CpsUnpaidCountAggregateOutputType> | number
+            args: Prisma.CpsTransactionCountArgs<ExtArgs>
+            result: $Utils.Optional<CpsTransactionCountAggregateOutputType> | number
+          }
+        }
+      }
+      CpsFileLog: {
+        payload: Prisma.$CpsFileLogPayload<ExtArgs>
+        fields: Prisma.CpsFileLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CpsFileLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CpsFileLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileLogPayload>
+          }
+          findFirst: {
+            args: Prisma.CpsFileLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CpsFileLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileLogPayload>
+          }
+          findMany: {
+            args: Prisma.CpsFileLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileLogPayload>[]
+          }
+          create: {
+            args: Prisma.CpsFileLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileLogPayload>
+          }
+          createMany: {
+            args: Prisma.CpsFileLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CpsFileLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileLogPayload>[]
+          }
+          delete: {
+            args: Prisma.CpsFileLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileLogPayload>
+          }
+          update: {
+            args: Prisma.CpsFileLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.CpsFileLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CpsFileLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.CpsFileLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileLogPayload>
+          }
+          aggregate: {
+            args: Prisma.CpsFileLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCpsFileLog>
+          }
+          groupBy: {
+            args: Prisma.CpsFileLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CpsFileLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CpsFileLogCountArgs<ExtArgs>
+            result: $Utils.Optional<CpsFileLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      CpsStatusHistory: {
+        payload: Prisma.$CpsStatusHistoryPayload<ExtArgs>
+        fields: Prisma.CpsStatusHistoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CpsStatusHistoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsStatusHistoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CpsStatusHistoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsStatusHistoryPayload>
+          }
+          findFirst: {
+            args: Prisma.CpsStatusHistoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsStatusHistoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CpsStatusHistoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsStatusHistoryPayload>
+          }
+          findMany: {
+            args: Prisma.CpsStatusHistoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsStatusHistoryPayload>[]
+          }
+          create: {
+            args: Prisma.CpsStatusHistoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsStatusHistoryPayload>
+          }
+          createMany: {
+            args: Prisma.CpsStatusHistoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CpsStatusHistoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsStatusHistoryPayload>[]
+          }
+          delete: {
+            args: Prisma.CpsStatusHistoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsStatusHistoryPayload>
+          }
+          update: {
+            args: Prisma.CpsStatusHistoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsStatusHistoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.CpsStatusHistoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CpsStatusHistoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.CpsStatusHistoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsStatusHistoryPayload>
+          }
+          aggregate: {
+            args: Prisma.CpsStatusHistoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCpsStatusHistory>
+          }
+          groupBy: {
+            args: Prisma.CpsStatusHistoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CpsStatusHistoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CpsStatusHistoryCountArgs<ExtArgs>
+            result: $Utils.Optional<CpsStatusHistoryCountAggregateOutputType> | number
+          }
+        }
+      }
+      CpsReconciliation: {
+        payload: Prisma.$CpsReconciliationPayload<ExtArgs>
+        fields: Prisma.CpsReconciliationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CpsReconciliationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsReconciliationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CpsReconciliationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsReconciliationPayload>
+          }
+          findFirst: {
+            args: Prisma.CpsReconciliationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsReconciliationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CpsReconciliationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsReconciliationPayload>
+          }
+          findMany: {
+            args: Prisma.CpsReconciliationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsReconciliationPayload>[]
+          }
+          create: {
+            args: Prisma.CpsReconciliationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsReconciliationPayload>
+          }
+          createMany: {
+            args: Prisma.CpsReconciliationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CpsReconciliationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsReconciliationPayload>[]
+          }
+          delete: {
+            args: Prisma.CpsReconciliationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsReconciliationPayload>
+          }
+          update: {
+            args: Prisma.CpsReconciliationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsReconciliationPayload>
+          }
+          deleteMany: {
+            args: Prisma.CpsReconciliationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CpsReconciliationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.CpsReconciliationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsReconciliationPayload>
+          }
+          aggregate: {
+            args: Prisma.CpsReconciliationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCpsReconciliation>
+          }
+          groupBy: {
+            args: Prisma.CpsReconciliationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CpsReconciliationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CpsReconciliationCountArgs<ExtArgs>
+            result: $Utils.Optional<CpsReconciliationCountAggregateOutputType> | number
+          }
+        }
+      }
+      CpsFileSequence: {
+        payload: Prisma.$CpsFileSequencePayload<ExtArgs>
+        fields: Prisma.CpsFileSequenceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CpsFileSequenceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileSequencePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CpsFileSequenceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileSequencePayload>
+          }
+          findFirst: {
+            args: Prisma.CpsFileSequenceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileSequencePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CpsFileSequenceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileSequencePayload>
+          }
+          findMany: {
+            args: Prisma.CpsFileSequenceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileSequencePayload>[]
+          }
+          create: {
+            args: Prisma.CpsFileSequenceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileSequencePayload>
+          }
+          createMany: {
+            args: Prisma.CpsFileSequenceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CpsFileSequenceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileSequencePayload>[]
+          }
+          delete: {
+            args: Prisma.CpsFileSequenceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileSequencePayload>
+          }
+          update: {
+            args: Prisma.CpsFileSequenceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileSequencePayload>
+          }
+          deleteMany: {
+            args: Prisma.CpsFileSequenceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CpsFileSequenceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.CpsFileSequenceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CpsFileSequencePayload>
+          }
+          aggregate: {
+            args: Prisma.CpsFileSequenceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCpsFileSequence>
+          }
+          groupBy: {
+            args: Prisma.CpsFileSequenceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CpsFileSequenceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CpsFileSequenceCountArgs<ExtArgs>
+            result: $Utils.Optional<CpsFileSequenceCountAggregateOutputType> | number
           }
         }
       }
@@ -2300,6 +2868,76 @@ export namespace Prisma {
           count: {
             args: Prisma.ApiLogCountArgs<ExtArgs>
             result: $Utils.Optional<ApiLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      MerchantUser: {
+        payload: Prisma.$MerchantUserPayload<ExtArgs>
+        fields: Prisma.MerchantUserFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MerchantUserFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MerchantUserPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MerchantUserFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MerchantUserPayload>
+          }
+          findFirst: {
+            args: Prisma.MerchantUserFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MerchantUserPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MerchantUserFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MerchantUserPayload>
+          }
+          findMany: {
+            args: Prisma.MerchantUserFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MerchantUserPayload>[]
+          }
+          create: {
+            args: Prisma.MerchantUserCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MerchantUserPayload>
+          }
+          createMany: {
+            args: Prisma.MerchantUserCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MerchantUserCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MerchantUserPayload>[]
+          }
+          delete: {
+            args: Prisma.MerchantUserDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MerchantUserPayload>
+          }
+          update: {
+            args: Prisma.MerchantUserUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MerchantUserPayload>
+          }
+          deleteMany: {
+            args: Prisma.MerchantUserDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MerchantUserUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.MerchantUserUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MerchantUserPayload>
+          }
+          aggregate: {
+            args: Prisma.MerchantUserAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMerchantUser>
+          }
+          groupBy: {
+            args: Prisma.MerchantUserGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MerchantUserGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MerchantUserCountArgs<ExtArgs>
+            result: $Utils.Optional<MerchantUserCountAggregateOutputType> | number
           }
         }
       }
@@ -2723,6 +3361,286 @@ export namespace Prisma {
           }
         }
       }
+      DomainEventOutbox: {
+        payload: Prisma.$DomainEventOutboxPayload<ExtArgs>
+        fields: Prisma.DomainEventOutboxFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DomainEventOutboxFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DomainEventOutboxFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>
+          }
+          findFirst: {
+            args: Prisma.DomainEventOutboxFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DomainEventOutboxFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>
+          }
+          findMany: {
+            args: Prisma.DomainEventOutboxFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>[]
+          }
+          create: {
+            args: Prisma.DomainEventOutboxCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>
+          }
+          createMany: {
+            args: Prisma.DomainEventOutboxCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DomainEventOutboxCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>[]
+          }
+          delete: {
+            args: Prisma.DomainEventOutboxDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>
+          }
+          update: {
+            args: Prisma.DomainEventOutboxUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>
+          }
+          deleteMany: {
+            args: Prisma.DomainEventOutboxDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DomainEventOutboxUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.DomainEventOutboxUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>
+          }
+          aggregate: {
+            args: Prisma.DomainEventOutboxAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDomainEventOutbox>
+          }
+          groupBy: {
+            args: Prisma.DomainEventOutboxGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventOutboxGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DomainEventOutboxCountArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventOutboxCountAggregateOutputType> | number
+          }
+        }
+      }
+      DomainEventReceipt: {
+        payload: Prisma.$DomainEventReceiptPayload<ExtArgs>
+        fields: Prisma.DomainEventReceiptFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DomainEventReceiptFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DomainEventReceiptFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>
+          }
+          findFirst: {
+            args: Prisma.DomainEventReceiptFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DomainEventReceiptFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>
+          }
+          findMany: {
+            args: Prisma.DomainEventReceiptFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>[]
+          }
+          create: {
+            args: Prisma.DomainEventReceiptCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>
+          }
+          createMany: {
+            args: Prisma.DomainEventReceiptCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DomainEventReceiptCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>[]
+          }
+          delete: {
+            args: Prisma.DomainEventReceiptDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>
+          }
+          update: {
+            args: Prisma.DomainEventReceiptUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>
+          }
+          deleteMany: {
+            args: Prisma.DomainEventReceiptDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DomainEventReceiptUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.DomainEventReceiptUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>
+          }
+          aggregate: {
+            args: Prisma.DomainEventReceiptAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDomainEventReceipt>
+          }
+          groupBy: {
+            args: Prisma.DomainEventReceiptGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventReceiptGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DomainEventReceiptCountArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventReceiptCountAggregateOutputType> | number
+          }
+        }
+      }
+      DomainEventCursor: {
+        payload: Prisma.$DomainEventCursorPayload<ExtArgs>
+        fields: Prisma.DomainEventCursorFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DomainEventCursorFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DomainEventCursorFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>
+          }
+          findFirst: {
+            args: Prisma.DomainEventCursorFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DomainEventCursorFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>
+          }
+          findMany: {
+            args: Prisma.DomainEventCursorFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>[]
+          }
+          create: {
+            args: Prisma.DomainEventCursorCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>
+          }
+          createMany: {
+            args: Prisma.DomainEventCursorCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DomainEventCursorCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>[]
+          }
+          delete: {
+            args: Prisma.DomainEventCursorDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>
+          }
+          update: {
+            args: Prisma.DomainEventCursorUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>
+          }
+          deleteMany: {
+            args: Prisma.DomainEventCursorDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DomainEventCursorUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.DomainEventCursorUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>
+          }
+          aggregate: {
+            args: Prisma.DomainEventCursorAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDomainEventCursor>
+          }
+          groupBy: {
+            args: Prisma.DomainEventCursorGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventCursorGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DomainEventCursorCountArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventCursorCountAggregateOutputType> | number
+          }
+        }
+      }
+      DomainEventFailure: {
+        payload: Prisma.$DomainEventFailurePayload<ExtArgs>
+        fields: Prisma.DomainEventFailureFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DomainEventFailureFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DomainEventFailureFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>
+          }
+          findFirst: {
+            args: Prisma.DomainEventFailureFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DomainEventFailureFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>
+          }
+          findMany: {
+            args: Prisma.DomainEventFailureFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>[]
+          }
+          create: {
+            args: Prisma.DomainEventFailureCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>
+          }
+          createMany: {
+            args: Prisma.DomainEventFailureCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DomainEventFailureCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>[]
+          }
+          delete: {
+            args: Prisma.DomainEventFailureDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>
+          }
+          update: {
+            args: Prisma.DomainEventFailureUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>
+          }
+          deleteMany: {
+            args: Prisma.DomainEventFailureDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DomainEventFailureUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.DomainEventFailureUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>
+          }
+          aggregate: {
+            args: Prisma.DomainEventFailureAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDomainEventFailure>
+          }
+          groupBy: {
+            args: Prisma.DomainEventFailureGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventFailureGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DomainEventFailureCountArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventFailureCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2896,6 +3814,7 @@ export namespace Prisma {
     userMemberships: number
     paymentLinks: number
     receivedSplits: number
+    portalUsers: number
   }
 
   export type MerchantCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2911,6 +3830,7 @@ export namespace Prisma {
     userMemberships?: boolean | MerchantCountOutputTypeCountUserMembershipsArgs
     paymentLinks?: boolean | MerchantCountOutputTypeCountPaymentLinksArgs
     receivedSplits?: boolean | MerchantCountOutputTypeCountReceivedSplitsArgs
+    portalUsers?: boolean | MerchantCountOutputTypeCountPortalUsersArgs
   }
 
   // Custom InputTypes
@@ -3008,6 +3928,13 @@ export namespace Prisma {
     where?: PaymentSplitWhereInput
   }
 
+  /**
+   * MerchantCountOutputType without action
+   */
+  export type MerchantCountOutputTypeCountPortalUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MerchantUserWhereInput
+  }
+
 
   /**
    * Count Type MerchantPspConfigCountOutputType
@@ -3095,14 +4022,12 @@ export namespace Prisma {
 
   export type PaymentInstructionCountOutputType = {
     executions: number
-    cpsUnpaids: number
     webhookEvents: number
     splits: number
   }
 
   export type PaymentInstructionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     executions?: boolean | PaymentInstructionCountOutputTypeCountExecutionsArgs
-    cpsUnpaids?: boolean | PaymentInstructionCountOutputTypeCountCpsUnpaidsArgs
     webhookEvents?: boolean | PaymentInstructionCountOutputTypeCountWebhookEventsArgs
     splits?: boolean | PaymentInstructionCountOutputTypeCountSplitsArgs
   }
@@ -3123,13 +4048,6 @@ export namespace Prisma {
    */
   export type PaymentInstructionCountOutputTypeCountExecutionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PaymentExecutionWhereInput
-  }
-
-  /**
-   * PaymentInstructionCountOutputType without action
-   */
-  export type PaymentInstructionCountOutputTypeCountCpsUnpaidsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: CpsUnpaidWhereInput
   }
 
   /**
@@ -3241,13 +4159,13 @@ export namespace Prisma {
    */
 
   export type CpsBatchCountOutputType = {
-    paymentExecutions: number
-    cpsUnpaids: number
+    transactions: number
+    files: number
   }
 
   export type CpsBatchCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    paymentExecutions?: boolean | CpsBatchCountOutputTypeCountPaymentExecutionsArgs
-    cpsUnpaids?: boolean | CpsBatchCountOutputTypeCountCpsUnpaidsArgs
+    transactions?: boolean | CpsBatchCountOutputTypeCountTransactionsArgs
+    files?: boolean | CpsBatchCountOutputTypeCountFilesArgs
   }
 
   // Custom InputTypes
@@ -3264,15 +4182,55 @@ export namespace Prisma {
   /**
    * CpsBatchCountOutputType without action
    */
-  export type CpsBatchCountOutputTypeCountPaymentExecutionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: PaymentExecutionWhereInput
+  export type CpsBatchCountOutputTypeCountTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CpsTransactionWhereInput
   }
 
   /**
    * CpsBatchCountOutputType without action
    */
-  export type CpsBatchCountOutputTypeCountCpsUnpaidsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: CpsUnpaidWhereInput
+  export type CpsBatchCountOutputTypeCountFilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CpsFileLogWhereInput
+  }
+
+
+  /**
+   * Count Type CpsTransactionCountOutputType
+   */
+
+  export type CpsTransactionCountOutputType = {
+    statusHistory: number
+    paymentExecutions: number
+  }
+
+  export type CpsTransactionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    statusHistory?: boolean | CpsTransactionCountOutputTypeCountStatusHistoryArgs
+    paymentExecutions?: boolean | CpsTransactionCountOutputTypeCountPaymentExecutionsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CpsTransactionCountOutputType without action
+   */
+  export type CpsTransactionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsTransactionCountOutputType
+     */
+    select?: CpsTransactionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CpsTransactionCountOutputType without action
+   */
+  export type CpsTransactionCountOutputTypeCountStatusHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CpsStatusHistoryWhereInput
+  }
+
+  /**
+   * CpsTransactionCountOutputType without action
+   */
+  export type CpsTransactionCountOutputTypeCountPaymentExecutionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentExecutionWhereInput
   }
 
 
@@ -3449,6 +4407,10 @@ export namespace Prisma {
     type: $Enums.MerchantType | null
     collectBillerId: string | null
     collectOrganizationId: string | null
+    kybStatus: $Enums.MerchantKybStatus | null
+    vetxCaseId: string | null
+    kybReason: string | null
+    kybDecidedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3461,6 +4423,10 @@ export namespace Prisma {
     type: $Enums.MerchantType | null
     collectBillerId: string | null
     collectOrganizationId: string | null
+    kybStatus: $Enums.MerchantKybStatus | null
+    vetxCaseId: string | null
+    kybReason: string | null
+    kybDecidedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3473,6 +4439,10 @@ export namespace Prisma {
     type: number
     collectBillerId: number
     collectOrganizationId: number
+    kybStatus: number
+    vetxCaseId: number
+    kybReason: number
+    kybDecidedAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -3487,6 +4457,10 @@ export namespace Prisma {
     type?: true
     collectBillerId?: true
     collectOrganizationId?: true
+    kybStatus?: true
+    vetxCaseId?: true
+    kybReason?: true
+    kybDecidedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3499,6 +4473,10 @@ export namespace Prisma {
     type?: true
     collectBillerId?: true
     collectOrganizationId?: true
+    kybStatus?: true
+    vetxCaseId?: true
+    kybReason?: true
+    kybDecidedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3511,6 +4489,10 @@ export namespace Prisma {
     type?: true
     collectBillerId?: true
     collectOrganizationId?: true
+    kybStatus?: true
+    vetxCaseId?: true
+    kybReason?: true
+    kybDecidedAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -3596,6 +4578,10 @@ export namespace Prisma {
     type: $Enums.MerchantType
     collectBillerId: string | null
     collectOrganizationId: string | null
+    kybStatus: $Enums.MerchantKybStatus
+    vetxCaseId: string | null
+    kybReason: string | null
+    kybDecidedAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: MerchantCountAggregateOutputType | null
@@ -3625,6 +4611,10 @@ export namespace Prisma {
     type?: boolean
     collectBillerId?: boolean
     collectOrganizationId?: boolean
+    kybStatus?: boolean
+    vetxCaseId?: boolean
+    kybReason?: boolean
+    kybDecidedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     pspConfigs?: boolean | Merchant$pspConfigsArgs<ExtArgs>
@@ -3639,6 +4629,7 @@ export namespace Prisma {
     userMemberships?: boolean | Merchant$userMembershipsArgs<ExtArgs>
     paymentLinks?: boolean | Merchant$paymentLinksArgs<ExtArgs>
     receivedSplits?: boolean | Merchant$receivedSplitsArgs<ExtArgs>
+    portalUsers?: boolean | Merchant$portalUsersArgs<ExtArgs>
     _count?: boolean | MerchantCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["merchant"]>
 
@@ -3650,6 +4641,10 @@ export namespace Prisma {
     type?: boolean
     collectBillerId?: boolean
     collectOrganizationId?: boolean
+    kybStatus?: boolean
+    vetxCaseId?: boolean
+    kybReason?: boolean
+    kybDecidedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["merchant"]>
@@ -3662,6 +4657,10 @@ export namespace Prisma {
     type?: boolean
     collectBillerId?: boolean
     collectOrganizationId?: boolean
+    kybStatus?: boolean
+    vetxCaseId?: boolean
+    kybReason?: boolean
+    kybDecidedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -3679,6 +4678,7 @@ export namespace Prisma {
     userMemberships?: boolean | Merchant$userMembershipsArgs<ExtArgs>
     paymentLinks?: boolean | Merchant$paymentLinksArgs<ExtArgs>
     receivedSplits?: boolean | Merchant$receivedSplitsArgs<ExtArgs>
+    portalUsers?: boolean | Merchant$portalUsersArgs<ExtArgs>
     _count?: boolean | MerchantCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type MerchantIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -3698,6 +4698,7 @@ export namespace Prisma {
       userMemberships: Prisma.$MerchantMembershipPayload<ExtArgs>[]
       paymentLinks: Prisma.$PaymentLinkPayload<ExtArgs>[]
       receivedSplits: Prisma.$PaymentSplitPayload<ExtArgs>[]
+      portalUsers: Prisma.$MerchantUserPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3707,6 +4708,10 @@ export namespace Prisma {
       type: $Enums.MerchantType
       collectBillerId: string | null
       collectOrganizationId: string | null
+      kybStatus: $Enums.MerchantKybStatus
+      vetxCaseId: string | null
+      kybReason: string | null
+      kybDecidedAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["merchant"]>
@@ -4085,6 +5090,7 @@ export namespace Prisma {
     userMemberships<T extends Merchant$userMembershipsArgs<ExtArgs> = {}>(args?: Subset<T, Merchant$userMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MerchantMembershipPayload<ExtArgs>, T, "findMany"> | Null>
     paymentLinks<T extends Merchant$paymentLinksArgs<ExtArgs> = {}>(args?: Subset<T, Merchant$paymentLinksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentLinkPayload<ExtArgs>, T, "findMany"> | Null>
     receivedSplits<T extends Merchant$receivedSplitsArgs<ExtArgs> = {}>(args?: Subset<T, Merchant$receivedSplitsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentSplitPayload<ExtArgs>, T, "findMany"> | Null>
+    portalUsers<T extends Merchant$portalUsersArgs<ExtArgs> = {}>(args?: Subset<T, Merchant$portalUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MerchantUserPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4121,6 +5127,10 @@ export namespace Prisma {
     readonly type: FieldRef<"Merchant", 'MerchantType'>
     readonly collectBillerId: FieldRef<"Merchant", 'String'>
     readonly collectOrganizationId: FieldRef<"Merchant", 'String'>
+    readonly kybStatus: FieldRef<"Merchant", 'MerchantKybStatus'>
+    readonly vetxCaseId: FieldRef<"Merchant", 'String'>
+    readonly kybReason: FieldRef<"Merchant", 'String'>
+    readonly kybDecidedAt: FieldRef<"Merchant", 'DateTime'>
     readonly createdAt: FieldRef<"Merchant", 'DateTime'>
     readonly updatedAt: FieldRef<"Merchant", 'DateTime'>
   }
@@ -4674,6 +5684,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PaymentSplitScalarFieldEnum | PaymentSplitScalarFieldEnum[]
+  }
+
+  /**
+   * Merchant.portalUsers
+   */
+  export type Merchant$portalUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MerchantUser
+     */
+    select?: MerchantUserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MerchantUserInclude<ExtArgs> | null
+    where?: MerchantUserWhereInput
+    orderBy?: MerchantUserOrderByWithRelationInput | MerchantUserOrderByWithRelationInput[]
+    cursor?: MerchantUserWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MerchantUserScalarFieldEnum | MerchantUserScalarFieldEnum[]
   }
 
   /**
@@ -6750,14 +7780,19 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionAvgAggregateOutputType = {
+    eventVersion: number | null
     amount: Decimal | null
   }
 
   export type PaymentInstructionSumAggregateOutputType = {
+    eventVersion: number | null
     amount: Decimal | null
   }
 
   export type PaymentInstructionMinAggregateOutputType = {
+    eventVersion: number | null
+    eventPspReference: string | null
+    eventFailureReason: string | null
     id: string | null
     merchantId: string | null
     apiClientId: string | null
@@ -6777,6 +7812,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionMaxAggregateOutputType = {
+    eventVersion: number | null
+    eventPspReference: string | null
+    eventFailureReason: string | null
     id: string | null
     merchantId: string | null
     apiClientId: string | null
@@ -6796,6 +7834,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionCountAggregateOutputType = {
+    eventVersion: number
+    eventPspReference: number
+    eventFailureReason: number
     id: number
     merchantId: number
     apiClientId: number
@@ -6820,14 +7861,19 @@ export namespace Prisma {
 
 
   export type PaymentInstructionAvgAggregateInputType = {
+    eventVersion?: true
     amount?: true
   }
 
   export type PaymentInstructionSumAggregateInputType = {
+    eventVersion?: true
     amount?: true
   }
 
   export type PaymentInstructionMinAggregateInputType = {
+    eventVersion?: true
+    eventPspReference?: true
+    eventFailureReason?: true
     id?: true
     merchantId?: true
     apiClientId?: true
@@ -6847,6 +7893,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionMaxAggregateInputType = {
+    eventVersion?: true
+    eventPspReference?: true
+    eventFailureReason?: true
     id?: true
     merchantId?: true
     apiClientId?: true
@@ -6866,6 +7915,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionCountAggregateInputType = {
+    eventVersion?: true
+    eventPspReference?: true
+    eventFailureReason?: true
     id?: true
     merchantId?: true
     apiClientId?: true
@@ -6975,6 +8027,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionGroupByOutputType = {
+    eventVersion: number
+    eventPspReference: string | null
+    eventFailureReason: string | null
     id: string
     merchantId: string
     apiClientId: string
@@ -7016,6 +8071,9 @@ export namespace Prisma {
 
 
   export type PaymentInstructionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    eventVersion?: boolean
+    eventPspReference?: boolean
+    eventFailureReason?: boolean
     id?: boolean
     merchantId?: boolean
     apiClientId?: boolean
@@ -7040,7 +8098,6 @@ export namespace Prisma {
     storedPaymentMethod?: boolean | PaymentInstruction$storedPaymentMethodArgs<ExtArgs>
     subscription?: boolean | PaymentInstruction$subscriptionArgs<ExtArgs>
     executions?: boolean | PaymentInstruction$executionsArgs<ExtArgs>
-    cpsUnpaids?: boolean | PaymentInstruction$cpsUnpaidsArgs<ExtArgs>
     webhookEvents?: boolean | PaymentInstruction$webhookEventsArgs<ExtArgs>
     splits?: boolean | PaymentInstruction$splitsArgs<ExtArgs>
     splitCredit?: boolean | PaymentInstruction$splitCreditArgs<ExtArgs>
@@ -7048,6 +8105,9 @@ export namespace Prisma {
   }, ExtArgs["result"]["paymentInstruction"]>
 
   export type PaymentInstructionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    eventVersion?: boolean
+    eventPspReference?: boolean
+    eventFailureReason?: boolean
     id?: boolean
     merchantId?: boolean
     apiClientId?: boolean
@@ -7074,6 +8134,9 @@ export namespace Prisma {
   }, ExtArgs["result"]["paymentInstruction"]>
 
   export type PaymentInstructionSelectScalar = {
+    eventVersion?: boolean
+    eventPspReference?: boolean
+    eventFailureReason?: boolean
     id?: boolean
     merchantId?: boolean
     apiClientId?: boolean
@@ -7101,7 +8164,6 @@ export namespace Prisma {
     storedPaymentMethod?: boolean | PaymentInstruction$storedPaymentMethodArgs<ExtArgs>
     subscription?: boolean | PaymentInstruction$subscriptionArgs<ExtArgs>
     executions?: boolean | PaymentInstruction$executionsArgs<ExtArgs>
-    cpsUnpaids?: boolean | PaymentInstruction$cpsUnpaidsArgs<ExtArgs>
     webhookEvents?: boolean | PaymentInstruction$webhookEventsArgs<ExtArgs>
     splits?: boolean | PaymentInstruction$splitsArgs<ExtArgs>
     splitCredit?: boolean | PaymentInstruction$splitCreditArgs<ExtArgs>
@@ -7122,12 +8184,14 @@ export namespace Prisma {
       storedPaymentMethod: Prisma.$StoredPaymentMethodPayload<ExtArgs> | null
       subscription: Prisma.$SubscriptionPayload<ExtArgs> | null
       executions: Prisma.$PaymentExecutionPayload<ExtArgs>[]
-      cpsUnpaids: Prisma.$CpsUnpaidPayload<ExtArgs>[]
       webhookEvents: Prisma.$WebhookEventPayload<ExtArgs>[]
       splits: Prisma.$PaymentSplitPayload<ExtArgs>[]
       splitCredit: Prisma.$PaymentSplitPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
+      eventVersion: number
+      eventPspReference: string | null
+      eventFailureReason: string | null
       id: string
       merchantId: string
       apiClientId: string
@@ -7230,8 +8294,8 @@ export namespace Prisma {
      * // Get first 10 PaymentInstructions
      * const paymentInstructions = await prisma.paymentInstruction.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const paymentInstructionWithIdOnly = await prisma.paymentInstruction.findMany({ select: { id: true } })
+     * // Only select the `eventVersion`
+     * const paymentInstructionWithEventVersionOnly = await prisma.paymentInstruction.findMany({ select: { eventVersion: true } })
      * 
      */
     findMany<T extends PaymentInstructionFindManyArgs>(args?: SelectSubset<T, PaymentInstructionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentInstructionPayload<ExtArgs>, T, "findMany">>
@@ -7275,9 +8339,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many PaymentInstructions and only return the `id`
-     * const paymentInstructionWithIdOnly = await prisma.paymentInstruction.createManyAndReturn({ 
-     *   select: { id: true },
+     * // Create many PaymentInstructions and only return the `eventVersion`
+     * const paymentInstructionWithEventVersionOnly = await prisma.paymentInstruction.createManyAndReturn({ 
+     *   select: { eventVersion: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -7516,7 +8580,6 @@ export namespace Prisma {
     storedPaymentMethod<T extends PaymentInstruction$storedPaymentMethodArgs<ExtArgs> = {}>(args?: Subset<T, PaymentInstruction$storedPaymentMethodArgs<ExtArgs>>): Prisma__StoredPaymentMethodClient<$Result.GetResult<Prisma.$StoredPaymentMethodPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     subscription<T extends PaymentInstruction$subscriptionArgs<ExtArgs> = {}>(args?: Subset<T, PaymentInstruction$subscriptionArgs<ExtArgs>>): Prisma__SubscriptionClient<$Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     executions<T extends PaymentInstruction$executionsArgs<ExtArgs> = {}>(args?: Subset<T, PaymentInstruction$executionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentExecutionPayload<ExtArgs>, T, "findMany"> | Null>
-    cpsUnpaids<T extends PaymentInstruction$cpsUnpaidsArgs<ExtArgs> = {}>(args?: Subset<T, PaymentInstruction$cpsUnpaidsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsUnpaidPayload<ExtArgs>, T, "findMany"> | Null>
     webhookEvents<T extends PaymentInstruction$webhookEventsArgs<ExtArgs> = {}>(args?: Subset<T, PaymentInstruction$webhookEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WebhookEventPayload<ExtArgs>, T, "findMany"> | Null>
     splits<T extends PaymentInstruction$splitsArgs<ExtArgs> = {}>(args?: Subset<T, PaymentInstruction$splitsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentSplitPayload<ExtArgs>, T, "findMany"> | Null>
     splitCredit<T extends PaymentInstruction$splitCreditArgs<ExtArgs> = {}>(args?: Subset<T, PaymentInstruction$splitCreditArgs<ExtArgs>>): Prisma__PaymentSplitClient<$Result.GetResult<Prisma.$PaymentSplitPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
@@ -7549,6 +8612,9 @@ export namespace Prisma {
    * Fields of the PaymentInstruction model
    */ 
   interface PaymentInstructionFieldRefs {
+    readonly eventVersion: FieldRef<"PaymentInstruction", 'Int'>
+    readonly eventPspReference: FieldRef<"PaymentInstruction", 'String'>
+    readonly eventFailureReason: FieldRef<"PaymentInstruction", 'String'>
     readonly id: FieldRef<"PaymentInstruction", 'String'>
     readonly merchantId: FieldRef<"PaymentInstruction", 'String'>
     readonly apiClientId: FieldRef<"PaymentInstruction", 'String'>
@@ -7936,26 +9002,6 @@ export namespace Prisma {
   }
 
   /**
-   * PaymentInstruction.cpsUnpaids
-   */
-  export type PaymentInstruction$cpsUnpaidsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the CpsUnpaid
-     */
-    select?: CpsUnpaidSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CpsUnpaidInclude<ExtArgs> | null
-    where?: CpsUnpaidWhereInput
-    orderBy?: CpsUnpaidOrderByWithRelationInput | CpsUnpaidOrderByWithRelationInput[]
-    cursor?: CpsUnpaidWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: CpsUnpaidScalarFieldEnum | CpsUnpaidScalarFieldEnum[]
-  }
-
-  /**
    * PaymentInstruction.webhookEvents
    */
   export type PaymentInstruction$webhookEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8053,7 +9099,7 @@ export namespace Prisma {
     pspMerchantConfigId: string | null
     pspReference: string | null
     status: $Enums.ExecutionStatus | null
-    cpsBatchId: string | null
+    cpsTransactionId: string | null
     executedAt: Date | null
     completedAt: Date | null
   }
@@ -8066,7 +9112,7 @@ export namespace Prisma {
     pspMerchantConfigId: string | null
     pspReference: string | null
     status: $Enums.ExecutionStatus | null
-    cpsBatchId: string | null
+    cpsTransactionId: string | null
     executedAt: Date | null
     completedAt: Date | null
   }
@@ -8081,7 +9127,7 @@ export namespace Prisma {
     requestPayload: number
     responsePayload: number
     status: number
-    cpsBatchId: number
+    cpsTransactionId: number
     executedAt: number
     completedAt: number
     _all: number
@@ -8104,7 +9150,7 @@ export namespace Prisma {
     pspMerchantConfigId?: true
     pspReference?: true
     status?: true
-    cpsBatchId?: true
+    cpsTransactionId?: true
     executedAt?: true
     completedAt?: true
   }
@@ -8117,7 +9163,7 @@ export namespace Prisma {
     pspMerchantConfigId?: true
     pspReference?: true
     status?: true
-    cpsBatchId?: true
+    cpsTransactionId?: true
     executedAt?: true
     completedAt?: true
   }
@@ -8132,7 +9178,7 @@ export namespace Prisma {
     requestPayload?: true
     responsePayload?: true
     status?: true
-    cpsBatchId?: true
+    cpsTransactionId?: true
     executedAt?: true
     completedAt?: true
     _all?: true
@@ -8234,7 +9280,7 @@ export namespace Prisma {
     requestPayload: JsonValue
     responsePayload: JsonValue | null
     status: $Enums.ExecutionStatus
-    cpsBatchId: string | null
+    cpsTransactionId: string | null
     executedAt: Date
     completedAt: Date | null
     _count: PaymentExecutionCountAggregateOutputType | null
@@ -8268,12 +9314,12 @@ export namespace Prisma {
     requestPayload?: boolean
     responsePayload?: boolean
     status?: boolean
-    cpsBatchId?: boolean
+    cpsTransactionId?: boolean
     executedAt?: boolean
     completedAt?: boolean
     paymentInstruction?: boolean | PaymentInstructionDefaultArgs<ExtArgs>
     pspMerchantConfig?: boolean | MerchantPspConfigDefaultArgs<ExtArgs>
-    cpsBatch?: boolean | PaymentExecution$cpsBatchArgs<ExtArgs>
+    cpsTransaction?: boolean | PaymentExecution$cpsTransactionArgs<ExtArgs>
   }, ExtArgs["result"]["paymentExecution"]>
 
   export type PaymentExecutionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -8286,12 +9332,12 @@ export namespace Prisma {
     requestPayload?: boolean
     responsePayload?: boolean
     status?: boolean
-    cpsBatchId?: boolean
+    cpsTransactionId?: boolean
     executedAt?: boolean
     completedAt?: boolean
     paymentInstruction?: boolean | PaymentInstructionDefaultArgs<ExtArgs>
     pspMerchantConfig?: boolean | MerchantPspConfigDefaultArgs<ExtArgs>
-    cpsBatch?: boolean | PaymentExecution$cpsBatchArgs<ExtArgs>
+    cpsTransaction?: boolean | PaymentExecution$cpsTransactionArgs<ExtArgs>
   }, ExtArgs["result"]["paymentExecution"]>
 
   export type PaymentExecutionSelectScalar = {
@@ -8304,7 +9350,7 @@ export namespace Prisma {
     requestPayload?: boolean
     responsePayload?: boolean
     status?: boolean
-    cpsBatchId?: boolean
+    cpsTransactionId?: boolean
     executedAt?: boolean
     completedAt?: boolean
   }
@@ -8312,12 +9358,12 @@ export namespace Prisma {
   export type PaymentExecutionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     paymentInstruction?: boolean | PaymentInstructionDefaultArgs<ExtArgs>
     pspMerchantConfig?: boolean | MerchantPspConfigDefaultArgs<ExtArgs>
-    cpsBatch?: boolean | PaymentExecution$cpsBatchArgs<ExtArgs>
+    cpsTransaction?: boolean | PaymentExecution$cpsTransactionArgs<ExtArgs>
   }
   export type PaymentExecutionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     paymentInstruction?: boolean | PaymentInstructionDefaultArgs<ExtArgs>
     pspMerchantConfig?: boolean | MerchantPspConfigDefaultArgs<ExtArgs>
-    cpsBatch?: boolean | PaymentExecution$cpsBatchArgs<ExtArgs>
+    cpsTransaction?: boolean | PaymentExecution$cpsTransactionArgs<ExtArgs>
   }
 
   export type $PaymentExecutionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8325,7 +9371,7 @@ export namespace Prisma {
     objects: {
       paymentInstruction: Prisma.$PaymentInstructionPayload<ExtArgs>
       pspMerchantConfig: Prisma.$MerchantPspConfigPayload<ExtArgs>
-      cpsBatch: Prisma.$CpsBatchPayload<ExtArgs> | null
+      cpsTransaction: Prisma.$CpsTransactionPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -8337,7 +9383,7 @@ export namespace Prisma {
       requestPayload: Prisma.JsonValue
       responsePayload: Prisma.JsonValue | null
       status: $Enums.ExecutionStatus
-      cpsBatchId: string | null
+      cpsTransactionId: string | null
       executedAt: Date
       completedAt: Date | null
     }, ExtArgs["result"]["paymentExecution"]>
@@ -8706,7 +9752,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     paymentInstruction<T extends PaymentInstructionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PaymentInstructionDefaultArgs<ExtArgs>>): Prisma__PaymentInstructionClient<$Result.GetResult<Prisma.$PaymentInstructionPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     pspMerchantConfig<T extends MerchantPspConfigDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MerchantPspConfigDefaultArgs<ExtArgs>>): Prisma__MerchantPspConfigClient<$Result.GetResult<Prisma.$MerchantPspConfigPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    cpsBatch<T extends PaymentExecution$cpsBatchArgs<ExtArgs> = {}>(args?: Subset<T, PaymentExecution$cpsBatchArgs<ExtArgs>>): Prisma__CpsBatchClient<$Result.GetResult<Prisma.$CpsBatchPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    cpsTransaction<T extends PaymentExecution$cpsTransactionArgs<ExtArgs> = {}>(args?: Subset<T, PaymentExecution$cpsTransactionArgs<ExtArgs>>): Prisma__CpsTransactionClient<$Result.GetResult<Prisma.$CpsTransactionPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8745,7 +9791,7 @@ export namespace Prisma {
     readonly requestPayload: FieldRef<"PaymentExecution", 'Json'>
     readonly responsePayload: FieldRef<"PaymentExecution", 'Json'>
     readonly status: FieldRef<"PaymentExecution", 'ExecutionStatus'>
-    readonly cpsBatchId: FieldRef<"PaymentExecution", 'String'>
+    readonly cpsTransactionId: FieldRef<"PaymentExecution", 'String'>
     readonly executedAt: FieldRef<"PaymentExecution", 'DateTime'>
     readonly completedAt: FieldRef<"PaymentExecution", 'DateTime'>
   }
@@ -9066,18 +10112,18 @@ export namespace Prisma {
   }
 
   /**
-   * PaymentExecution.cpsBatch
+   * PaymentExecution.cpsTransaction
    */
-  export type PaymentExecution$cpsBatchArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PaymentExecution$cpsTransactionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the CpsBatch
+     * Select specific fields to fetch from the CpsTransaction
      */
-    select?: CpsBatchSelect<ExtArgs> | null
+    select?: CpsTransactionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CpsBatchInclude<ExtArgs> | null
-    where?: CpsBatchWhereInput
+    include?: CpsTransactionInclude<ExtArgs> | null
+    where?: CpsTransactionWhereInput
   }
 
   /**
@@ -13614,99 +14660,183 @@ export namespace Prisma {
   }
 
   export type CpsBatchAvgAggregateOutputType = {
-    sequenceNumber: number | null
+    fileSequenceNumber: number | null
+    totalTransactions: number | null
+    totalAmount: Decimal | null
+    hashTotal: number | null
   }
 
   export type CpsBatchSumAggregateOutputType = {
-    sequenceNumber: number | null
+    fileSequenceNumber: number | null
+    totalTransactions: number | null
+    totalAmount: Decimal | null
+    hashTotal: bigint | null
   }
 
   export type CpsBatchMinAggregateOutputType = {
     id: string | null
     merchantId: string | null
-    sequenceNumber: number | null
-    fileContent: string | null
+    clientBatchReference: string | null
+    batchReference: string | null
+    fileName: string | null
+    fileSequenceNumber: number | null
+    fileType: $Enums.CpsFileType | null
+    channel: $Enums.CpsChannel | null
+    clientProfileNumber: string | null
+    nominatedAccount: string | null
+    chargesAccount: string | null
+    totalTransactions: number | null
+    totalAmount: Decimal | null
+    hashTotal: bigint | null
+    requestedActionDate: string | null
     status: $Enums.CpsBatchStatus | null
-    submittedAt: Date | null
-    acknowledgedAt: Date | null
-    ackFileContent: string | null
+    errorSummary: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    sentAt: Date | null
+    ackReceivedAt: Date | null
+    completedAt: Date | null
   }
 
   export type CpsBatchMaxAggregateOutputType = {
     id: string | null
     merchantId: string | null
-    sequenceNumber: number | null
-    fileContent: string | null
+    clientBatchReference: string | null
+    batchReference: string | null
+    fileName: string | null
+    fileSequenceNumber: number | null
+    fileType: $Enums.CpsFileType | null
+    channel: $Enums.CpsChannel | null
+    clientProfileNumber: string | null
+    nominatedAccount: string | null
+    chargesAccount: string | null
+    totalTransactions: number | null
+    totalAmount: Decimal | null
+    hashTotal: bigint | null
+    requestedActionDate: string | null
     status: $Enums.CpsBatchStatus | null
-    submittedAt: Date | null
-    acknowledgedAt: Date | null
-    ackFileContent: string | null
+    errorSummary: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    sentAt: Date | null
+    ackReceivedAt: Date | null
+    completedAt: Date | null
   }
 
   export type CpsBatchCountAggregateOutputType = {
     id: number
     merchantId: number
-    sequenceNumber: number
-    fileContent: number
+    clientBatchReference: number
+    batchReference: number
+    fileName: number
+    fileSequenceNumber: number
+    fileType: number
+    channel: number
+    clientProfileNumber: number
+    nominatedAccount: number
+    chargesAccount: number
+    totalTransactions: number
+    totalAmount: number
+    hashTotal: number
+    requestedActionDate: number
     status: number
-    submittedAt: number
-    acknowledgedAt: number
-    ackFileContent: number
+    errorSummary: number
     createdAt: number
     updatedAt: number
+    sentAt: number
+    ackReceivedAt: number
+    completedAt: number
     _all: number
   }
 
 
   export type CpsBatchAvgAggregateInputType = {
-    sequenceNumber?: true
+    fileSequenceNumber?: true
+    totalTransactions?: true
+    totalAmount?: true
+    hashTotal?: true
   }
 
   export type CpsBatchSumAggregateInputType = {
-    sequenceNumber?: true
+    fileSequenceNumber?: true
+    totalTransactions?: true
+    totalAmount?: true
+    hashTotal?: true
   }
 
   export type CpsBatchMinAggregateInputType = {
     id?: true
     merchantId?: true
-    sequenceNumber?: true
-    fileContent?: true
+    clientBatchReference?: true
+    batchReference?: true
+    fileName?: true
+    fileSequenceNumber?: true
+    fileType?: true
+    channel?: true
+    clientProfileNumber?: true
+    nominatedAccount?: true
+    chargesAccount?: true
+    totalTransactions?: true
+    totalAmount?: true
+    hashTotal?: true
+    requestedActionDate?: true
     status?: true
-    submittedAt?: true
-    acknowledgedAt?: true
-    ackFileContent?: true
+    errorSummary?: true
     createdAt?: true
     updatedAt?: true
+    sentAt?: true
+    ackReceivedAt?: true
+    completedAt?: true
   }
 
   export type CpsBatchMaxAggregateInputType = {
     id?: true
     merchantId?: true
-    sequenceNumber?: true
-    fileContent?: true
+    clientBatchReference?: true
+    batchReference?: true
+    fileName?: true
+    fileSequenceNumber?: true
+    fileType?: true
+    channel?: true
+    clientProfileNumber?: true
+    nominatedAccount?: true
+    chargesAccount?: true
+    totalTransactions?: true
+    totalAmount?: true
+    hashTotal?: true
+    requestedActionDate?: true
     status?: true
-    submittedAt?: true
-    acknowledgedAt?: true
-    ackFileContent?: true
+    errorSummary?: true
     createdAt?: true
     updatedAt?: true
+    sentAt?: true
+    ackReceivedAt?: true
+    completedAt?: true
   }
 
   export type CpsBatchCountAggregateInputType = {
     id?: true
     merchantId?: true
-    sequenceNumber?: true
-    fileContent?: true
+    clientBatchReference?: true
+    batchReference?: true
+    fileName?: true
+    fileSequenceNumber?: true
+    fileType?: true
+    channel?: true
+    clientProfileNumber?: true
+    nominatedAccount?: true
+    chargesAccount?: true
+    totalTransactions?: true
+    totalAmount?: true
+    hashTotal?: true
+    requestedActionDate?: true
     status?: true
-    submittedAt?: true
-    acknowledgedAt?: true
-    ackFileContent?: true
+    errorSummary?: true
     createdAt?: true
     updatedAt?: true
+    sentAt?: true
+    ackReceivedAt?: true
+    completedAt?: true
     _all?: true
   }
 
@@ -13799,14 +14929,26 @@ export namespace Prisma {
   export type CpsBatchGroupByOutputType = {
     id: string
     merchantId: string
-    sequenceNumber: number
-    fileContent: string
+    clientBatchReference: string
+    batchReference: string
+    fileName: string
+    fileSequenceNumber: number
+    fileType: $Enums.CpsFileType
+    channel: $Enums.CpsChannel
+    clientProfileNumber: string
+    nominatedAccount: string
+    chargesAccount: string | null
+    totalTransactions: number
+    totalAmount: Decimal
+    hashTotal: bigint | null
+    requestedActionDate: string
     status: $Enums.CpsBatchStatus
-    submittedAt: Date | null
-    acknowledgedAt: Date | null
-    ackFileContent: string | null
+    errorSummary: string | null
     createdAt: Date
     updatedAt: Date
+    sentAt: Date | null
+    ackReceivedAt: Date | null
+    completedAt: Date | null
     _count: CpsBatchCountAggregateOutputType | null
     _avg: CpsBatchAvgAggregateOutputType | null
     _sum: CpsBatchSumAggregateOutputType | null
@@ -13831,51 +14973,87 @@ export namespace Prisma {
   export type CpsBatchSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     merchantId?: boolean
-    sequenceNumber?: boolean
-    fileContent?: boolean
+    clientBatchReference?: boolean
+    batchReference?: boolean
+    fileName?: boolean
+    fileSequenceNumber?: boolean
+    fileType?: boolean
+    channel?: boolean
+    clientProfileNumber?: boolean
+    nominatedAccount?: boolean
+    chargesAccount?: boolean
+    totalTransactions?: boolean
+    totalAmount?: boolean
+    hashTotal?: boolean
+    requestedActionDate?: boolean
     status?: boolean
-    submittedAt?: boolean
-    acknowledgedAt?: boolean
-    ackFileContent?: boolean
+    errorSummary?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    sentAt?: boolean
+    ackReceivedAt?: boolean
+    completedAt?: boolean
     merchant?: boolean | MerchantDefaultArgs<ExtArgs>
-    paymentExecutions?: boolean | CpsBatch$paymentExecutionsArgs<ExtArgs>
-    cpsUnpaids?: boolean | CpsBatch$cpsUnpaidsArgs<ExtArgs>
+    transactions?: boolean | CpsBatch$transactionsArgs<ExtArgs>
+    files?: boolean | CpsBatch$filesArgs<ExtArgs>
     _count?: boolean | CpsBatchCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["cpsBatch"]>
 
   export type CpsBatchSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     merchantId?: boolean
-    sequenceNumber?: boolean
-    fileContent?: boolean
+    clientBatchReference?: boolean
+    batchReference?: boolean
+    fileName?: boolean
+    fileSequenceNumber?: boolean
+    fileType?: boolean
+    channel?: boolean
+    clientProfileNumber?: boolean
+    nominatedAccount?: boolean
+    chargesAccount?: boolean
+    totalTransactions?: boolean
+    totalAmount?: boolean
+    hashTotal?: boolean
+    requestedActionDate?: boolean
     status?: boolean
-    submittedAt?: boolean
-    acknowledgedAt?: boolean
-    ackFileContent?: boolean
+    errorSummary?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    sentAt?: boolean
+    ackReceivedAt?: boolean
+    completedAt?: boolean
     merchant?: boolean | MerchantDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["cpsBatch"]>
 
   export type CpsBatchSelectScalar = {
     id?: boolean
     merchantId?: boolean
-    sequenceNumber?: boolean
-    fileContent?: boolean
+    clientBatchReference?: boolean
+    batchReference?: boolean
+    fileName?: boolean
+    fileSequenceNumber?: boolean
+    fileType?: boolean
+    channel?: boolean
+    clientProfileNumber?: boolean
+    nominatedAccount?: boolean
+    chargesAccount?: boolean
+    totalTransactions?: boolean
+    totalAmount?: boolean
+    hashTotal?: boolean
+    requestedActionDate?: boolean
     status?: boolean
-    submittedAt?: boolean
-    acknowledgedAt?: boolean
-    ackFileContent?: boolean
+    errorSummary?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    sentAt?: boolean
+    ackReceivedAt?: boolean
+    completedAt?: boolean
   }
 
   export type CpsBatchInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     merchant?: boolean | MerchantDefaultArgs<ExtArgs>
-    paymentExecutions?: boolean | CpsBatch$paymentExecutionsArgs<ExtArgs>
-    cpsUnpaids?: boolean | CpsBatch$cpsUnpaidsArgs<ExtArgs>
+    transactions?: boolean | CpsBatch$transactionsArgs<ExtArgs>
+    files?: boolean | CpsBatch$filesArgs<ExtArgs>
     _count?: boolean | CpsBatchCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CpsBatchIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13886,20 +15064,32 @@ export namespace Prisma {
     name: "CpsBatch"
     objects: {
       merchant: Prisma.$MerchantPayload<ExtArgs>
-      paymentExecutions: Prisma.$PaymentExecutionPayload<ExtArgs>[]
-      cpsUnpaids: Prisma.$CpsUnpaidPayload<ExtArgs>[]
+      transactions: Prisma.$CpsTransactionPayload<ExtArgs>[]
+      files: Prisma.$CpsFileLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       merchantId: string
-      sequenceNumber: number
-      fileContent: string
+      clientBatchReference: string
+      batchReference: string
+      fileName: string
+      fileSequenceNumber: number
+      fileType: $Enums.CpsFileType
+      channel: $Enums.CpsChannel
+      clientProfileNumber: string
+      nominatedAccount: string
+      chargesAccount: string | null
+      totalTransactions: number
+      totalAmount: Prisma.Decimal
+      hashTotal: bigint | null
+      requestedActionDate: string
       status: $Enums.CpsBatchStatus
-      submittedAt: Date | null
-      acknowledgedAt: Date | null
-      ackFileContent: string | null
+      errorSummary: string | null
       createdAt: Date
       updatedAt: Date
+      sentAt: Date | null
+      ackReceivedAt: Date | null
+      completedAt: Date | null
     }, ExtArgs["result"]["cpsBatch"]>
     composites: {}
   }
@@ -14265,8 +15455,8 @@ export namespace Prisma {
   export interface Prisma__CpsBatchClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     merchant<T extends MerchantDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MerchantDefaultArgs<ExtArgs>>): Prisma__MerchantClient<$Result.GetResult<Prisma.$MerchantPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    paymentExecutions<T extends CpsBatch$paymentExecutionsArgs<ExtArgs> = {}>(args?: Subset<T, CpsBatch$paymentExecutionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentExecutionPayload<ExtArgs>, T, "findMany"> | Null>
-    cpsUnpaids<T extends CpsBatch$cpsUnpaidsArgs<ExtArgs> = {}>(args?: Subset<T, CpsBatch$cpsUnpaidsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsUnpaidPayload<ExtArgs>, T, "findMany"> | Null>
+    transactions<T extends CpsBatch$transactionsArgs<ExtArgs> = {}>(args?: Subset<T, CpsBatch$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsTransactionPayload<ExtArgs>, T, "findMany"> | Null>
+    files<T extends CpsBatch$filesArgs<ExtArgs> = {}>(args?: Subset<T, CpsBatch$filesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsFileLogPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14298,14 +15488,26 @@ export namespace Prisma {
   interface CpsBatchFieldRefs {
     readonly id: FieldRef<"CpsBatch", 'String'>
     readonly merchantId: FieldRef<"CpsBatch", 'String'>
-    readonly sequenceNumber: FieldRef<"CpsBatch", 'Int'>
-    readonly fileContent: FieldRef<"CpsBatch", 'String'>
+    readonly clientBatchReference: FieldRef<"CpsBatch", 'String'>
+    readonly batchReference: FieldRef<"CpsBatch", 'String'>
+    readonly fileName: FieldRef<"CpsBatch", 'String'>
+    readonly fileSequenceNumber: FieldRef<"CpsBatch", 'Int'>
+    readonly fileType: FieldRef<"CpsBatch", 'CpsFileType'>
+    readonly channel: FieldRef<"CpsBatch", 'CpsChannel'>
+    readonly clientProfileNumber: FieldRef<"CpsBatch", 'String'>
+    readonly nominatedAccount: FieldRef<"CpsBatch", 'String'>
+    readonly chargesAccount: FieldRef<"CpsBatch", 'String'>
+    readonly totalTransactions: FieldRef<"CpsBatch", 'Int'>
+    readonly totalAmount: FieldRef<"CpsBatch", 'Decimal'>
+    readonly hashTotal: FieldRef<"CpsBatch", 'BigInt'>
+    readonly requestedActionDate: FieldRef<"CpsBatch", 'String'>
     readonly status: FieldRef<"CpsBatch", 'CpsBatchStatus'>
-    readonly submittedAt: FieldRef<"CpsBatch", 'DateTime'>
-    readonly acknowledgedAt: FieldRef<"CpsBatch", 'DateTime'>
-    readonly ackFileContent: FieldRef<"CpsBatch", 'String'>
+    readonly errorSummary: FieldRef<"CpsBatch", 'String'>
     readonly createdAt: FieldRef<"CpsBatch", 'DateTime'>
     readonly updatedAt: FieldRef<"CpsBatch", 'DateTime'>
+    readonly sentAt: FieldRef<"CpsBatch", 'DateTime'>
+    readonly ackReceivedAt: FieldRef<"CpsBatch", 'DateTime'>
+    readonly completedAt: FieldRef<"CpsBatch", 'DateTime'>
   }
     
 
@@ -14624,43 +15826,43 @@ export namespace Prisma {
   }
 
   /**
-   * CpsBatch.paymentExecutions
+   * CpsBatch.transactions
    */
-  export type CpsBatch$paymentExecutionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsBatch$transactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PaymentExecution
+     * Select specific fields to fetch from the CpsTransaction
      */
-    select?: PaymentExecutionSelect<ExtArgs> | null
+    select?: CpsTransactionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PaymentExecutionInclude<ExtArgs> | null
-    where?: PaymentExecutionWhereInput
-    orderBy?: PaymentExecutionOrderByWithRelationInput | PaymentExecutionOrderByWithRelationInput[]
-    cursor?: PaymentExecutionWhereUniqueInput
+    include?: CpsTransactionInclude<ExtArgs> | null
+    where?: CpsTransactionWhereInput
+    orderBy?: CpsTransactionOrderByWithRelationInput | CpsTransactionOrderByWithRelationInput[]
+    cursor?: CpsTransactionWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: PaymentExecutionScalarFieldEnum | PaymentExecutionScalarFieldEnum[]
+    distinct?: CpsTransactionScalarFieldEnum | CpsTransactionScalarFieldEnum[]
   }
 
   /**
-   * CpsBatch.cpsUnpaids
+   * CpsBatch.files
    */
-  export type CpsBatch$cpsUnpaidsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsBatch$filesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the CpsUnpaid
+     * Select specific fields to fetch from the CpsFileLog
      */
-    select?: CpsUnpaidSelect<ExtArgs> | null
+    select?: CpsFileLogSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CpsUnpaidInclude<ExtArgs> | null
-    where?: CpsUnpaidWhereInput
-    orderBy?: CpsUnpaidOrderByWithRelationInput | CpsUnpaidOrderByWithRelationInput[]
-    cursor?: CpsUnpaidWhereUniqueInput
+    include?: CpsFileLogInclude<ExtArgs> | null
+    where?: CpsFileLogWhereInput
+    orderBy?: CpsFileLogOrderByWithRelationInput | CpsFileLogOrderByWithRelationInput[]
+    cursor?: CpsFileLogWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: CpsUnpaidScalarFieldEnum | CpsUnpaidScalarFieldEnum[]
+    distinct?: CpsFileLogScalarFieldEnum | CpsFileLogScalarFieldEnum[]
   }
 
   /**
@@ -14679,364 +15881,558 @@ export namespace Prisma {
 
 
   /**
-   * Model CpsUnpaid
+   * Model CpsTransaction
    */
 
-  export type AggregateCpsUnpaid = {
-    _count: CpsUnpaidCountAggregateOutputType | null
-    _min: CpsUnpaidMinAggregateOutputType | null
-    _max: CpsUnpaidMaxAggregateOutputType | null
+  export type AggregateCpsTransaction = {
+    _count: CpsTransactionCountAggregateOutputType | null
+    _avg: CpsTransactionAvgAggregateOutputType | null
+    _sum: CpsTransactionSumAggregateOutputType | null
+    _min: CpsTransactionMinAggregateOutputType | null
+    _max: CpsTransactionMaxAggregateOutputType | null
   }
 
-  export type CpsUnpaidMinAggregateOutputType = {
+  export type CpsTransactionAvgAggregateOutputType = {
+    amount: Decimal | null
+  }
+
+  export type CpsTransactionSumAggregateOutputType = {
+    amount: Decimal | null
+  }
+
+  export type CpsTransactionMinAggregateOutputType = {
     id: string | null
-    cpsBatchId: string | null
-    paymentInstructionId: string | null
-    reasonCode: string | null
-    reasonDescription: string | null
-    unpaidDate: Date | null
+    batchId: string | null
+    merchantId: string | null
+    internalReference: string | null
+    paymentReferenceNumber: string | null
+    transactionType: $Enums.CpsTransactionType | null
+    destinationBranchCode: string | null
+    destinationAccount: string | null
+    destinationAccountName: string | null
+    amount: Decimal | null
+    actionDate: string | null
+    narrative: string | null
+    clientType: string | null
+    serviceType: string | null
+    status: $Enums.CpsTransactionStatus | null
+    cpsStatus: string | null
+    rejectionReason: string | null
+    unpaidReason: string | null
+    externalStatementRef: string | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
-  export type CpsUnpaidMaxAggregateOutputType = {
+  export type CpsTransactionMaxAggregateOutputType = {
     id: string | null
-    cpsBatchId: string | null
-    paymentInstructionId: string | null
-    reasonCode: string | null
-    reasonDescription: string | null
-    unpaidDate: Date | null
+    batchId: string | null
+    merchantId: string | null
+    internalReference: string | null
+    paymentReferenceNumber: string | null
+    transactionType: $Enums.CpsTransactionType | null
+    destinationBranchCode: string | null
+    destinationAccount: string | null
+    destinationAccountName: string | null
+    amount: Decimal | null
+    actionDate: string | null
+    narrative: string | null
+    clientType: string | null
+    serviceType: string | null
+    status: $Enums.CpsTransactionStatus | null
+    cpsStatus: string | null
+    rejectionReason: string | null
+    unpaidReason: string | null
+    externalStatementRef: string | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
-  export type CpsUnpaidCountAggregateOutputType = {
+  export type CpsTransactionCountAggregateOutputType = {
     id: number
-    cpsBatchId: number
-    paymentInstructionId: number
-    reasonCode: number
-    reasonDescription: number
-    unpaidDate: number
+    batchId: number
+    merchantId: number
+    internalReference: number
+    paymentReferenceNumber: number
+    transactionType: number
+    destinationBranchCode: number
+    destinationAccount: number
+    destinationAccountName: number
+    amount: number
+    actionDate: number
+    narrative: number
+    clientType: number
+    serviceType: number
+    status: number
+    cpsStatus: number
+    rejectionReason: number
+    unpaidReason: number
+    externalStatementRef: number
     createdAt: number
+    updatedAt: number
     _all: number
   }
 
 
-  export type CpsUnpaidMinAggregateInputType = {
-    id?: true
-    cpsBatchId?: true
-    paymentInstructionId?: true
-    reasonCode?: true
-    reasonDescription?: true
-    unpaidDate?: true
-    createdAt?: true
+  export type CpsTransactionAvgAggregateInputType = {
+    amount?: true
   }
 
-  export type CpsUnpaidMaxAggregateInputType = {
-    id?: true
-    cpsBatchId?: true
-    paymentInstructionId?: true
-    reasonCode?: true
-    reasonDescription?: true
-    unpaidDate?: true
-    createdAt?: true
+  export type CpsTransactionSumAggregateInputType = {
+    amount?: true
   }
 
-  export type CpsUnpaidCountAggregateInputType = {
+  export type CpsTransactionMinAggregateInputType = {
     id?: true
-    cpsBatchId?: true
-    paymentInstructionId?: true
-    reasonCode?: true
-    reasonDescription?: true
-    unpaidDate?: true
+    batchId?: true
+    merchantId?: true
+    internalReference?: true
+    paymentReferenceNumber?: true
+    transactionType?: true
+    destinationBranchCode?: true
+    destinationAccount?: true
+    destinationAccountName?: true
+    amount?: true
+    actionDate?: true
+    narrative?: true
+    clientType?: true
+    serviceType?: true
+    status?: true
+    cpsStatus?: true
+    rejectionReason?: true
+    unpaidReason?: true
+    externalStatementRef?: true
     createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CpsTransactionMaxAggregateInputType = {
+    id?: true
+    batchId?: true
+    merchantId?: true
+    internalReference?: true
+    paymentReferenceNumber?: true
+    transactionType?: true
+    destinationBranchCode?: true
+    destinationAccount?: true
+    destinationAccountName?: true
+    amount?: true
+    actionDate?: true
+    narrative?: true
+    clientType?: true
+    serviceType?: true
+    status?: true
+    cpsStatus?: true
+    rejectionReason?: true
+    unpaidReason?: true
+    externalStatementRef?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CpsTransactionCountAggregateInputType = {
+    id?: true
+    batchId?: true
+    merchantId?: true
+    internalReference?: true
+    paymentReferenceNumber?: true
+    transactionType?: true
+    destinationBranchCode?: true
+    destinationAccount?: true
+    destinationAccountName?: true
+    amount?: true
+    actionDate?: true
+    narrative?: true
+    clientType?: true
+    serviceType?: true
+    status?: true
+    cpsStatus?: true
+    rejectionReason?: true
+    unpaidReason?: true
+    externalStatementRef?: true
+    createdAt?: true
+    updatedAt?: true
     _all?: true
   }
 
-  export type CpsUnpaidAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransactionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which CpsUnpaid to aggregate.
+     * Filter which CpsTransaction to aggregate.
      */
-    where?: CpsUnpaidWhereInput
+    where?: CpsTransactionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of CpsUnpaids to fetch.
+     * Determine the order of CpsTransactions to fetch.
      */
-    orderBy?: CpsUnpaidOrderByWithRelationInput | CpsUnpaidOrderByWithRelationInput[]
+    orderBy?: CpsTransactionOrderByWithRelationInput | CpsTransactionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: CpsUnpaidWhereUniqueInput
+    cursor?: CpsTransactionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` CpsUnpaids from the position of the cursor.
+     * Take `±n` CpsTransactions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` CpsUnpaids.
+     * Skip the first `n` CpsTransactions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned CpsUnpaids
+     * Count returned CpsTransactions
     **/
-    _count?: true | CpsUnpaidCountAggregateInputType
+    _count?: true | CpsTransactionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CpsTransactionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CpsTransactionSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: CpsUnpaidMinAggregateInputType
+    _min?: CpsTransactionMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: CpsUnpaidMaxAggregateInputType
+    _max?: CpsTransactionMaxAggregateInputType
   }
 
-  export type GetCpsUnpaidAggregateType<T extends CpsUnpaidAggregateArgs> = {
-        [P in keyof T & keyof AggregateCpsUnpaid]: P extends '_count' | 'count'
+  export type GetCpsTransactionAggregateType<T extends CpsTransactionAggregateArgs> = {
+        [P in keyof T & keyof AggregateCpsTransaction]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateCpsUnpaid[P]>
-      : GetScalarType<T[P], AggregateCpsUnpaid[P]>
+        : GetScalarType<T[P], AggregateCpsTransaction[P]>
+      : GetScalarType<T[P], AggregateCpsTransaction[P]>
   }
 
 
 
 
-  export type CpsUnpaidGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: CpsUnpaidWhereInput
-    orderBy?: CpsUnpaidOrderByWithAggregationInput | CpsUnpaidOrderByWithAggregationInput[]
-    by: CpsUnpaidScalarFieldEnum[] | CpsUnpaidScalarFieldEnum
-    having?: CpsUnpaidScalarWhereWithAggregatesInput
+  export type CpsTransactionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CpsTransactionWhereInput
+    orderBy?: CpsTransactionOrderByWithAggregationInput | CpsTransactionOrderByWithAggregationInput[]
+    by: CpsTransactionScalarFieldEnum[] | CpsTransactionScalarFieldEnum
+    having?: CpsTransactionScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: CpsUnpaidCountAggregateInputType | true
-    _min?: CpsUnpaidMinAggregateInputType
-    _max?: CpsUnpaidMaxAggregateInputType
+    _count?: CpsTransactionCountAggregateInputType | true
+    _avg?: CpsTransactionAvgAggregateInputType
+    _sum?: CpsTransactionSumAggregateInputType
+    _min?: CpsTransactionMinAggregateInputType
+    _max?: CpsTransactionMaxAggregateInputType
   }
 
-  export type CpsUnpaidGroupByOutputType = {
+  export type CpsTransactionGroupByOutputType = {
     id: string
-    cpsBatchId: string
-    paymentInstructionId: string
-    reasonCode: string
-    reasonDescription: string
-    unpaidDate: Date
+    batchId: string | null
+    merchantId: string | null
+    internalReference: string
+    paymentReferenceNumber: string | null
+    transactionType: $Enums.CpsTransactionType
+    destinationBranchCode: string
+    destinationAccount: string
+    destinationAccountName: string
+    amount: Decimal
+    actionDate: string
+    narrative: string
+    clientType: string | null
+    serviceType: string
+    status: $Enums.CpsTransactionStatus
+    cpsStatus: string | null
+    rejectionReason: string | null
+    unpaidReason: string | null
+    externalStatementRef: string | null
     createdAt: Date
-    _count: CpsUnpaidCountAggregateOutputType | null
-    _min: CpsUnpaidMinAggregateOutputType | null
-    _max: CpsUnpaidMaxAggregateOutputType | null
+    updatedAt: Date
+    _count: CpsTransactionCountAggregateOutputType | null
+    _avg: CpsTransactionAvgAggregateOutputType | null
+    _sum: CpsTransactionSumAggregateOutputType | null
+    _min: CpsTransactionMinAggregateOutputType | null
+    _max: CpsTransactionMaxAggregateOutputType | null
   }
 
-  type GetCpsUnpaidGroupByPayload<T extends CpsUnpaidGroupByArgs> = Prisma.PrismaPromise<
+  type GetCpsTransactionGroupByPayload<T extends CpsTransactionGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<CpsUnpaidGroupByOutputType, T['by']> &
+      PickEnumerable<CpsTransactionGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof CpsUnpaidGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof CpsTransactionGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], CpsUnpaidGroupByOutputType[P]>
-            : GetScalarType<T[P], CpsUnpaidGroupByOutputType[P]>
+              : GetScalarType<T[P], CpsTransactionGroupByOutputType[P]>
+            : GetScalarType<T[P], CpsTransactionGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type CpsUnpaidSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type CpsTransactionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    cpsBatchId?: boolean
-    paymentInstructionId?: boolean
-    reasonCode?: boolean
-    reasonDescription?: boolean
-    unpaidDate?: boolean
+    batchId?: boolean
+    merchantId?: boolean
+    internalReference?: boolean
+    paymentReferenceNumber?: boolean
+    transactionType?: boolean
+    destinationBranchCode?: boolean
+    destinationAccount?: boolean
+    destinationAccountName?: boolean
+    amount?: boolean
+    actionDate?: boolean
+    narrative?: boolean
+    clientType?: boolean
+    serviceType?: boolean
+    status?: boolean
+    cpsStatus?: boolean
+    rejectionReason?: boolean
+    unpaidReason?: boolean
+    externalStatementRef?: boolean
     createdAt?: boolean
-    cpsBatch?: boolean | CpsBatchDefaultArgs<ExtArgs>
-    paymentInstruction?: boolean | PaymentInstructionDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["cpsUnpaid"]>
+    updatedAt?: boolean
+    batch?: boolean | CpsTransaction$batchArgs<ExtArgs>
+    statusHistory?: boolean | CpsTransaction$statusHistoryArgs<ExtArgs>
+    reconciliation?: boolean | CpsTransaction$reconciliationArgs<ExtArgs>
+    paymentExecutions?: boolean | CpsTransaction$paymentExecutionsArgs<ExtArgs>
+    _count?: boolean | CpsTransactionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["cpsTransaction"]>
 
-  export type CpsUnpaidSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type CpsTransactionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    cpsBatchId?: boolean
-    paymentInstructionId?: boolean
-    reasonCode?: boolean
-    reasonDescription?: boolean
-    unpaidDate?: boolean
+    batchId?: boolean
+    merchantId?: boolean
+    internalReference?: boolean
+    paymentReferenceNumber?: boolean
+    transactionType?: boolean
+    destinationBranchCode?: boolean
+    destinationAccount?: boolean
+    destinationAccountName?: boolean
+    amount?: boolean
+    actionDate?: boolean
+    narrative?: boolean
+    clientType?: boolean
+    serviceType?: boolean
+    status?: boolean
+    cpsStatus?: boolean
+    rejectionReason?: boolean
+    unpaidReason?: boolean
+    externalStatementRef?: boolean
     createdAt?: boolean
-    cpsBatch?: boolean | CpsBatchDefaultArgs<ExtArgs>
-    paymentInstruction?: boolean | PaymentInstructionDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["cpsUnpaid"]>
+    updatedAt?: boolean
+    batch?: boolean | CpsTransaction$batchArgs<ExtArgs>
+  }, ExtArgs["result"]["cpsTransaction"]>
 
-  export type CpsUnpaidSelectScalar = {
+  export type CpsTransactionSelectScalar = {
     id?: boolean
-    cpsBatchId?: boolean
-    paymentInstructionId?: boolean
-    reasonCode?: boolean
-    reasonDescription?: boolean
-    unpaidDate?: boolean
+    batchId?: boolean
+    merchantId?: boolean
+    internalReference?: boolean
+    paymentReferenceNumber?: boolean
+    transactionType?: boolean
+    destinationBranchCode?: boolean
+    destinationAccount?: boolean
+    destinationAccountName?: boolean
+    amount?: boolean
+    actionDate?: boolean
+    narrative?: boolean
+    clientType?: boolean
+    serviceType?: boolean
+    status?: boolean
+    cpsStatus?: boolean
+    rejectionReason?: boolean
+    unpaidReason?: boolean
+    externalStatementRef?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
   }
 
-  export type CpsUnpaidInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    cpsBatch?: boolean | CpsBatchDefaultArgs<ExtArgs>
-    paymentInstruction?: boolean | PaymentInstructionDefaultArgs<ExtArgs>
+  export type CpsTransactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    batch?: boolean | CpsTransaction$batchArgs<ExtArgs>
+    statusHistory?: boolean | CpsTransaction$statusHistoryArgs<ExtArgs>
+    reconciliation?: boolean | CpsTransaction$reconciliationArgs<ExtArgs>
+    paymentExecutions?: boolean | CpsTransaction$paymentExecutionsArgs<ExtArgs>
+    _count?: boolean | CpsTransactionCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type CpsUnpaidIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    cpsBatch?: boolean | CpsBatchDefaultArgs<ExtArgs>
-    paymentInstruction?: boolean | PaymentInstructionDefaultArgs<ExtArgs>
+  export type CpsTransactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    batch?: boolean | CpsTransaction$batchArgs<ExtArgs>
   }
 
-  export type $CpsUnpaidPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "CpsUnpaid"
+  export type $CpsTransactionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CpsTransaction"
     objects: {
-      cpsBatch: Prisma.$CpsBatchPayload<ExtArgs>
-      paymentInstruction: Prisma.$PaymentInstructionPayload<ExtArgs>
+      batch: Prisma.$CpsBatchPayload<ExtArgs> | null
+      statusHistory: Prisma.$CpsStatusHistoryPayload<ExtArgs>[]
+      reconciliation: Prisma.$CpsReconciliationPayload<ExtArgs> | null
+      paymentExecutions: Prisma.$PaymentExecutionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      cpsBatchId: string
-      paymentInstructionId: string
-      reasonCode: string
-      reasonDescription: string
-      unpaidDate: Date
+      batchId: string | null
+      merchantId: string | null
+      internalReference: string
+      paymentReferenceNumber: string | null
+      transactionType: $Enums.CpsTransactionType
+      destinationBranchCode: string
+      destinationAccount: string
+      destinationAccountName: string
+      amount: Prisma.Decimal
+      actionDate: string
+      narrative: string
+      clientType: string | null
+      serviceType: string
+      status: $Enums.CpsTransactionStatus
+      cpsStatus: string | null
+      rejectionReason: string | null
+      unpaidReason: string | null
+      externalStatementRef: string | null
       createdAt: Date
-    }, ExtArgs["result"]["cpsUnpaid"]>
+      updatedAt: Date
+    }, ExtArgs["result"]["cpsTransaction"]>
     composites: {}
   }
 
-  type CpsUnpaidGetPayload<S extends boolean | null | undefined | CpsUnpaidDefaultArgs> = $Result.GetResult<Prisma.$CpsUnpaidPayload, S>
+  type CpsTransactionGetPayload<S extends boolean | null | undefined | CpsTransactionDefaultArgs> = $Result.GetResult<Prisma.$CpsTransactionPayload, S>
 
-  type CpsUnpaidCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<CpsUnpaidFindManyArgs, 'select' | 'include' | 'distinct'> & {
-      select?: CpsUnpaidCountAggregateInputType | true
+  type CpsTransactionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<CpsTransactionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: CpsTransactionCountAggregateInputType | true
     }
 
-  export interface CpsUnpaidDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CpsUnpaid'], meta: { name: 'CpsUnpaid' } }
+  export interface CpsTransactionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CpsTransaction'], meta: { name: 'CpsTransaction' } }
     /**
-     * Find zero or one CpsUnpaid that matches the filter.
-     * @param {CpsUnpaidFindUniqueArgs} args - Arguments to find a CpsUnpaid
+     * Find zero or one CpsTransaction that matches the filter.
+     * @param {CpsTransactionFindUniqueArgs} args - Arguments to find a CpsTransaction
      * @example
-     * // Get one CpsUnpaid
-     * const cpsUnpaid = await prisma.cpsUnpaid.findUnique({
+     * // Get one CpsTransaction
+     * const cpsTransaction = await prisma.cpsTransaction.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends CpsUnpaidFindUniqueArgs>(args: SelectSubset<T, CpsUnpaidFindUniqueArgs<ExtArgs>>): Prisma__CpsUnpaidClient<$Result.GetResult<Prisma.$CpsUnpaidPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends CpsTransactionFindUniqueArgs>(args: SelectSubset<T, CpsTransactionFindUniqueArgs<ExtArgs>>): Prisma__CpsTransactionClient<$Result.GetResult<Prisma.$CpsTransactionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
 
     /**
-     * Find one CpsUnpaid that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one CpsTransaction that matches the filter or throw an error with `error.code='P2025'` 
      * if no matches were found.
-     * @param {CpsUnpaidFindUniqueOrThrowArgs} args - Arguments to find a CpsUnpaid
+     * @param {CpsTransactionFindUniqueOrThrowArgs} args - Arguments to find a CpsTransaction
      * @example
-     * // Get one CpsUnpaid
-     * const cpsUnpaid = await prisma.cpsUnpaid.findUniqueOrThrow({
+     * // Get one CpsTransaction
+     * const cpsTransaction = await prisma.cpsTransaction.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends CpsUnpaidFindUniqueOrThrowArgs>(args: SelectSubset<T, CpsUnpaidFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CpsUnpaidClient<$Result.GetResult<Prisma.$CpsUnpaidPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends CpsTransactionFindUniqueOrThrowArgs>(args: SelectSubset<T, CpsTransactionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CpsTransactionClient<$Result.GetResult<Prisma.$CpsTransactionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
 
     /**
-     * Find the first CpsUnpaid that matches the filter.
+     * Find the first CpsTransaction that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {CpsUnpaidFindFirstArgs} args - Arguments to find a CpsUnpaid
+     * @param {CpsTransactionFindFirstArgs} args - Arguments to find a CpsTransaction
      * @example
-     * // Get one CpsUnpaid
-     * const cpsUnpaid = await prisma.cpsUnpaid.findFirst({
+     * // Get one CpsTransaction
+     * const cpsTransaction = await prisma.cpsTransaction.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends CpsUnpaidFindFirstArgs>(args?: SelectSubset<T, CpsUnpaidFindFirstArgs<ExtArgs>>): Prisma__CpsUnpaidClient<$Result.GetResult<Prisma.$CpsUnpaidPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends CpsTransactionFindFirstArgs>(args?: SelectSubset<T, CpsTransactionFindFirstArgs<ExtArgs>>): Prisma__CpsTransactionClient<$Result.GetResult<Prisma.$CpsTransactionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
 
     /**
-     * Find the first CpsUnpaid that matches the filter or
+     * Find the first CpsTransaction that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {CpsUnpaidFindFirstOrThrowArgs} args - Arguments to find a CpsUnpaid
+     * @param {CpsTransactionFindFirstOrThrowArgs} args - Arguments to find a CpsTransaction
      * @example
-     * // Get one CpsUnpaid
-     * const cpsUnpaid = await prisma.cpsUnpaid.findFirstOrThrow({
+     * // Get one CpsTransaction
+     * const cpsTransaction = await prisma.cpsTransaction.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends CpsUnpaidFindFirstOrThrowArgs>(args?: SelectSubset<T, CpsUnpaidFindFirstOrThrowArgs<ExtArgs>>): Prisma__CpsUnpaidClient<$Result.GetResult<Prisma.$CpsUnpaidPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends CpsTransactionFindFirstOrThrowArgs>(args?: SelectSubset<T, CpsTransactionFindFirstOrThrowArgs<ExtArgs>>): Prisma__CpsTransactionClient<$Result.GetResult<Prisma.$CpsTransactionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
 
     /**
-     * Find zero or more CpsUnpaids that matches the filter.
+     * Find zero or more CpsTransactions that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {CpsUnpaidFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {CpsTransactionFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all CpsUnpaids
-     * const cpsUnpaids = await prisma.cpsUnpaid.findMany()
+     * // Get all CpsTransactions
+     * const cpsTransactions = await prisma.cpsTransaction.findMany()
      * 
-     * // Get first 10 CpsUnpaids
-     * const cpsUnpaids = await prisma.cpsUnpaid.findMany({ take: 10 })
+     * // Get first 10 CpsTransactions
+     * const cpsTransactions = await prisma.cpsTransaction.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const cpsUnpaidWithIdOnly = await prisma.cpsUnpaid.findMany({ select: { id: true } })
+     * const cpsTransactionWithIdOnly = await prisma.cpsTransaction.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends CpsUnpaidFindManyArgs>(args?: SelectSubset<T, CpsUnpaidFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsUnpaidPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends CpsTransactionFindManyArgs>(args?: SelectSubset<T, CpsTransactionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsTransactionPayload<ExtArgs>, T, "findMany">>
 
     /**
-     * Create a CpsUnpaid.
-     * @param {CpsUnpaidCreateArgs} args - Arguments to create a CpsUnpaid.
+     * Create a CpsTransaction.
+     * @param {CpsTransactionCreateArgs} args - Arguments to create a CpsTransaction.
      * @example
-     * // Create one CpsUnpaid
-     * const CpsUnpaid = await prisma.cpsUnpaid.create({
+     * // Create one CpsTransaction
+     * const CpsTransaction = await prisma.cpsTransaction.create({
      *   data: {
-     *     // ... data to create a CpsUnpaid
+     *     // ... data to create a CpsTransaction
      *   }
      * })
      * 
      */
-    create<T extends CpsUnpaidCreateArgs>(args: SelectSubset<T, CpsUnpaidCreateArgs<ExtArgs>>): Prisma__CpsUnpaidClient<$Result.GetResult<Prisma.$CpsUnpaidPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends CpsTransactionCreateArgs>(args: SelectSubset<T, CpsTransactionCreateArgs<ExtArgs>>): Prisma__CpsTransactionClient<$Result.GetResult<Prisma.$CpsTransactionPayload<ExtArgs>, T, "create">, never, ExtArgs>
 
     /**
-     * Create many CpsUnpaids.
-     * @param {CpsUnpaidCreateManyArgs} args - Arguments to create many CpsUnpaids.
+     * Create many CpsTransactions.
+     * @param {CpsTransactionCreateManyArgs} args - Arguments to create many CpsTransactions.
      * @example
-     * // Create many CpsUnpaids
-     * const cpsUnpaid = await prisma.cpsUnpaid.createMany({
+     * // Create many CpsTransactions
+     * const cpsTransaction = await prisma.cpsTransaction.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends CpsUnpaidCreateManyArgs>(args?: SelectSubset<T, CpsUnpaidCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends CpsTransactionCreateManyArgs>(args?: SelectSubset<T, CpsTransactionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many CpsUnpaids and returns the data saved in the database.
-     * @param {CpsUnpaidCreateManyAndReturnArgs} args - Arguments to create many CpsUnpaids.
+     * Create many CpsTransactions and returns the data saved in the database.
+     * @param {CpsTransactionCreateManyAndReturnArgs} args - Arguments to create many CpsTransactions.
      * @example
-     * // Create many CpsUnpaids
-     * const cpsUnpaid = await prisma.cpsUnpaid.createManyAndReturn({
+     * // Create many CpsTransactions
+     * const cpsTransaction = await prisma.cpsTransaction.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many CpsUnpaids and only return the `id`
-     * const cpsUnpaidWithIdOnly = await prisma.cpsUnpaid.createManyAndReturn({ 
+     * // Create many CpsTransactions and only return the `id`
+     * const cpsTransactionWithIdOnly = await prisma.cpsTransaction.createManyAndReturn({ 
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -15046,28 +16442,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends CpsUnpaidCreateManyAndReturnArgs>(args?: SelectSubset<T, CpsUnpaidCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsUnpaidPayload<ExtArgs>, T, "createManyAndReturn">>
+    createManyAndReturn<T extends CpsTransactionCreateManyAndReturnArgs>(args?: SelectSubset<T, CpsTransactionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsTransactionPayload<ExtArgs>, T, "createManyAndReturn">>
 
     /**
-     * Delete a CpsUnpaid.
-     * @param {CpsUnpaidDeleteArgs} args - Arguments to delete one CpsUnpaid.
+     * Delete a CpsTransaction.
+     * @param {CpsTransactionDeleteArgs} args - Arguments to delete one CpsTransaction.
      * @example
-     * // Delete one CpsUnpaid
-     * const CpsUnpaid = await prisma.cpsUnpaid.delete({
+     * // Delete one CpsTransaction
+     * const CpsTransaction = await prisma.cpsTransaction.delete({
      *   where: {
-     *     // ... filter to delete one CpsUnpaid
+     *     // ... filter to delete one CpsTransaction
      *   }
      * })
      * 
      */
-    delete<T extends CpsUnpaidDeleteArgs>(args: SelectSubset<T, CpsUnpaidDeleteArgs<ExtArgs>>): Prisma__CpsUnpaidClient<$Result.GetResult<Prisma.$CpsUnpaidPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends CpsTransactionDeleteArgs>(args: SelectSubset<T, CpsTransactionDeleteArgs<ExtArgs>>): Prisma__CpsTransactionClient<$Result.GetResult<Prisma.$CpsTransactionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
 
     /**
-     * Update one CpsUnpaid.
-     * @param {CpsUnpaidUpdateArgs} args - Arguments to update one CpsUnpaid.
+     * Update one CpsTransaction.
+     * @param {CpsTransactionUpdateArgs} args - Arguments to update one CpsTransaction.
      * @example
-     * // Update one CpsUnpaid
-     * const cpsUnpaid = await prisma.cpsUnpaid.update({
+     * // Update one CpsTransaction
+     * const cpsTransaction = await prisma.cpsTransaction.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -15077,30 +16473,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends CpsUnpaidUpdateArgs>(args: SelectSubset<T, CpsUnpaidUpdateArgs<ExtArgs>>): Prisma__CpsUnpaidClient<$Result.GetResult<Prisma.$CpsUnpaidPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends CpsTransactionUpdateArgs>(args: SelectSubset<T, CpsTransactionUpdateArgs<ExtArgs>>): Prisma__CpsTransactionClient<$Result.GetResult<Prisma.$CpsTransactionPayload<ExtArgs>, T, "update">, never, ExtArgs>
 
     /**
-     * Delete zero or more CpsUnpaids.
-     * @param {CpsUnpaidDeleteManyArgs} args - Arguments to filter CpsUnpaids to delete.
+     * Delete zero or more CpsTransactions.
+     * @param {CpsTransactionDeleteManyArgs} args - Arguments to filter CpsTransactions to delete.
      * @example
-     * // Delete a few CpsUnpaids
-     * const { count } = await prisma.cpsUnpaid.deleteMany({
+     * // Delete a few CpsTransactions
+     * const { count } = await prisma.cpsTransaction.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends CpsUnpaidDeleteManyArgs>(args?: SelectSubset<T, CpsUnpaidDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends CpsTransactionDeleteManyArgs>(args?: SelectSubset<T, CpsTransactionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more CpsUnpaids.
+     * Update zero or more CpsTransactions.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {CpsUnpaidUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {CpsTransactionUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many CpsUnpaids
-     * const cpsUnpaid = await prisma.cpsUnpaid.updateMany({
+     * // Update many CpsTransactions
+     * const cpsTransaction = await prisma.cpsTransaction.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -15110,56 +16506,56 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends CpsUnpaidUpdateManyArgs>(args: SelectSubset<T, CpsUnpaidUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends CpsTransactionUpdateManyArgs>(args: SelectSubset<T, CpsTransactionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create or update one CpsUnpaid.
-     * @param {CpsUnpaidUpsertArgs} args - Arguments to update or create a CpsUnpaid.
+     * Create or update one CpsTransaction.
+     * @param {CpsTransactionUpsertArgs} args - Arguments to update or create a CpsTransaction.
      * @example
-     * // Update or create a CpsUnpaid
-     * const cpsUnpaid = await prisma.cpsUnpaid.upsert({
+     * // Update or create a CpsTransaction
+     * const cpsTransaction = await prisma.cpsTransaction.upsert({
      *   create: {
-     *     // ... data to create a CpsUnpaid
+     *     // ... data to create a CpsTransaction
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the CpsUnpaid we want to update
+     *     // ... the filter for the CpsTransaction we want to update
      *   }
      * })
      */
-    upsert<T extends CpsUnpaidUpsertArgs>(args: SelectSubset<T, CpsUnpaidUpsertArgs<ExtArgs>>): Prisma__CpsUnpaidClient<$Result.GetResult<Prisma.$CpsUnpaidPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends CpsTransactionUpsertArgs>(args: SelectSubset<T, CpsTransactionUpsertArgs<ExtArgs>>): Prisma__CpsTransactionClient<$Result.GetResult<Prisma.$CpsTransactionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
 
 
     /**
-     * Count the number of CpsUnpaids.
+     * Count the number of CpsTransactions.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {CpsUnpaidCountArgs} args - Arguments to filter CpsUnpaids to count.
+     * @param {CpsTransactionCountArgs} args - Arguments to filter CpsTransactions to count.
      * @example
-     * // Count the number of CpsUnpaids
-     * const count = await prisma.cpsUnpaid.count({
+     * // Count the number of CpsTransactions
+     * const count = await prisma.cpsTransaction.count({
      *   where: {
-     *     // ... the filter for the CpsUnpaids we want to count
+     *     // ... the filter for the CpsTransactions we want to count
      *   }
      * })
     **/
-    count<T extends CpsUnpaidCountArgs>(
-      args?: Subset<T, CpsUnpaidCountArgs>,
+    count<T extends CpsTransactionCountArgs>(
+      args?: Subset<T, CpsTransactionCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], CpsUnpaidCountAggregateOutputType>
+          : GetScalarType<T['select'], CpsTransactionCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a CpsUnpaid.
+     * Allows you to perform aggregations operations on a CpsTransaction.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {CpsUnpaidAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {CpsTransactionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -15179,13 +16575,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends CpsUnpaidAggregateArgs>(args: Subset<T, CpsUnpaidAggregateArgs>): Prisma.PrismaPromise<GetCpsUnpaidAggregateType<T>>
+    aggregate<T extends CpsTransactionAggregateArgs>(args: Subset<T, CpsTransactionAggregateArgs>): Prisma.PrismaPromise<GetCpsTransactionAggregateType<T>>
 
     /**
-     * Group by CpsUnpaid.
+     * Group by CpsTransaction.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {CpsUnpaidGroupByArgs} args - Group by arguments.
+     * @param {CpsTransactionGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -15200,14 +16596,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends CpsUnpaidGroupByArgs,
+      T extends CpsTransactionGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: CpsUnpaidGroupByArgs['orderBy'] }
-        : { orderBy?: CpsUnpaidGroupByArgs['orderBy'] },
+        ? { orderBy: CpsTransactionGroupByArgs['orderBy'] }
+        : { orderBy?: CpsTransactionGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -15256,23 +16652,25 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, CpsUnpaidGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCpsUnpaidGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, CpsTransactionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCpsTransactionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the CpsUnpaid model
+   * Fields of the CpsTransaction model
    */
-  readonly fields: CpsUnpaidFieldRefs;
+  readonly fields: CpsTransactionFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for CpsUnpaid.
+   * The delegate class that acts as a "Promise-like" for CpsTransaction.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__CpsUnpaidClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__CpsTransactionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    cpsBatch<T extends CpsBatchDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CpsBatchDefaultArgs<ExtArgs>>): Prisma__CpsBatchClient<$Result.GetResult<Prisma.$CpsBatchPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    paymentInstruction<T extends PaymentInstructionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PaymentInstructionDefaultArgs<ExtArgs>>): Prisma__PaymentInstructionClient<$Result.GetResult<Prisma.$PaymentInstructionPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    batch<T extends CpsTransaction$batchArgs<ExtArgs> = {}>(args?: Subset<T, CpsTransaction$batchArgs<ExtArgs>>): Prisma__CpsBatchClient<$Result.GetResult<Prisma.$CpsBatchPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    statusHistory<T extends CpsTransaction$statusHistoryArgs<ExtArgs> = {}>(args?: Subset<T, CpsTransaction$statusHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsStatusHistoryPayload<ExtArgs>, T, "findMany"> | Null>
+    reconciliation<T extends CpsTransaction$reconciliationArgs<ExtArgs> = {}>(args?: Subset<T, CpsTransaction$reconciliationArgs<ExtArgs>>): Prisma__CpsReconciliationClient<$Result.GetResult<Prisma.$CpsReconciliationPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    paymentExecutions<T extends CpsTransaction$paymentExecutionsArgs<ExtArgs> = {}>(args?: Subset<T, CpsTransaction$paymentExecutionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentExecutionPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15299,345 +16697,4369 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the CpsUnpaid model
+   * Fields of the CpsTransaction model
    */ 
-  interface CpsUnpaidFieldRefs {
-    readonly id: FieldRef<"CpsUnpaid", 'String'>
-    readonly cpsBatchId: FieldRef<"CpsUnpaid", 'String'>
-    readonly paymentInstructionId: FieldRef<"CpsUnpaid", 'String'>
-    readonly reasonCode: FieldRef<"CpsUnpaid", 'String'>
-    readonly reasonDescription: FieldRef<"CpsUnpaid", 'String'>
-    readonly unpaidDate: FieldRef<"CpsUnpaid", 'DateTime'>
-    readonly createdAt: FieldRef<"CpsUnpaid", 'DateTime'>
+  interface CpsTransactionFieldRefs {
+    readonly id: FieldRef<"CpsTransaction", 'String'>
+    readonly batchId: FieldRef<"CpsTransaction", 'String'>
+    readonly merchantId: FieldRef<"CpsTransaction", 'String'>
+    readonly internalReference: FieldRef<"CpsTransaction", 'String'>
+    readonly paymentReferenceNumber: FieldRef<"CpsTransaction", 'String'>
+    readonly transactionType: FieldRef<"CpsTransaction", 'CpsTransactionType'>
+    readonly destinationBranchCode: FieldRef<"CpsTransaction", 'String'>
+    readonly destinationAccount: FieldRef<"CpsTransaction", 'String'>
+    readonly destinationAccountName: FieldRef<"CpsTransaction", 'String'>
+    readonly amount: FieldRef<"CpsTransaction", 'Decimal'>
+    readonly actionDate: FieldRef<"CpsTransaction", 'String'>
+    readonly narrative: FieldRef<"CpsTransaction", 'String'>
+    readonly clientType: FieldRef<"CpsTransaction", 'String'>
+    readonly serviceType: FieldRef<"CpsTransaction", 'String'>
+    readonly status: FieldRef<"CpsTransaction", 'CpsTransactionStatus'>
+    readonly cpsStatus: FieldRef<"CpsTransaction", 'String'>
+    readonly rejectionReason: FieldRef<"CpsTransaction", 'String'>
+    readonly unpaidReason: FieldRef<"CpsTransaction", 'String'>
+    readonly externalStatementRef: FieldRef<"CpsTransaction", 'String'>
+    readonly createdAt: FieldRef<"CpsTransaction", 'DateTime'>
+    readonly updatedAt: FieldRef<"CpsTransaction", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * CpsUnpaid findUnique
+   * CpsTransaction findUnique
    */
-  export type CpsUnpaidFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransactionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the CpsUnpaid
+     * Select specific fields to fetch from the CpsTransaction
      */
-    select?: CpsUnpaidSelect<ExtArgs> | null
+    select?: CpsTransactionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CpsUnpaidInclude<ExtArgs> | null
+    include?: CpsTransactionInclude<ExtArgs> | null
     /**
-     * Filter, which CpsUnpaid to fetch.
+     * Filter, which CpsTransaction to fetch.
      */
-    where: CpsUnpaidWhereUniqueInput
+    where: CpsTransactionWhereUniqueInput
   }
 
   /**
-   * CpsUnpaid findUniqueOrThrow
+   * CpsTransaction findUniqueOrThrow
    */
-  export type CpsUnpaidFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransactionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the CpsUnpaid
+     * Select specific fields to fetch from the CpsTransaction
      */
-    select?: CpsUnpaidSelect<ExtArgs> | null
+    select?: CpsTransactionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CpsUnpaidInclude<ExtArgs> | null
+    include?: CpsTransactionInclude<ExtArgs> | null
     /**
-     * Filter, which CpsUnpaid to fetch.
+     * Filter, which CpsTransaction to fetch.
      */
-    where: CpsUnpaidWhereUniqueInput
+    where: CpsTransactionWhereUniqueInput
   }
 
   /**
-   * CpsUnpaid findFirst
+   * CpsTransaction findFirst
    */
-  export type CpsUnpaidFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransactionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the CpsUnpaid
+     * Select specific fields to fetch from the CpsTransaction
      */
-    select?: CpsUnpaidSelect<ExtArgs> | null
+    select?: CpsTransactionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CpsUnpaidInclude<ExtArgs> | null
+    include?: CpsTransactionInclude<ExtArgs> | null
     /**
-     * Filter, which CpsUnpaid to fetch.
+     * Filter, which CpsTransaction to fetch.
      */
-    where?: CpsUnpaidWhereInput
+    where?: CpsTransactionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of CpsUnpaids to fetch.
+     * Determine the order of CpsTransactions to fetch.
      */
-    orderBy?: CpsUnpaidOrderByWithRelationInput | CpsUnpaidOrderByWithRelationInput[]
+    orderBy?: CpsTransactionOrderByWithRelationInput | CpsTransactionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for CpsUnpaids.
+     * Sets the position for searching for CpsTransactions.
      */
-    cursor?: CpsUnpaidWhereUniqueInput
+    cursor?: CpsTransactionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` CpsUnpaids from the position of the cursor.
+     * Take `±n` CpsTransactions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` CpsUnpaids.
+     * Skip the first `n` CpsTransactions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of CpsUnpaids.
+     * Filter by unique combinations of CpsTransactions.
      */
-    distinct?: CpsUnpaidScalarFieldEnum | CpsUnpaidScalarFieldEnum[]
+    distinct?: CpsTransactionScalarFieldEnum | CpsTransactionScalarFieldEnum[]
   }
 
   /**
-   * CpsUnpaid findFirstOrThrow
+   * CpsTransaction findFirstOrThrow
    */
-  export type CpsUnpaidFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransactionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the CpsUnpaid
+     * Select specific fields to fetch from the CpsTransaction
      */
-    select?: CpsUnpaidSelect<ExtArgs> | null
+    select?: CpsTransactionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CpsUnpaidInclude<ExtArgs> | null
+    include?: CpsTransactionInclude<ExtArgs> | null
     /**
-     * Filter, which CpsUnpaid to fetch.
+     * Filter, which CpsTransaction to fetch.
      */
-    where?: CpsUnpaidWhereInput
+    where?: CpsTransactionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of CpsUnpaids to fetch.
+     * Determine the order of CpsTransactions to fetch.
      */
-    orderBy?: CpsUnpaidOrderByWithRelationInput | CpsUnpaidOrderByWithRelationInput[]
+    orderBy?: CpsTransactionOrderByWithRelationInput | CpsTransactionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for CpsUnpaids.
+     * Sets the position for searching for CpsTransactions.
      */
-    cursor?: CpsUnpaidWhereUniqueInput
+    cursor?: CpsTransactionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` CpsUnpaids from the position of the cursor.
+     * Take `±n` CpsTransactions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` CpsUnpaids.
+     * Skip the first `n` CpsTransactions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of CpsUnpaids.
+     * Filter by unique combinations of CpsTransactions.
      */
-    distinct?: CpsUnpaidScalarFieldEnum | CpsUnpaidScalarFieldEnum[]
+    distinct?: CpsTransactionScalarFieldEnum | CpsTransactionScalarFieldEnum[]
   }
 
   /**
-   * CpsUnpaid findMany
+   * CpsTransaction findMany
    */
-  export type CpsUnpaidFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransactionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the CpsUnpaid
+     * Select specific fields to fetch from the CpsTransaction
      */
-    select?: CpsUnpaidSelect<ExtArgs> | null
+    select?: CpsTransactionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CpsUnpaidInclude<ExtArgs> | null
+    include?: CpsTransactionInclude<ExtArgs> | null
     /**
-     * Filter, which CpsUnpaids to fetch.
+     * Filter, which CpsTransactions to fetch.
      */
-    where?: CpsUnpaidWhereInput
+    where?: CpsTransactionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of CpsUnpaids to fetch.
+     * Determine the order of CpsTransactions to fetch.
      */
-    orderBy?: CpsUnpaidOrderByWithRelationInput | CpsUnpaidOrderByWithRelationInput[]
+    orderBy?: CpsTransactionOrderByWithRelationInput | CpsTransactionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing CpsUnpaids.
+     * Sets the position for listing CpsTransactions.
      */
-    cursor?: CpsUnpaidWhereUniqueInput
+    cursor?: CpsTransactionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` CpsUnpaids from the position of the cursor.
+     * Take `±n` CpsTransactions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` CpsUnpaids.
+     * Skip the first `n` CpsTransactions.
      */
     skip?: number
-    distinct?: CpsUnpaidScalarFieldEnum | CpsUnpaidScalarFieldEnum[]
+    distinct?: CpsTransactionScalarFieldEnum | CpsTransactionScalarFieldEnum[]
   }
 
   /**
-   * CpsUnpaid create
+   * CpsTransaction create
    */
-  export type CpsUnpaidCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransactionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the CpsUnpaid
+     * Select specific fields to fetch from the CpsTransaction
      */
-    select?: CpsUnpaidSelect<ExtArgs> | null
+    select?: CpsTransactionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CpsUnpaidInclude<ExtArgs> | null
+    include?: CpsTransactionInclude<ExtArgs> | null
     /**
-     * The data needed to create a CpsUnpaid.
+     * The data needed to create a CpsTransaction.
      */
-    data: XOR<CpsUnpaidCreateInput, CpsUnpaidUncheckedCreateInput>
+    data: XOR<CpsTransactionCreateInput, CpsTransactionUncheckedCreateInput>
   }
 
   /**
-   * CpsUnpaid createMany
+   * CpsTransaction createMany
    */
-  export type CpsUnpaidCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransactionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many CpsUnpaids.
+     * The data used to create many CpsTransactions.
      */
-    data: CpsUnpaidCreateManyInput | CpsUnpaidCreateManyInput[]
+    data: CpsTransactionCreateManyInput | CpsTransactionCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * CpsUnpaid createManyAndReturn
+   * CpsTransaction createManyAndReturn
    */
-  export type CpsUnpaidCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransactionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the CpsUnpaid
+     * Select specific fields to fetch from the CpsTransaction
      */
-    select?: CpsUnpaidSelectCreateManyAndReturn<ExtArgs> | null
+    select?: CpsTransactionSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * The data used to create many CpsUnpaids.
+     * The data used to create many CpsTransactions.
      */
-    data: CpsUnpaidCreateManyInput | CpsUnpaidCreateManyInput[]
+    data: CpsTransactionCreateManyInput | CpsTransactionCreateManyInput[]
     skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CpsUnpaidIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: CpsTransactionIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * CpsUnpaid update
+   * CpsTransaction update
    */
-  export type CpsUnpaidUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransactionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the CpsUnpaid
+     * Select specific fields to fetch from the CpsTransaction
      */
-    select?: CpsUnpaidSelect<ExtArgs> | null
+    select?: CpsTransactionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CpsUnpaidInclude<ExtArgs> | null
+    include?: CpsTransactionInclude<ExtArgs> | null
     /**
-     * The data needed to update a CpsUnpaid.
+     * The data needed to update a CpsTransaction.
      */
-    data: XOR<CpsUnpaidUpdateInput, CpsUnpaidUncheckedUpdateInput>
+    data: XOR<CpsTransactionUpdateInput, CpsTransactionUncheckedUpdateInput>
     /**
-     * Choose, which CpsUnpaid to update.
+     * Choose, which CpsTransaction to update.
      */
-    where: CpsUnpaidWhereUniqueInput
+    where: CpsTransactionWhereUniqueInput
   }
 
   /**
-   * CpsUnpaid updateMany
+   * CpsTransaction updateMany
    */
-  export type CpsUnpaidUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransactionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update CpsUnpaids.
+     * The data used to update CpsTransactions.
      */
-    data: XOR<CpsUnpaidUpdateManyMutationInput, CpsUnpaidUncheckedUpdateManyInput>
+    data: XOR<CpsTransactionUpdateManyMutationInput, CpsTransactionUncheckedUpdateManyInput>
     /**
-     * Filter which CpsUnpaids to update
+     * Filter which CpsTransactions to update
      */
-    where?: CpsUnpaidWhereInput
+    where?: CpsTransactionWhereInput
   }
 
   /**
-   * CpsUnpaid upsert
+   * CpsTransaction upsert
    */
-  export type CpsUnpaidUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransactionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the CpsUnpaid
+     * Select specific fields to fetch from the CpsTransaction
      */
-    select?: CpsUnpaidSelect<ExtArgs> | null
+    select?: CpsTransactionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CpsUnpaidInclude<ExtArgs> | null
+    include?: CpsTransactionInclude<ExtArgs> | null
     /**
-     * The filter to search for the CpsUnpaid to update in case it exists.
+     * The filter to search for the CpsTransaction to update in case it exists.
      */
-    where: CpsUnpaidWhereUniqueInput
+    where: CpsTransactionWhereUniqueInput
     /**
-     * In case the CpsUnpaid found by the `where` argument doesn't exist, create a new CpsUnpaid with this data.
+     * In case the CpsTransaction found by the `where` argument doesn't exist, create a new CpsTransaction with this data.
      */
-    create: XOR<CpsUnpaidCreateInput, CpsUnpaidUncheckedCreateInput>
+    create: XOR<CpsTransactionCreateInput, CpsTransactionUncheckedCreateInput>
     /**
-     * In case the CpsUnpaid was found with the provided `where` argument, update it with this data.
+     * In case the CpsTransaction was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<CpsUnpaidUpdateInput, CpsUnpaidUncheckedUpdateInput>
+    update: XOR<CpsTransactionUpdateInput, CpsTransactionUncheckedUpdateInput>
   }
 
   /**
-   * CpsUnpaid delete
+   * CpsTransaction delete
    */
-  export type CpsUnpaidDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransactionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the CpsUnpaid
+     * Select specific fields to fetch from the CpsTransaction
      */
-    select?: CpsUnpaidSelect<ExtArgs> | null
+    select?: CpsTransactionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CpsUnpaidInclude<ExtArgs> | null
+    include?: CpsTransactionInclude<ExtArgs> | null
     /**
-     * Filter which CpsUnpaid to delete.
+     * Filter which CpsTransaction to delete.
      */
-    where: CpsUnpaidWhereUniqueInput
+    where: CpsTransactionWhereUniqueInput
   }
 
   /**
-   * CpsUnpaid deleteMany
+   * CpsTransaction deleteMany
    */
-  export type CpsUnpaidDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransactionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which CpsUnpaids to delete
+     * Filter which CpsTransactions to delete
      */
-    where?: CpsUnpaidWhereInput
+    where?: CpsTransactionWhereInput
   }
 
   /**
-   * CpsUnpaid without action
+   * CpsTransaction.batch
    */
-  export type CpsUnpaidDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CpsTransaction$batchArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the CpsUnpaid
+     * Select specific fields to fetch from the CpsBatch
      */
-    select?: CpsUnpaidSelect<ExtArgs> | null
+    select?: CpsBatchSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CpsUnpaidInclude<ExtArgs> | null
+    include?: CpsBatchInclude<ExtArgs> | null
+    where?: CpsBatchWhereInput
+  }
+
+  /**
+   * CpsTransaction.statusHistory
+   */
+  export type CpsTransaction$statusHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsStatusHistory
+     */
+    select?: CpsStatusHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsStatusHistoryInclude<ExtArgs> | null
+    where?: CpsStatusHistoryWhereInput
+    orderBy?: CpsStatusHistoryOrderByWithRelationInput | CpsStatusHistoryOrderByWithRelationInput[]
+    cursor?: CpsStatusHistoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CpsStatusHistoryScalarFieldEnum | CpsStatusHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * CpsTransaction.reconciliation
+   */
+  export type CpsTransaction$reconciliationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsReconciliation
+     */
+    select?: CpsReconciliationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsReconciliationInclude<ExtArgs> | null
+    where?: CpsReconciliationWhereInput
+  }
+
+  /**
+   * CpsTransaction.paymentExecutions
+   */
+  export type CpsTransaction$paymentExecutionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentExecution
+     */
+    select?: PaymentExecutionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentExecutionInclude<ExtArgs> | null
+    where?: PaymentExecutionWhereInput
+    orderBy?: PaymentExecutionOrderByWithRelationInput | PaymentExecutionOrderByWithRelationInput[]
+    cursor?: PaymentExecutionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PaymentExecutionScalarFieldEnum | PaymentExecutionScalarFieldEnum[]
+  }
+
+  /**
+   * CpsTransaction without action
+   */
+  export type CpsTransactionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsTransaction
+     */
+    select?: CpsTransactionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsTransactionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CpsFileLog
+   */
+
+  export type AggregateCpsFileLog = {
+    _count: CpsFileLogCountAggregateOutputType | null
+    _min: CpsFileLogMinAggregateOutputType | null
+    _max: CpsFileLogMaxAggregateOutputType | null
+  }
+
+  export type CpsFileLogMinAggregateOutputType = {
+    id: string | null
+    batchId: string | null
+    fileName: string | null
+    direction: $Enums.CpsFileDirection | null
+    fileCategory: $Enums.CpsFileCategory | null
+    rawContentPath: string | null
+    checksum: string | null
+    processedFlag: boolean | null
+    processedAt: Date | null
+    parseStatus: $Enums.CpsParseStatus | null
+    parseError: string | null
+    createdAt: Date | null
+  }
+
+  export type CpsFileLogMaxAggregateOutputType = {
+    id: string | null
+    batchId: string | null
+    fileName: string | null
+    direction: $Enums.CpsFileDirection | null
+    fileCategory: $Enums.CpsFileCategory | null
+    rawContentPath: string | null
+    checksum: string | null
+    processedFlag: boolean | null
+    processedAt: Date | null
+    parseStatus: $Enums.CpsParseStatus | null
+    parseError: string | null
+    createdAt: Date | null
+  }
+
+  export type CpsFileLogCountAggregateOutputType = {
+    id: number
+    batchId: number
+    fileName: number
+    direction: number
+    fileCategory: number
+    rawContentPath: number
+    checksum: number
+    processedFlag: number
+    processedAt: number
+    parseStatus: number
+    parseError: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type CpsFileLogMinAggregateInputType = {
+    id?: true
+    batchId?: true
+    fileName?: true
+    direction?: true
+    fileCategory?: true
+    rawContentPath?: true
+    checksum?: true
+    processedFlag?: true
+    processedAt?: true
+    parseStatus?: true
+    parseError?: true
+    createdAt?: true
+  }
+
+  export type CpsFileLogMaxAggregateInputType = {
+    id?: true
+    batchId?: true
+    fileName?: true
+    direction?: true
+    fileCategory?: true
+    rawContentPath?: true
+    checksum?: true
+    processedFlag?: true
+    processedAt?: true
+    parseStatus?: true
+    parseError?: true
+    createdAt?: true
+  }
+
+  export type CpsFileLogCountAggregateInputType = {
+    id?: true
+    batchId?: true
+    fileName?: true
+    direction?: true
+    fileCategory?: true
+    rawContentPath?: true
+    checksum?: true
+    processedFlag?: true
+    processedAt?: true
+    parseStatus?: true
+    parseError?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type CpsFileLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CpsFileLog to aggregate.
+     */
+    where?: CpsFileLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsFileLogs to fetch.
+     */
+    orderBy?: CpsFileLogOrderByWithRelationInput | CpsFileLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CpsFileLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsFileLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsFileLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CpsFileLogs
+    **/
+    _count?: true | CpsFileLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CpsFileLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CpsFileLogMaxAggregateInputType
+  }
+
+  export type GetCpsFileLogAggregateType<T extends CpsFileLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateCpsFileLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCpsFileLog[P]>
+      : GetScalarType<T[P], AggregateCpsFileLog[P]>
+  }
+
+
+
+
+  export type CpsFileLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CpsFileLogWhereInput
+    orderBy?: CpsFileLogOrderByWithAggregationInput | CpsFileLogOrderByWithAggregationInput[]
+    by: CpsFileLogScalarFieldEnum[] | CpsFileLogScalarFieldEnum
+    having?: CpsFileLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CpsFileLogCountAggregateInputType | true
+    _min?: CpsFileLogMinAggregateInputType
+    _max?: CpsFileLogMaxAggregateInputType
+  }
+
+  export type CpsFileLogGroupByOutputType = {
+    id: string
+    batchId: string | null
+    fileName: string
+    direction: $Enums.CpsFileDirection
+    fileCategory: $Enums.CpsFileCategory
+    rawContentPath: string
+    checksum: string
+    processedFlag: boolean
+    processedAt: Date | null
+    parseStatus: $Enums.CpsParseStatus
+    parseError: string | null
+    createdAt: Date
+    _count: CpsFileLogCountAggregateOutputType | null
+    _min: CpsFileLogMinAggregateOutputType | null
+    _max: CpsFileLogMaxAggregateOutputType | null
+  }
+
+  type GetCpsFileLogGroupByPayload<T extends CpsFileLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CpsFileLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CpsFileLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CpsFileLogGroupByOutputType[P]>
+            : GetScalarType<T[P], CpsFileLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CpsFileLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    batchId?: boolean
+    fileName?: boolean
+    direction?: boolean
+    fileCategory?: boolean
+    rawContentPath?: boolean
+    checksum?: boolean
+    processedFlag?: boolean
+    processedAt?: boolean
+    parseStatus?: boolean
+    parseError?: boolean
+    createdAt?: boolean
+    batch?: boolean | CpsFileLog$batchArgs<ExtArgs>
+  }, ExtArgs["result"]["cpsFileLog"]>
+
+  export type CpsFileLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    batchId?: boolean
+    fileName?: boolean
+    direction?: boolean
+    fileCategory?: boolean
+    rawContentPath?: boolean
+    checksum?: boolean
+    processedFlag?: boolean
+    processedAt?: boolean
+    parseStatus?: boolean
+    parseError?: boolean
+    createdAt?: boolean
+    batch?: boolean | CpsFileLog$batchArgs<ExtArgs>
+  }, ExtArgs["result"]["cpsFileLog"]>
+
+  export type CpsFileLogSelectScalar = {
+    id?: boolean
+    batchId?: boolean
+    fileName?: boolean
+    direction?: boolean
+    fileCategory?: boolean
+    rawContentPath?: boolean
+    checksum?: boolean
+    processedFlag?: boolean
+    processedAt?: boolean
+    parseStatus?: boolean
+    parseError?: boolean
+    createdAt?: boolean
+  }
+
+  export type CpsFileLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    batch?: boolean | CpsFileLog$batchArgs<ExtArgs>
+  }
+  export type CpsFileLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    batch?: boolean | CpsFileLog$batchArgs<ExtArgs>
+  }
+
+  export type $CpsFileLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CpsFileLog"
+    objects: {
+      batch: Prisma.$CpsBatchPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      batchId: string | null
+      fileName: string
+      direction: $Enums.CpsFileDirection
+      fileCategory: $Enums.CpsFileCategory
+      rawContentPath: string
+      checksum: string
+      processedFlag: boolean
+      processedAt: Date | null
+      parseStatus: $Enums.CpsParseStatus
+      parseError: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["cpsFileLog"]>
+    composites: {}
+  }
+
+  type CpsFileLogGetPayload<S extends boolean | null | undefined | CpsFileLogDefaultArgs> = $Result.GetResult<Prisma.$CpsFileLogPayload, S>
+
+  type CpsFileLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<CpsFileLogFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: CpsFileLogCountAggregateInputType | true
+    }
+
+  export interface CpsFileLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CpsFileLog'], meta: { name: 'CpsFileLog' } }
+    /**
+     * Find zero or one CpsFileLog that matches the filter.
+     * @param {CpsFileLogFindUniqueArgs} args - Arguments to find a CpsFileLog
+     * @example
+     * // Get one CpsFileLog
+     * const cpsFileLog = await prisma.cpsFileLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CpsFileLogFindUniqueArgs>(args: SelectSubset<T, CpsFileLogFindUniqueArgs<ExtArgs>>): Prisma__CpsFileLogClient<$Result.GetResult<Prisma.$CpsFileLogPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one CpsFileLog that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {CpsFileLogFindUniqueOrThrowArgs} args - Arguments to find a CpsFileLog
+     * @example
+     * // Get one CpsFileLog
+     * const cpsFileLog = await prisma.cpsFileLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CpsFileLogFindUniqueOrThrowArgs>(args: SelectSubset<T, CpsFileLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CpsFileLogClient<$Result.GetResult<Prisma.$CpsFileLogPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first CpsFileLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsFileLogFindFirstArgs} args - Arguments to find a CpsFileLog
+     * @example
+     * // Get one CpsFileLog
+     * const cpsFileLog = await prisma.cpsFileLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CpsFileLogFindFirstArgs>(args?: SelectSubset<T, CpsFileLogFindFirstArgs<ExtArgs>>): Prisma__CpsFileLogClient<$Result.GetResult<Prisma.$CpsFileLogPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first CpsFileLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsFileLogFindFirstOrThrowArgs} args - Arguments to find a CpsFileLog
+     * @example
+     * // Get one CpsFileLog
+     * const cpsFileLog = await prisma.cpsFileLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CpsFileLogFindFirstOrThrowArgs>(args?: SelectSubset<T, CpsFileLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__CpsFileLogClient<$Result.GetResult<Prisma.$CpsFileLogPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more CpsFileLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsFileLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CpsFileLogs
+     * const cpsFileLogs = await prisma.cpsFileLog.findMany()
+     * 
+     * // Get first 10 CpsFileLogs
+     * const cpsFileLogs = await prisma.cpsFileLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const cpsFileLogWithIdOnly = await prisma.cpsFileLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CpsFileLogFindManyArgs>(args?: SelectSubset<T, CpsFileLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsFileLogPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a CpsFileLog.
+     * @param {CpsFileLogCreateArgs} args - Arguments to create a CpsFileLog.
+     * @example
+     * // Create one CpsFileLog
+     * const CpsFileLog = await prisma.cpsFileLog.create({
+     *   data: {
+     *     // ... data to create a CpsFileLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends CpsFileLogCreateArgs>(args: SelectSubset<T, CpsFileLogCreateArgs<ExtArgs>>): Prisma__CpsFileLogClient<$Result.GetResult<Prisma.$CpsFileLogPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many CpsFileLogs.
+     * @param {CpsFileLogCreateManyArgs} args - Arguments to create many CpsFileLogs.
+     * @example
+     * // Create many CpsFileLogs
+     * const cpsFileLog = await prisma.cpsFileLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CpsFileLogCreateManyArgs>(args?: SelectSubset<T, CpsFileLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CpsFileLogs and returns the data saved in the database.
+     * @param {CpsFileLogCreateManyAndReturnArgs} args - Arguments to create many CpsFileLogs.
+     * @example
+     * // Create many CpsFileLogs
+     * const cpsFileLog = await prisma.cpsFileLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CpsFileLogs and only return the `id`
+     * const cpsFileLogWithIdOnly = await prisma.cpsFileLog.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CpsFileLogCreateManyAndReturnArgs>(args?: SelectSubset<T, CpsFileLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsFileLogPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a CpsFileLog.
+     * @param {CpsFileLogDeleteArgs} args - Arguments to delete one CpsFileLog.
+     * @example
+     * // Delete one CpsFileLog
+     * const CpsFileLog = await prisma.cpsFileLog.delete({
+     *   where: {
+     *     // ... filter to delete one CpsFileLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CpsFileLogDeleteArgs>(args: SelectSubset<T, CpsFileLogDeleteArgs<ExtArgs>>): Prisma__CpsFileLogClient<$Result.GetResult<Prisma.$CpsFileLogPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one CpsFileLog.
+     * @param {CpsFileLogUpdateArgs} args - Arguments to update one CpsFileLog.
+     * @example
+     * // Update one CpsFileLog
+     * const cpsFileLog = await prisma.cpsFileLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CpsFileLogUpdateArgs>(args: SelectSubset<T, CpsFileLogUpdateArgs<ExtArgs>>): Prisma__CpsFileLogClient<$Result.GetResult<Prisma.$CpsFileLogPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more CpsFileLogs.
+     * @param {CpsFileLogDeleteManyArgs} args - Arguments to filter CpsFileLogs to delete.
+     * @example
+     * // Delete a few CpsFileLogs
+     * const { count } = await prisma.cpsFileLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CpsFileLogDeleteManyArgs>(args?: SelectSubset<T, CpsFileLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CpsFileLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsFileLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CpsFileLogs
+     * const cpsFileLog = await prisma.cpsFileLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CpsFileLogUpdateManyArgs>(args: SelectSubset<T, CpsFileLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one CpsFileLog.
+     * @param {CpsFileLogUpsertArgs} args - Arguments to update or create a CpsFileLog.
+     * @example
+     * // Update or create a CpsFileLog
+     * const cpsFileLog = await prisma.cpsFileLog.upsert({
+     *   create: {
+     *     // ... data to create a CpsFileLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CpsFileLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CpsFileLogUpsertArgs>(args: SelectSubset<T, CpsFileLogUpsertArgs<ExtArgs>>): Prisma__CpsFileLogClient<$Result.GetResult<Prisma.$CpsFileLogPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of CpsFileLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsFileLogCountArgs} args - Arguments to filter CpsFileLogs to count.
+     * @example
+     * // Count the number of CpsFileLogs
+     * const count = await prisma.cpsFileLog.count({
+     *   where: {
+     *     // ... the filter for the CpsFileLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends CpsFileLogCountArgs>(
+      args?: Subset<T, CpsFileLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CpsFileLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CpsFileLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsFileLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CpsFileLogAggregateArgs>(args: Subset<T, CpsFileLogAggregateArgs>): Prisma.PrismaPromise<GetCpsFileLogAggregateType<T>>
+
+    /**
+     * Group by CpsFileLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsFileLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CpsFileLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CpsFileLogGroupByArgs['orderBy'] }
+        : { orderBy?: CpsFileLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CpsFileLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCpsFileLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CpsFileLog model
+   */
+  readonly fields: CpsFileLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CpsFileLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CpsFileLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    batch<T extends CpsFileLog$batchArgs<ExtArgs> = {}>(args?: Subset<T, CpsFileLog$batchArgs<ExtArgs>>): Prisma__CpsBatchClient<$Result.GetResult<Prisma.$CpsBatchPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CpsFileLog model
+   */ 
+  interface CpsFileLogFieldRefs {
+    readonly id: FieldRef<"CpsFileLog", 'String'>
+    readonly batchId: FieldRef<"CpsFileLog", 'String'>
+    readonly fileName: FieldRef<"CpsFileLog", 'String'>
+    readonly direction: FieldRef<"CpsFileLog", 'CpsFileDirection'>
+    readonly fileCategory: FieldRef<"CpsFileLog", 'CpsFileCategory'>
+    readonly rawContentPath: FieldRef<"CpsFileLog", 'String'>
+    readonly checksum: FieldRef<"CpsFileLog", 'String'>
+    readonly processedFlag: FieldRef<"CpsFileLog", 'Boolean'>
+    readonly processedAt: FieldRef<"CpsFileLog", 'DateTime'>
+    readonly parseStatus: FieldRef<"CpsFileLog", 'CpsParseStatus'>
+    readonly parseError: FieldRef<"CpsFileLog", 'String'>
+    readonly createdAt: FieldRef<"CpsFileLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CpsFileLog findUnique
+   */
+  export type CpsFileLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileLog
+     */
+    select?: CpsFileLogSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsFileLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsFileLog to fetch.
+     */
+    where: CpsFileLogWhereUniqueInput
+  }
+
+  /**
+   * CpsFileLog findUniqueOrThrow
+   */
+  export type CpsFileLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileLog
+     */
+    select?: CpsFileLogSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsFileLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsFileLog to fetch.
+     */
+    where: CpsFileLogWhereUniqueInput
+  }
+
+  /**
+   * CpsFileLog findFirst
+   */
+  export type CpsFileLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileLog
+     */
+    select?: CpsFileLogSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsFileLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsFileLog to fetch.
+     */
+    where?: CpsFileLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsFileLogs to fetch.
+     */
+    orderBy?: CpsFileLogOrderByWithRelationInput | CpsFileLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CpsFileLogs.
+     */
+    cursor?: CpsFileLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsFileLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsFileLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CpsFileLogs.
+     */
+    distinct?: CpsFileLogScalarFieldEnum | CpsFileLogScalarFieldEnum[]
+  }
+
+  /**
+   * CpsFileLog findFirstOrThrow
+   */
+  export type CpsFileLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileLog
+     */
+    select?: CpsFileLogSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsFileLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsFileLog to fetch.
+     */
+    where?: CpsFileLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsFileLogs to fetch.
+     */
+    orderBy?: CpsFileLogOrderByWithRelationInput | CpsFileLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CpsFileLogs.
+     */
+    cursor?: CpsFileLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsFileLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsFileLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CpsFileLogs.
+     */
+    distinct?: CpsFileLogScalarFieldEnum | CpsFileLogScalarFieldEnum[]
+  }
+
+  /**
+   * CpsFileLog findMany
+   */
+  export type CpsFileLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileLog
+     */
+    select?: CpsFileLogSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsFileLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsFileLogs to fetch.
+     */
+    where?: CpsFileLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsFileLogs to fetch.
+     */
+    orderBy?: CpsFileLogOrderByWithRelationInput | CpsFileLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CpsFileLogs.
+     */
+    cursor?: CpsFileLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsFileLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsFileLogs.
+     */
+    skip?: number
+    distinct?: CpsFileLogScalarFieldEnum | CpsFileLogScalarFieldEnum[]
+  }
+
+  /**
+   * CpsFileLog create
+   */
+  export type CpsFileLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileLog
+     */
+    select?: CpsFileLogSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsFileLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CpsFileLog.
+     */
+    data: XOR<CpsFileLogCreateInput, CpsFileLogUncheckedCreateInput>
+  }
+
+  /**
+   * CpsFileLog createMany
+   */
+  export type CpsFileLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CpsFileLogs.
+     */
+    data: CpsFileLogCreateManyInput | CpsFileLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CpsFileLog createManyAndReturn
+   */
+  export type CpsFileLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileLog
+     */
+    select?: CpsFileLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many CpsFileLogs.
+     */
+    data: CpsFileLogCreateManyInput | CpsFileLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsFileLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CpsFileLog update
+   */
+  export type CpsFileLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileLog
+     */
+    select?: CpsFileLogSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsFileLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CpsFileLog.
+     */
+    data: XOR<CpsFileLogUpdateInput, CpsFileLogUncheckedUpdateInput>
+    /**
+     * Choose, which CpsFileLog to update.
+     */
+    where: CpsFileLogWhereUniqueInput
+  }
+
+  /**
+   * CpsFileLog updateMany
+   */
+  export type CpsFileLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CpsFileLogs.
+     */
+    data: XOR<CpsFileLogUpdateManyMutationInput, CpsFileLogUncheckedUpdateManyInput>
+    /**
+     * Filter which CpsFileLogs to update
+     */
+    where?: CpsFileLogWhereInput
+  }
+
+  /**
+   * CpsFileLog upsert
+   */
+  export type CpsFileLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileLog
+     */
+    select?: CpsFileLogSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsFileLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CpsFileLog to update in case it exists.
+     */
+    where: CpsFileLogWhereUniqueInput
+    /**
+     * In case the CpsFileLog found by the `where` argument doesn't exist, create a new CpsFileLog with this data.
+     */
+    create: XOR<CpsFileLogCreateInput, CpsFileLogUncheckedCreateInput>
+    /**
+     * In case the CpsFileLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CpsFileLogUpdateInput, CpsFileLogUncheckedUpdateInput>
+  }
+
+  /**
+   * CpsFileLog delete
+   */
+  export type CpsFileLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileLog
+     */
+    select?: CpsFileLogSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsFileLogInclude<ExtArgs> | null
+    /**
+     * Filter which CpsFileLog to delete.
+     */
+    where: CpsFileLogWhereUniqueInput
+  }
+
+  /**
+   * CpsFileLog deleteMany
+   */
+  export type CpsFileLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CpsFileLogs to delete
+     */
+    where?: CpsFileLogWhereInput
+  }
+
+  /**
+   * CpsFileLog.batch
+   */
+  export type CpsFileLog$batchArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsBatch
+     */
+    select?: CpsBatchSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsBatchInclude<ExtArgs> | null
+    where?: CpsBatchWhereInput
+  }
+
+  /**
+   * CpsFileLog without action
+   */
+  export type CpsFileLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileLog
+     */
+    select?: CpsFileLogSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsFileLogInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CpsStatusHistory
+   */
+
+  export type AggregateCpsStatusHistory = {
+    _count: CpsStatusHistoryCountAggregateOutputType | null
+    _min: CpsStatusHistoryMinAggregateOutputType | null
+    _max: CpsStatusHistoryMaxAggregateOutputType | null
+  }
+
+  export type CpsStatusHistoryMinAggregateOutputType = {
+    id: string | null
+    transactionId: string | null
+    oldStatus: string | null
+    newStatus: string | null
+    sourceFile: string | null
+    sourceRecordType: string | null
+    reasonCode: string | null
+    reasonText: string | null
+    changedAt: Date | null
+  }
+
+  export type CpsStatusHistoryMaxAggregateOutputType = {
+    id: string | null
+    transactionId: string | null
+    oldStatus: string | null
+    newStatus: string | null
+    sourceFile: string | null
+    sourceRecordType: string | null
+    reasonCode: string | null
+    reasonText: string | null
+    changedAt: Date | null
+  }
+
+  export type CpsStatusHistoryCountAggregateOutputType = {
+    id: number
+    transactionId: number
+    oldStatus: number
+    newStatus: number
+    sourceFile: number
+    sourceRecordType: number
+    reasonCode: number
+    reasonText: number
+    changedAt: number
+    _all: number
+  }
+
+
+  export type CpsStatusHistoryMinAggregateInputType = {
+    id?: true
+    transactionId?: true
+    oldStatus?: true
+    newStatus?: true
+    sourceFile?: true
+    sourceRecordType?: true
+    reasonCode?: true
+    reasonText?: true
+    changedAt?: true
+  }
+
+  export type CpsStatusHistoryMaxAggregateInputType = {
+    id?: true
+    transactionId?: true
+    oldStatus?: true
+    newStatus?: true
+    sourceFile?: true
+    sourceRecordType?: true
+    reasonCode?: true
+    reasonText?: true
+    changedAt?: true
+  }
+
+  export type CpsStatusHistoryCountAggregateInputType = {
+    id?: true
+    transactionId?: true
+    oldStatus?: true
+    newStatus?: true
+    sourceFile?: true
+    sourceRecordType?: true
+    reasonCode?: true
+    reasonText?: true
+    changedAt?: true
+    _all?: true
+  }
+
+  export type CpsStatusHistoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CpsStatusHistory to aggregate.
+     */
+    where?: CpsStatusHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsStatusHistories to fetch.
+     */
+    orderBy?: CpsStatusHistoryOrderByWithRelationInput | CpsStatusHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CpsStatusHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsStatusHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsStatusHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CpsStatusHistories
+    **/
+    _count?: true | CpsStatusHistoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CpsStatusHistoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CpsStatusHistoryMaxAggregateInputType
+  }
+
+  export type GetCpsStatusHistoryAggregateType<T extends CpsStatusHistoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateCpsStatusHistory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCpsStatusHistory[P]>
+      : GetScalarType<T[P], AggregateCpsStatusHistory[P]>
+  }
+
+
+
+
+  export type CpsStatusHistoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CpsStatusHistoryWhereInput
+    orderBy?: CpsStatusHistoryOrderByWithAggregationInput | CpsStatusHistoryOrderByWithAggregationInput[]
+    by: CpsStatusHistoryScalarFieldEnum[] | CpsStatusHistoryScalarFieldEnum
+    having?: CpsStatusHistoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CpsStatusHistoryCountAggregateInputType | true
+    _min?: CpsStatusHistoryMinAggregateInputType
+    _max?: CpsStatusHistoryMaxAggregateInputType
+  }
+
+  export type CpsStatusHistoryGroupByOutputType = {
+    id: string
+    transactionId: string
+    oldStatus: string | null
+    newStatus: string
+    sourceFile: string | null
+    sourceRecordType: string | null
+    reasonCode: string | null
+    reasonText: string | null
+    changedAt: Date
+    _count: CpsStatusHistoryCountAggregateOutputType | null
+    _min: CpsStatusHistoryMinAggregateOutputType | null
+    _max: CpsStatusHistoryMaxAggregateOutputType | null
+  }
+
+  type GetCpsStatusHistoryGroupByPayload<T extends CpsStatusHistoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CpsStatusHistoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CpsStatusHistoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CpsStatusHistoryGroupByOutputType[P]>
+            : GetScalarType<T[P], CpsStatusHistoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CpsStatusHistorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    transactionId?: boolean
+    oldStatus?: boolean
+    newStatus?: boolean
+    sourceFile?: boolean
+    sourceRecordType?: boolean
+    reasonCode?: boolean
+    reasonText?: boolean
+    changedAt?: boolean
+    transaction?: boolean | CpsTransactionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["cpsStatusHistory"]>
+
+  export type CpsStatusHistorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    transactionId?: boolean
+    oldStatus?: boolean
+    newStatus?: boolean
+    sourceFile?: boolean
+    sourceRecordType?: boolean
+    reasonCode?: boolean
+    reasonText?: boolean
+    changedAt?: boolean
+    transaction?: boolean | CpsTransactionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["cpsStatusHistory"]>
+
+  export type CpsStatusHistorySelectScalar = {
+    id?: boolean
+    transactionId?: boolean
+    oldStatus?: boolean
+    newStatus?: boolean
+    sourceFile?: boolean
+    sourceRecordType?: boolean
+    reasonCode?: boolean
+    reasonText?: boolean
+    changedAt?: boolean
+  }
+
+  export type CpsStatusHistoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transaction?: boolean | CpsTransactionDefaultArgs<ExtArgs>
+  }
+  export type CpsStatusHistoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transaction?: boolean | CpsTransactionDefaultArgs<ExtArgs>
+  }
+
+  export type $CpsStatusHistoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CpsStatusHistory"
+    objects: {
+      transaction: Prisma.$CpsTransactionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      transactionId: string
+      oldStatus: string | null
+      newStatus: string
+      sourceFile: string | null
+      sourceRecordType: string | null
+      reasonCode: string | null
+      reasonText: string | null
+      changedAt: Date
+    }, ExtArgs["result"]["cpsStatusHistory"]>
+    composites: {}
+  }
+
+  type CpsStatusHistoryGetPayload<S extends boolean | null | undefined | CpsStatusHistoryDefaultArgs> = $Result.GetResult<Prisma.$CpsStatusHistoryPayload, S>
+
+  type CpsStatusHistoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<CpsStatusHistoryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: CpsStatusHistoryCountAggregateInputType | true
+    }
+
+  export interface CpsStatusHistoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CpsStatusHistory'], meta: { name: 'CpsStatusHistory' } }
+    /**
+     * Find zero or one CpsStatusHistory that matches the filter.
+     * @param {CpsStatusHistoryFindUniqueArgs} args - Arguments to find a CpsStatusHistory
+     * @example
+     * // Get one CpsStatusHistory
+     * const cpsStatusHistory = await prisma.cpsStatusHistory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CpsStatusHistoryFindUniqueArgs>(args: SelectSubset<T, CpsStatusHistoryFindUniqueArgs<ExtArgs>>): Prisma__CpsStatusHistoryClient<$Result.GetResult<Prisma.$CpsStatusHistoryPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one CpsStatusHistory that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {CpsStatusHistoryFindUniqueOrThrowArgs} args - Arguments to find a CpsStatusHistory
+     * @example
+     * // Get one CpsStatusHistory
+     * const cpsStatusHistory = await prisma.cpsStatusHistory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CpsStatusHistoryFindUniqueOrThrowArgs>(args: SelectSubset<T, CpsStatusHistoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CpsStatusHistoryClient<$Result.GetResult<Prisma.$CpsStatusHistoryPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first CpsStatusHistory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsStatusHistoryFindFirstArgs} args - Arguments to find a CpsStatusHistory
+     * @example
+     * // Get one CpsStatusHistory
+     * const cpsStatusHistory = await prisma.cpsStatusHistory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CpsStatusHistoryFindFirstArgs>(args?: SelectSubset<T, CpsStatusHistoryFindFirstArgs<ExtArgs>>): Prisma__CpsStatusHistoryClient<$Result.GetResult<Prisma.$CpsStatusHistoryPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first CpsStatusHistory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsStatusHistoryFindFirstOrThrowArgs} args - Arguments to find a CpsStatusHistory
+     * @example
+     * // Get one CpsStatusHistory
+     * const cpsStatusHistory = await prisma.cpsStatusHistory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CpsStatusHistoryFindFirstOrThrowArgs>(args?: SelectSubset<T, CpsStatusHistoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__CpsStatusHistoryClient<$Result.GetResult<Prisma.$CpsStatusHistoryPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more CpsStatusHistories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsStatusHistoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CpsStatusHistories
+     * const cpsStatusHistories = await prisma.cpsStatusHistory.findMany()
+     * 
+     * // Get first 10 CpsStatusHistories
+     * const cpsStatusHistories = await prisma.cpsStatusHistory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const cpsStatusHistoryWithIdOnly = await prisma.cpsStatusHistory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CpsStatusHistoryFindManyArgs>(args?: SelectSubset<T, CpsStatusHistoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsStatusHistoryPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a CpsStatusHistory.
+     * @param {CpsStatusHistoryCreateArgs} args - Arguments to create a CpsStatusHistory.
+     * @example
+     * // Create one CpsStatusHistory
+     * const CpsStatusHistory = await prisma.cpsStatusHistory.create({
+     *   data: {
+     *     // ... data to create a CpsStatusHistory
+     *   }
+     * })
+     * 
+     */
+    create<T extends CpsStatusHistoryCreateArgs>(args: SelectSubset<T, CpsStatusHistoryCreateArgs<ExtArgs>>): Prisma__CpsStatusHistoryClient<$Result.GetResult<Prisma.$CpsStatusHistoryPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many CpsStatusHistories.
+     * @param {CpsStatusHistoryCreateManyArgs} args - Arguments to create many CpsStatusHistories.
+     * @example
+     * // Create many CpsStatusHistories
+     * const cpsStatusHistory = await prisma.cpsStatusHistory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CpsStatusHistoryCreateManyArgs>(args?: SelectSubset<T, CpsStatusHistoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CpsStatusHistories and returns the data saved in the database.
+     * @param {CpsStatusHistoryCreateManyAndReturnArgs} args - Arguments to create many CpsStatusHistories.
+     * @example
+     * // Create many CpsStatusHistories
+     * const cpsStatusHistory = await prisma.cpsStatusHistory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CpsStatusHistories and only return the `id`
+     * const cpsStatusHistoryWithIdOnly = await prisma.cpsStatusHistory.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CpsStatusHistoryCreateManyAndReturnArgs>(args?: SelectSubset<T, CpsStatusHistoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsStatusHistoryPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a CpsStatusHistory.
+     * @param {CpsStatusHistoryDeleteArgs} args - Arguments to delete one CpsStatusHistory.
+     * @example
+     * // Delete one CpsStatusHistory
+     * const CpsStatusHistory = await prisma.cpsStatusHistory.delete({
+     *   where: {
+     *     // ... filter to delete one CpsStatusHistory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CpsStatusHistoryDeleteArgs>(args: SelectSubset<T, CpsStatusHistoryDeleteArgs<ExtArgs>>): Prisma__CpsStatusHistoryClient<$Result.GetResult<Prisma.$CpsStatusHistoryPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one CpsStatusHistory.
+     * @param {CpsStatusHistoryUpdateArgs} args - Arguments to update one CpsStatusHistory.
+     * @example
+     * // Update one CpsStatusHistory
+     * const cpsStatusHistory = await prisma.cpsStatusHistory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CpsStatusHistoryUpdateArgs>(args: SelectSubset<T, CpsStatusHistoryUpdateArgs<ExtArgs>>): Prisma__CpsStatusHistoryClient<$Result.GetResult<Prisma.$CpsStatusHistoryPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more CpsStatusHistories.
+     * @param {CpsStatusHistoryDeleteManyArgs} args - Arguments to filter CpsStatusHistories to delete.
+     * @example
+     * // Delete a few CpsStatusHistories
+     * const { count } = await prisma.cpsStatusHistory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CpsStatusHistoryDeleteManyArgs>(args?: SelectSubset<T, CpsStatusHistoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CpsStatusHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsStatusHistoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CpsStatusHistories
+     * const cpsStatusHistory = await prisma.cpsStatusHistory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CpsStatusHistoryUpdateManyArgs>(args: SelectSubset<T, CpsStatusHistoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one CpsStatusHistory.
+     * @param {CpsStatusHistoryUpsertArgs} args - Arguments to update or create a CpsStatusHistory.
+     * @example
+     * // Update or create a CpsStatusHistory
+     * const cpsStatusHistory = await prisma.cpsStatusHistory.upsert({
+     *   create: {
+     *     // ... data to create a CpsStatusHistory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CpsStatusHistory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CpsStatusHistoryUpsertArgs>(args: SelectSubset<T, CpsStatusHistoryUpsertArgs<ExtArgs>>): Prisma__CpsStatusHistoryClient<$Result.GetResult<Prisma.$CpsStatusHistoryPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of CpsStatusHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsStatusHistoryCountArgs} args - Arguments to filter CpsStatusHistories to count.
+     * @example
+     * // Count the number of CpsStatusHistories
+     * const count = await prisma.cpsStatusHistory.count({
+     *   where: {
+     *     // ... the filter for the CpsStatusHistories we want to count
+     *   }
+     * })
+    **/
+    count<T extends CpsStatusHistoryCountArgs>(
+      args?: Subset<T, CpsStatusHistoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CpsStatusHistoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CpsStatusHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsStatusHistoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CpsStatusHistoryAggregateArgs>(args: Subset<T, CpsStatusHistoryAggregateArgs>): Prisma.PrismaPromise<GetCpsStatusHistoryAggregateType<T>>
+
+    /**
+     * Group by CpsStatusHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsStatusHistoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CpsStatusHistoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CpsStatusHistoryGroupByArgs['orderBy'] }
+        : { orderBy?: CpsStatusHistoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CpsStatusHistoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCpsStatusHistoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CpsStatusHistory model
+   */
+  readonly fields: CpsStatusHistoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CpsStatusHistory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CpsStatusHistoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    transaction<T extends CpsTransactionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CpsTransactionDefaultArgs<ExtArgs>>): Prisma__CpsTransactionClient<$Result.GetResult<Prisma.$CpsTransactionPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CpsStatusHistory model
+   */ 
+  interface CpsStatusHistoryFieldRefs {
+    readonly id: FieldRef<"CpsStatusHistory", 'String'>
+    readonly transactionId: FieldRef<"CpsStatusHistory", 'String'>
+    readonly oldStatus: FieldRef<"CpsStatusHistory", 'String'>
+    readonly newStatus: FieldRef<"CpsStatusHistory", 'String'>
+    readonly sourceFile: FieldRef<"CpsStatusHistory", 'String'>
+    readonly sourceRecordType: FieldRef<"CpsStatusHistory", 'String'>
+    readonly reasonCode: FieldRef<"CpsStatusHistory", 'String'>
+    readonly reasonText: FieldRef<"CpsStatusHistory", 'String'>
+    readonly changedAt: FieldRef<"CpsStatusHistory", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CpsStatusHistory findUnique
+   */
+  export type CpsStatusHistoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsStatusHistory
+     */
+    select?: CpsStatusHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsStatusHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsStatusHistory to fetch.
+     */
+    where: CpsStatusHistoryWhereUniqueInput
+  }
+
+  /**
+   * CpsStatusHistory findUniqueOrThrow
+   */
+  export type CpsStatusHistoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsStatusHistory
+     */
+    select?: CpsStatusHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsStatusHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsStatusHistory to fetch.
+     */
+    where: CpsStatusHistoryWhereUniqueInput
+  }
+
+  /**
+   * CpsStatusHistory findFirst
+   */
+  export type CpsStatusHistoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsStatusHistory
+     */
+    select?: CpsStatusHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsStatusHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsStatusHistory to fetch.
+     */
+    where?: CpsStatusHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsStatusHistories to fetch.
+     */
+    orderBy?: CpsStatusHistoryOrderByWithRelationInput | CpsStatusHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CpsStatusHistories.
+     */
+    cursor?: CpsStatusHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsStatusHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsStatusHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CpsStatusHistories.
+     */
+    distinct?: CpsStatusHistoryScalarFieldEnum | CpsStatusHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * CpsStatusHistory findFirstOrThrow
+   */
+  export type CpsStatusHistoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsStatusHistory
+     */
+    select?: CpsStatusHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsStatusHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsStatusHistory to fetch.
+     */
+    where?: CpsStatusHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsStatusHistories to fetch.
+     */
+    orderBy?: CpsStatusHistoryOrderByWithRelationInput | CpsStatusHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CpsStatusHistories.
+     */
+    cursor?: CpsStatusHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsStatusHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsStatusHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CpsStatusHistories.
+     */
+    distinct?: CpsStatusHistoryScalarFieldEnum | CpsStatusHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * CpsStatusHistory findMany
+   */
+  export type CpsStatusHistoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsStatusHistory
+     */
+    select?: CpsStatusHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsStatusHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsStatusHistories to fetch.
+     */
+    where?: CpsStatusHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsStatusHistories to fetch.
+     */
+    orderBy?: CpsStatusHistoryOrderByWithRelationInput | CpsStatusHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CpsStatusHistories.
+     */
+    cursor?: CpsStatusHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsStatusHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsStatusHistories.
+     */
+    skip?: number
+    distinct?: CpsStatusHistoryScalarFieldEnum | CpsStatusHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * CpsStatusHistory create
+   */
+  export type CpsStatusHistoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsStatusHistory
+     */
+    select?: CpsStatusHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsStatusHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CpsStatusHistory.
+     */
+    data: XOR<CpsStatusHistoryCreateInput, CpsStatusHistoryUncheckedCreateInput>
+  }
+
+  /**
+   * CpsStatusHistory createMany
+   */
+  export type CpsStatusHistoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CpsStatusHistories.
+     */
+    data: CpsStatusHistoryCreateManyInput | CpsStatusHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CpsStatusHistory createManyAndReturn
+   */
+  export type CpsStatusHistoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsStatusHistory
+     */
+    select?: CpsStatusHistorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many CpsStatusHistories.
+     */
+    data: CpsStatusHistoryCreateManyInput | CpsStatusHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsStatusHistoryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CpsStatusHistory update
+   */
+  export type CpsStatusHistoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsStatusHistory
+     */
+    select?: CpsStatusHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsStatusHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CpsStatusHistory.
+     */
+    data: XOR<CpsStatusHistoryUpdateInput, CpsStatusHistoryUncheckedUpdateInput>
+    /**
+     * Choose, which CpsStatusHistory to update.
+     */
+    where: CpsStatusHistoryWhereUniqueInput
+  }
+
+  /**
+   * CpsStatusHistory updateMany
+   */
+  export type CpsStatusHistoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CpsStatusHistories.
+     */
+    data: XOR<CpsStatusHistoryUpdateManyMutationInput, CpsStatusHistoryUncheckedUpdateManyInput>
+    /**
+     * Filter which CpsStatusHistories to update
+     */
+    where?: CpsStatusHistoryWhereInput
+  }
+
+  /**
+   * CpsStatusHistory upsert
+   */
+  export type CpsStatusHistoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsStatusHistory
+     */
+    select?: CpsStatusHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsStatusHistoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CpsStatusHistory to update in case it exists.
+     */
+    where: CpsStatusHistoryWhereUniqueInput
+    /**
+     * In case the CpsStatusHistory found by the `where` argument doesn't exist, create a new CpsStatusHistory with this data.
+     */
+    create: XOR<CpsStatusHistoryCreateInput, CpsStatusHistoryUncheckedCreateInput>
+    /**
+     * In case the CpsStatusHistory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CpsStatusHistoryUpdateInput, CpsStatusHistoryUncheckedUpdateInput>
+  }
+
+  /**
+   * CpsStatusHistory delete
+   */
+  export type CpsStatusHistoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsStatusHistory
+     */
+    select?: CpsStatusHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsStatusHistoryInclude<ExtArgs> | null
+    /**
+     * Filter which CpsStatusHistory to delete.
+     */
+    where: CpsStatusHistoryWhereUniqueInput
+  }
+
+  /**
+   * CpsStatusHistory deleteMany
+   */
+  export type CpsStatusHistoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CpsStatusHistories to delete
+     */
+    where?: CpsStatusHistoryWhereInput
+  }
+
+  /**
+   * CpsStatusHistory without action
+   */
+  export type CpsStatusHistoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsStatusHistory
+     */
+    select?: CpsStatusHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsStatusHistoryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CpsReconciliation
+   */
+
+  export type AggregateCpsReconciliation = {
+    _count: CpsReconciliationCountAggregateOutputType | null
+    _avg: CpsReconciliationAvgAggregateOutputType | null
+    _sum: CpsReconciliationSumAggregateOutputType | null
+    _min: CpsReconciliationMinAggregateOutputType | null
+    _max: CpsReconciliationMaxAggregateOutputType | null
+  }
+
+  export type CpsReconciliationAvgAggregateOutputType = {
+    settlementAmount: Decimal | null
+  }
+
+  export type CpsReconciliationSumAggregateOutputType = {
+    settlementAmount: Decimal | null
+  }
+
+  export type CpsReconciliationMinAggregateOutputType = {
+    id: string | null
+    transactionId: string | null
+    statementRef: string | null
+    matchedFlag: boolean | null
+    matchedAt: Date | null
+    settlementDate: string | null
+    settlementAmount: Decimal | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CpsReconciliationMaxAggregateOutputType = {
+    id: string | null
+    transactionId: string | null
+    statementRef: string | null
+    matchedFlag: boolean | null
+    matchedAt: Date | null
+    settlementDate: string | null
+    settlementAmount: Decimal | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CpsReconciliationCountAggregateOutputType = {
+    id: number
+    transactionId: number
+    statementRef: number
+    matchedFlag: number
+    matchedAt: number
+    settlementDate: number
+    settlementAmount: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type CpsReconciliationAvgAggregateInputType = {
+    settlementAmount?: true
+  }
+
+  export type CpsReconciliationSumAggregateInputType = {
+    settlementAmount?: true
+  }
+
+  export type CpsReconciliationMinAggregateInputType = {
+    id?: true
+    transactionId?: true
+    statementRef?: true
+    matchedFlag?: true
+    matchedAt?: true
+    settlementDate?: true
+    settlementAmount?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CpsReconciliationMaxAggregateInputType = {
+    id?: true
+    transactionId?: true
+    statementRef?: true
+    matchedFlag?: true
+    matchedAt?: true
+    settlementDate?: true
+    settlementAmount?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CpsReconciliationCountAggregateInputType = {
+    id?: true
+    transactionId?: true
+    statementRef?: true
+    matchedFlag?: true
+    matchedAt?: true
+    settlementDate?: true
+    settlementAmount?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type CpsReconciliationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CpsReconciliation to aggregate.
+     */
+    where?: CpsReconciliationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsReconciliations to fetch.
+     */
+    orderBy?: CpsReconciliationOrderByWithRelationInput | CpsReconciliationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CpsReconciliationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsReconciliations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsReconciliations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CpsReconciliations
+    **/
+    _count?: true | CpsReconciliationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CpsReconciliationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CpsReconciliationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CpsReconciliationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CpsReconciliationMaxAggregateInputType
+  }
+
+  export type GetCpsReconciliationAggregateType<T extends CpsReconciliationAggregateArgs> = {
+        [P in keyof T & keyof AggregateCpsReconciliation]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCpsReconciliation[P]>
+      : GetScalarType<T[P], AggregateCpsReconciliation[P]>
+  }
+
+
+
+
+  export type CpsReconciliationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CpsReconciliationWhereInput
+    orderBy?: CpsReconciliationOrderByWithAggregationInput | CpsReconciliationOrderByWithAggregationInput[]
+    by: CpsReconciliationScalarFieldEnum[] | CpsReconciliationScalarFieldEnum
+    having?: CpsReconciliationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CpsReconciliationCountAggregateInputType | true
+    _avg?: CpsReconciliationAvgAggregateInputType
+    _sum?: CpsReconciliationSumAggregateInputType
+    _min?: CpsReconciliationMinAggregateInputType
+    _max?: CpsReconciliationMaxAggregateInputType
+  }
+
+  export type CpsReconciliationGroupByOutputType = {
+    id: string
+    transactionId: string
+    statementRef: string | null
+    matchedFlag: boolean
+    matchedAt: Date | null
+    settlementDate: string | null
+    settlementAmount: Decimal | null
+    createdAt: Date
+    updatedAt: Date
+    _count: CpsReconciliationCountAggregateOutputType | null
+    _avg: CpsReconciliationAvgAggregateOutputType | null
+    _sum: CpsReconciliationSumAggregateOutputType | null
+    _min: CpsReconciliationMinAggregateOutputType | null
+    _max: CpsReconciliationMaxAggregateOutputType | null
+  }
+
+  type GetCpsReconciliationGroupByPayload<T extends CpsReconciliationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CpsReconciliationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CpsReconciliationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CpsReconciliationGroupByOutputType[P]>
+            : GetScalarType<T[P], CpsReconciliationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CpsReconciliationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    transactionId?: boolean
+    statementRef?: boolean
+    matchedFlag?: boolean
+    matchedAt?: boolean
+    settlementDate?: boolean
+    settlementAmount?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    transaction?: boolean | CpsTransactionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["cpsReconciliation"]>
+
+  export type CpsReconciliationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    transactionId?: boolean
+    statementRef?: boolean
+    matchedFlag?: boolean
+    matchedAt?: boolean
+    settlementDate?: boolean
+    settlementAmount?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    transaction?: boolean | CpsTransactionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["cpsReconciliation"]>
+
+  export type CpsReconciliationSelectScalar = {
+    id?: boolean
+    transactionId?: boolean
+    statementRef?: boolean
+    matchedFlag?: boolean
+    matchedAt?: boolean
+    settlementDate?: boolean
+    settlementAmount?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type CpsReconciliationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transaction?: boolean | CpsTransactionDefaultArgs<ExtArgs>
+  }
+  export type CpsReconciliationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transaction?: boolean | CpsTransactionDefaultArgs<ExtArgs>
+  }
+
+  export type $CpsReconciliationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CpsReconciliation"
+    objects: {
+      transaction: Prisma.$CpsTransactionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      transactionId: string
+      statementRef: string | null
+      matchedFlag: boolean
+      matchedAt: Date | null
+      settlementDate: string | null
+      settlementAmount: Prisma.Decimal | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["cpsReconciliation"]>
+    composites: {}
+  }
+
+  type CpsReconciliationGetPayload<S extends boolean | null | undefined | CpsReconciliationDefaultArgs> = $Result.GetResult<Prisma.$CpsReconciliationPayload, S>
+
+  type CpsReconciliationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<CpsReconciliationFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: CpsReconciliationCountAggregateInputType | true
+    }
+
+  export interface CpsReconciliationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CpsReconciliation'], meta: { name: 'CpsReconciliation' } }
+    /**
+     * Find zero or one CpsReconciliation that matches the filter.
+     * @param {CpsReconciliationFindUniqueArgs} args - Arguments to find a CpsReconciliation
+     * @example
+     * // Get one CpsReconciliation
+     * const cpsReconciliation = await prisma.cpsReconciliation.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CpsReconciliationFindUniqueArgs>(args: SelectSubset<T, CpsReconciliationFindUniqueArgs<ExtArgs>>): Prisma__CpsReconciliationClient<$Result.GetResult<Prisma.$CpsReconciliationPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one CpsReconciliation that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {CpsReconciliationFindUniqueOrThrowArgs} args - Arguments to find a CpsReconciliation
+     * @example
+     * // Get one CpsReconciliation
+     * const cpsReconciliation = await prisma.cpsReconciliation.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CpsReconciliationFindUniqueOrThrowArgs>(args: SelectSubset<T, CpsReconciliationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CpsReconciliationClient<$Result.GetResult<Prisma.$CpsReconciliationPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first CpsReconciliation that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsReconciliationFindFirstArgs} args - Arguments to find a CpsReconciliation
+     * @example
+     * // Get one CpsReconciliation
+     * const cpsReconciliation = await prisma.cpsReconciliation.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CpsReconciliationFindFirstArgs>(args?: SelectSubset<T, CpsReconciliationFindFirstArgs<ExtArgs>>): Prisma__CpsReconciliationClient<$Result.GetResult<Prisma.$CpsReconciliationPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first CpsReconciliation that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsReconciliationFindFirstOrThrowArgs} args - Arguments to find a CpsReconciliation
+     * @example
+     * // Get one CpsReconciliation
+     * const cpsReconciliation = await prisma.cpsReconciliation.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CpsReconciliationFindFirstOrThrowArgs>(args?: SelectSubset<T, CpsReconciliationFindFirstOrThrowArgs<ExtArgs>>): Prisma__CpsReconciliationClient<$Result.GetResult<Prisma.$CpsReconciliationPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more CpsReconciliations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsReconciliationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CpsReconciliations
+     * const cpsReconciliations = await prisma.cpsReconciliation.findMany()
+     * 
+     * // Get first 10 CpsReconciliations
+     * const cpsReconciliations = await prisma.cpsReconciliation.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const cpsReconciliationWithIdOnly = await prisma.cpsReconciliation.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CpsReconciliationFindManyArgs>(args?: SelectSubset<T, CpsReconciliationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsReconciliationPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a CpsReconciliation.
+     * @param {CpsReconciliationCreateArgs} args - Arguments to create a CpsReconciliation.
+     * @example
+     * // Create one CpsReconciliation
+     * const CpsReconciliation = await prisma.cpsReconciliation.create({
+     *   data: {
+     *     // ... data to create a CpsReconciliation
+     *   }
+     * })
+     * 
+     */
+    create<T extends CpsReconciliationCreateArgs>(args: SelectSubset<T, CpsReconciliationCreateArgs<ExtArgs>>): Prisma__CpsReconciliationClient<$Result.GetResult<Prisma.$CpsReconciliationPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many CpsReconciliations.
+     * @param {CpsReconciliationCreateManyArgs} args - Arguments to create many CpsReconciliations.
+     * @example
+     * // Create many CpsReconciliations
+     * const cpsReconciliation = await prisma.cpsReconciliation.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CpsReconciliationCreateManyArgs>(args?: SelectSubset<T, CpsReconciliationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CpsReconciliations and returns the data saved in the database.
+     * @param {CpsReconciliationCreateManyAndReturnArgs} args - Arguments to create many CpsReconciliations.
+     * @example
+     * // Create many CpsReconciliations
+     * const cpsReconciliation = await prisma.cpsReconciliation.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CpsReconciliations and only return the `id`
+     * const cpsReconciliationWithIdOnly = await prisma.cpsReconciliation.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CpsReconciliationCreateManyAndReturnArgs>(args?: SelectSubset<T, CpsReconciliationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsReconciliationPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a CpsReconciliation.
+     * @param {CpsReconciliationDeleteArgs} args - Arguments to delete one CpsReconciliation.
+     * @example
+     * // Delete one CpsReconciliation
+     * const CpsReconciliation = await prisma.cpsReconciliation.delete({
+     *   where: {
+     *     // ... filter to delete one CpsReconciliation
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CpsReconciliationDeleteArgs>(args: SelectSubset<T, CpsReconciliationDeleteArgs<ExtArgs>>): Prisma__CpsReconciliationClient<$Result.GetResult<Prisma.$CpsReconciliationPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one CpsReconciliation.
+     * @param {CpsReconciliationUpdateArgs} args - Arguments to update one CpsReconciliation.
+     * @example
+     * // Update one CpsReconciliation
+     * const cpsReconciliation = await prisma.cpsReconciliation.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CpsReconciliationUpdateArgs>(args: SelectSubset<T, CpsReconciliationUpdateArgs<ExtArgs>>): Prisma__CpsReconciliationClient<$Result.GetResult<Prisma.$CpsReconciliationPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more CpsReconciliations.
+     * @param {CpsReconciliationDeleteManyArgs} args - Arguments to filter CpsReconciliations to delete.
+     * @example
+     * // Delete a few CpsReconciliations
+     * const { count } = await prisma.cpsReconciliation.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CpsReconciliationDeleteManyArgs>(args?: SelectSubset<T, CpsReconciliationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CpsReconciliations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsReconciliationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CpsReconciliations
+     * const cpsReconciliation = await prisma.cpsReconciliation.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CpsReconciliationUpdateManyArgs>(args: SelectSubset<T, CpsReconciliationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one CpsReconciliation.
+     * @param {CpsReconciliationUpsertArgs} args - Arguments to update or create a CpsReconciliation.
+     * @example
+     * // Update or create a CpsReconciliation
+     * const cpsReconciliation = await prisma.cpsReconciliation.upsert({
+     *   create: {
+     *     // ... data to create a CpsReconciliation
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CpsReconciliation we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CpsReconciliationUpsertArgs>(args: SelectSubset<T, CpsReconciliationUpsertArgs<ExtArgs>>): Prisma__CpsReconciliationClient<$Result.GetResult<Prisma.$CpsReconciliationPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of CpsReconciliations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsReconciliationCountArgs} args - Arguments to filter CpsReconciliations to count.
+     * @example
+     * // Count the number of CpsReconciliations
+     * const count = await prisma.cpsReconciliation.count({
+     *   where: {
+     *     // ... the filter for the CpsReconciliations we want to count
+     *   }
+     * })
+    **/
+    count<T extends CpsReconciliationCountArgs>(
+      args?: Subset<T, CpsReconciliationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CpsReconciliationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CpsReconciliation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsReconciliationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CpsReconciliationAggregateArgs>(args: Subset<T, CpsReconciliationAggregateArgs>): Prisma.PrismaPromise<GetCpsReconciliationAggregateType<T>>
+
+    /**
+     * Group by CpsReconciliation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsReconciliationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CpsReconciliationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CpsReconciliationGroupByArgs['orderBy'] }
+        : { orderBy?: CpsReconciliationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CpsReconciliationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCpsReconciliationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CpsReconciliation model
+   */
+  readonly fields: CpsReconciliationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CpsReconciliation.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CpsReconciliationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    transaction<T extends CpsTransactionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CpsTransactionDefaultArgs<ExtArgs>>): Prisma__CpsTransactionClient<$Result.GetResult<Prisma.$CpsTransactionPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CpsReconciliation model
+   */ 
+  interface CpsReconciliationFieldRefs {
+    readonly id: FieldRef<"CpsReconciliation", 'String'>
+    readonly transactionId: FieldRef<"CpsReconciliation", 'String'>
+    readonly statementRef: FieldRef<"CpsReconciliation", 'String'>
+    readonly matchedFlag: FieldRef<"CpsReconciliation", 'Boolean'>
+    readonly matchedAt: FieldRef<"CpsReconciliation", 'DateTime'>
+    readonly settlementDate: FieldRef<"CpsReconciliation", 'String'>
+    readonly settlementAmount: FieldRef<"CpsReconciliation", 'Decimal'>
+    readonly createdAt: FieldRef<"CpsReconciliation", 'DateTime'>
+    readonly updatedAt: FieldRef<"CpsReconciliation", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CpsReconciliation findUnique
+   */
+  export type CpsReconciliationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsReconciliation
+     */
+    select?: CpsReconciliationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsReconciliationInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsReconciliation to fetch.
+     */
+    where: CpsReconciliationWhereUniqueInput
+  }
+
+  /**
+   * CpsReconciliation findUniqueOrThrow
+   */
+  export type CpsReconciliationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsReconciliation
+     */
+    select?: CpsReconciliationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsReconciliationInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsReconciliation to fetch.
+     */
+    where: CpsReconciliationWhereUniqueInput
+  }
+
+  /**
+   * CpsReconciliation findFirst
+   */
+  export type CpsReconciliationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsReconciliation
+     */
+    select?: CpsReconciliationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsReconciliationInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsReconciliation to fetch.
+     */
+    where?: CpsReconciliationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsReconciliations to fetch.
+     */
+    orderBy?: CpsReconciliationOrderByWithRelationInput | CpsReconciliationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CpsReconciliations.
+     */
+    cursor?: CpsReconciliationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsReconciliations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsReconciliations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CpsReconciliations.
+     */
+    distinct?: CpsReconciliationScalarFieldEnum | CpsReconciliationScalarFieldEnum[]
+  }
+
+  /**
+   * CpsReconciliation findFirstOrThrow
+   */
+  export type CpsReconciliationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsReconciliation
+     */
+    select?: CpsReconciliationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsReconciliationInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsReconciliation to fetch.
+     */
+    where?: CpsReconciliationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsReconciliations to fetch.
+     */
+    orderBy?: CpsReconciliationOrderByWithRelationInput | CpsReconciliationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CpsReconciliations.
+     */
+    cursor?: CpsReconciliationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsReconciliations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsReconciliations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CpsReconciliations.
+     */
+    distinct?: CpsReconciliationScalarFieldEnum | CpsReconciliationScalarFieldEnum[]
+  }
+
+  /**
+   * CpsReconciliation findMany
+   */
+  export type CpsReconciliationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsReconciliation
+     */
+    select?: CpsReconciliationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsReconciliationInclude<ExtArgs> | null
+    /**
+     * Filter, which CpsReconciliations to fetch.
+     */
+    where?: CpsReconciliationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsReconciliations to fetch.
+     */
+    orderBy?: CpsReconciliationOrderByWithRelationInput | CpsReconciliationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CpsReconciliations.
+     */
+    cursor?: CpsReconciliationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsReconciliations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsReconciliations.
+     */
+    skip?: number
+    distinct?: CpsReconciliationScalarFieldEnum | CpsReconciliationScalarFieldEnum[]
+  }
+
+  /**
+   * CpsReconciliation create
+   */
+  export type CpsReconciliationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsReconciliation
+     */
+    select?: CpsReconciliationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsReconciliationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CpsReconciliation.
+     */
+    data: XOR<CpsReconciliationCreateInput, CpsReconciliationUncheckedCreateInput>
+  }
+
+  /**
+   * CpsReconciliation createMany
+   */
+  export type CpsReconciliationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CpsReconciliations.
+     */
+    data: CpsReconciliationCreateManyInput | CpsReconciliationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CpsReconciliation createManyAndReturn
+   */
+  export type CpsReconciliationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsReconciliation
+     */
+    select?: CpsReconciliationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many CpsReconciliations.
+     */
+    data: CpsReconciliationCreateManyInput | CpsReconciliationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsReconciliationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CpsReconciliation update
+   */
+  export type CpsReconciliationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsReconciliation
+     */
+    select?: CpsReconciliationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsReconciliationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CpsReconciliation.
+     */
+    data: XOR<CpsReconciliationUpdateInput, CpsReconciliationUncheckedUpdateInput>
+    /**
+     * Choose, which CpsReconciliation to update.
+     */
+    where: CpsReconciliationWhereUniqueInput
+  }
+
+  /**
+   * CpsReconciliation updateMany
+   */
+  export type CpsReconciliationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CpsReconciliations.
+     */
+    data: XOR<CpsReconciliationUpdateManyMutationInput, CpsReconciliationUncheckedUpdateManyInput>
+    /**
+     * Filter which CpsReconciliations to update
+     */
+    where?: CpsReconciliationWhereInput
+  }
+
+  /**
+   * CpsReconciliation upsert
+   */
+  export type CpsReconciliationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsReconciliation
+     */
+    select?: CpsReconciliationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsReconciliationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CpsReconciliation to update in case it exists.
+     */
+    where: CpsReconciliationWhereUniqueInput
+    /**
+     * In case the CpsReconciliation found by the `where` argument doesn't exist, create a new CpsReconciliation with this data.
+     */
+    create: XOR<CpsReconciliationCreateInput, CpsReconciliationUncheckedCreateInput>
+    /**
+     * In case the CpsReconciliation was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CpsReconciliationUpdateInput, CpsReconciliationUncheckedUpdateInput>
+  }
+
+  /**
+   * CpsReconciliation delete
+   */
+  export type CpsReconciliationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsReconciliation
+     */
+    select?: CpsReconciliationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsReconciliationInclude<ExtArgs> | null
+    /**
+     * Filter which CpsReconciliation to delete.
+     */
+    where: CpsReconciliationWhereUniqueInput
+  }
+
+  /**
+   * CpsReconciliation deleteMany
+   */
+  export type CpsReconciliationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CpsReconciliations to delete
+     */
+    where?: CpsReconciliationWhereInput
+  }
+
+  /**
+   * CpsReconciliation without action
+   */
+  export type CpsReconciliationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsReconciliation
+     */
+    select?: CpsReconciliationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CpsReconciliationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CpsFileSequence
+   */
+
+  export type AggregateCpsFileSequence = {
+    _count: CpsFileSequenceCountAggregateOutputType | null
+    _avg: CpsFileSequenceAvgAggregateOutputType | null
+    _sum: CpsFileSequenceSumAggregateOutputType | null
+    _min: CpsFileSequenceMinAggregateOutputType | null
+    _max: CpsFileSequenceMaxAggregateOutputType | null
+  }
+
+  export type CpsFileSequenceAvgAggregateOutputType = {
+    sequenceNo: number | null
+  }
+
+  export type CpsFileSequenceSumAggregateOutputType = {
+    sequenceNo: number | null
+  }
+
+  export type CpsFileSequenceMinAggregateOutputType = {
+    id: string | null
+    clientProfileNumber: string | null
+    businessDate: string | null
+    sequenceNo: number | null
+    createdAt: Date | null
+  }
+
+  export type CpsFileSequenceMaxAggregateOutputType = {
+    id: string | null
+    clientProfileNumber: string | null
+    businessDate: string | null
+    sequenceNo: number | null
+    createdAt: Date | null
+  }
+
+  export type CpsFileSequenceCountAggregateOutputType = {
+    id: number
+    clientProfileNumber: number
+    businessDate: number
+    sequenceNo: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type CpsFileSequenceAvgAggregateInputType = {
+    sequenceNo?: true
+  }
+
+  export type CpsFileSequenceSumAggregateInputType = {
+    sequenceNo?: true
+  }
+
+  export type CpsFileSequenceMinAggregateInputType = {
+    id?: true
+    clientProfileNumber?: true
+    businessDate?: true
+    sequenceNo?: true
+    createdAt?: true
+  }
+
+  export type CpsFileSequenceMaxAggregateInputType = {
+    id?: true
+    clientProfileNumber?: true
+    businessDate?: true
+    sequenceNo?: true
+    createdAt?: true
+  }
+
+  export type CpsFileSequenceCountAggregateInputType = {
+    id?: true
+    clientProfileNumber?: true
+    businessDate?: true
+    sequenceNo?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type CpsFileSequenceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CpsFileSequence to aggregate.
+     */
+    where?: CpsFileSequenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsFileSequences to fetch.
+     */
+    orderBy?: CpsFileSequenceOrderByWithRelationInput | CpsFileSequenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CpsFileSequenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsFileSequences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsFileSequences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CpsFileSequences
+    **/
+    _count?: true | CpsFileSequenceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CpsFileSequenceAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CpsFileSequenceSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CpsFileSequenceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CpsFileSequenceMaxAggregateInputType
+  }
+
+  export type GetCpsFileSequenceAggregateType<T extends CpsFileSequenceAggregateArgs> = {
+        [P in keyof T & keyof AggregateCpsFileSequence]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCpsFileSequence[P]>
+      : GetScalarType<T[P], AggregateCpsFileSequence[P]>
+  }
+
+
+
+
+  export type CpsFileSequenceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CpsFileSequenceWhereInput
+    orderBy?: CpsFileSequenceOrderByWithAggregationInput | CpsFileSequenceOrderByWithAggregationInput[]
+    by: CpsFileSequenceScalarFieldEnum[] | CpsFileSequenceScalarFieldEnum
+    having?: CpsFileSequenceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CpsFileSequenceCountAggregateInputType | true
+    _avg?: CpsFileSequenceAvgAggregateInputType
+    _sum?: CpsFileSequenceSumAggregateInputType
+    _min?: CpsFileSequenceMinAggregateInputType
+    _max?: CpsFileSequenceMaxAggregateInputType
+  }
+
+  export type CpsFileSequenceGroupByOutputType = {
+    id: string
+    clientProfileNumber: string
+    businessDate: string
+    sequenceNo: number
+    createdAt: Date
+    _count: CpsFileSequenceCountAggregateOutputType | null
+    _avg: CpsFileSequenceAvgAggregateOutputType | null
+    _sum: CpsFileSequenceSumAggregateOutputType | null
+    _min: CpsFileSequenceMinAggregateOutputType | null
+    _max: CpsFileSequenceMaxAggregateOutputType | null
+  }
+
+  type GetCpsFileSequenceGroupByPayload<T extends CpsFileSequenceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CpsFileSequenceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CpsFileSequenceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CpsFileSequenceGroupByOutputType[P]>
+            : GetScalarType<T[P], CpsFileSequenceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CpsFileSequenceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientProfileNumber?: boolean
+    businessDate?: boolean
+    sequenceNo?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["cpsFileSequence"]>
+
+  export type CpsFileSequenceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientProfileNumber?: boolean
+    businessDate?: boolean
+    sequenceNo?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["cpsFileSequence"]>
+
+  export type CpsFileSequenceSelectScalar = {
+    id?: boolean
+    clientProfileNumber?: boolean
+    businessDate?: boolean
+    sequenceNo?: boolean
+    createdAt?: boolean
+  }
+
+
+  export type $CpsFileSequencePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CpsFileSequence"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clientProfileNumber: string
+      businessDate: string
+      sequenceNo: number
+      createdAt: Date
+    }, ExtArgs["result"]["cpsFileSequence"]>
+    composites: {}
+  }
+
+  type CpsFileSequenceGetPayload<S extends boolean | null | undefined | CpsFileSequenceDefaultArgs> = $Result.GetResult<Prisma.$CpsFileSequencePayload, S>
+
+  type CpsFileSequenceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<CpsFileSequenceFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: CpsFileSequenceCountAggregateInputType | true
+    }
+
+  export interface CpsFileSequenceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CpsFileSequence'], meta: { name: 'CpsFileSequence' } }
+    /**
+     * Find zero or one CpsFileSequence that matches the filter.
+     * @param {CpsFileSequenceFindUniqueArgs} args - Arguments to find a CpsFileSequence
+     * @example
+     * // Get one CpsFileSequence
+     * const cpsFileSequence = await prisma.cpsFileSequence.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CpsFileSequenceFindUniqueArgs>(args: SelectSubset<T, CpsFileSequenceFindUniqueArgs<ExtArgs>>): Prisma__CpsFileSequenceClient<$Result.GetResult<Prisma.$CpsFileSequencePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one CpsFileSequence that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {CpsFileSequenceFindUniqueOrThrowArgs} args - Arguments to find a CpsFileSequence
+     * @example
+     * // Get one CpsFileSequence
+     * const cpsFileSequence = await prisma.cpsFileSequence.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CpsFileSequenceFindUniqueOrThrowArgs>(args: SelectSubset<T, CpsFileSequenceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CpsFileSequenceClient<$Result.GetResult<Prisma.$CpsFileSequencePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first CpsFileSequence that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsFileSequenceFindFirstArgs} args - Arguments to find a CpsFileSequence
+     * @example
+     * // Get one CpsFileSequence
+     * const cpsFileSequence = await prisma.cpsFileSequence.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CpsFileSequenceFindFirstArgs>(args?: SelectSubset<T, CpsFileSequenceFindFirstArgs<ExtArgs>>): Prisma__CpsFileSequenceClient<$Result.GetResult<Prisma.$CpsFileSequencePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first CpsFileSequence that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsFileSequenceFindFirstOrThrowArgs} args - Arguments to find a CpsFileSequence
+     * @example
+     * // Get one CpsFileSequence
+     * const cpsFileSequence = await prisma.cpsFileSequence.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CpsFileSequenceFindFirstOrThrowArgs>(args?: SelectSubset<T, CpsFileSequenceFindFirstOrThrowArgs<ExtArgs>>): Prisma__CpsFileSequenceClient<$Result.GetResult<Prisma.$CpsFileSequencePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more CpsFileSequences that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsFileSequenceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CpsFileSequences
+     * const cpsFileSequences = await prisma.cpsFileSequence.findMany()
+     * 
+     * // Get first 10 CpsFileSequences
+     * const cpsFileSequences = await prisma.cpsFileSequence.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const cpsFileSequenceWithIdOnly = await prisma.cpsFileSequence.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CpsFileSequenceFindManyArgs>(args?: SelectSubset<T, CpsFileSequenceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsFileSequencePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a CpsFileSequence.
+     * @param {CpsFileSequenceCreateArgs} args - Arguments to create a CpsFileSequence.
+     * @example
+     * // Create one CpsFileSequence
+     * const CpsFileSequence = await prisma.cpsFileSequence.create({
+     *   data: {
+     *     // ... data to create a CpsFileSequence
+     *   }
+     * })
+     * 
+     */
+    create<T extends CpsFileSequenceCreateArgs>(args: SelectSubset<T, CpsFileSequenceCreateArgs<ExtArgs>>): Prisma__CpsFileSequenceClient<$Result.GetResult<Prisma.$CpsFileSequencePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many CpsFileSequences.
+     * @param {CpsFileSequenceCreateManyArgs} args - Arguments to create many CpsFileSequences.
+     * @example
+     * // Create many CpsFileSequences
+     * const cpsFileSequence = await prisma.cpsFileSequence.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CpsFileSequenceCreateManyArgs>(args?: SelectSubset<T, CpsFileSequenceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CpsFileSequences and returns the data saved in the database.
+     * @param {CpsFileSequenceCreateManyAndReturnArgs} args - Arguments to create many CpsFileSequences.
+     * @example
+     * // Create many CpsFileSequences
+     * const cpsFileSequence = await prisma.cpsFileSequence.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CpsFileSequences and only return the `id`
+     * const cpsFileSequenceWithIdOnly = await prisma.cpsFileSequence.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CpsFileSequenceCreateManyAndReturnArgs>(args?: SelectSubset<T, CpsFileSequenceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CpsFileSequencePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a CpsFileSequence.
+     * @param {CpsFileSequenceDeleteArgs} args - Arguments to delete one CpsFileSequence.
+     * @example
+     * // Delete one CpsFileSequence
+     * const CpsFileSequence = await prisma.cpsFileSequence.delete({
+     *   where: {
+     *     // ... filter to delete one CpsFileSequence
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CpsFileSequenceDeleteArgs>(args: SelectSubset<T, CpsFileSequenceDeleteArgs<ExtArgs>>): Prisma__CpsFileSequenceClient<$Result.GetResult<Prisma.$CpsFileSequencePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one CpsFileSequence.
+     * @param {CpsFileSequenceUpdateArgs} args - Arguments to update one CpsFileSequence.
+     * @example
+     * // Update one CpsFileSequence
+     * const cpsFileSequence = await prisma.cpsFileSequence.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CpsFileSequenceUpdateArgs>(args: SelectSubset<T, CpsFileSequenceUpdateArgs<ExtArgs>>): Prisma__CpsFileSequenceClient<$Result.GetResult<Prisma.$CpsFileSequencePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more CpsFileSequences.
+     * @param {CpsFileSequenceDeleteManyArgs} args - Arguments to filter CpsFileSequences to delete.
+     * @example
+     * // Delete a few CpsFileSequences
+     * const { count } = await prisma.cpsFileSequence.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CpsFileSequenceDeleteManyArgs>(args?: SelectSubset<T, CpsFileSequenceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CpsFileSequences.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsFileSequenceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CpsFileSequences
+     * const cpsFileSequence = await prisma.cpsFileSequence.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CpsFileSequenceUpdateManyArgs>(args: SelectSubset<T, CpsFileSequenceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one CpsFileSequence.
+     * @param {CpsFileSequenceUpsertArgs} args - Arguments to update or create a CpsFileSequence.
+     * @example
+     * // Update or create a CpsFileSequence
+     * const cpsFileSequence = await prisma.cpsFileSequence.upsert({
+     *   create: {
+     *     // ... data to create a CpsFileSequence
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CpsFileSequence we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CpsFileSequenceUpsertArgs>(args: SelectSubset<T, CpsFileSequenceUpsertArgs<ExtArgs>>): Prisma__CpsFileSequenceClient<$Result.GetResult<Prisma.$CpsFileSequencePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of CpsFileSequences.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsFileSequenceCountArgs} args - Arguments to filter CpsFileSequences to count.
+     * @example
+     * // Count the number of CpsFileSequences
+     * const count = await prisma.cpsFileSequence.count({
+     *   where: {
+     *     // ... the filter for the CpsFileSequences we want to count
+     *   }
+     * })
+    **/
+    count<T extends CpsFileSequenceCountArgs>(
+      args?: Subset<T, CpsFileSequenceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CpsFileSequenceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CpsFileSequence.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsFileSequenceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CpsFileSequenceAggregateArgs>(args: Subset<T, CpsFileSequenceAggregateArgs>): Prisma.PrismaPromise<GetCpsFileSequenceAggregateType<T>>
+
+    /**
+     * Group by CpsFileSequence.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CpsFileSequenceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CpsFileSequenceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CpsFileSequenceGroupByArgs['orderBy'] }
+        : { orderBy?: CpsFileSequenceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CpsFileSequenceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCpsFileSequenceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CpsFileSequence model
+   */
+  readonly fields: CpsFileSequenceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CpsFileSequence.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CpsFileSequenceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CpsFileSequence model
+   */ 
+  interface CpsFileSequenceFieldRefs {
+    readonly id: FieldRef<"CpsFileSequence", 'String'>
+    readonly clientProfileNumber: FieldRef<"CpsFileSequence", 'String'>
+    readonly businessDate: FieldRef<"CpsFileSequence", 'String'>
+    readonly sequenceNo: FieldRef<"CpsFileSequence", 'Int'>
+    readonly createdAt: FieldRef<"CpsFileSequence", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CpsFileSequence findUnique
+   */
+  export type CpsFileSequenceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileSequence
+     */
+    select?: CpsFileSequenceSelect<ExtArgs> | null
+    /**
+     * Filter, which CpsFileSequence to fetch.
+     */
+    where: CpsFileSequenceWhereUniqueInput
+  }
+
+  /**
+   * CpsFileSequence findUniqueOrThrow
+   */
+  export type CpsFileSequenceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileSequence
+     */
+    select?: CpsFileSequenceSelect<ExtArgs> | null
+    /**
+     * Filter, which CpsFileSequence to fetch.
+     */
+    where: CpsFileSequenceWhereUniqueInput
+  }
+
+  /**
+   * CpsFileSequence findFirst
+   */
+  export type CpsFileSequenceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileSequence
+     */
+    select?: CpsFileSequenceSelect<ExtArgs> | null
+    /**
+     * Filter, which CpsFileSequence to fetch.
+     */
+    where?: CpsFileSequenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsFileSequences to fetch.
+     */
+    orderBy?: CpsFileSequenceOrderByWithRelationInput | CpsFileSequenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CpsFileSequences.
+     */
+    cursor?: CpsFileSequenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsFileSequences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsFileSequences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CpsFileSequences.
+     */
+    distinct?: CpsFileSequenceScalarFieldEnum | CpsFileSequenceScalarFieldEnum[]
+  }
+
+  /**
+   * CpsFileSequence findFirstOrThrow
+   */
+  export type CpsFileSequenceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileSequence
+     */
+    select?: CpsFileSequenceSelect<ExtArgs> | null
+    /**
+     * Filter, which CpsFileSequence to fetch.
+     */
+    where?: CpsFileSequenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsFileSequences to fetch.
+     */
+    orderBy?: CpsFileSequenceOrderByWithRelationInput | CpsFileSequenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CpsFileSequences.
+     */
+    cursor?: CpsFileSequenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsFileSequences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsFileSequences.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CpsFileSequences.
+     */
+    distinct?: CpsFileSequenceScalarFieldEnum | CpsFileSequenceScalarFieldEnum[]
+  }
+
+  /**
+   * CpsFileSequence findMany
+   */
+  export type CpsFileSequenceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileSequence
+     */
+    select?: CpsFileSequenceSelect<ExtArgs> | null
+    /**
+     * Filter, which CpsFileSequences to fetch.
+     */
+    where?: CpsFileSequenceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CpsFileSequences to fetch.
+     */
+    orderBy?: CpsFileSequenceOrderByWithRelationInput | CpsFileSequenceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CpsFileSequences.
+     */
+    cursor?: CpsFileSequenceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CpsFileSequences from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CpsFileSequences.
+     */
+    skip?: number
+    distinct?: CpsFileSequenceScalarFieldEnum | CpsFileSequenceScalarFieldEnum[]
+  }
+
+  /**
+   * CpsFileSequence create
+   */
+  export type CpsFileSequenceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileSequence
+     */
+    select?: CpsFileSequenceSelect<ExtArgs> | null
+    /**
+     * The data needed to create a CpsFileSequence.
+     */
+    data: XOR<CpsFileSequenceCreateInput, CpsFileSequenceUncheckedCreateInput>
+  }
+
+  /**
+   * CpsFileSequence createMany
+   */
+  export type CpsFileSequenceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CpsFileSequences.
+     */
+    data: CpsFileSequenceCreateManyInput | CpsFileSequenceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CpsFileSequence createManyAndReturn
+   */
+  export type CpsFileSequenceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileSequence
+     */
+    select?: CpsFileSequenceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many CpsFileSequences.
+     */
+    data: CpsFileSequenceCreateManyInput | CpsFileSequenceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CpsFileSequence update
+   */
+  export type CpsFileSequenceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileSequence
+     */
+    select?: CpsFileSequenceSelect<ExtArgs> | null
+    /**
+     * The data needed to update a CpsFileSequence.
+     */
+    data: XOR<CpsFileSequenceUpdateInput, CpsFileSequenceUncheckedUpdateInput>
+    /**
+     * Choose, which CpsFileSequence to update.
+     */
+    where: CpsFileSequenceWhereUniqueInput
+  }
+
+  /**
+   * CpsFileSequence updateMany
+   */
+  export type CpsFileSequenceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CpsFileSequences.
+     */
+    data: XOR<CpsFileSequenceUpdateManyMutationInput, CpsFileSequenceUncheckedUpdateManyInput>
+    /**
+     * Filter which CpsFileSequences to update
+     */
+    where?: CpsFileSequenceWhereInput
+  }
+
+  /**
+   * CpsFileSequence upsert
+   */
+  export type CpsFileSequenceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileSequence
+     */
+    select?: CpsFileSequenceSelect<ExtArgs> | null
+    /**
+     * The filter to search for the CpsFileSequence to update in case it exists.
+     */
+    where: CpsFileSequenceWhereUniqueInput
+    /**
+     * In case the CpsFileSequence found by the `where` argument doesn't exist, create a new CpsFileSequence with this data.
+     */
+    create: XOR<CpsFileSequenceCreateInput, CpsFileSequenceUncheckedCreateInput>
+    /**
+     * In case the CpsFileSequence was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CpsFileSequenceUpdateInput, CpsFileSequenceUncheckedUpdateInput>
+  }
+
+  /**
+   * CpsFileSequence delete
+   */
+  export type CpsFileSequenceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileSequence
+     */
+    select?: CpsFileSequenceSelect<ExtArgs> | null
+    /**
+     * Filter which CpsFileSequence to delete.
+     */
+    where: CpsFileSequenceWhereUniqueInput
+  }
+
+  /**
+   * CpsFileSequence deleteMany
+   */
+  export type CpsFileSequenceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CpsFileSequences to delete
+     */
+    where?: CpsFileSequenceWhereInput
+  }
+
+  /**
+   * CpsFileSequence without action
+   */
+  export type CpsFileSequenceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CpsFileSequence
+     */
+    select?: CpsFileSequenceSelect<ExtArgs> | null
   }
 
 
@@ -20861,6 +26283,1011 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ApiLogInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MerchantUser
+   */
+
+  export type AggregateMerchantUser = {
+    _count: MerchantUserCountAggregateOutputType | null
+    _min: MerchantUserMinAggregateOutputType | null
+    _max: MerchantUserMaxAggregateOutputType | null
+  }
+
+  export type MerchantUserMinAggregateOutputType = {
+    id: string | null
+    merchantId: string | null
+    email: string | null
+    name: string | null
+    role: $Enums.MerchantUserRole | null
+    status: $Enums.MerchantUserStatus | null
+    invitedByUserId: string | null
+    inviteTokenHash: string | null
+    inviteExpiresAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MerchantUserMaxAggregateOutputType = {
+    id: string | null
+    merchantId: string | null
+    email: string | null
+    name: string | null
+    role: $Enums.MerchantUserRole | null
+    status: $Enums.MerchantUserStatus | null
+    invitedByUserId: string | null
+    inviteTokenHash: string | null
+    inviteExpiresAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MerchantUserCountAggregateOutputType = {
+    id: number
+    merchantId: number
+    email: number
+    name: number
+    role: number
+    status: number
+    invitedByUserId: number
+    inviteTokenHash: number
+    inviteExpiresAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MerchantUserMinAggregateInputType = {
+    id?: true
+    merchantId?: true
+    email?: true
+    name?: true
+    role?: true
+    status?: true
+    invitedByUserId?: true
+    inviteTokenHash?: true
+    inviteExpiresAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MerchantUserMaxAggregateInputType = {
+    id?: true
+    merchantId?: true
+    email?: true
+    name?: true
+    role?: true
+    status?: true
+    invitedByUserId?: true
+    inviteTokenHash?: true
+    inviteExpiresAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MerchantUserCountAggregateInputType = {
+    id?: true
+    merchantId?: true
+    email?: true
+    name?: true
+    role?: true
+    status?: true
+    invitedByUserId?: true
+    inviteTokenHash?: true
+    inviteExpiresAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MerchantUserAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MerchantUser to aggregate.
+     */
+    where?: MerchantUserWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MerchantUsers to fetch.
+     */
+    orderBy?: MerchantUserOrderByWithRelationInput | MerchantUserOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MerchantUserWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MerchantUsers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MerchantUsers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MerchantUsers
+    **/
+    _count?: true | MerchantUserCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MerchantUserMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MerchantUserMaxAggregateInputType
+  }
+
+  export type GetMerchantUserAggregateType<T extends MerchantUserAggregateArgs> = {
+        [P in keyof T & keyof AggregateMerchantUser]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMerchantUser[P]>
+      : GetScalarType<T[P], AggregateMerchantUser[P]>
+  }
+
+
+
+
+  export type MerchantUserGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MerchantUserWhereInput
+    orderBy?: MerchantUserOrderByWithAggregationInput | MerchantUserOrderByWithAggregationInput[]
+    by: MerchantUserScalarFieldEnum[] | MerchantUserScalarFieldEnum
+    having?: MerchantUserScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MerchantUserCountAggregateInputType | true
+    _min?: MerchantUserMinAggregateInputType
+    _max?: MerchantUserMaxAggregateInputType
+  }
+
+  export type MerchantUserGroupByOutputType = {
+    id: string
+    merchantId: string
+    email: string
+    name: string
+    role: $Enums.MerchantUserRole
+    status: $Enums.MerchantUserStatus
+    invitedByUserId: string | null
+    inviteTokenHash: string | null
+    inviteExpiresAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: MerchantUserCountAggregateOutputType | null
+    _min: MerchantUserMinAggregateOutputType | null
+    _max: MerchantUserMaxAggregateOutputType | null
+  }
+
+  type GetMerchantUserGroupByPayload<T extends MerchantUserGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MerchantUserGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MerchantUserGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MerchantUserGroupByOutputType[P]>
+            : GetScalarType<T[P], MerchantUserGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MerchantUserSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    merchantId?: boolean
+    email?: boolean
+    name?: boolean
+    role?: boolean
+    status?: boolean
+    invitedByUserId?: boolean
+    inviteTokenHash?: boolean
+    inviteExpiresAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    merchant?: boolean | MerchantDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["merchantUser"]>
+
+  export type MerchantUserSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    merchantId?: boolean
+    email?: boolean
+    name?: boolean
+    role?: boolean
+    status?: boolean
+    invitedByUserId?: boolean
+    inviteTokenHash?: boolean
+    inviteExpiresAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    merchant?: boolean | MerchantDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["merchantUser"]>
+
+  export type MerchantUserSelectScalar = {
+    id?: boolean
+    merchantId?: boolean
+    email?: boolean
+    name?: boolean
+    role?: boolean
+    status?: boolean
+    invitedByUserId?: boolean
+    inviteTokenHash?: boolean
+    inviteExpiresAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MerchantUserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    merchant?: boolean | MerchantDefaultArgs<ExtArgs>
+  }
+  export type MerchantUserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    merchant?: boolean | MerchantDefaultArgs<ExtArgs>
+  }
+
+  export type $MerchantUserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MerchantUser"
+    objects: {
+      merchant: Prisma.$MerchantPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      merchantId: string
+      email: string
+      name: string
+      role: $Enums.MerchantUserRole
+      status: $Enums.MerchantUserStatus
+      invitedByUserId: string | null
+      inviteTokenHash: string | null
+      inviteExpiresAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["merchantUser"]>
+    composites: {}
+  }
+
+  type MerchantUserGetPayload<S extends boolean | null | undefined | MerchantUserDefaultArgs> = $Result.GetResult<Prisma.$MerchantUserPayload, S>
+
+  type MerchantUserCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<MerchantUserFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: MerchantUserCountAggregateInputType | true
+    }
+
+  export interface MerchantUserDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MerchantUser'], meta: { name: 'MerchantUser' } }
+    /**
+     * Find zero or one MerchantUser that matches the filter.
+     * @param {MerchantUserFindUniqueArgs} args - Arguments to find a MerchantUser
+     * @example
+     * // Get one MerchantUser
+     * const merchantUser = await prisma.merchantUser.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MerchantUserFindUniqueArgs>(args: SelectSubset<T, MerchantUserFindUniqueArgs<ExtArgs>>): Prisma__MerchantUserClient<$Result.GetResult<Prisma.$MerchantUserPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one MerchantUser that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {MerchantUserFindUniqueOrThrowArgs} args - Arguments to find a MerchantUser
+     * @example
+     * // Get one MerchantUser
+     * const merchantUser = await prisma.merchantUser.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MerchantUserFindUniqueOrThrowArgs>(args: SelectSubset<T, MerchantUserFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MerchantUserClient<$Result.GetResult<Prisma.$MerchantUserPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first MerchantUser that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MerchantUserFindFirstArgs} args - Arguments to find a MerchantUser
+     * @example
+     * // Get one MerchantUser
+     * const merchantUser = await prisma.merchantUser.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MerchantUserFindFirstArgs>(args?: SelectSubset<T, MerchantUserFindFirstArgs<ExtArgs>>): Prisma__MerchantUserClient<$Result.GetResult<Prisma.$MerchantUserPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first MerchantUser that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MerchantUserFindFirstOrThrowArgs} args - Arguments to find a MerchantUser
+     * @example
+     * // Get one MerchantUser
+     * const merchantUser = await prisma.merchantUser.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MerchantUserFindFirstOrThrowArgs>(args?: SelectSubset<T, MerchantUserFindFirstOrThrowArgs<ExtArgs>>): Prisma__MerchantUserClient<$Result.GetResult<Prisma.$MerchantUserPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more MerchantUsers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MerchantUserFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MerchantUsers
+     * const merchantUsers = await prisma.merchantUser.findMany()
+     * 
+     * // Get first 10 MerchantUsers
+     * const merchantUsers = await prisma.merchantUser.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const merchantUserWithIdOnly = await prisma.merchantUser.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MerchantUserFindManyArgs>(args?: SelectSubset<T, MerchantUserFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MerchantUserPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a MerchantUser.
+     * @param {MerchantUserCreateArgs} args - Arguments to create a MerchantUser.
+     * @example
+     * // Create one MerchantUser
+     * const MerchantUser = await prisma.merchantUser.create({
+     *   data: {
+     *     // ... data to create a MerchantUser
+     *   }
+     * })
+     * 
+     */
+    create<T extends MerchantUserCreateArgs>(args: SelectSubset<T, MerchantUserCreateArgs<ExtArgs>>): Prisma__MerchantUserClient<$Result.GetResult<Prisma.$MerchantUserPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many MerchantUsers.
+     * @param {MerchantUserCreateManyArgs} args - Arguments to create many MerchantUsers.
+     * @example
+     * // Create many MerchantUsers
+     * const merchantUser = await prisma.merchantUser.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MerchantUserCreateManyArgs>(args?: SelectSubset<T, MerchantUserCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MerchantUsers and returns the data saved in the database.
+     * @param {MerchantUserCreateManyAndReturnArgs} args - Arguments to create many MerchantUsers.
+     * @example
+     * // Create many MerchantUsers
+     * const merchantUser = await prisma.merchantUser.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MerchantUsers and only return the `id`
+     * const merchantUserWithIdOnly = await prisma.merchantUser.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MerchantUserCreateManyAndReturnArgs>(args?: SelectSubset<T, MerchantUserCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MerchantUserPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a MerchantUser.
+     * @param {MerchantUserDeleteArgs} args - Arguments to delete one MerchantUser.
+     * @example
+     * // Delete one MerchantUser
+     * const MerchantUser = await prisma.merchantUser.delete({
+     *   where: {
+     *     // ... filter to delete one MerchantUser
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MerchantUserDeleteArgs>(args: SelectSubset<T, MerchantUserDeleteArgs<ExtArgs>>): Prisma__MerchantUserClient<$Result.GetResult<Prisma.$MerchantUserPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one MerchantUser.
+     * @param {MerchantUserUpdateArgs} args - Arguments to update one MerchantUser.
+     * @example
+     * // Update one MerchantUser
+     * const merchantUser = await prisma.merchantUser.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MerchantUserUpdateArgs>(args: SelectSubset<T, MerchantUserUpdateArgs<ExtArgs>>): Prisma__MerchantUserClient<$Result.GetResult<Prisma.$MerchantUserPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more MerchantUsers.
+     * @param {MerchantUserDeleteManyArgs} args - Arguments to filter MerchantUsers to delete.
+     * @example
+     * // Delete a few MerchantUsers
+     * const { count } = await prisma.merchantUser.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MerchantUserDeleteManyArgs>(args?: SelectSubset<T, MerchantUserDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MerchantUsers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MerchantUserUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MerchantUsers
+     * const merchantUser = await prisma.merchantUser.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MerchantUserUpdateManyArgs>(args: SelectSubset<T, MerchantUserUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one MerchantUser.
+     * @param {MerchantUserUpsertArgs} args - Arguments to update or create a MerchantUser.
+     * @example
+     * // Update or create a MerchantUser
+     * const merchantUser = await prisma.merchantUser.upsert({
+     *   create: {
+     *     // ... data to create a MerchantUser
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MerchantUser we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MerchantUserUpsertArgs>(args: SelectSubset<T, MerchantUserUpsertArgs<ExtArgs>>): Prisma__MerchantUserClient<$Result.GetResult<Prisma.$MerchantUserPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of MerchantUsers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MerchantUserCountArgs} args - Arguments to filter MerchantUsers to count.
+     * @example
+     * // Count the number of MerchantUsers
+     * const count = await prisma.merchantUser.count({
+     *   where: {
+     *     // ... the filter for the MerchantUsers we want to count
+     *   }
+     * })
+    **/
+    count<T extends MerchantUserCountArgs>(
+      args?: Subset<T, MerchantUserCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MerchantUserCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MerchantUser.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MerchantUserAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MerchantUserAggregateArgs>(args: Subset<T, MerchantUserAggregateArgs>): Prisma.PrismaPromise<GetMerchantUserAggregateType<T>>
+
+    /**
+     * Group by MerchantUser.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MerchantUserGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MerchantUserGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MerchantUserGroupByArgs['orderBy'] }
+        : { orderBy?: MerchantUserGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MerchantUserGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMerchantUserGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MerchantUser model
+   */
+  readonly fields: MerchantUserFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MerchantUser.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MerchantUserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    merchant<T extends MerchantDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MerchantDefaultArgs<ExtArgs>>): Prisma__MerchantClient<$Result.GetResult<Prisma.$MerchantPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MerchantUser model
+   */ 
+  interface MerchantUserFieldRefs {
+    readonly id: FieldRef<"MerchantUser", 'String'>
+    readonly merchantId: FieldRef<"MerchantUser", 'String'>
+    readonly email: FieldRef<"MerchantUser", 'String'>
+    readonly name: FieldRef<"MerchantUser", 'String'>
+    readonly role: FieldRef<"MerchantUser", 'MerchantUserRole'>
+    readonly status: FieldRef<"MerchantUser", 'MerchantUserStatus'>
+    readonly invitedByUserId: FieldRef<"MerchantUser", 'String'>
+    readonly inviteTokenHash: FieldRef<"MerchantUser", 'String'>
+    readonly inviteExpiresAt: FieldRef<"MerchantUser", 'DateTime'>
+    readonly createdAt: FieldRef<"MerchantUser", 'DateTime'>
+    readonly updatedAt: FieldRef<"MerchantUser", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MerchantUser findUnique
+   */
+  export type MerchantUserFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MerchantUser
+     */
+    select?: MerchantUserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MerchantUserInclude<ExtArgs> | null
+    /**
+     * Filter, which MerchantUser to fetch.
+     */
+    where: MerchantUserWhereUniqueInput
+  }
+
+  /**
+   * MerchantUser findUniqueOrThrow
+   */
+  export type MerchantUserFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MerchantUser
+     */
+    select?: MerchantUserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MerchantUserInclude<ExtArgs> | null
+    /**
+     * Filter, which MerchantUser to fetch.
+     */
+    where: MerchantUserWhereUniqueInput
+  }
+
+  /**
+   * MerchantUser findFirst
+   */
+  export type MerchantUserFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MerchantUser
+     */
+    select?: MerchantUserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MerchantUserInclude<ExtArgs> | null
+    /**
+     * Filter, which MerchantUser to fetch.
+     */
+    where?: MerchantUserWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MerchantUsers to fetch.
+     */
+    orderBy?: MerchantUserOrderByWithRelationInput | MerchantUserOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MerchantUsers.
+     */
+    cursor?: MerchantUserWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MerchantUsers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MerchantUsers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MerchantUsers.
+     */
+    distinct?: MerchantUserScalarFieldEnum | MerchantUserScalarFieldEnum[]
+  }
+
+  /**
+   * MerchantUser findFirstOrThrow
+   */
+  export type MerchantUserFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MerchantUser
+     */
+    select?: MerchantUserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MerchantUserInclude<ExtArgs> | null
+    /**
+     * Filter, which MerchantUser to fetch.
+     */
+    where?: MerchantUserWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MerchantUsers to fetch.
+     */
+    orderBy?: MerchantUserOrderByWithRelationInput | MerchantUserOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MerchantUsers.
+     */
+    cursor?: MerchantUserWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MerchantUsers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MerchantUsers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MerchantUsers.
+     */
+    distinct?: MerchantUserScalarFieldEnum | MerchantUserScalarFieldEnum[]
+  }
+
+  /**
+   * MerchantUser findMany
+   */
+  export type MerchantUserFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MerchantUser
+     */
+    select?: MerchantUserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MerchantUserInclude<ExtArgs> | null
+    /**
+     * Filter, which MerchantUsers to fetch.
+     */
+    where?: MerchantUserWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MerchantUsers to fetch.
+     */
+    orderBy?: MerchantUserOrderByWithRelationInput | MerchantUserOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MerchantUsers.
+     */
+    cursor?: MerchantUserWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MerchantUsers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MerchantUsers.
+     */
+    skip?: number
+    distinct?: MerchantUserScalarFieldEnum | MerchantUserScalarFieldEnum[]
+  }
+
+  /**
+   * MerchantUser create
+   */
+  export type MerchantUserCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MerchantUser
+     */
+    select?: MerchantUserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MerchantUserInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MerchantUser.
+     */
+    data: XOR<MerchantUserCreateInput, MerchantUserUncheckedCreateInput>
+  }
+
+  /**
+   * MerchantUser createMany
+   */
+  export type MerchantUserCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MerchantUsers.
+     */
+    data: MerchantUserCreateManyInput | MerchantUserCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MerchantUser createManyAndReturn
+   */
+  export type MerchantUserCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MerchantUser
+     */
+    select?: MerchantUserSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many MerchantUsers.
+     */
+    data: MerchantUserCreateManyInput | MerchantUserCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MerchantUserIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MerchantUser update
+   */
+  export type MerchantUserUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MerchantUser
+     */
+    select?: MerchantUserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MerchantUserInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MerchantUser.
+     */
+    data: XOR<MerchantUserUpdateInput, MerchantUserUncheckedUpdateInput>
+    /**
+     * Choose, which MerchantUser to update.
+     */
+    where: MerchantUserWhereUniqueInput
+  }
+
+  /**
+   * MerchantUser updateMany
+   */
+  export type MerchantUserUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MerchantUsers.
+     */
+    data: XOR<MerchantUserUpdateManyMutationInput, MerchantUserUncheckedUpdateManyInput>
+    /**
+     * Filter which MerchantUsers to update
+     */
+    where?: MerchantUserWhereInput
+  }
+
+  /**
+   * MerchantUser upsert
+   */
+  export type MerchantUserUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MerchantUser
+     */
+    select?: MerchantUserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MerchantUserInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MerchantUser to update in case it exists.
+     */
+    where: MerchantUserWhereUniqueInput
+    /**
+     * In case the MerchantUser found by the `where` argument doesn't exist, create a new MerchantUser with this data.
+     */
+    create: XOR<MerchantUserCreateInput, MerchantUserUncheckedCreateInput>
+    /**
+     * In case the MerchantUser was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MerchantUserUpdateInput, MerchantUserUncheckedUpdateInput>
+  }
+
+  /**
+   * MerchantUser delete
+   */
+  export type MerchantUserDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MerchantUser
+     */
+    select?: MerchantUserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MerchantUserInclude<ExtArgs> | null
+    /**
+     * Filter which MerchantUser to delete.
+     */
+    where: MerchantUserWhereUniqueInput
+  }
+
+  /**
+   * MerchantUser deleteMany
+   */
+  export type MerchantUserDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MerchantUsers to delete
+     */
+    where?: MerchantUserWhereInput
+  }
+
+  /**
+   * MerchantUser without action
+   */
+  export type MerchantUserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MerchantUser
+     */
+    select?: MerchantUserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MerchantUserInclude<ExtArgs> | null
   }
 
 
@@ -26819,6 +33246,3624 @@ export namespace Prisma {
 
 
   /**
+   * Model DomainEventOutbox
+   */
+
+  export type AggregateDomainEventOutbox = {
+    _count: DomainEventOutboxCountAggregateOutputType | null
+    _avg: DomainEventOutboxAvgAggregateOutputType | null
+    _sum: DomainEventOutboxSumAggregateOutputType | null
+    _min: DomainEventOutboxMinAggregateOutputType | null
+    _max: DomainEventOutboxMaxAggregateOutputType | null
+  }
+
+  export type DomainEventOutboxAvgAggregateOutputType = {
+    attempts: number | null
+  }
+
+  export type DomainEventOutboxSumAggregateOutputType = {
+    attempts: number | null
+  }
+
+  export type DomainEventOutboxMinAggregateOutputType = {
+    id: string | null
+    stream: string | null
+    createdAt: Date | null
+    availableAt: Date | null
+    publishedAt: Date | null
+    attempts: number | null
+    lastError: string | null
+  }
+
+  export type DomainEventOutboxMaxAggregateOutputType = {
+    id: string | null
+    stream: string | null
+    createdAt: Date | null
+    availableAt: Date | null
+    publishedAt: Date | null
+    attempts: number | null
+    lastError: string | null
+  }
+
+  export type DomainEventOutboxCountAggregateOutputType = {
+    id: number
+    stream: number
+    envelope: number
+    createdAt: number
+    availableAt: number
+    publishedAt: number
+    attempts: number
+    lastError: number
+    _all: number
+  }
+
+
+  export type DomainEventOutboxAvgAggregateInputType = {
+    attempts?: true
+  }
+
+  export type DomainEventOutboxSumAggregateInputType = {
+    attempts?: true
+  }
+
+  export type DomainEventOutboxMinAggregateInputType = {
+    id?: true
+    stream?: true
+    createdAt?: true
+    availableAt?: true
+    publishedAt?: true
+    attempts?: true
+    lastError?: true
+  }
+
+  export type DomainEventOutboxMaxAggregateInputType = {
+    id?: true
+    stream?: true
+    createdAt?: true
+    availableAt?: true
+    publishedAt?: true
+    attempts?: true
+    lastError?: true
+  }
+
+  export type DomainEventOutboxCountAggregateInputType = {
+    id?: true
+    stream?: true
+    envelope?: true
+    createdAt?: true
+    availableAt?: true
+    publishedAt?: true
+    attempts?: true
+    lastError?: true
+    _all?: true
+  }
+
+  export type DomainEventOutboxAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventOutbox to aggregate.
+     */
+    where?: DomainEventOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventOutboxes to fetch.
+     */
+    orderBy?: DomainEventOutboxOrderByWithRelationInput | DomainEventOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DomainEventOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventOutboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DomainEventOutboxes
+    **/
+    _count?: true | DomainEventOutboxCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DomainEventOutboxAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DomainEventOutboxSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DomainEventOutboxMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DomainEventOutboxMaxAggregateInputType
+  }
+
+  export type GetDomainEventOutboxAggregateType<T extends DomainEventOutboxAggregateArgs> = {
+        [P in keyof T & keyof AggregateDomainEventOutbox]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDomainEventOutbox[P]>
+      : GetScalarType<T[P], AggregateDomainEventOutbox[P]>
+  }
+
+
+
+
+  export type DomainEventOutboxGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DomainEventOutboxWhereInput
+    orderBy?: DomainEventOutboxOrderByWithAggregationInput | DomainEventOutboxOrderByWithAggregationInput[]
+    by: DomainEventOutboxScalarFieldEnum[] | DomainEventOutboxScalarFieldEnum
+    having?: DomainEventOutboxScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DomainEventOutboxCountAggregateInputType | true
+    _avg?: DomainEventOutboxAvgAggregateInputType
+    _sum?: DomainEventOutboxSumAggregateInputType
+    _min?: DomainEventOutboxMinAggregateInputType
+    _max?: DomainEventOutboxMaxAggregateInputType
+  }
+
+  export type DomainEventOutboxGroupByOutputType = {
+    id: string
+    stream: string
+    envelope: JsonValue
+    createdAt: Date
+    availableAt: Date
+    publishedAt: Date | null
+    attempts: number
+    lastError: string | null
+    _count: DomainEventOutboxCountAggregateOutputType | null
+    _avg: DomainEventOutboxAvgAggregateOutputType | null
+    _sum: DomainEventOutboxSumAggregateOutputType | null
+    _min: DomainEventOutboxMinAggregateOutputType | null
+    _max: DomainEventOutboxMaxAggregateOutputType | null
+  }
+
+  type GetDomainEventOutboxGroupByPayload<T extends DomainEventOutboxGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DomainEventOutboxGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DomainEventOutboxGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DomainEventOutboxGroupByOutputType[P]>
+            : GetScalarType<T[P], DomainEventOutboxGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DomainEventOutboxSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    stream?: boolean
+    envelope?: boolean
+    createdAt?: boolean
+    availableAt?: boolean
+    publishedAt?: boolean
+    attempts?: boolean
+    lastError?: boolean
+  }, ExtArgs["result"]["domainEventOutbox"]>
+
+  export type DomainEventOutboxSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    stream?: boolean
+    envelope?: boolean
+    createdAt?: boolean
+    availableAt?: boolean
+    publishedAt?: boolean
+    attempts?: boolean
+    lastError?: boolean
+  }, ExtArgs["result"]["domainEventOutbox"]>
+
+  export type DomainEventOutboxSelectScalar = {
+    id?: boolean
+    stream?: boolean
+    envelope?: boolean
+    createdAt?: boolean
+    availableAt?: boolean
+    publishedAt?: boolean
+    attempts?: boolean
+    lastError?: boolean
+  }
+
+
+  export type $DomainEventOutboxPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DomainEventOutbox"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      stream: string
+      envelope: Prisma.JsonValue
+      createdAt: Date
+      availableAt: Date
+      publishedAt: Date | null
+      attempts: number
+      lastError: string | null
+    }, ExtArgs["result"]["domainEventOutbox"]>
+    composites: {}
+  }
+
+  type DomainEventOutboxGetPayload<S extends boolean | null | undefined | DomainEventOutboxDefaultArgs> = $Result.GetResult<Prisma.$DomainEventOutboxPayload, S>
+
+  type DomainEventOutboxCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<DomainEventOutboxFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: DomainEventOutboxCountAggregateInputType | true
+    }
+
+  export interface DomainEventOutboxDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DomainEventOutbox'], meta: { name: 'DomainEventOutbox' } }
+    /**
+     * Find zero or one DomainEventOutbox that matches the filter.
+     * @param {DomainEventOutboxFindUniqueArgs} args - Arguments to find a DomainEventOutbox
+     * @example
+     * // Get one DomainEventOutbox
+     * const domainEventOutbox = await prisma.domainEventOutbox.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DomainEventOutboxFindUniqueArgs>(args: SelectSubset<T, DomainEventOutboxFindUniqueArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one DomainEventOutbox that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {DomainEventOutboxFindUniqueOrThrowArgs} args - Arguments to find a DomainEventOutbox
+     * @example
+     * // Get one DomainEventOutbox
+     * const domainEventOutbox = await prisma.domainEventOutbox.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DomainEventOutboxFindUniqueOrThrowArgs>(args: SelectSubset<T, DomainEventOutboxFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first DomainEventOutbox that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventOutboxFindFirstArgs} args - Arguments to find a DomainEventOutbox
+     * @example
+     * // Get one DomainEventOutbox
+     * const domainEventOutbox = await prisma.domainEventOutbox.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DomainEventOutboxFindFirstArgs>(args?: SelectSubset<T, DomainEventOutboxFindFirstArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first DomainEventOutbox that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventOutboxFindFirstOrThrowArgs} args - Arguments to find a DomainEventOutbox
+     * @example
+     * // Get one DomainEventOutbox
+     * const domainEventOutbox = await prisma.domainEventOutbox.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DomainEventOutboxFindFirstOrThrowArgs>(args?: SelectSubset<T, DomainEventOutboxFindFirstOrThrowArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more DomainEventOutboxes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventOutboxFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DomainEventOutboxes
+     * const domainEventOutboxes = await prisma.domainEventOutbox.findMany()
+     * 
+     * // Get first 10 DomainEventOutboxes
+     * const domainEventOutboxes = await prisma.domainEventOutbox.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const domainEventOutboxWithIdOnly = await prisma.domainEventOutbox.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DomainEventOutboxFindManyArgs>(args?: SelectSubset<T, DomainEventOutboxFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a DomainEventOutbox.
+     * @param {DomainEventOutboxCreateArgs} args - Arguments to create a DomainEventOutbox.
+     * @example
+     * // Create one DomainEventOutbox
+     * const DomainEventOutbox = await prisma.domainEventOutbox.create({
+     *   data: {
+     *     // ... data to create a DomainEventOutbox
+     *   }
+     * })
+     * 
+     */
+    create<T extends DomainEventOutboxCreateArgs>(args: SelectSubset<T, DomainEventOutboxCreateArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many DomainEventOutboxes.
+     * @param {DomainEventOutboxCreateManyArgs} args - Arguments to create many DomainEventOutboxes.
+     * @example
+     * // Create many DomainEventOutboxes
+     * const domainEventOutbox = await prisma.domainEventOutbox.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DomainEventOutboxCreateManyArgs>(args?: SelectSubset<T, DomainEventOutboxCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DomainEventOutboxes and returns the data saved in the database.
+     * @param {DomainEventOutboxCreateManyAndReturnArgs} args - Arguments to create many DomainEventOutboxes.
+     * @example
+     * // Create many DomainEventOutboxes
+     * const domainEventOutbox = await prisma.domainEventOutbox.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DomainEventOutboxes and only return the `id`
+     * const domainEventOutboxWithIdOnly = await prisma.domainEventOutbox.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DomainEventOutboxCreateManyAndReturnArgs>(args?: SelectSubset<T, DomainEventOutboxCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a DomainEventOutbox.
+     * @param {DomainEventOutboxDeleteArgs} args - Arguments to delete one DomainEventOutbox.
+     * @example
+     * // Delete one DomainEventOutbox
+     * const DomainEventOutbox = await prisma.domainEventOutbox.delete({
+     *   where: {
+     *     // ... filter to delete one DomainEventOutbox
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DomainEventOutboxDeleteArgs>(args: SelectSubset<T, DomainEventOutboxDeleteArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one DomainEventOutbox.
+     * @param {DomainEventOutboxUpdateArgs} args - Arguments to update one DomainEventOutbox.
+     * @example
+     * // Update one DomainEventOutbox
+     * const domainEventOutbox = await prisma.domainEventOutbox.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DomainEventOutboxUpdateArgs>(args: SelectSubset<T, DomainEventOutboxUpdateArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more DomainEventOutboxes.
+     * @param {DomainEventOutboxDeleteManyArgs} args - Arguments to filter DomainEventOutboxes to delete.
+     * @example
+     * // Delete a few DomainEventOutboxes
+     * const { count } = await prisma.domainEventOutbox.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DomainEventOutboxDeleteManyArgs>(args?: SelectSubset<T, DomainEventOutboxDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DomainEventOutboxes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventOutboxUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DomainEventOutboxes
+     * const domainEventOutbox = await prisma.domainEventOutbox.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DomainEventOutboxUpdateManyArgs>(args: SelectSubset<T, DomainEventOutboxUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one DomainEventOutbox.
+     * @param {DomainEventOutboxUpsertArgs} args - Arguments to update or create a DomainEventOutbox.
+     * @example
+     * // Update or create a DomainEventOutbox
+     * const domainEventOutbox = await prisma.domainEventOutbox.upsert({
+     *   create: {
+     *     // ... data to create a DomainEventOutbox
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DomainEventOutbox we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DomainEventOutboxUpsertArgs>(args: SelectSubset<T, DomainEventOutboxUpsertArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of DomainEventOutboxes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventOutboxCountArgs} args - Arguments to filter DomainEventOutboxes to count.
+     * @example
+     * // Count the number of DomainEventOutboxes
+     * const count = await prisma.domainEventOutbox.count({
+     *   where: {
+     *     // ... the filter for the DomainEventOutboxes we want to count
+     *   }
+     * })
+    **/
+    count<T extends DomainEventOutboxCountArgs>(
+      args?: Subset<T, DomainEventOutboxCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DomainEventOutboxCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DomainEventOutbox.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventOutboxAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DomainEventOutboxAggregateArgs>(args: Subset<T, DomainEventOutboxAggregateArgs>): Prisma.PrismaPromise<GetDomainEventOutboxAggregateType<T>>
+
+    /**
+     * Group by DomainEventOutbox.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventOutboxGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DomainEventOutboxGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DomainEventOutboxGroupByArgs['orderBy'] }
+        : { orderBy?: DomainEventOutboxGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DomainEventOutboxGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDomainEventOutboxGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DomainEventOutbox model
+   */
+  readonly fields: DomainEventOutboxFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DomainEventOutbox.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DomainEventOutboxClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DomainEventOutbox model
+   */ 
+  interface DomainEventOutboxFieldRefs {
+    readonly id: FieldRef<"DomainEventOutbox", 'String'>
+    readonly stream: FieldRef<"DomainEventOutbox", 'String'>
+    readonly envelope: FieldRef<"DomainEventOutbox", 'Json'>
+    readonly createdAt: FieldRef<"DomainEventOutbox", 'DateTime'>
+    readonly availableAt: FieldRef<"DomainEventOutbox", 'DateTime'>
+    readonly publishedAt: FieldRef<"DomainEventOutbox", 'DateTime'>
+    readonly attempts: FieldRef<"DomainEventOutbox", 'Int'>
+    readonly lastError: FieldRef<"DomainEventOutbox", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DomainEventOutbox findUnique
+   */
+  export type DomainEventOutboxFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventOutbox to fetch.
+     */
+    where: DomainEventOutboxWhereUniqueInput
+  }
+
+  /**
+   * DomainEventOutbox findUniqueOrThrow
+   */
+  export type DomainEventOutboxFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventOutbox to fetch.
+     */
+    where: DomainEventOutboxWhereUniqueInput
+  }
+
+  /**
+   * DomainEventOutbox findFirst
+   */
+  export type DomainEventOutboxFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventOutbox to fetch.
+     */
+    where?: DomainEventOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventOutboxes to fetch.
+     */
+    orderBy?: DomainEventOutboxOrderByWithRelationInput | DomainEventOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventOutboxes.
+     */
+    cursor?: DomainEventOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventOutboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventOutboxes.
+     */
+    distinct?: DomainEventOutboxScalarFieldEnum | DomainEventOutboxScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventOutbox findFirstOrThrow
+   */
+  export type DomainEventOutboxFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventOutbox to fetch.
+     */
+    where?: DomainEventOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventOutboxes to fetch.
+     */
+    orderBy?: DomainEventOutboxOrderByWithRelationInput | DomainEventOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventOutboxes.
+     */
+    cursor?: DomainEventOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventOutboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventOutboxes.
+     */
+    distinct?: DomainEventOutboxScalarFieldEnum | DomainEventOutboxScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventOutbox findMany
+   */
+  export type DomainEventOutboxFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventOutboxes to fetch.
+     */
+    where?: DomainEventOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventOutboxes to fetch.
+     */
+    orderBy?: DomainEventOutboxOrderByWithRelationInput | DomainEventOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DomainEventOutboxes.
+     */
+    cursor?: DomainEventOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventOutboxes.
+     */
+    skip?: number
+    distinct?: DomainEventOutboxScalarFieldEnum | DomainEventOutboxScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventOutbox create
+   */
+  export type DomainEventOutboxCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * The data needed to create a DomainEventOutbox.
+     */
+    data: XOR<DomainEventOutboxCreateInput, DomainEventOutboxUncheckedCreateInput>
+  }
+
+  /**
+   * DomainEventOutbox createMany
+   */
+  export type DomainEventOutboxCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DomainEventOutboxes.
+     */
+    data: DomainEventOutboxCreateManyInput | DomainEventOutboxCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventOutbox createManyAndReturn
+   */
+  export type DomainEventOutboxCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many DomainEventOutboxes.
+     */
+    data: DomainEventOutboxCreateManyInput | DomainEventOutboxCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventOutbox update
+   */
+  export type DomainEventOutboxUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * The data needed to update a DomainEventOutbox.
+     */
+    data: XOR<DomainEventOutboxUpdateInput, DomainEventOutboxUncheckedUpdateInput>
+    /**
+     * Choose, which DomainEventOutbox to update.
+     */
+    where: DomainEventOutboxWhereUniqueInput
+  }
+
+  /**
+   * DomainEventOutbox updateMany
+   */
+  export type DomainEventOutboxUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DomainEventOutboxes.
+     */
+    data: XOR<DomainEventOutboxUpdateManyMutationInput, DomainEventOutboxUncheckedUpdateManyInput>
+    /**
+     * Filter which DomainEventOutboxes to update
+     */
+    where?: DomainEventOutboxWhereInput
+  }
+
+  /**
+   * DomainEventOutbox upsert
+   */
+  export type DomainEventOutboxUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * The filter to search for the DomainEventOutbox to update in case it exists.
+     */
+    where: DomainEventOutboxWhereUniqueInput
+    /**
+     * In case the DomainEventOutbox found by the `where` argument doesn't exist, create a new DomainEventOutbox with this data.
+     */
+    create: XOR<DomainEventOutboxCreateInput, DomainEventOutboxUncheckedCreateInput>
+    /**
+     * In case the DomainEventOutbox was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DomainEventOutboxUpdateInput, DomainEventOutboxUncheckedUpdateInput>
+  }
+
+  /**
+   * DomainEventOutbox delete
+   */
+  export type DomainEventOutboxDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * Filter which DomainEventOutbox to delete.
+     */
+    where: DomainEventOutboxWhereUniqueInput
+  }
+
+  /**
+   * DomainEventOutbox deleteMany
+   */
+  export type DomainEventOutboxDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventOutboxes to delete
+     */
+    where?: DomainEventOutboxWhereInput
+  }
+
+  /**
+   * DomainEventOutbox without action
+   */
+  export type DomainEventOutboxDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DomainEventReceipt
+   */
+
+  export type AggregateDomainEventReceipt = {
+    _count: DomainEventReceiptCountAggregateOutputType | null
+    _min: DomainEventReceiptMinAggregateOutputType | null
+    _max: DomainEventReceiptMaxAggregateOutputType | null
+  }
+
+  export type DomainEventReceiptMinAggregateOutputType = {
+    id: string | null
+    processedAt: Date | null
+  }
+
+  export type DomainEventReceiptMaxAggregateOutputType = {
+    id: string | null
+    processedAt: Date | null
+  }
+
+  export type DomainEventReceiptCountAggregateOutputType = {
+    id: number
+    processedAt: number
+    _all: number
+  }
+
+
+  export type DomainEventReceiptMinAggregateInputType = {
+    id?: true
+    processedAt?: true
+  }
+
+  export type DomainEventReceiptMaxAggregateInputType = {
+    id?: true
+    processedAt?: true
+  }
+
+  export type DomainEventReceiptCountAggregateInputType = {
+    id?: true
+    processedAt?: true
+    _all?: true
+  }
+
+  export type DomainEventReceiptAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventReceipt to aggregate.
+     */
+    where?: DomainEventReceiptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventReceipts to fetch.
+     */
+    orderBy?: DomainEventReceiptOrderByWithRelationInput | DomainEventReceiptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DomainEventReceiptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventReceipts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventReceipts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DomainEventReceipts
+    **/
+    _count?: true | DomainEventReceiptCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DomainEventReceiptMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DomainEventReceiptMaxAggregateInputType
+  }
+
+  export type GetDomainEventReceiptAggregateType<T extends DomainEventReceiptAggregateArgs> = {
+        [P in keyof T & keyof AggregateDomainEventReceipt]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDomainEventReceipt[P]>
+      : GetScalarType<T[P], AggregateDomainEventReceipt[P]>
+  }
+
+
+
+
+  export type DomainEventReceiptGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DomainEventReceiptWhereInput
+    orderBy?: DomainEventReceiptOrderByWithAggregationInput | DomainEventReceiptOrderByWithAggregationInput[]
+    by: DomainEventReceiptScalarFieldEnum[] | DomainEventReceiptScalarFieldEnum
+    having?: DomainEventReceiptScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DomainEventReceiptCountAggregateInputType | true
+    _min?: DomainEventReceiptMinAggregateInputType
+    _max?: DomainEventReceiptMaxAggregateInputType
+  }
+
+  export type DomainEventReceiptGroupByOutputType = {
+    id: string
+    processedAt: Date
+    _count: DomainEventReceiptCountAggregateOutputType | null
+    _min: DomainEventReceiptMinAggregateOutputType | null
+    _max: DomainEventReceiptMaxAggregateOutputType | null
+  }
+
+  type GetDomainEventReceiptGroupByPayload<T extends DomainEventReceiptGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DomainEventReceiptGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DomainEventReceiptGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DomainEventReceiptGroupByOutputType[P]>
+            : GetScalarType<T[P], DomainEventReceiptGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DomainEventReceiptSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    processedAt?: boolean
+  }, ExtArgs["result"]["domainEventReceipt"]>
+
+  export type DomainEventReceiptSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    processedAt?: boolean
+  }, ExtArgs["result"]["domainEventReceipt"]>
+
+  export type DomainEventReceiptSelectScalar = {
+    id?: boolean
+    processedAt?: boolean
+  }
+
+
+  export type $DomainEventReceiptPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DomainEventReceipt"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      processedAt: Date
+    }, ExtArgs["result"]["domainEventReceipt"]>
+    composites: {}
+  }
+
+  type DomainEventReceiptGetPayload<S extends boolean | null | undefined | DomainEventReceiptDefaultArgs> = $Result.GetResult<Prisma.$DomainEventReceiptPayload, S>
+
+  type DomainEventReceiptCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<DomainEventReceiptFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: DomainEventReceiptCountAggregateInputType | true
+    }
+
+  export interface DomainEventReceiptDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DomainEventReceipt'], meta: { name: 'DomainEventReceipt' } }
+    /**
+     * Find zero or one DomainEventReceipt that matches the filter.
+     * @param {DomainEventReceiptFindUniqueArgs} args - Arguments to find a DomainEventReceipt
+     * @example
+     * // Get one DomainEventReceipt
+     * const domainEventReceipt = await prisma.domainEventReceipt.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DomainEventReceiptFindUniqueArgs>(args: SelectSubset<T, DomainEventReceiptFindUniqueArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one DomainEventReceipt that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {DomainEventReceiptFindUniqueOrThrowArgs} args - Arguments to find a DomainEventReceipt
+     * @example
+     * // Get one DomainEventReceipt
+     * const domainEventReceipt = await prisma.domainEventReceipt.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DomainEventReceiptFindUniqueOrThrowArgs>(args: SelectSubset<T, DomainEventReceiptFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first DomainEventReceipt that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventReceiptFindFirstArgs} args - Arguments to find a DomainEventReceipt
+     * @example
+     * // Get one DomainEventReceipt
+     * const domainEventReceipt = await prisma.domainEventReceipt.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DomainEventReceiptFindFirstArgs>(args?: SelectSubset<T, DomainEventReceiptFindFirstArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first DomainEventReceipt that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventReceiptFindFirstOrThrowArgs} args - Arguments to find a DomainEventReceipt
+     * @example
+     * // Get one DomainEventReceipt
+     * const domainEventReceipt = await prisma.domainEventReceipt.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DomainEventReceiptFindFirstOrThrowArgs>(args?: SelectSubset<T, DomainEventReceiptFindFirstOrThrowArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more DomainEventReceipts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventReceiptFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DomainEventReceipts
+     * const domainEventReceipts = await prisma.domainEventReceipt.findMany()
+     * 
+     * // Get first 10 DomainEventReceipts
+     * const domainEventReceipts = await prisma.domainEventReceipt.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const domainEventReceiptWithIdOnly = await prisma.domainEventReceipt.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DomainEventReceiptFindManyArgs>(args?: SelectSubset<T, DomainEventReceiptFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a DomainEventReceipt.
+     * @param {DomainEventReceiptCreateArgs} args - Arguments to create a DomainEventReceipt.
+     * @example
+     * // Create one DomainEventReceipt
+     * const DomainEventReceipt = await prisma.domainEventReceipt.create({
+     *   data: {
+     *     // ... data to create a DomainEventReceipt
+     *   }
+     * })
+     * 
+     */
+    create<T extends DomainEventReceiptCreateArgs>(args: SelectSubset<T, DomainEventReceiptCreateArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many DomainEventReceipts.
+     * @param {DomainEventReceiptCreateManyArgs} args - Arguments to create many DomainEventReceipts.
+     * @example
+     * // Create many DomainEventReceipts
+     * const domainEventReceipt = await prisma.domainEventReceipt.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DomainEventReceiptCreateManyArgs>(args?: SelectSubset<T, DomainEventReceiptCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DomainEventReceipts and returns the data saved in the database.
+     * @param {DomainEventReceiptCreateManyAndReturnArgs} args - Arguments to create many DomainEventReceipts.
+     * @example
+     * // Create many DomainEventReceipts
+     * const domainEventReceipt = await prisma.domainEventReceipt.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DomainEventReceipts and only return the `id`
+     * const domainEventReceiptWithIdOnly = await prisma.domainEventReceipt.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DomainEventReceiptCreateManyAndReturnArgs>(args?: SelectSubset<T, DomainEventReceiptCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a DomainEventReceipt.
+     * @param {DomainEventReceiptDeleteArgs} args - Arguments to delete one DomainEventReceipt.
+     * @example
+     * // Delete one DomainEventReceipt
+     * const DomainEventReceipt = await prisma.domainEventReceipt.delete({
+     *   where: {
+     *     // ... filter to delete one DomainEventReceipt
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DomainEventReceiptDeleteArgs>(args: SelectSubset<T, DomainEventReceiptDeleteArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one DomainEventReceipt.
+     * @param {DomainEventReceiptUpdateArgs} args - Arguments to update one DomainEventReceipt.
+     * @example
+     * // Update one DomainEventReceipt
+     * const domainEventReceipt = await prisma.domainEventReceipt.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DomainEventReceiptUpdateArgs>(args: SelectSubset<T, DomainEventReceiptUpdateArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more DomainEventReceipts.
+     * @param {DomainEventReceiptDeleteManyArgs} args - Arguments to filter DomainEventReceipts to delete.
+     * @example
+     * // Delete a few DomainEventReceipts
+     * const { count } = await prisma.domainEventReceipt.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DomainEventReceiptDeleteManyArgs>(args?: SelectSubset<T, DomainEventReceiptDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DomainEventReceipts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventReceiptUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DomainEventReceipts
+     * const domainEventReceipt = await prisma.domainEventReceipt.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DomainEventReceiptUpdateManyArgs>(args: SelectSubset<T, DomainEventReceiptUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one DomainEventReceipt.
+     * @param {DomainEventReceiptUpsertArgs} args - Arguments to update or create a DomainEventReceipt.
+     * @example
+     * // Update or create a DomainEventReceipt
+     * const domainEventReceipt = await prisma.domainEventReceipt.upsert({
+     *   create: {
+     *     // ... data to create a DomainEventReceipt
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DomainEventReceipt we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DomainEventReceiptUpsertArgs>(args: SelectSubset<T, DomainEventReceiptUpsertArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of DomainEventReceipts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventReceiptCountArgs} args - Arguments to filter DomainEventReceipts to count.
+     * @example
+     * // Count the number of DomainEventReceipts
+     * const count = await prisma.domainEventReceipt.count({
+     *   where: {
+     *     // ... the filter for the DomainEventReceipts we want to count
+     *   }
+     * })
+    **/
+    count<T extends DomainEventReceiptCountArgs>(
+      args?: Subset<T, DomainEventReceiptCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DomainEventReceiptCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DomainEventReceipt.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventReceiptAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DomainEventReceiptAggregateArgs>(args: Subset<T, DomainEventReceiptAggregateArgs>): Prisma.PrismaPromise<GetDomainEventReceiptAggregateType<T>>
+
+    /**
+     * Group by DomainEventReceipt.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventReceiptGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DomainEventReceiptGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DomainEventReceiptGroupByArgs['orderBy'] }
+        : { orderBy?: DomainEventReceiptGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DomainEventReceiptGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDomainEventReceiptGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DomainEventReceipt model
+   */
+  readonly fields: DomainEventReceiptFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DomainEventReceipt.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DomainEventReceiptClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DomainEventReceipt model
+   */ 
+  interface DomainEventReceiptFieldRefs {
+    readonly id: FieldRef<"DomainEventReceipt", 'String'>
+    readonly processedAt: FieldRef<"DomainEventReceipt", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DomainEventReceipt findUnique
+   */
+  export type DomainEventReceiptFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventReceipt to fetch.
+     */
+    where: DomainEventReceiptWhereUniqueInput
+  }
+
+  /**
+   * DomainEventReceipt findUniqueOrThrow
+   */
+  export type DomainEventReceiptFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventReceipt to fetch.
+     */
+    where: DomainEventReceiptWhereUniqueInput
+  }
+
+  /**
+   * DomainEventReceipt findFirst
+   */
+  export type DomainEventReceiptFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventReceipt to fetch.
+     */
+    where?: DomainEventReceiptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventReceipts to fetch.
+     */
+    orderBy?: DomainEventReceiptOrderByWithRelationInput | DomainEventReceiptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventReceipts.
+     */
+    cursor?: DomainEventReceiptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventReceipts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventReceipts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventReceipts.
+     */
+    distinct?: DomainEventReceiptScalarFieldEnum | DomainEventReceiptScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventReceipt findFirstOrThrow
+   */
+  export type DomainEventReceiptFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventReceipt to fetch.
+     */
+    where?: DomainEventReceiptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventReceipts to fetch.
+     */
+    orderBy?: DomainEventReceiptOrderByWithRelationInput | DomainEventReceiptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventReceipts.
+     */
+    cursor?: DomainEventReceiptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventReceipts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventReceipts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventReceipts.
+     */
+    distinct?: DomainEventReceiptScalarFieldEnum | DomainEventReceiptScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventReceipt findMany
+   */
+  export type DomainEventReceiptFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventReceipts to fetch.
+     */
+    where?: DomainEventReceiptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventReceipts to fetch.
+     */
+    orderBy?: DomainEventReceiptOrderByWithRelationInput | DomainEventReceiptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DomainEventReceipts.
+     */
+    cursor?: DomainEventReceiptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventReceipts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventReceipts.
+     */
+    skip?: number
+    distinct?: DomainEventReceiptScalarFieldEnum | DomainEventReceiptScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventReceipt create
+   */
+  export type DomainEventReceiptCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * The data needed to create a DomainEventReceipt.
+     */
+    data: XOR<DomainEventReceiptCreateInput, DomainEventReceiptUncheckedCreateInput>
+  }
+
+  /**
+   * DomainEventReceipt createMany
+   */
+  export type DomainEventReceiptCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DomainEventReceipts.
+     */
+    data: DomainEventReceiptCreateManyInput | DomainEventReceiptCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventReceipt createManyAndReturn
+   */
+  export type DomainEventReceiptCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many DomainEventReceipts.
+     */
+    data: DomainEventReceiptCreateManyInput | DomainEventReceiptCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventReceipt update
+   */
+  export type DomainEventReceiptUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * The data needed to update a DomainEventReceipt.
+     */
+    data: XOR<DomainEventReceiptUpdateInput, DomainEventReceiptUncheckedUpdateInput>
+    /**
+     * Choose, which DomainEventReceipt to update.
+     */
+    where: DomainEventReceiptWhereUniqueInput
+  }
+
+  /**
+   * DomainEventReceipt updateMany
+   */
+  export type DomainEventReceiptUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DomainEventReceipts.
+     */
+    data: XOR<DomainEventReceiptUpdateManyMutationInput, DomainEventReceiptUncheckedUpdateManyInput>
+    /**
+     * Filter which DomainEventReceipts to update
+     */
+    where?: DomainEventReceiptWhereInput
+  }
+
+  /**
+   * DomainEventReceipt upsert
+   */
+  export type DomainEventReceiptUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * The filter to search for the DomainEventReceipt to update in case it exists.
+     */
+    where: DomainEventReceiptWhereUniqueInput
+    /**
+     * In case the DomainEventReceipt found by the `where` argument doesn't exist, create a new DomainEventReceipt with this data.
+     */
+    create: XOR<DomainEventReceiptCreateInput, DomainEventReceiptUncheckedCreateInput>
+    /**
+     * In case the DomainEventReceipt was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DomainEventReceiptUpdateInput, DomainEventReceiptUncheckedUpdateInput>
+  }
+
+  /**
+   * DomainEventReceipt delete
+   */
+  export type DomainEventReceiptDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * Filter which DomainEventReceipt to delete.
+     */
+    where: DomainEventReceiptWhereUniqueInput
+  }
+
+  /**
+   * DomainEventReceipt deleteMany
+   */
+  export type DomainEventReceiptDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventReceipts to delete
+     */
+    where?: DomainEventReceiptWhereInput
+  }
+
+  /**
+   * DomainEventReceipt without action
+   */
+  export type DomainEventReceiptDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DomainEventCursor
+   */
+
+  export type AggregateDomainEventCursor = {
+    _count: DomainEventCursorCountAggregateOutputType | null
+    _avg: DomainEventCursorAvgAggregateOutputType | null
+    _sum: DomainEventCursorSumAggregateOutputType | null
+    _min: DomainEventCursorMinAggregateOutputType | null
+    _max: DomainEventCursorMaxAggregateOutputType | null
+  }
+
+  export type DomainEventCursorAvgAggregateOutputType = {
+    version: number | null
+  }
+
+  export type DomainEventCursorSumAggregateOutputType = {
+    version: number | null
+  }
+
+  export type DomainEventCursorMinAggregateOutputType = {
+    subject: string | null
+    version: number | null
+    occurredAt: Date | null
+  }
+
+  export type DomainEventCursorMaxAggregateOutputType = {
+    subject: string | null
+    version: number | null
+    occurredAt: Date | null
+  }
+
+  export type DomainEventCursorCountAggregateOutputType = {
+    subject: number
+    version: number
+    occurredAt: number
+    _all: number
+  }
+
+
+  export type DomainEventCursorAvgAggregateInputType = {
+    version?: true
+  }
+
+  export type DomainEventCursorSumAggregateInputType = {
+    version?: true
+  }
+
+  export type DomainEventCursorMinAggregateInputType = {
+    subject?: true
+    version?: true
+    occurredAt?: true
+  }
+
+  export type DomainEventCursorMaxAggregateInputType = {
+    subject?: true
+    version?: true
+    occurredAt?: true
+  }
+
+  export type DomainEventCursorCountAggregateInputType = {
+    subject?: true
+    version?: true
+    occurredAt?: true
+    _all?: true
+  }
+
+  export type DomainEventCursorAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventCursor to aggregate.
+     */
+    where?: DomainEventCursorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventCursors to fetch.
+     */
+    orderBy?: DomainEventCursorOrderByWithRelationInput | DomainEventCursorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DomainEventCursorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventCursors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventCursors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DomainEventCursors
+    **/
+    _count?: true | DomainEventCursorCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DomainEventCursorAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DomainEventCursorSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DomainEventCursorMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DomainEventCursorMaxAggregateInputType
+  }
+
+  export type GetDomainEventCursorAggregateType<T extends DomainEventCursorAggregateArgs> = {
+        [P in keyof T & keyof AggregateDomainEventCursor]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDomainEventCursor[P]>
+      : GetScalarType<T[P], AggregateDomainEventCursor[P]>
+  }
+
+
+
+
+  export type DomainEventCursorGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DomainEventCursorWhereInput
+    orderBy?: DomainEventCursorOrderByWithAggregationInput | DomainEventCursorOrderByWithAggregationInput[]
+    by: DomainEventCursorScalarFieldEnum[] | DomainEventCursorScalarFieldEnum
+    having?: DomainEventCursorScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DomainEventCursorCountAggregateInputType | true
+    _avg?: DomainEventCursorAvgAggregateInputType
+    _sum?: DomainEventCursorSumAggregateInputType
+    _min?: DomainEventCursorMinAggregateInputType
+    _max?: DomainEventCursorMaxAggregateInputType
+  }
+
+  export type DomainEventCursorGroupByOutputType = {
+    subject: string
+    version: number
+    occurredAt: Date
+    _count: DomainEventCursorCountAggregateOutputType | null
+    _avg: DomainEventCursorAvgAggregateOutputType | null
+    _sum: DomainEventCursorSumAggregateOutputType | null
+    _min: DomainEventCursorMinAggregateOutputType | null
+    _max: DomainEventCursorMaxAggregateOutputType | null
+  }
+
+  type GetDomainEventCursorGroupByPayload<T extends DomainEventCursorGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DomainEventCursorGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DomainEventCursorGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DomainEventCursorGroupByOutputType[P]>
+            : GetScalarType<T[P], DomainEventCursorGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DomainEventCursorSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    subject?: boolean
+    version?: boolean
+    occurredAt?: boolean
+  }, ExtArgs["result"]["domainEventCursor"]>
+
+  export type DomainEventCursorSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    subject?: boolean
+    version?: boolean
+    occurredAt?: boolean
+  }, ExtArgs["result"]["domainEventCursor"]>
+
+  export type DomainEventCursorSelectScalar = {
+    subject?: boolean
+    version?: boolean
+    occurredAt?: boolean
+  }
+
+
+  export type $DomainEventCursorPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DomainEventCursor"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      subject: string
+      version: number
+      occurredAt: Date
+    }, ExtArgs["result"]["domainEventCursor"]>
+    composites: {}
+  }
+
+  type DomainEventCursorGetPayload<S extends boolean | null | undefined | DomainEventCursorDefaultArgs> = $Result.GetResult<Prisma.$DomainEventCursorPayload, S>
+
+  type DomainEventCursorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<DomainEventCursorFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: DomainEventCursorCountAggregateInputType | true
+    }
+
+  export interface DomainEventCursorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DomainEventCursor'], meta: { name: 'DomainEventCursor' } }
+    /**
+     * Find zero or one DomainEventCursor that matches the filter.
+     * @param {DomainEventCursorFindUniqueArgs} args - Arguments to find a DomainEventCursor
+     * @example
+     * // Get one DomainEventCursor
+     * const domainEventCursor = await prisma.domainEventCursor.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DomainEventCursorFindUniqueArgs>(args: SelectSubset<T, DomainEventCursorFindUniqueArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one DomainEventCursor that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {DomainEventCursorFindUniqueOrThrowArgs} args - Arguments to find a DomainEventCursor
+     * @example
+     * // Get one DomainEventCursor
+     * const domainEventCursor = await prisma.domainEventCursor.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DomainEventCursorFindUniqueOrThrowArgs>(args: SelectSubset<T, DomainEventCursorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first DomainEventCursor that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventCursorFindFirstArgs} args - Arguments to find a DomainEventCursor
+     * @example
+     * // Get one DomainEventCursor
+     * const domainEventCursor = await prisma.domainEventCursor.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DomainEventCursorFindFirstArgs>(args?: SelectSubset<T, DomainEventCursorFindFirstArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first DomainEventCursor that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventCursorFindFirstOrThrowArgs} args - Arguments to find a DomainEventCursor
+     * @example
+     * // Get one DomainEventCursor
+     * const domainEventCursor = await prisma.domainEventCursor.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DomainEventCursorFindFirstOrThrowArgs>(args?: SelectSubset<T, DomainEventCursorFindFirstOrThrowArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more DomainEventCursors that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventCursorFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DomainEventCursors
+     * const domainEventCursors = await prisma.domainEventCursor.findMany()
+     * 
+     * // Get first 10 DomainEventCursors
+     * const domainEventCursors = await prisma.domainEventCursor.findMany({ take: 10 })
+     * 
+     * // Only select the `subject`
+     * const domainEventCursorWithSubjectOnly = await prisma.domainEventCursor.findMany({ select: { subject: true } })
+     * 
+     */
+    findMany<T extends DomainEventCursorFindManyArgs>(args?: SelectSubset<T, DomainEventCursorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a DomainEventCursor.
+     * @param {DomainEventCursorCreateArgs} args - Arguments to create a DomainEventCursor.
+     * @example
+     * // Create one DomainEventCursor
+     * const DomainEventCursor = await prisma.domainEventCursor.create({
+     *   data: {
+     *     // ... data to create a DomainEventCursor
+     *   }
+     * })
+     * 
+     */
+    create<T extends DomainEventCursorCreateArgs>(args: SelectSubset<T, DomainEventCursorCreateArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many DomainEventCursors.
+     * @param {DomainEventCursorCreateManyArgs} args - Arguments to create many DomainEventCursors.
+     * @example
+     * // Create many DomainEventCursors
+     * const domainEventCursor = await prisma.domainEventCursor.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DomainEventCursorCreateManyArgs>(args?: SelectSubset<T, DomainEventCursorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DomainEventCursors and returns the data saved in the database.
+     * @param {DomainEventCursorCreateManyAndReturnArgs} args - Arguments to create many DomainEventCursors.
+     * @example
+     * // Create many DomainEventCursors
+     * const domainEventCursor = await prisma.domainEventCursor.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DomainEventCursors and only return the `subject`
+     * const domainEventCursorWithSubjectOnly = await prisma.domainEventCursor.createManyAndReturn({ 
+     *   select: { subject: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DomainEventCursorCreateManyAndReturnArgs>(args?: SelectSubset<T, DomainEventCursorCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a DomainEventCursor.
+     * @param {DomainEventCursorDeleteArgs} args - Arguments to delete one DomainEventCursor.
+     * @example
+     * // Delete one DomainEventCursor
+     * const DomainEventCursor = await prisma.domainEventCursor.delete({
+     *   where: {
+     *     // ... filter to delete one DomainEventCursor
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DomainEventCursorDeleteArgs>(args: SelectSubset<T, DomainEventCursorDeleteArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one DomainEventCursor.
+     * @param {DomainEventCursorUpdateArgs} args - Arguments to update one DomainEventCursor.
+     * @example
+     * // Update one DomainEventCursor
+     * const domainEventCursor = await prisma.domainEventCursor.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DomainEventCursorUpdateArgs>(args: SelectSubset<T, DomainEventCursorUpdateArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more DomainEventCursors.
+     * @param {DomainEventCursorDeleteManyArgs} args - Arguments to filter DomainEventCursors to delete.
+     * @example
+     * // Delete a few DomainEventCursors
+     * const { count } = await prisma.domainEventCursor.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DomainEventCursorDeleteManyArgs>(args?: SelectSubset<T, DomainEventCursorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DomainEventCursors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventCursorUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DomainEventCursors
+     * const domainEventCursor = await prisma.domainEventCursor.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DomainEventCursorUpdateManyArgs>(args: SelectSubset<T, DomainEventCursorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one DomainEventCursor.
+     * @param {DomainEventCursorUpsertArgs} args - Arguments to update or create a DomainEventCursor.
+     * @example
+     * // Update or create a DomainEventCursor
+     * const domainEventCursor = await prisma.domainEventCursor.upsert({
+     *   create: {
+     *     // ... data to create a DomainEventCursor
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DomainEventCursor we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DomainEventCursorUpsertArgs>(args: SelectSubset<T, DomainEventCursorUpsertArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of DomainEventCursors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventCursorCountArgs} args - Arguments to filter DomainEventCursors to count.
+     * @example
+     * // Count the number of DomainEventCursors
+     * const count = await prisma.domainEventCursor.count({
+     *   where: {
+     *     // ... the filter for the DomainEventCursors we want to count
+     *   }
+     * })
+    **/
+    count<T extends DomainEventCursorCountArgs>(
+      args?: Subset<T, DomainEventCursorCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DomainEventCursorCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DomainEventCursor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventCursorAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DomainEventCursorAggregateArgs>(args: Subset<T, DomainEventCursorAggregateArgs>): Prisma.PrismaPromise<GetDomainEventCursorAggregateType<T>>
+
+    /**
+     * Group by DomainEventCursor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventCursorGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DomainEventCursorGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DomainEventCursorGroupByArgs['orderBy'] }
+        : { orderBy?: DomainEventCursorGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DomainEventCursorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDomainEventCursorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DomainEventCursor model
+   */
+  readonly fields: DomainEventCursorFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DomainEventCursor.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DomainEventCursorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DomainEventCursor model
+   */ 
+  interface DomainEventCursorFieldRefs {
+    readonly subject: FieldRef<"DomainEventCursor", 'String'>
+    readonly version: FieldRef<"DomainEventCursor", 'Int'>
+    readonly occurredAt: FieldRef<"DomainEventCursor", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DomainEventCursor findUnique
+   */
+  export type DomainEventCursorFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventCursor to fetch.
+     */
+    where: DomainEventCursorWhereUniqueInput
+  }
+
+  /**
+   * DomainEventCursor findUniqueOrThrow
+   */
+  export type DomainEventCursorFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventCursor to fetch.
+     */
+    where: DomainEventCursorWhereUniqueInput
+  }
+
+  /**
+   * DomainEventCursor findFirst
+   */
+  export type DomainEventCursorFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventCursor to fetch.
+     */
+    where?: DomainEventCursorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventCursors to fetch.
+     */
+    orderBy?: DomainEventCursorOrderByWithRelationInput | DomainEventCursorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventCursors.
+     */
+    cursor?: DomainEventCursorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventCursors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventCursors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventCursors.
+     */
+    distinct?: DomainEventCursorScalarFieldEnum | DomainEventCursorScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventCursor findFirstOrThrow
+   */
+  export type DomainEventCursorFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventCursor to fetch.
+     */
+    where?: DomainEventCursorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventCursors to fetch.
+     */
+    orderBy?: DomainEventCursorOrderByWithRelationInput | DomainEventCursorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventCursors.
+     */
+    cursor?: DomainEventCursorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventCursors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventCursors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventCursors.
+     */
+    distinct?: DomainEventCursorScalarFieldEnum | DomainEventCursorScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventCursor findMany
+   */
+  export type DomainEventCursorFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventCursors to fetch.
+     */
+    where?: DomainEventCursorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventCursors to fetch.
+     */
+    orderBy?: DomainEventCursorOrderByWithRelationInput | DomainEventCursorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DomainEventCursors.
+     */
+    cursor?: DomainEventCursorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventCursors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventCursors.
+     */
+    skip?: number
+    distinct?: DomainEventCursorScalarFieldEnum | DomainEventCursorScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventCursor create
+   */
+  export type DomainEventCursorCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * The data needed to create a DomainEventCursor.
+     */
+    data: XOR<DomainEventCursorCreateInput, DomainEventCursorUncheckedCreateInput>
+  }
+
+  /**
+   * DomainEventCursor createMany
+   */
+  export type DomainEventCursorCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DomainEventCursors.
+     */
+    data: DomainEventCursorCreateManyInput | DomainEventCursorCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventCursor createManyAndReturn
+   */
+  export type DomainEventCursorCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many DomainEventCursors.
+     */
+    data: DomainEventCursorCreateManyInput | DomainEventCursorCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventCursor update
+   */
+  export type DomainEventCursorUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * The data needed to update a DomainEventCursor.
+     */
+    data: XOR<DomainEventCursorUpdateInput, DomainEventCursorUncheckedUpdateInput>
+    /**
+     * Choose, which DomainEventCursor to update.
+     */
+    where: DomainEventCursorWhereUniqueInput
+  }
+
+  /**
+   * DomainEventCursor updateMany
+   */
+  export type DomainEventCursorUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DomainEventCursors.
+     */
+    data: XOR<DomainEventCursorUpdateManyMutationInput, DomainEventCursorUncheckedUpdateManyInput>
+    /**
+     * Filter which DomainEventCursors to update
+     */
+    where?: DomainEventCursorWhereInput
+  }
+
+  /**
+   * DomainEventCursor upsert
+   */
+  export type DomainEventCursorUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * The filter to search for the DomainEventCursor to update in case it exists.
+     */
+    where: DomainEventCursorWhereUniqueInput
+    /**
+     * In case the DomainEventCursor found by the `where` argument doesn't exist, create a new DomainEventCursor with this data.
+     */
+    create: XOR<DomainEventCursorCreateInput, DomainEventCursorUncheckedCreateInput>
+    /**
+     * In case the DomainEventCursor was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DomainEventCursorUpdateInput, DomainEventCursorUncheckedUpdateInput>
+  }
+
+  /**
+   * DomainEventCursor delete
+   */
+  export type DomainEventCursorDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * Filter which DomainEventCursor to delete.
+     */
+    where: DomainEventCursorWhereUniqueInput
+  }
+
+  /**
+   * DomainEventCursor deleteMany
+   */
+  export type DomainEventCursorDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventCursors to delete
+     */
+    where?: DomainEventCursorWhereInput
+  }
+
+  /**
+   * DomainEventCursor without action
+   */
+  export type DomainEventCursorDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DomainEventFailure
+   */
+
+  export type AggregateDomainEventFailure = {
+    _count: DomainEventFailureCountAggregateOutputType | null
+    _avg: DomainEventFailureAvgAggregateOutputType | null
+    _sum: DomainEventFailureSumAggregateOutputType | null
+    _min: DomainEventFailureMinAggregateOutputType | null
+    _max: DomainEventFailureMaxAggregateOutputType | null
+  }
+
+  export type DomainEventFailureAvgAggregateOutputType = {
+    attempts: number | null
+  }
+
+  export type DomainEventFailureSumAggregateOutputType = {
+    attempts: number | null
+  }
+
+  export type DomainEventFailureMinAggregateOutputType = {
+    stream: string | null
+    messageId: string | null
+    attempts: number | null
+    lastError: string | null
+    failedAt: Date | null
+    deadAt: Date | null
+    replayedAt: Date | null
+  }
+
+  export type DomainEventFailureMaxAggregateOutputType = {
+    stream: string | null
+    messageId: string | null
+    attempts: number | null
+    lastError: string | null
+    failedAt: Date | null
+    deadAt: Date | null
+    replayedAt: Date | null
+  }
+
+  export type DomainEventFailureCountAggregateOutputType = {
+    stream: number
+    messageId: number
+    fields: number
+    attempts: number
+    lastError: number
+    failedAt: number
+    deadAt: number
+    replayedAt: number
+    _all: number
+  }
+
+
+  export type DomainEventFailureAvgAggregateInputType = {
+    attempts?: true
+  }
+
+  export type DomainEventFailureSumAggregateInputType = {
+    attempts?: true
+  }
+
+  export type DomainEventFailureMinAggregateInputType = {
+    stream?: true
+    messageId?: true
+    attempts?: true
+    lastError?: true
+    failedAt?: true
+    deadAt?: true
+    replayedAt?: true
+  }
+
+  export type DomainEventFailureMaxAggregateInputType = {
+    stream?: true
+    messageId?: true
+    attempts?: true
+    lastError?: true
+    failedAt?: true
+    deadAt?: true
+    replayedAt?: true
+  }
+
+  export type DomainEventFailureCountAggregateInputType = {
+    stream?: true
+    messageId?: true
+    fields?: true
+    attempts?: true
+    lastError?: true
+    failedAt?: true
+    deadAt?: true
+    replayedAt?: true
+    _all?: true
+  }
+
+  export type DomainEventFailureAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventFailure to aggregate.
+     */
+    where?: DomainEventFailureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventFailures to fetch.
+     */
+    orderBy?: DomainEventFailureOrderByWithRelationInput | DomainEventFailureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DomainEventFailureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventFailures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventFailures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DomainEventFailures
+    **/
+    _count?: true | DomainEventFailureCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DomainEventFailureAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DomainEventFailureSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DomainEventFailureMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DomainEventFailureMaxAggregateInputType
+  }
+
+  export type GetDomainEventFailureAggregateType<T extends DomainEventFailureAggregateArgs> = {
+        [P in keyof T & keyof AggregateDomainEventFailure]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDomainEventFailure[P]>
+      : GetScalarType<T[P], AggregateDomainEventFailure[P]>
+  }
+
+
+
+
+  export type DomainEventFailureGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DomainEventFailureWhereInput
+    orderBy?: DomainEventFailureOrderByWithAggregationInput | DomainEventFailureOrderByWithAggregationInput[]
+    by: DomainEventFailureScalarFieldEnum[] | DomainEventFailureScalarFieldEnum
+    having?: DomainEventFailureScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DomainEventFailureCountAggregateInputType | true
+    _avg?: DomainEventFailureAvgAggregateInputType
+    _sum?: DomainEventFailureSumAggregateInputType
+    _min?: DomainEventFailureMinAggregateInputType
+    _max?: DomainEventFailureMaxAggregateInputType
+  }
+
+  export type DomainEventFailureGroupByOutputType = {
+    stream: string
+    messageId: string
+    fields: JsonValue
+    attempts: number
+    lastError: string
+    failedAt: Date
+    deadAt: Date | null
+    replayedAt: Date | null
+    _count: DomainEventFailureCountAggregateOutputType | null
+    _avg: DomainEventFailureAvgAggregateOutputType | null
+    _sum: DomainEventFailureSumAggregateOutputType | null
+    _min: DomainEventFailureMinAggregateOutputType | null
+    _max: DomainEventFailureMaxAggregateOutputType | null
+  }
+
+  type GetDomainEventFailureGroupByPayload<T extends DomainEventFailureGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DomainEventFailureGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DomainEventFailureGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DomainEventFailureGroupByOutputType[P]>
+            : GetScalarType<T[P], DomainEventFailureGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DomainEventFailureSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    stream?: boolean
+    messageId?: boolean
+    fields?: boolean
+    attempts?: boolean
+    lastError?: boolean
+    failedAt?: boolean
+    deadAt?: boolean
+    replayedAt?: boolean
+  }, ExtArgs["result"]["domainEventFailure"]>
+
+  export type DomainEventFailureSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    stream?: boolean
+    messageId?: boolean
+    fields?: boolean
+    attempts?: boolean
+    lastError?: boolean
+    failedAt?: boolean
+    deadAt?: boolean
+    replayedAt?: boolean
+  }, ExtArgs["result"]["domainEventFailure"]>
+
+  export type DomainEventFailureSelectScalar = {
+    stream?: boolean
+    messageId?: boolean
+    fields?: boolean
+    attempts?: boolean
+    lastError?: boolean
+    failedAt?: boolean
+    deadAt?: boolean
+    replayedAt?: boolean
+  }
+
+
+  export type $DomainEventFailurePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DomainEventFailure"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      stream: string
+      messageId: string
+      fields: Prisma.JsonValue
+      attempts: number
+      lastError: string
+      failedAt: Date
+      deadAt: Date | null
+      replayedAt: Date | null
+    }, ExtArgs["result"]["domainEventFailure"]>
+    composites: {}
+  }
+
+  type DomainEventFailureGetPayload<S extends boolean | null | undefined | DomainEventFailureDefaultArgs> = $Result.GetResult<Prisma.$DomainEventFailurePayload, S>
+
+  type DomainEventFailureCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<DomainEventFailureFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: DomainEventFailureCountAggregateInputType | true
+    }
+
+  export interface DomainEventFailureDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DomainEventFailure'], meta: { name: 'DomainEventFailure' } }
+    /**
+     * Find zero or one DomainEventFailure that matches the filter.
+     * @param {DomainEventFailureFindUniqueArgs} args - Arguments to find a DomainEventFailure
+     * @example
+     * // Get one DomainEventFailure
+     * const domainEventFailure = await prisma.domainEventFailure.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DomainEventFailureFindUniqueArgs>(args: SelectSubset<T, DomainEventFailureFindUniqueArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one DomainEventFailure that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {DomainEventFailureFindUniqueOrThrowArgs} args - Arguments to find a DomainEventFailure
+     * @example
+     * // Get one DomainEventFailure
+     * const domainEventFailure = await prisma.domainEventFailure.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DomainEventFailureFindUniqueOrThrowArgs>(args: SelectSubset<T, DomainEventFailureFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first DomainEventFailure that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventFailureFindFirstArgs} args - Arguments to find a DomainEventFailure
+     * @example
+     * // Get one DomainEventFailure
+     * const domainEventFailure = await prisma.domainEventFailure.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DomainEventFailureFindFirstArgs>(args?: SelectSubset<T, DomainEventFailureFindFirstArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first DomainEventFailure that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventFailureFindFirstOrThrowArgs} args - Arguments to find a DomainEventFailure
+     * @example
+     * // Get one DomainEventFailure
+     * const domainEventFailure = await prisma.domainEventFailure.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DomainEventFailureFindFirstOrThrowArgs>(args?: SelectSubset<T, DomainEventFailureFindFirstOrThrowArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more DomainEventFailures that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventFailureFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DomainEventFailures
+     * const domainEventFailures = await prisma.domainEventFailure.findMany()
+     * 
+     * // Get first 10 DomainEventFailures
+     * const domainEventFailures = await prisma.domainEventFailure.findMany({ take: 10 })
+     * 
+     * // Only select the `stream`
+     * const domainEventFailureWithStreamOnly = await prisma.domainEventFailure.findMany({ select: { stream: true } })
+     * 
+     */
+    findMany<T extends DomainEventFailureFindManyArgs>(args?: SelectSubset<T, DomainEventFailureFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a DomainEventFailure.
+     * @param {DomainEventFailureCreateArgs} args - Arguments to create a DomainEventFailure.
+     * @example
+     * // Create one DomainEventFailure
+     * const DomainEventFailure = await prisma.domainEventFailure.create({
+     *   data: {
+     *     // ... data to create a DomainEventFailure
+     *   }
+     * })
+     * 
+     */
+    create<T extends DomainEventFailureCreateArgs>(args: SelectSubset<T, DomainEventFailureCreateArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many DomainEventFailures.
+     * @param {DomainEventFailureCreateManyArgs} args - Arguments to create many DomainEventFailures.
+     * @example
+     * // Create many DomainEventFailures
+     * const domainEventFailure = await prisma.domainEventFailure.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DomainEventFailureCreateManyArgs>(args?: SelectSubset<T, DomainEventFailureCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DomainEventFailures and returns the data saved in the database.
+     * @param {DomainEventFailureCreateManyAndReturnArgs} args - Arguments to create many DomainEventFailures.
+     * @example
+     * // Create many DomainEventFailures
+     * const domainEventFailure = await prisma.domainEventFailure.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DomainEventFailures and only return the `stream`
+     * const domainEventFailureWithStreamOnly = await prisma.domainEventFailure.createManyAndReturn({ 
+     *   select: { stream: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DomainEventFailureCreateManyAndReturnArgs>(args?: SelectSubset<T, DomainEventFailureCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a DomainEventFailure.
+     * @param {DomainEventFailureDeleteArgs} args - Arguments to delete one DomainEventFailure.
+     * @example
+     * // Delete one DomainEventFailure
+     * const DomainEventFailure = await prisma.domainEventFailure.delete({
+     *   where: {
+     *     // ... filter to delete one DomainEventFailure
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DomainEventFailureDeleteArgs>(args: SelectSubset<T, DomainEventFailureDeleteArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one DomainEventFailure.
+     * @param {DomainEventFailureUpdateArgs} args - Arguments to update one DomainEventFailure.
+     * @example
+     * // Update one DomainEventFailure
+     * const domainEventFailure = await prisma.domainEventFailure.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DomainEventFailureUpdateArgs>(args: SelectSubset<T, DomainEventFailureUpdateArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more DomainEventFailures.
+     * @param {DomainEventFailureDeleteManyArgs} args - Arguments to filter DomainEventFailures to delete.
+     * @example
+     * // Delete a few DomainEventFailures
+     * const { count } = await prisma.domainEventFailure.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DomainEventFailureDeleteManyArgs>(args?: SelectSubset<T, DomainEventFailureDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DomainEventFailures.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventFailureUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DomainEventFailures
+     * const domainEventFailure = await prisma.domainEventFailure.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DomainEventFailureUpdateManyArgs>(args: SelectSubset<T, DomainEventFailureUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one DomainEventFailure.
+     * @param {DomainEventFailureUpsertArgs} args - Arguments to update or create a DomainEventFailure.
+     * @example
+     * // Update or create a DomainEventFailure
+     * const domainEventFailure = await prisma.domainEventFailure.upsert({
+     *   create: {
+     *     // ... data to create a DomainEventFailure
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DomainEventFailure we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DomainEventFailureUpsertArgs>(args: SelectSubset<T, DomainEventFailureUpsertArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of DomainEventFailures.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventFailureCountArgs} args - Arguments to filter DomainEventFailures to count.
+     * @example
+     * // Count the number of DomainEventFailures
+     * const count = await prisma.domainEventFailure.count({
+     *   where: {
+     *     // ... the filter for the DomainEventFailures we want to count
+     *   }
+     * })
+    **/
+    count<T extends DomainEventFailureCountArgs>(
+      args?: Subset<T, DomainEventFailureCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DomainEventFailureCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DomainEventFailure.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventFailureAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DomainEventFailureAggregateArgs>(args: Subset<T, DomainEventFailureAggregateArgs>): Prisma.PrismaPromise<GetDomainEventFailureAggregateType<T>>
+
+    /**
+     * Group by DomainEventFailure.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventFailureGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DomainEventFailureGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DomainEventFailureGroupByArgs['orderBy'] }
+        : { orderBy?: DomainEventFailureGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DomainEventFailureGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDomainEventFailureGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DomainEventFailure model
+   */
+  readonly fields: DomainEventFailureFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DomainEventFailure.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DomainEventFailureClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DomainEventFailure model
+   */ 
+  interface DomainEventFailureFieldRefs {
+    readonly stream: FieldRef<"DomainEventFailure", 'String'>
+    readonly messageId: FieldRef<"DomainEventFailure", 'String'>
+    readonly fields: FieldRef<"DomainEventFailure", 'Json'>
+    readonly attempts: FieldRef<"DomainEventFailure", 'Int'>
+    readonly lastError: FieldRef<"DomainEventFailure", 'String'>
+    readonly failedAt: FieldRef<"DomainEventFailure", 'DateTime'>
+    readonly deadAt: FieldRef<"DomainEventFailure", 'DateTime'>
+    readonly replayedAt: FieldRef<"DomainEventFailure", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DomainEventFailure findUnique
+   */
+  export type DomainEventFailureFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventFailure to fetch.
+     */
+    where: DomainEventFailureWhereUniqueInput
+  }
+
+  /**
+   * DomainEventFailure findUniqueOrThrow
+   */
+  export type DomainEventFailureFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventFailure to fetch.
+     */
+    where: DomainEventFailureWhereUniqueInput
+  }
+
+  /**
+   * DomainEventFailure findFirst
+   */
+  export type DomainEventFailureFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventFailure to fetch.
+     */
+    where?: DomainEventFailureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventFailures to fetch.
+     */
+    orderBy?: DomainEventFailureOrderByWithRelationInput | DomainEventFailureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventFailures.
+     */
+    cursor?: DomainEventFailureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventFailures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventFailures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventFailures.
+     */
+    distinct?: DomainEventFailureScalarFieldEnum | DomainEventFailureScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventFailure findFirstOrThrow
+   */
+  export type DomainEventFailureFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventFailure to fetch.
+     */
+    where?: DomainEventFailureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventFailures to fetch.
+     */
+    orderBy?: DomainEventFailureOrderByWithRelationInput | DomainEventFailureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventFailures.
+     */
+    cursor?: DomainEventFailureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventFailures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventFailures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventFailures.
+     */
+    distinct?: DomainEventFailureScalarFieldEnum | DomainEventFailureScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventFailure findMany
+   */
+  export type DomainEventFailureFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventFailures to fetch.
+     */
+    where?: DomainEventFailureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventFailures to fetch.
+     */
+    orderBy?: DomainEventFailureOrderByWithRelationInput | DomainEventFailureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DomainEventFailures.
+     */
+    cursor?: DomainEventFailureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventFailures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventFailures.
+     */
+    skip?: number
+    distinct?: DomainEventFailureScalarFieldEnum | DomainEventFailureScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventFailure create
+   */
+  export type DomainEventFailureCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * The data needed to create a DomainEventFailure.
+     */
+    data: XOR<DomainEventFailureCreateInput, DomainEventFailureUncheckedCreateInput>
+  }
+
+  /**
+   * DomainEventFailure createMany
+   */
+  export type DomainEventFailureCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DomainEventFailures.
+     */
+    data: DomainEventFailureCreateManyInput | DomainEventFailureCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventFailure createManyAndReturn
+   */
+  export type DomainEventFailureCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many DomainEventFailures.
+     */
+    data: DomainEventFailureCreateManyInput | DomainEventFailureCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventFailure update
+   */
+  export type DomainEventFailureUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * The data needed to update a DomainEventFailure.
+     */
+    data: XOR<DomainEventFailureUpdateInput, DomainEventFailureUncheckedUpdateInput>
+    /**
+     * Choose, which DomainEventFailure to update.
+     */
+    where: DomainEventFailureWhereUniqueInput
+  }
+
+  /**
+   * DomainEventFailure updateMany
+   */
+  export type DomainEventFailureUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DomainEventFailures.
+     */
+    data: XOR<DomainEventFailureUpdateManyMutationInput, DomainEventFailureUncheckedUpdateManyInput>
+    /**
+     * Filter which DomainEventFailures to update
+     */
+    where?: DomainEventFailureWhereInput
+  }
+
+  /**
+   * DomainEventFailure upsert
+   */
+  export type DomainEventFailureUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * The filter to search for the DomainEventFailure to update in case it exists.
+     */
+    where: DomainEventFailureWhereUniqueInput
+    /**
+     * In case the DomainEventFailure found by the `where` argument doesn't exist, create a new DomainEventFailure with this data.
+     */
+    create: XOR<DomainEventFailureCreateInput, DomainEventFailureUncheckedCreateInput>
+    /**
+     * In case the DomainEventFailure was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DomainEventFailureUpdateInput, DomainEventFailureUncheckedUpdateInput>
+  }
+
+  /**
+   * DomainEventFailure delete
+   */
+  export type DomainEventFailureDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * Filter which DomainEventFailure to delete.
+     */
+    where: DomainEventFailureWhereUniqueInput
+  }
+
+  /**
+   * DomainEventFailure deleteMany
+   */
+  export type DomainEventFailureDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventFailures to delete
+     */
+    where?: DomainEventFailureWhereInput
+  }
+
+  /**
+   * DomainEventFailure without action
+   */
+  export type DomainEventFailureDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -26840,6 +36885,10 @@ export namespace Prisma {
     type: 'type',
     collectBillerId: 'collectBillerId',
     collectOrganizationId: 'collectOrganizationId',
+    kybStatus: 'kybStatus',
+    vetxCaseId: 'vetxCaseId',
+    kybReason: 'kybReason',
+    kybDecidedAt: 'kybDecidedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -26877,6 +36926,9 @@ export namespace Prisma {
 
 
   export const PaymentInstructionScalarFieldEnum: {
+    eventVersion: 'eventVersion',
+    eventPspReference: 'eventPspReference',
+    eventFailureReason: 'eventFailureReason',
     id: 'id',
     merchantId: 'merchantId',
     apiClientId: 'apiClientId',
@@ -26911,7 +36963,7 @@ export namespace Prisma {
     requestPayload: 'requestPayload',
     responsePayload: 'responsePayload',
     status: 'status',
-    cpsBatchId: 'cpsBatchId',
+    cpsTransactionId: 'cpsTransactionId',
     executedAt: 'executedAt',
     completedAt: 'completedAt'
   };
@@ -27010,30 +37062,115 @@ export namespace Prisma {
   export const CpsBatchScalarFieldEnum: {
     id: 'id',
     merchantId: 'merchantId',
-    sequenceNumber: 'sequenceNumber',
-    fileContent: 'fileContent',
+    clientBatchReference: 'clientBatchReference',
+    batchReference: 'batchReference',
+    fileName: 'fileName',
+    fileSequenceNumber: 'fileSequenceNumber',
+    fileType: 'fileType',
+    channel: 'channel',
+    clientProfileNumber: 'clientProfileNumber',
+    nominatedAccount: 'nominatedAccount',
+    chargesAccount: 'chargesAccount',
+    totalTransactions: 'totalTransactions',
+    totalAmount: 'totalAmount',
+    hashTotal: 'hashTotal',
+    requestedActionDate: 'requestedActionDate',
     status: 'status',
-    submittedAt: 'submittedAt',
-    acknowledgedAt: 'acknowledgedAt',
-    ackFileContent: 'ackFileContent',
+    errorSummary: 'errorSummary',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    sentAt: 'sentAt',
+    ackReceivedAt: 'ackReceivedAt',
+    completedAt: 'completedAt'
   };
 
   export type CpsBatchScalarFieldEnum = (typeof CpsBatchScalarFieldEnum)[keyof typeof CpsBatchScalarFieldEnum]
 
 
-  export const CpsUnpaidScalarFieldEnum: {
+  export const CpsTransactionScalarFieldEnum: {
     id: 'id',
-    cpsBatchId: 'cpsBatchId',
-    paymentInstructionId: 'paymentInstructionId',
-    reasonCode: 'reasonCode',
-    reasonDescription: 'reasonDescription',
-    unpaidDate: 'unpaidDate',
+    batchId: 'batchId',
+    merchantId: 'merchantId',
+    internalReference: 'internalReference',
+    paymentReferenceNumber: 'paymentReferenceNumber',
+    transactionType: 'transactionType',
+    destinationBranchCode: 'destinationBranchCode',
+    destinationAccount: 'destinationAccount',
+    destinationAccountName: 'destinationAccountName',
+    amount: 'amount',
+    actionDate: 'actionDate',
+    narrative: 'narrative',
+    clientType: 'clientType',
+    serviceType: 'serviceType',
+    status: 'status',
+    cpsStatus: 'cpsStatus',
+    rejectionReason: 'rejectionReason',
+    unpaidReason: 'unpaidReason',
+    externalStatementRef: 'externalStatementRef',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CpsTransactionScalarFieldEnum = (typeof CpsTransactionScalarFieldEnum)[keyof typeof CpsTransactionScalarFieldEnum]
+
+
+  export const CpsFileLogScalarFieldEnum: {
+    id: 'id',
+    batchId: 'batchId',
+    fileName: 'fileName',
+    direction: 'direction',
+    fileCategory: 'fileCategory',
+    rawContentPath: 'rawContentPath',
+    checksum: 'checksum',
+    processedFlag: 'processedFlag',
+    processedAt: 'processedAt',
+    parseStatus: 'parseStatus',
+    parseError: 'parseError',
     createdAt: 'createdAt'
   };
 
-  export type CpsUnpaidScalarFieldEnum = (typeof CpsUnpaidScalarFieldEnum)[keyof typeof CpsUnpaidScalarFieldEnum]
+  export type CpsFileLogScalarFieldEnum = (typeof CpsFileLogScalarFieldEnum)[keyof typeof CpsFileLogScalarFieldEnum]
+
+
+  export const CpsStatusHistoryScalarFieldEnum: {
+    id: 'id',
+    transactionId: 'transactionId',
+    oldStatus: 'oldStatus',
+    newStatus: 'newStatus',
+    sourceFile: 'sourceFile',
+    sourceRecordType: 'sourceRecordType',
+    reasonCode: 'reasonCode',
+    reasonText: 'reasonText',
+    changedAt: 'changedAt'
+  };
+
+  export type CpsStatusHistoryScalarFieldEnum = (typeof CpsStatusHistoryScalarFieldEnum)[keyof typeof CpsStatusHistoryScalarFieldEnum]
+
+
+  export const CpsReconciliationScalarFieldEnum: {
+    id: 'id',
+    transactionId: 'transactionId',
+    statementRef: 'statementRef',
+    matchedFlag: 'matchedFlag',
+    matchedAt: 'matchedAt',
+    settlementDate: 'settlementDate',
+    settlementAmount: 'settlementAmount',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CpsReconciliationScalarFieldEnum = (typeof CpsReconciliationScalarFieldEnum)[keyof typeof CpsReconciliationScalarFieldEnum]
+
+
+  export const CpsFileSequenceScalarFieldEnum: {
+    id: 'id',
+    clientProfileNumber: 'clientProfileNumber',
+    businessDate: 'businessDate',
+    sequenceNo: 'sequenceNo',
+    createdAt: 'createdAt'
+  };
+
+  export type CpsFileSequenceScalarFieldEnum = (typeof CpsFileSequenceScalarFieldEnum)[keyof typeof CpsFileSequenceScalarFieldEnum]
 
 
   export const WebhookEndpointScalarFieldEnum: {
@@ -27121,6 +37258,23 @@ export namespace Prisma {
   export type ApiLogScalarFieldEnum = (typeof ApiLogScalarFieldEnum)[keyof typeof ApiLogScalarFieldEnum]
 
 
+  export const MerchantUserScalarFieldEnum: {
+    id: 'id',
+    merchantId: 'merchantId',
+    email: 'email',
+    name: 'name',
+    role: 'role',
+    status: 'status',
+    invitedByUserId: 'invitedByUserId',
+    inviteTokenHash: 'inviteTokenHash',
+    inviteExpiresAt: 'inviteExpiresAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MerchantUserScalarFieldEnum = (typeof MerchantUserScalarFieldEnum)[keyof typeof MerchantUserScalarFieldEnum]
+
+
   export const SystemUserScalarFieldEnum: {
     id: 'id',
     email: 'email',
@@ -27202,6 +37356,51 @@ export namespace Prisma {
   };
 
   export type ApprovalRequestScalarFieldEnum = (typeof ApprovalRequestScalarFieldEnum)[keyof typeof ApprovalRequestScalarFieldEnum]
+
+
+  export const DomainEventOutboxScalarFieldEnum: {
+    id: 'id',
+    stream: 'stream',
+    envelope: 'envelope',
+    createdAt: 'createdAt',
+    availableAt: 'availableAt',
+    publishedAt: 'publishedAt',
+    attempts: 'attempts',
+    lastError: 'lastError'
+  };
+
+  export type DomainEventOutboxScalarFieldEnum = (typeof DomainEventOutboxScalarFieldEnum)[keyof typeof DomainEventOutboxScalarFieldEnum]
+
+
+  export const DomainEventReceiptScalarFieldEnum: {
+    id: 'id',
+    processedAt: 'processedAt'
+  };
+
+  export type DomainEventReceiptScalarFieldEnum = (typeof DomainEventReceiptScalarFieldEnum)[keyof typeof DomainEventReceiptScalarFieldEnum]
+
+
+  export const DomainEventCursorScalarFieldEnum: {
+    subject: 'subject',
+    version: 'version',
+    occurredAt: 'occurredAt'
+  };
+
+  export type DomainEventCursorScalarFieldEnum = (typeof DomainEventCursorScalarFieldEnum)[keyof typeof DomainEventCursorScalarFieldEnum]
+
+
+  export const DomainEventFailureScalarFieldEnum: {
+    stream: 'stream',
+    messageId: 'messageId',
+    fields: 'fields',
+    attempts: 'attempts',
+    lastError: 'lastError',
+    failedAt: 'failedAt',
+    deadAt: 'deadAt',
+    replayedAt: 'replayedAt'
+  };
+
+  export type DomainEventFailureScalarFieldEnum = (typeof DomainEventFailureScalarFieldEnum)[keyof typeof DomainEventFailureScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -27300,6 +37499,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'MerchantKybStatus'
+   */
+  export type EnumMerchantKybStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MerchantKybStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'MerchantKybStatus[]'
+   */
+  export type ListEnumMerchantKybStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MerchantKybStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -27356,6 +37569,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Int'
+   */
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
    * Reference to a field of type 'PaymentDirection'
    */
   export type EnumPaymentDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentDirection'>
@@ -27394,20 +37621,6 @@ export namespace Prisma {
    * Reference to a field of type 'PaymentStatus[]'
    */
   export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int'
-   */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int[]'
-   */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -27496,6 +37709,48 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'CpsFileType'
+   */
+  export type EnumCpsFileTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsFileType'>
+    
+
+
+  /**
+   * Reference to a field of type 'CpsFileType[]'
+   */
+  export type ListEnumCpsFileTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsFileType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CpsChannel'
+   */
+  export type EnumCpsChannelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsChannel'>
+    
+
+
+  /**
+   * Reference to a field of type 'CpsChannel[]'
+   */
+  export type ListEnumCpsChannelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsChannel[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'BigInt'
+   */
+  export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
+    
+
+
+  /**
+   * Reference to a field of type 'BigInt[]'
+   */
+  export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
+    
+
+
+  /**
    * Reference to a field of type 'CpsBatchStatus'
    */
   export type EnumCpsBatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsBatchStatus'>
@@ -27506,6 +37761,76 @@ export namespace Prisma {
    * Reference to a field of type 'CpsBatchStatus[]'
    */
   export type ListEnumCpsBatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsBatchStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CpsTransactionType'
+   */
+  export type EnumCpsTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsTransactionType'>
+    
+
+
+  /**
+   * Reference to a field of type 'CpsTransactionType[]'
+   */
+  export type ListEnumCpsTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsTransactionType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CpsTransactionStatus'
+   */
+  export type EnumCpsTransactionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsTransactionStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'CpsTransactionStatus[]'
+   */
+  export type ListEnumCpsTransactionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsTransactionStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CpsFileDirection'
+   */
+  export type EnumCpsFileDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsFileDirection'>
+    
+
+
+  /**
+   * Reference to a field of type 'CpsFileDirection[]'
+   */
+  export type ListEnumCpsFileDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsFileDirection[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CpsFileCategory'
+   */
+  export type EnumCpsFileCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsFileCategory'>
+    
+
+
+  /**
+   * Reference to a field of type 'CpsFileCategory[]'
+   */
+  export type ListEnumCpsFileCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsFileCategory[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CpsParseStatus'
+   */
+  export type EnumCpsParseStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsParseStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'CpsParseStatus[]'
+   */
+  export type ListEnumCpsParseStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CpsParseStatus[]'>
     
 
 
@@ -27552,6 +37877,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'MerchantUserRole'
+   */
+  export type EnumMerchantUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MerchantUserRole'>
+    
+
+
+  /**
+   * Reference to a field of type 'MerchantUserRole[]'
+   */
+  export type ListEnumMerchantUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MerchantUserRole[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'MerchantUserStatus'
+   */
+  export type EnumMerchantUserStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MerchantUserStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'MerchantUserStatus[]'
+   */
+  export type ListEnumMerchantUserStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MerchantUserStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'ApprovalStatus'
    */
   export type EnumApprovalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ApprovalStatus'>
@@ -27593,6 +37946,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFilter<"Merchant"> | $Enums.MerchantType
     collectBillerId?: StringNullableFilter<"Merchant"> | string | null
     collectOrganizationId?: StringNullableFilter<"Merchant"> | string | null
+    kybStatus?: EnumMerchantKybStatusFilter<"Merchant"> | $Enums.MerchantKybStatus
+    vetxCaseId?: StringNullableFilter<"Merchant"> | string | null
+    kybReason?: StringNullableFilter<"Merchant"> | string | null
+    kybDecidedAt?: DateTimeNullableFilter<"Merchant"> | Date | string | null
     createdAt?: DateTimeFilter<"Merchant"> | Date | string
     updatedAt?: DateTimeFilter<"Merchant"> | Date | string
     pspConfigs?: MerchantPspConfigListRelationFilter
@@ -27607,6 +37964,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipListRelationFilter
     paymentLinks?: PaymentLinkListRelationFilter
     receivedSplits?: PaymentSplitListRelationFilter
+    portalUsers?: MerchantUserListRelationFilter
   }
 
   export type MerchantOrderByWithRelationInput = {
@@ -27617,6 +37975,10 @@ export namespace Prisma {
     type?: SortOrder
     collectBillerId?: SortOrderInput | SortOrder
     collectOrganizationId?: SortOrderInput | SortOrder
+    kybStatus?: SortOrder
+    vetxCaseId?: SortOrderInput | SortOrder
+    kybReason?: SortOrderInput | SortOrder
+    kybDecidedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     pspConfigs?: MerchantPspConfigOrderByRelationAggregateInput
@@ -27631,12 +37993,14 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipOrderByRelationAggregateInput
     paymentLinks?: PaymentLinkOrderByRelationAggregateInput
     receivedSplits?: PaymentSplitOrderByRelationAggregateInput
+    portalUsers?: MerchantUserOrderByRelationAggregateInput
   }
 
   export type MerchantWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     slug?: string
     collectBillerId?: string
+    vetxCaseId?: string
     AND?: MerchantWhereInput | MerchantWhereInput[]
     OR?: MerchantWhereInput[]
     NOT?: MerchantWhereInput | MerchantWhereInput[]
@@ -27644,6 +38008,9 @@ export namespace Prisma {
     status?: EnumMerchantStatusFilter<"Merchant"> | $Enums.MerchantStatus
     type?: EnumMerchantTypeFilter<"Merchant"> | $Enums.MerchantType
     collectOrganizationId?: StringNullableFilter<"Merchant"> | string | null
+    kybStatus?: EnumMerchantKybStatusFilter<"Merchant"> | $Enums.MerchantKybStatus
+    kybReason?: StringNullableFilter<"Merchant"> | string | null
+    kybDecidedAt?: DateTimeNullableFilter<"Merchant"> | Date | string | null
     createdAt?: DateTimeFilter<"Merchant"> | Date | string
     updatedAt?: DateTimeFilter<"Merchant"> | Date | string
     pspConfigs?: MerchantPspConfigListRelationFilter
@@ -27658,7 +38025,8 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipListRelationFilter
     paymentLinks?: PaymentLinkListRelationFilter
     receivedSplits?: PaymentSplitListRelationFilter
-  }, "id" | "slug" | "collectBillerId">
+    portalUsers?: MerchantUserListRelationFilter
+  }, "id" | "slug" | "collectBillerId" | "vetxCaseId">
 
   export type MerchantOrderByWithAggregationInput = {
     id?: SortOrder
@@ -27668,6 +38036,10 @@ export namespace Prisma {
     type?: SortOrder
     collectBillerId?: SortOrderInput | SortOrder
     collectOrganizationId?: SortOrderInput | SortOrder
+    kybStatus?: SortOrder
+    vetxCaseId?: SortOrderInput | SortOrder
+    kybReason?: SortOrderInput | SortOrder
+    kybDecidedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: MerchantCountOrderByAggregateInput
@@ -27686,6 +38058,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeWithAggregatesFilter<"Merchant"> | $Enums.MerchantType
     collectBillerId?: StringNullableWithAggregatesFilter<"Merchant"> | string | null
     collectOrganizationId?: StringNullableWithAggregatesFilter<"Merchant"> | string | null
+    kybStatus?: EnumMerchantKybStatusWithAggregatesFilter<"Merchant"> | $Enums.MerchantKybStatus
+    vetxCaseId?: StringNullableWithAggregatesFilter<"Merchant"> | string | null
+    kybReason?: StringNullableWithAggregatesFilter<"Merchant"> | string | null
+    kybDecidedAt?: DateTimeNullableWithAggregatesFilter<"Merchant"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Merchant"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Merchant"> | Date | string
   }
@@ -27852,6 +38228,9 @@ export namespace Prisma {
     AND?: PaymentInstructionWhereInput | PaymentInstructionWhereInput[]
     OR?: PaymentInstructionWhereInput[]
     NOT?: PaymentInstructionWhereInput | PaymentInstructionWhereInput[]
+    eventVersion?: IntFilter<"PaymentInstruction"> | number
+    eventPspReference?: StringNullableFilter<"PaymentInstruction"> | string | null
+    eventFailureReason?: StringNullableFilter<"PaymentInstruction"> | string | null
     id?: StringFilter<"PaymentInstruction"> | string
     merchantId?: StringFilter<"PaymentInstruction"> | string
     apiClientId?: StringFilter<"PaymentInstruction"> | string
@@ -27876,13 +38255,15 @@ export namespace Prisma {
     storedPaymentMethod?: XOR<StoredPaymentMethodNullableRelationFilter, StoredPaymentMethodWhereInput> | null
     subscription?: XOR<SubscriptionNullableRelationFilter, SubscriptionWhereInput> | null
     executions?: PaymentExecutionListRelationFilter
-    cpsUnpaids?: CpsUnpaidListRelationFilter
     webhookEvents?: WebhookEventListRelationFilter
     splits?: PaymentSplitListRelationFilter
     splitCredit?: XOR<PaymentSplitNullableRelationFilter, PaymentSplitWhereInput> | null
   }
 
   export type PaymentInstructionOrderByWithRelationInput = {
+    eventVersion?: SortOrder
+    eventPspReference?: SortOrderInput | SortOrder
+    eventFailureReason?: SortOrderInput | SortOrder
     id?: SortOrder
     merchantId?: SortOrder
     apiClientId?: SortOrder
@@ -27907,7 +38288,6 @@ export namespace Prisma {
     storedPaymentMethod?: StoredPaymentMethodOrderByWithRelationInput
     subscription?: SubscriptionOrderByWithRelationInput
     executions?: PaymentExecutionOrderByRelationAggregateInput
-    cpsUnpaids?: CpsUnpaidOrderByRelationAggregateInput
     webhookEvents?: WebhookEventOrderByRelationAggregateInput
     splits?: PaymentSplitOrderByRelationAggregateInput
     splitCredit?: PaymentSplitOrderByWithRelationInput
@@ -27919,6 +38299,9 @@ export namespace Prisma {
     AND?: PaymentInstructionWhereInput | PaymentInstructionWhereInput[]
     OR?: PaymentInstructionWhereInput[]
     NOT?: PaymentInstructionWhereInput | PaymentInstructionWhereInput[]
+    eventVersion?: IntFilter<"PaymentInstruction"> | number
+    eventPspReference?: StringNullableFilter<"PaymentInstruction"> | string | null
+    eventFailureReason?: StringNullableFilter<"PaymentInstruction"> | string | null
     merchantId?: StringFilter<"PaymentInstruction"> | string
     apiClientId?: StringFilter<"PaymentInstruction"> | string
     direction?: EnumPaymentDirectionFilter<"PaymentInstruction"> | $Enums.PaymentDirection
@@ -27941,13 +38324,15 @@ export namespace Prisma {
     storedPaymentMethod?: XOR<StoredPaymentMethodNullableRelationFilter, StoredPaymentMethodWhereInput> | null
     subscription?: XOR<SubscriptionNullableRelationFilter, SubscriptionWhereInput> | null
     executions?: PaymentExecutionListRelationFilter
-    cpsUnpaids?: CpsUnpaidListRelationFilter
     webhookEvents?: WebhookEventListRelationFilter
     splits?: PaymentSplitListRelationFilter
     splitCredit?: XOR<PaymentSplitNullableRelationFilter, PaymentSplitWhereInput> | null
   }, "id" | "idempotencyKey">
 
   export type PaymentInstructionOrderByWithAggregationInput = {
+    eventVersion?: SortOrder
+    eventPspReference?: SortOrderInput | SortOrder
+    eventFailureReason?: SortOrderInput | SortOrder
     id?: SortOrder
     merchantId?: SortOrder
     apiClientId?: SortOrder
@@ -27978,6 +38363,9 @@ export namespace Prisma {
     AND?: PaymentInstructionScalarWhereWithAggregatesInput | PaymentInstructionScalarWhereWithAggregatesInput[]
     OR?: PaymentInstructionScalarWhereWithAggregatesInput[]
     NOT?: PaymentInstructionScalarWhereWithAggregatesInput | PaymentInstructionScalarWhereWithAggregatesInput[]
+    eventVersion?: IntWithAggregatesFilter<"PaymentInstruction"> | number
+    eventPspReference?: StringNullableWithAggregatesFilter<"PaymentInstruction"> | string | null
+    eventFailureReason?: StringNullableWithAggregatesFilter<"PaymentInstruction"> | string | null
     id?: StringWithAggregatesFilter<"PaymentInstruction"> | string
     merchantId?: StringWithAggregatesFilter<"PaymentInstruction"> | string
     apiClientId?: StringWithAggregatesFilter<"PaymentInstruction"> | string
@@ -28012,12 +38400,12 @@ export namespace Prisma {
     requestPayload?: JsonFilter<"PaymentExecution">
     responsePayload?: JsonNullableFilter<"PaymentExecution">
     status?: EnumExecutionStatusFilter<"PaymentExecution"> | $Enums.ExecutionStatus
-    cpsBatchId?: StringNullableFilter<"PaymentExecution"> | string | null
+    cpsTransactionId?: StringNullableFilter<"PaymentExecution"> | string | null
     executedAt?: DateTimeFilter<"PaymentExecution"> | Date | string
     completedAt?: DateTimeNullableFilter<"PaymentExecution"> | Date | string | null
     paymentInstruction?: XOR<PaymentInstructionRelationFilter, PaymentInstructionWhereInput>
     pspMerchantConfig?: XOR<MerchantPspConfigRelationFilter, MerchantPspConfigWhereInput>
-    cpsBatch?: XOR<CpsBatchNullableRelationFilter, CpsBatchWhereInput> | null
+    cpsTransaction?: XOR<CpsTransactionNullableRelationFilter, CpsTransactionWhereInput> | null
   }
 
   export type PaymentExecutionOrderByWithRelationInput = {
@@ -28030,12 +38418,12 @@ export namespace Prisma {
     requestPayload?: SortOrder
     responsePayload?: SortOrderInput | SortOrder
     status?: SortOrder
-    cpsBatchId?: SortOrderInput | SortOrder
+    cpsTransactionId?: SortOrderInput | SortOrder
     executedAt?: SortOrder
     completedAt?: SortOrderInput | SortOrder
     paymentInstruction?: PaymentInstructionOrderByWithRelationInput
     pspMerchantConfig?: MerchantPspConfigOrderByWithRelationInput
-    cpsBatch?: CpsBatchOrderByWithRelationInput
+    cpsTransaction?: CpsTransactionOrderByWithRelationInput
   }
 
   export type PaymentExecutionWhereUniqueInput = Prisma.AtLeast<{
@@ -28052,12 +38440,12 @@ export namespace Prisma {
     requestPayload?: JsonFilter<"PaymentExecution">
     responsePayload?: JsonNullableFilter<"PaymentExecution">
     status?: EnumExecutionStatusFilter<"PaymentExecution"> | $Enums.ExecutionStatus
-    cpsBatchId?: StringNullableFilter<"PaymentExecution"> | string | null
+    cpsTransactionId?: StringNullableFilter<"PaymentExecution"> | string | null
     executedAt?: DateTimeFilter<"PaymentExecution"> | Date | string
     completedAt?: DateTimeNullableFilter<"PaymentExecution"> | Date | string | null
     paymentInstruction?: XOR<PaymentInstructionRelationFilter, PaymentInstructionWhereInput>
     pspMerchantConfig?: XOR<MerchantPspConfigRelationFilter, MerchantPspConfigWhereInput>
-    cpsBatch?: XOR<CpsBatchNullableRelationFilter, CpsBatchWhereInput> | null
+    cpsTransaction?: XOR<CpsTransactionNullableRelationFilter, CpsTransactionWhereInput> | null
   }, "id" | "paymentInstructionId_attempt">
 
   export type PaymentExecutionOrderByWithAggregationInput = {
@@ -28070,7 +38458,7 @@ export namespace Prisma {
     requestPayload?: SortOrder
     responsePayload?: SortOrderInput | SortOrder
     status?: SortOrder
-    cpsBatchId?: SortOrderInput | SortOrder
+    cpsTransactionId?: SortOrderInput | SortOrder
     executedAt?: SortOrder
     completedAt?: SortOrderInput | SortOrder
     _count?: PaymentExecutionCountOrderByAggregateInput
@@ -28093,7 +38481,7 @@ export namespace Prisma {
     requestPayload?: JsonWithAggregatesFilter<"PaymentExecution">
     responsePayload?: JsonNullableWithAggregatesFilter<"PaymentExecution">
     status?: EnumExecutionStatusWithAggregatesFilter<"PaymentExecution"> | $Enums.ExecutionStatus
-    cpsBatchId?: StringNullableWithAggregatesFilter<"PaymentExecution"> | string | null
+    cpsTransactionId?: StringNullableWithAggregatesFilter<"PaymentExecution"> | string | null
     executedAt?: DateTimeWithAggregatesFilter<"PaymentExecution"> | Date | string
     completedAt?: DateTimeNullableWithAggregatesFilter<"PaymentExecution"> | Date | string | null
   }
@@ -28576,66 +38964,113 @@ export namespace Prisma {
     NOT?: CpsBatchWhereInput | CpsBatchWhereInput[]
     id?: StringFilter<"CpsBatch"> | string
     merchantId?: StringFilter<"CpsBatch"> | string
-    sequenceNumber?: IntFilter<"CpsBatch"> | number
-    fileContent?: StringFilter<"CpsBatch"> | string
+    clientBatchReference?: StringFilter<"CpsBatch"> | string
+    batchReference?: StringFilter<"CpsBatch"> | string
+    fileName?: StringFilter<"CpsBatch"> | string
+    fileSequenceNumber?: IntFilter<"CpsBatch"> | number
+    fileType?: EnumCpsFileTypeFilter<"CpsBatch"> | $Enums.CpsFileType
+    channel?: EnumCpsChannelFilter<"CpsBatch"> | $Enums.CpsChannel
+    clientProfileNumber?: StringFilter<"CpsBatch"> | string
+    nominatedAccount?: StringFilter<"CpsBatch"> | string
+    chargesAccount?: StringNullableFilter<"CpsBatch"> | string | null
+    totalTransactions?: IntFilter<"CpsBatch"> | number
+    totalAmount?: DecimalFilter<"CpsBatch"> | Decimal | DecimalJsLike | number | string
+    hashTotal?: BigIntNullableFilter<"CpsBatch"> | bigint | number | null
+    requestedActionDate?: StringFilter<"CpsBatch"> | string
     status?: EnumCpsBatchStatusFilter<"CpsBatch"> | $Enums.CpsBatchStatus
-    submittedAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
-    acknowledgedAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
-    ackFileContent?: StringNullableFilter<"CpsBatch"> | string | null
+    errorSummary?: StringNullableFilter<"CpsBatch"> | string | null
     createdAt?: DateTimeFilter<"CpsBatch"> | Date | string
     updatedAt?: DateTimeFilter<"CpsBatch"> | Date | string
+    sentAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
+    ackReceivedAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
+    completedAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
     merchant?: XOR<MerchantRelationFilter, MerchantWhereInput>
-    paymentExecutions?: PaymentExecutionListRelationFilter
-    cpsUnpaids?: CpsUnpaidListRelationFilter
+    transactions?: CpsTransactionListRelationFilter
+    files?: CpsFileLogListRelationFilter
   }
 
   export type CpsBatchOrderByWithRelationInput = {
     id?: SortOrder
     merchantId?: SortOrder
-    sequenceNumber?: SortOrder
-    fileContent?: SortOrder
+    clientBatchReference?: SortOrder
+    batchReference?: SortOrder
+    fileName?: SortOrder
+    fileSequenceNumber?: SortOrder
+    fileType?: SortOrder
+    channel?: SortOrder
+    clientProfileNumber?: SortOrder
+    nominatedAccount?: SortOrder
+    chargesAccount?: SortOrderInput | SortOrder
+    totalTransactions?: SortOrder
+    totalAmount?: SortOrder
+    hashTotal?: SortOrderInput | SortOrder
+    requestedActionDate?: SortOrder
     status?: SortOrder
-    submittedAt?: SortOrderInput | SortOrder
-    acknowledgedAt?: SortOrderInput | SortOrder
-    ackFileContent?: SortOrderInput | SortOrder
+    errorSummary?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    sentAt?: SortOrderInput | SortOrder
+    ackReceivedAt?: SortOrderInput | SortOrder
+    completedAt?: SortOrderInput | SortOrder
     merchant?: MerchantOrderByWithRelationInput
-    paymentExecutions?: PaymentExecutionOrderByRelationAggregateInput
-    cpsUnpaids?: CpsUnpaidOrderByRelationAggregateInput
+    transactions?: CpsTransactionOrderByRelationAggregateInput
+    files?: CpsFileLogOrderByRelationAggregateInput
   }
 
   export type CpsBatchWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    merchantId_sequenceNumber?: CpsBatchMerchantIdSequenceNumberCompoundUniqueInput
+    clientBatchReference?: string
+    batchReference?: string
     AND?: CpsBatchWhereInput | CpsBatchWhereInput[]
     OR?: CpsBatchWhereInput[]
     NOT?: CpsBatchWhereInput | CpsBatchWhereInput[]
     merchantId?: StringFilter<"CpsBatch"> | string
-    sequenceNumber?: IntFilter<"CpsBatch"> | number
-    fileContent?: StringFilter<"CpsBatch"> | string
+    fileName?: StringFilter<"CpsBatch"> | string
+    fileSequenceNumber?: IntFilter<"CpsBatch"> | number
+    fileType?: EnumCpsFileTypeFilter<"CpsBatch"> | $Enums.CpsFileType
+    channel?: EnumCpsChannelFilter<"CpsBatch"> | $Enums.CpsChannel
+    clientProfileNumber?: StringFilter<"CpsBatch"> | string
+    nominatedAccount?: StringFilter<"CpsBatch"> | string
+    chargesAccount?: StringNullableFilter<"CpsBatch"> | string | null
+    totalTransactions?: IntFilter<"CpsBatch"> | number
+    totalAmount?: DecimalFilter<"CpsBatch"> | Decimal | DecimalJsLike | number | string
+    hashTotal?: BigIntNullableFilter<"CpsBatch"> | bigint | number | null
+    requestedActionDate?: StringFilter<"CpsBatch"> | string
     status?: EnumCpsBatchStatusFilter<"CpsBatch"> | $Enums.CpsBatchStatus
-    submittedAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
-    acknowledgedAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
-    ackFileContent?: StringNullableFilter<"CpsBatch"> | string | null
+    errorSummary?: StringNullableFilter<"CpsBatch"> | string | null
     createdAt?: DateTimeFilter<"CpsBatch"> | Date | string
     updatedAt?: DateTimeFilter<"CpsBatch"> | Date | string
+    sentAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
+    ackReceivedAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
+    completedAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
     merchant?: XOR<MerchantRelationFilter, MerchantWhereInput>
-    paymentExecutions?: PaymentExecutionListRelationFilter
-    cpsUnpaids?: CpsUnpaidListRelationFilter
-  }, "id" | "merchantId_sequenceNumber">
+    transactions?: CpsTransactionListRelationFilter
+    files?: CpsFileLogListRelationFilter
+  }, "id" | "clientBatchReference" | "batchReference">
 
   export type CpsBatchOrderByWithAggregationInput = {
     id?: SortOrder
     merchantId?: SortOrder
-    sequenceNumber?: SortOrder
-    fileContent?: SortOrder
+    clientBatchReference?: SortOrder
+    batchReference?: SortOrder
+    fileName?: SortOrder
+    fileSequenceNumber?: SortOrder
+    fileType?: SortOrder
+    channel?: SortOrder
+    clientProfileNumber?: SortOrder
+    nominatedAccount?: SortOrder
+    chargesAccount?: SortOrderInput | SortOrder
+    totalTransactions?: SortOrder
+    totalAmount?: SortOrder
+    hashTotal?: SortOrderInput | SortOrder
+    requestedActionDate?: SortOrder
     status?: SortOrder
-    submittedAt?: SortOrderInput | SortOrder
-    acknowledgedAt?: SortOrderInput | SortOrder
-    ackFileContent?: SortOrderInput | SortOrder
+    errorSummary?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    sentAt?: SortOrderInput | SortOrder
+    ackReceivedAt?: SortOrderInput | SortOrder
+    completedAt?: SortOrderInput | SortOrder
     _count?: CpsBatchCountOrderByAggregateInput
     _avg?: CpsBatchAvgOrderByAggregateInput
     _max?: CpsBatchMaxOrderByAggregateInput
@@ -28649,82 +39084,469 @@ export namespace Prisma {
     NOT?: CpsBatchScalarWhereWithAggregatesInput | CpsBatchScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"CpsBatch"> | string
     merchantId?: StringWithAggregatesFilter<"CpsBatch"> | string
-    sequenceNumber?: IntWithAggregatesFilter<"CpsBatch"> | number
-    fileContent?: StringWithAggregatesFilter<"CpsBatch"> | string
+    clientBatchReference?: StringWithAggregatesFilter<"CpsBatch"> | string
+    batchReference?: StringWithAggregatesFilter<"CpsBatch"> | string
+    fileName?: StringWithAggregatesFilter<"CpsBatch"> | string
+    fileSequenceNumber?: IntWithAggregatesFilter<"CpsBatch"> | number
+    fileType?: EnumCpsFileTypeWithAggregatesFilter<"CpsBatch"> | $Enums.CpsFileType
+    channel?: EnumCpsChannelWithAggregatesFilter<"CpsBatch"> | $Enums.CpsChannel
+    clientProfileNumber?: StringWithAggregatesFilter<"CpsBatch"> | string
+    nominatedAccount?: StringWithAggregatesFilter<"CpsBatch"> | string
+    chargesAccount?: StringNullableWithAggregatesFilter<"CpsBatch"> | string | null
+    totalTransactions?: IntWithAggregatesFilter<"CpsBatch"> | number
+    totalAmount?: DecimalWithAggregatesFilter<"CpsBatch"> | Decimal | DecimalJsLike | number | string
+    hashTotal?: BigIntNullableWithAggregatesFilter<"CpsBatch"> | bigint | number | null
+    requestedActionDate?: StringWithAggregatesFilter<"CpsBatch"> | string
     status?: EnumCpsBatchStatusWithAggregatesFilter<"CpsBatch"> | $Enums.CpsBatchStatus
-    submittedAt?: DateTimeNullableWithAggregatesFilter<"CpsBatch"> | Date | string | null
-    acknowledgedAt?: DateTimeNullableWithAggregatesFilter<"CpsBatch"> | Date | string | null
-    ackFileContent?: StringNullableWithAggregatesFilter<"CpsBatch"> | string | null
+    errorSummary?: StringNullableWithAggregatesFilter<"CpsBatch"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"CpsBatch"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"CpsBatch"> | Date | string
+    sentAt?: DateTimeNullableWithAggregatesFilter<"CpsBatch"> | Date | string | null
+    ackReceivedAt?: DateTimeNullableWithAggregatesFilter<"CpsBatch"> | Date | string | null
+    completedAt?: DateTimeNullableWithAggregatesFilter<"CpsBatch"> | Date | string | null
   }
 
-  export type CpsUnpaidWhereInput = {
-    AND?: CpsUnpaidWhereInput | CpsUnpaidWhereInput[]
-    OR?: CpsUnpaidWhereInput[]
-    NOT?: CpsUnpaidWhereInput | CpsUnpaidWhereInput[]
-    id?: StringFilter<"CpsUnpaid"> | string
-    cpsBatchId?: StringFilter<"CpsUnpaid"> | string
-    paymentInstructionId?: StringFilter<"CpsUnpaid"> | string
-    reasonCode?: StringFilter<"CpsUnpaid"> | string
-    reasonDescription?: StringFilter<"CpsUnpaid"> | string
-    unpaidDate?: DateTimeFilter<"CpsUnpaid"> | Date | string
-    createdAt?: DateTimeFilter<"CpsUnpaid"> | Date | string
-    cpsBatch?: XOR<CpsBatchRelationFilter, CpsBatchWhereInput>
-    paymentInstruction?: XOR<PaymentInstructionRelationFilter, PaymentInstructionWhereInput>
+  export type CpsTransactionWhereInput = {
+    AND?: CpsTransactionWhereInput | CpsTransactionWhereInput[]
+    OR?: CpsTransactionWhereInput[]
+    NOT?: CpsTransactionWhereInput | CpsTransactionWhereInput[]
+    id?: StringFilter<"CpsTransaction"> | string
+    batchId?: StringNullableFilter<"CpsTransaction"> | string | null
+    merchantId?: StringNullableFilter<"CpsTransaction"> | string | null
+    internalReference?: StringFilter<"CpsTransaction"> | string
+    paymentReferenceNumber?: StringNullableFilter<"CpsTransaction"> | string | null
+    transactionType?: EnumCpsTransactionTypeFilter<"CpsTransaction"> | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFilter<"CpsTransaction"> | string
+    destinationAccount?: StringFilter<"CpsTransaction"> | string
+    destinationAccountName?: StringFilter<"CpsTransaction"> | string
+    amount?: DecimalFilter<"CpsTransaction"> | Decimal | DecimalJsLike | number | string
+    actionDate?: StringFilter<"CpsTransaction"> | string
+    narrative?: StringFilter<"CpsTransaction"> | string
+    clientType?: StringNullableFilter<"CpsTransaction"> | string | null
+    serviceType?: StringFilter<"CpsTransaction"> | string
+    status?: EnumCpsTransactionStatusFilter<"CpsTransaction"> | $Enums.CpsTransactionStatus
+    cpsStatus?: StringNullableFilter<"CpsTransaction"> | string | null
+    rejectionReason?: StringNullableFilter<"CpsTransaction"> | string | null
+    unpaidReason?: StringNullableFilter<"CpsTransaction"> | string | null
+    externalStatementRef?: StringNullableFilter<"CpsTransaction"> | string | null
+    createdAt?: DateTimeFilter<"CpsTransaction"> | Date | string
+    updatedAt?: DateTimeFilter<"CpsTransaction"> | Date | string
+    batch?: XOR<CpsBatchNullableRelationFilter, CpsBatchWhereInput> | null
+    statusHistory?: CpsStatusHistoryListRelationFilter
+    reconciliation?: XOR<CpsReconciliationNullableRelationFilter, CpsReconciliationWhereInput> | null
+    paymentExecutions?: PaymentExecutionListRelationFilter
   }
 
-  export type CpsUnpaidOrderByWithRelationInput = {
+  export type CpsTransactionOrderByWithRelationInput = {
     id?: SortOrder
-    cpsBatchId?: SortOrder
-    paymentInstructionId?: SortOrder
-    reasonCode?: SortOrder
-    reasonDescription?: SortOrder
-    unpaidDate?: SortOrder
+    batchId?: SortOrderInput | SortOrder
+    merchantId?: SortOrderInput | SortOrder
+    internalReference?: SortOrder
+    paymentReferenceNumber?: SortOrderInput | SortOrder
+    transactionType?: SortOrder
+    destinationBranchCode?: SortOrder
+    destinationAccount?: SortOrder
+    destinationAccountName?: SortOrder
+    amount?: SortOrder
+    actionDate?: SortOrder
+    narrative?: SortOrder
+    clientType?: SortOrderInput | SortOrder
+    serviceType?: SortOrder
+    status?: SortOrder
+    cpsStatus?: SortOrderInput | SortOrder
+    rejectionReason?: SortOrderInput | SortOrder
+    unpaidReason?: SortOrderInput | SortOrder
+    externalStatementRef?: SortOrderInput | SortOrder
     createdAt?: SortOrder
-    cpsBatch?: CpsBatchOrderByWithRelationInput
-    paymentInstruction?: PaymentInstructionOrderByWithRelationInput
+    updatedAt?: SortOrder
+    batch?: CpsBatchOrderByWithRelationInput
+    statusHistory?: CpsStatusHistoryOrderByRelationAggregateInput
+    reconciliation?: CpsReconciliationOrderByWithRelationInput
+    paymentExecutions?: PaymentExecutionOrderByRelationAggregateInput
   }
 
-  export type CpsUnpaidWhereUniqueInput = Prisma.AtLeast<{
+  export type CpsTransactionWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: CpsUnpaidWhereInput | CpsUnpaidWhereInput[]
-    OR?: CpsUnpaidWhereInput[]
-    NOT?: CpsUnpaidWhereInput | CpsUnpaidWhereInput[]
-    cpsBatchId?: StringFilter<"CpsUnpaid"> | string
-    paymentInstructionId?: StringFilter<"CpsUnpaid"> | string
-    reasonCode?: StringFilter<"CpsUnpaid"> | string
-    reasonDescription?: StringFilter<"CpsUnpaid"> | string
-    unpaidDate?: DateTimeFilter<"CpsUnpaid"> | Date | string
-    createdAt?: DateTimeFilter<"CpsUnpaid"> | Date | string
-    cpsBatch?: XOR<CpsBatchRelationFilter, CpsBatchWhereInput>
-    paymentInstruction?: XOR<PaymentInstructionRelationFilter, PaymentInstructionWhereInput>
+    internalReference?: string
+    paymentReferenceNumber?: string
+    AND?: CpsTransactionWhereInput | CpsTransactionWhereInput[]
+    OR?: CpsTransactionWhereInput[]
+    NOT?: CpsTransactionWhereInput | CpsTransactionWhereInput[]
+    batchId?: StringNullableFilter<"CpsTransaction"> | string | null
+    merchantId?: StringNullableFilter<"CpsTransaction"> | string | null
+    transactionType?: EnumCpsTransactionTypeFilter<"CpsTransaction"> | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFilter<"CpsTransaction"> | string
+    destinationAccount?: StringFilter<"CpsTransaction"> | string
+    destinationAccountName?: StringFilter<"CpsTransaction"> | string
+    amount?: DecimalFilter<"CpsTransaction"> | Decimal | DecimalJsLike | number | string
+    actionDate?: StringFilter<"CpsTransaction"> | string
+    narrative?: StringFilter<"CpsTransaction"> | string
+    clientType?: StringNullableFilter<"CpsTransaction"> | string | null
+    serviceType?: StringFilter<"CpsTransaction"> | string
+    status?: EnumCpsTransactionStatusFilter<"CpsTransaction"> | $Enums.CpsTransactionStatus
+    cpsStatus?: StringNullableFilter<"CpsTransaction"> | string | null
+    rejectionReason?: StringNullableFilter<"CpsTransaction"> | string | null
+    unpaidReason?: StringNullableFilter<"CpsTransaction"> | string | null
+    externalStatementRef?: StringNullableFilter<"CpsTransaction"> | string | null
+    createdAt?: DateTimeFilter<"CpsTransaction"> | Date | string
+    updatedAt?: DateTimeFilter<"CpsTransaction"> | Date | string
+    batch?: XOR<CpsBatchNullableRelationFilter, CpsBatchWhereInput> | null
+    statusHistory?: CpsStatusHistoryListRelationFilter
+    reconciliation?: XOR<CpsReconciliationNullableRelationFilter, CpsReconciliationWhereInput> | null
+    paymentExecutions?: PaymentExecutionListRelationFilter
+  }, "id" | "internalReference" | "paymentReferenceNumber">
+
+  export type CpsTransactionOrderByWithAggregationInput = {
+    id?: SortOrder
+    batchId?: SortOrderInput | SortOrder
+    merchantId?: SortOrderInput | SortOrder
+    internalReference?: SortOrder
+    paymentReferenceNumber?: SortOrderInput | SortOrder
+    transactionType?: SortOrder
+    destinationBranchCode?: SortOrder
+    destinationAccount?: SortOrder
+    destinationAccountName?: SortOrder
+    amount?: SortOrder
+    actionDate?: SortOrder
+    narrative?: SortOrder
+    clientType?: SortOrderInput | SortOrder
+    serviceType?: SortOrder
+    status?: SortOrder
+    cpsStatus?: SortOrderInput | SortOrder
+    rejectionReason?: SortOrderInput | SortOrder
+    unpaidReason?: SortOrderInput | SortOrder
+    externalStatementRef?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CpsTransactionCountOrderByAggregateInput
+    _avg?: CpsTransactionAvgOrderByAggregateInput
+    _max?: CpsTransactionMaxOrderByAggregateInput
+    _min?: CpsTransactionMinOrderByAggregateInput
+    _sum?: CpsTransactionSumOrderByAggregateInput
+  }
+
+  export type CpsTransactionScalarWhereWithAggregatesInput = {
+    AND?: CpsTransactionScalarWhereWithAggregatesInput | CpsTransactionScalarWhereWithAggregatesInput[]
+    OR?: CpsTransactionScalarWhereWithAggregatesInput[]
+    NOT?: CpsTransactionScalarWhereWithAggregatesInput | CpsTransactionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CpsTransaction"> | string
+    batchId?: StringNullableWithAggregatesFilter<"CpsTransaction"> | string | null
+    merchantId?: StringNullableWithAggregatesFilter<"CpsTransaction"> | string | null
+    internalReference?: StringWithAggregatesFilter<"CpsTransaction"> | string
+    paymentReferenceNumber?: StringNullableWithAggregatesFilter<"CpsTransaction"> | string | null
+    transactionType?: EnumCpsTransactionTypeWithAggregatesFilter<"CpsTransaction"> | $Enums.CpsTransactionType
+    destinationBranchCode?: StringWithAggregatesFilter<"CpsTransaction"> | string
+    destinationAccount?: StringWithAggregatesFilter<"CpsTransaction"> | string
+    destinationAccountName?: StringWithAggregatesFilter<"CpsTransaction"> | string
+    amount?: DecimalWithAggregatesFilter<"CpsTransaction"> | Decimal | DecimalJsLike | number | string
+    actionDate?: StringWithAggregatesFilter<"CpsTransaction"> | string
+    narrative?: StringWithAggregatesFilter<"CpsTransaction"> | string
+    clientType?: StringNullableWithAggregatesFilter<"CpsTransaction"> | string | null
+    serviceType?: StringWithAggregatesFilter<"CpsTransaction"> | string
+    status?: EnumCpsTransactionStatusWithAggregatesFilter<"CpsTransaction"> | $Enums.CpsTransactionStatus
+    cpsStatus?: StringNullableWithAggregatesFilter<"CpsTransaction"> | string | null
+    rejectionReason?: StringNullableWithAggregatesFilter<"CpsTransaction"> | string | null
+    unpaidReason?: StringNullableWithAggregatesFilter<"CpsTransaction"> | string | null
+    externalStatementRef?: StringNullableWithAggregatesFilter<"CpsTransaction"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"CpsTransaction"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"CpsTransaction"> | Date | string
+  }
+
+  export type CpsFileLogWhereInput = {
+    AND?: CpsFileLogWhereInput | CpsFileLogWhereInput[]
+    OR?: CpsFileLogWhereInput[]
+    NOT?: CpsFileLogWhereInput | CpsFileLogWhereInput[]
+    id?: StringFilter<"CpsFileLog"> | string
+    batchId?: StringNullableFilter<"CpsFileLog"> | string | null
+    fileName?: StringFilter<"CpsFileLog"> | string
+    direction?: EnumCpsFileDirectionFilter<"CpsFileLog"> | $Enums.CpsFileDirection
+    fileCategory?: EnumCpsFileCategoryFilter<"CpsFileLog"> | $Enums.CpsFileCategory
+    rawContentPath?: StringFilter<"CpsFileLog"> | string
+    checksum?: StringFilter<"CpsFileLog"> | string
+    processedFlag?: BoolFilter<"CpsFileLog"> | boolean
+    processedAt?: DateTimeNullableFilter<"CpsFileLog"> | Date | string | null
+    parseStatus?: EnumCpsParseStatusFilter<"CpsFileLog"> | $Enums.CpsParseStatus
+    parseError?: StringNullableFilter<"CpsFileLog"> | string | null
+    createdAt?: DateTimeFilter<"CpsFileLog"> | Date | string
+    batch?: XOR<CpsBatchNullableRelationFilter, CpsBatchWhereInput> | null
+  }
+
+  export type CpsFileLogOrderByWithRelationInput = {
+    id?: SortOrder
+    batchId?: SortOrderInput | SortOrder
+    fileName?: SortOrder
+    direction?: SortOrder
+    fileCategory?: SortOrder
+    rawContentPath?: SortOrder
+    checksum?: SortOrder
+    processedFlag?: SortOrder
+    processedAt?: SortOrderInput | SortOrder
+    parseStatus?: SortOrder
+    parseError?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    batch?: CpsBatchOrderByWithRelationInput
+  }
+
+  export type CpsFileLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CpsFileLogWhereInput | CpsFileLogWhereInput[]
+    OR?: CpsFileLogWhereInput[]
+    NOT?: CpsFileLogWhereInput | CpsFileLogWhereInput[]
+    batchId?: StringNullableFilter<"CpsFileLog"> | string | null
+    fileName?: StringFilter<"CpsFileLog"> | string
+    direction?: EnumCpsFileDirectionFilter<"CpsFileLog"> | $Enums.CpsFileDirection
+    fileCategory?: EnumCpsFileCategoryFilter<"CpsFileLog"> | $Enums.CpsFileCategory
+    rawContentPath?: StringFilter<"CpsFileLog"> | string
+    checksum?: StringFilter<"CpsFileLog"> | string
+    processedFlag?: BoolFilter<"CpsFileLog"> | boolean
+    processedAt?: DateTimeNullableFilter<"CpsFileLog"> | Date | string | null
+    parseStatus?: EnumCpsParseStatusFilter<"CpsFileLog"> | $Enums.CpsParseStatus
+    parseError?: StringNullableFilter<"CpsFileLog"> | string | null
+    createdAt?: DateTimeFilter<"CpsFileLog"> | Date | string
+    batch?: XOR<CpsBatchNullableRelationFilter, CpsBatchWhereInput> | null
   }, "id">
 
-  export type CpsUnpaidOrderByWithAggregationInput = {
+  export type CpsFileLogOrderByWithAggregationInput = {
     id?: SortOrder
-    cpsBatchId?: SortOrder
-    paymentInstructionId?: SortOrder
-    reasonCode?: SortOrder
-    reasonDescription?: SortOrder
-    unpaidDate?: SortOrder
+    batchId?: SortOrderInput | SortOrder
+    fileName?: SortOrder
+    direction?: SortOrder
+    fileCategory?: SortOrder
+    rawContentPath?: SortOrder
+    checksum?: SortOrder
+    processedFlag?: SortOrder
+    processedAt?: SortOrderInput | SortOrder
+    parseStatus?: SortOrder
+    parseError?: SortOrderInput | SortOrder
     createdAt?: SortOrder
-    _count?: CpsUnpaidCountOrderByAggregateInput
-    _max?: CpsUnpaidMaxOrderByAggregateInput
-    _min?: CpsUnpaidMinOrderByAggregateInput
+    _count?: CpsFileLogCountOrderByAggregateInput
+    _max?: CpsFileLogMaxOrderByAggregateInput
+    _min?: CpsFileLogMinOrderByAggregateInput
   }
 
-  export type CpsUnpaidScalarWhereWithAggregatesInput = {
-    AND?: CpsUnpaidScalarWhereWithAggregatesInput | CpsUnpaidScalarWhereWithAggregatesInput[]
-    OR?: CpsUnpaidScalarWhereWithAggregatesInput[]
-    NOT?: CpsUnpaidScalarWhereWithAggregatesInput | CpsUnpaidScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"CpsUnpaid"> | string
-    cpsBatchId?: StringWithAggregatesFilter<"CpsUnpaid"> | string
-    paymentInstructionId?: StringWithAggregatesFilter<"CpsUnpaid"> | string
-    reasonCode?: StringWithAggregatesFilter<"CpsUnpaid"> | string
-    reasonDescription?: StringWithAggregatesFilter<"CpsUnpaid"> | string
-    unpaidDate?: DateTimeWithAggregatesFilter<"CpsUnpaid"> | Date | string
-    createdAt?: DateTimeWithAggregatesFilter<"CpsUnpaid"> | Date | string
+  export type CpsFileLogScalarWhereWithAggregatesInput = {
+    AND?: CpsFileLogScalarWhereWithAggregatesInput | CpsFileLogScalarWhereWithAggregatesInput[]
+    OR?: CpsFileLogScalarWhereWithAggregatesInput[]
+    NOT?: CpsFileLogScalarWhereWithAggregatesInput | CpsFileLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CpsFileLog"> | string
+    batchId?: StringNullableWithAggregatesFilter<"CpsFileLog"> | string | null
+    fileName?: StringWithAggregatesFilter<"CpsFileLog"> | string
+    direction?: EnumCpsFileDirectionWithAggregatesFilter<"CpsFileLog"> | $Enums.CpsFileDirection
+    fileCategory?: EnumCpsFileCategoryWithAggregatesFilter<"CpsFileLog"> | $Enums.CpsFileCategory
+    rawContentPath?: StringWithAggregatesFilter<"CpsFileLog"> | string
+    checksum?: StringWithAggregatesFilter<"CpsFileLog"> | string
+    processedFlag?: BoolWithAggregatesFilter<"CpsFileLog"> | boolean
+    processedAt?: DateTimeNullableWithAggregatesFilter<"CpsFileLog"> | Date | string | null
+    parseStatus?: EnumCpsParseStatusWithAggregatesFilter<"CpsFileLog"> | $Enums.CpsParseStatus
+    parseError?: StringNullableWithAggregatesFilter<"CpsFileLog"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"CpsFileLog"> | Date | string
+  }
+
+  export type CpsStatusHistoryWhereInput = {
+    AND?: CpsStatusHistoryWhereInput | CpsStatusHistoryWhereInput[]
+    OR?: CpsStatusHistoryWhereInput[]
+    NOT?: CpsStatusHistoryWhereInput | CpsStatusHistoryWhereInput[]
+    id?: StringFilter<"CpsStatusHistory"> | string
+    transactionId?: StringFilter<"CpsStatusHistory"> | string
+    oldStatus?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    newStatus?: StringFilter<"CpsStatusHistory"> | string
+    sourceFile?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    sourceRecordType?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    reasonCode?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    reasonText?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    changedAt?: DateTimeFilter<"CpsStatusHistory"> | Date | string
+    transaction?: XOR<CpsTransactionRelationFilter, CpsTransactionWhereInput>
+  }
+
+  export type CpsStatusHistoryOrderByWithRelationInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    oldStatus?: SortOrderInput | SortOrder
+    newStatus?: SortOrder
+    sourceFile?: SortOrderInput | SortOrder
+    sourceRecordType?: SortOrderInput | SortOrder
+    reasonCode?: SortOrderInput | SortOrder
+    reasonText?: SortOrderInput | SortOrder
+    changedAt?: SortOrder
+    transaction?: CpsTransactionOrderByWithRelationInput
+  }
+
+  export type CpsStatusHistoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CpsStatusHistoryWhereInput | CpsStatusHistoryWhereInput[]
+    OR?: CpsStatusHistoryWhereInput[]
+    NOT?: CpsStatusHistoryWhereInput | CpsStatusHistoryWhereInput[]
+    transactionId?: StringFilter<"CpsStatusHistory"> | string
+    oldStatus?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    newStatus?: StringFilter<"CpsStatusHistory"> | string
+    sourceFile?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    sourceRecordType?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    reasonCode?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    reasonText?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    changedAt?: DateTimeFilter<"CpsStatusHistory"> | Date | string
+    transaction?: XOR<CpsTransactionRelationFilter, CpsTransactionWhereInput>
+  }, "id">
+
+  export type CpsStatusHistoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    oldStatus?: SortOrderInput | SortOrder
+    newStatus?: SortOrder
+    sourceFile?: SortOrderInput | SortOrder
+    sourceRecordType?: SortOrderInput | SortOrder
+    reasonCode?: SortOrderInput | SortOrder
+    reasonText?: SortOrderInput | SortOrder
+    changedAt?: SortOrder
+    _count?: CpsStatusHistoryCountOrderByAggregateInput
+    _max?: CpsStatusHistoryMaxOrderByAggregateInput
+    _min?: CpsStatusHistoryMinOrderByAggregateInput
+  }
+
+  export type CpsStatusHistoryScalarWhereWithAggregatesInput = {
+    AND?: CpsStatusHistoryScalarWhereWithAggregatesInput | CpsStatusHistoryScalarWhereWithAggregatesInput[]
+    OR?: CpsStatusHistoryScalarWhereWithAggregatesInput[]
+    NOT?: CpsStatusHistoryScalarWhereWithAggregatesInput | CpsStatusHistoryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CpsStatusHistory"> | string
+    transactionId?: StringWithAggregatesFilter<"CpsStatusHistory"> | string
+    oldStatus?: StringNullableWithAggregatesFilter<"CpsStatusHistory"> | string | null
+    newStatus?: StringWithAggregatesFilter<"CpsStatusHistory"> | string
+    sourceFile?: StringNullableWithAggregatesFilter<"CpsStatusHistory"> | string | null
+    sourceRecordType?: StringNullableWithAggregatesFilter<"CpsStatusHistory"> | string | null
+    reasonCode?: StringNullableWithAggregatesFilter<"CpsStatusHistory"> | string | null
+    reasonText?: StringNullableWithAggregatesFilter<"CpsStatusHistory"> | string | null
+    changedAt?: DateTimeWithAggregatesFilter<"CpsStatusHistory"> | Date | string
+  }
+
+  export type CpsReconciliationWhereInput = {
+    AND?: CpsReconciliationWhereInput | CpsReconciliationWhereInput[]
+    OR?: CpsReconciliationWhereInput[]
+    NOT?: CpsReconciliationWhereInput | CpsReconciliationWhereInput[]
+    id?: StringFilter<"CpsReconciliation"> | string
+    transactionId?: StringFilter<"CpsReconciliation"> | string
+    statementRef?: StringNullableFilter<"CpsReconciliation"> | string | null
+    matchedFlag?: BoolFilter<"CpsReconciliation"> | boolean
+    matchedAt?: DateTimeNullableFilter<"CpsReconciliation"> | Date | string | null
+    settlementDate?: StringNullableFilter<"CpsReconciliation"> | string | null
+    settlementAmount?: DecimalNullableFilter<"CpsReconciliation"> | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFilter<"CpsReconciliation"> | Date | string
+    updatedAt?: DateTimeFilter<"CpsReconciliation"> | Date | string
+    transaction?: XOR<CpsTransactionRelationFilter, CpsTransactionWhereInput>
+  }
+
+  export type CpsReconciliationOrderByWithRelationInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    statementRef?: SortOrderInput | SortOrder
+    matchedFlag?: SortOrder
+    matchedAt?: SortOrderInput | SortOrder
+    settlementDate?: SortOrderInput | SortOrder
+    settlementAmount?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    transaction?: CpsTransactionOrderByWithRelationInput
+  }
+
+  export type CpsReconciliationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    transactionId?: string
+    AND?: CpsReconciliationWhereInput | CpsReconciliationWhereInput[]
+    OR?: CpsReconciliationWhereInput[]
+    NOT?: CpsReconciliationWhereInput | CpsReconciliationWhereInput[]
+    statementRef?: StringNullableFilter<"CpsReconciliation"> | string | null
+    matchedFlag?: BoolFilter<"CpsReconciliation"> | boolean
+    matchedAt?: DateTimeNullableFilter<"CpsReconciliation"> | Date | string | null
+    settlementDate?: StringNullableFilter<"CpsReconciliation"> | string | null
+    settlementAmount?: DecimalNullableFilter<"CpsReconciliation"> | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFilter<"CpsReconciliation"> | Date | string
+    updatedAt?: DateTimeFilter<"CpsReconciliation"> | Date | string
+    transaction?: XOR<CpsTransactionRelationFilter, CpsTransactionWhereInput>
+  }, "id" | "transactionId">
+
+  export type CpsReconciliationOrderByWithAggregationInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    statementRef?: SortOrderInput | SortOrder
+    matchedFlag?: SortOrder
+    matchedAt?: SortOrderInput | SortOrder
+    settlementDate?: SortOrderInput | SortOrder
+    settlementAmount?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CpsReconciliationCountOrderByAggregateInput
+    _avg?: CpsReconciliationAvgOrderByAggregateInput
+    _max?: CpsReconciliationMaxOrderByAggregateInput
+    _min?: CpsReconciliationMinOrderByAggregateInput
+    _sum?: CpsReconciliationSumOrderByAggregateInput
+  }
+
+  export type CpsReconciliationScalarWhereWithAggregatesInput = {
+    AND?: CpsReconciliationScalarWhereWithAggregatesInput | CpsReconciliationScalarWhereWithAggregatesInput[]
+    OR?: CpsReconciliationScalarWhereWithAggregatesInput[]
+    NOT?: CpsReconciliationScalarWhereWithAggregatesInput | CpsReconciliationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CpsReconciliation"> | string
+    transactionId?: StringWithAggregatesFilter<"CpsReconciliation"> | string
+    statementRef?: StringNullableWithAggregatesFilter<"CpsReconciliation"> | string | null
+    matchedFlag?: BoolWithAggregatesFilter<"CpsReconciliation"> | boolean
+    matchedAt?: DateTimeNullableWithAggregatesFilter<"CpsReconciliation"> | Date | string | null
+    settlementDate?: StringNullableWithAggregatesFilter<"CpsReconciliation"> | string | null
+    settlementAmount?: DecimalNullableWithAggregatesFilter<"CpsReconciliation"> | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"CpsReconciliation"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"CpsReconciliation"> | Date | string
+  }
+
+  export type CpsFileSequenceWhereInput = {
+    AND?: CpsFileSequenceWhereInput | CpsFileSequenceWhereInput[]
+    OR?: CpsFileSequenceWhereInput[]
+    NOT?: CpsFileSequenceWhereInput | CpsFileSequenceWhereInput[]
+    id?: StringFilter<"CpsFileSequence"> | string
+    clientProfileNumber?: StringFilter<"CpsFileSequence"> | string
+    businessDate?: StringFilter<"CpsFileSequence"> | string
+    sequenceNo?: IntFilter<"CpsFileSequence"> | number
+    createdAt?: DateTimeFilter<"CpsFileSequence"> | Date | string
+  }
+
+  export type CpsFileSequenceOrderByWithRelationInput = {
+    id?: SortOrder
+    clientProfileNumber?: SortOrder
+    businessDate?: SortOrder
+    sequenceNo?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CpsFileSequenceWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    clientProfileNumber_businessDate_sequenceNo?: CpsFileSequenceClientProfileNumberBusinessDateSequenceNoCompoundUniqueInput
+    AND?: CpsFileSequenceWhereInput | CpsFileSequenceWhereInput[]
+    OR?: CpsFileSequenceWhereInput[]
+    NOT?: CpsFileSequenceWhereInput | CpsFileSequenceWhereInput[]
+    clientProfileNumber?: StringFilter<"CpsFileSequence"> | string
+    businessDate?: StringFilter<"CpsFileSequence"> | string
+    sequenceNo?: IntFilter<"CpsFileSequence"> | number
+    createdAt?: DateTimeFilter<"CpsFileSequence"> | Date | string
+  }, "id" | "clientProfileNumber_businessDate_sequenceNo">
+
+  export type CpsFileSequenceOrderByWithAggregationInput = {
+    id?: SortOrder
+    clientProfileNumber?: SortOrder
+    businessDate?: SortOrder
+    sequenceNo?: SortOrder
+    createdAt?: SortOrder
+    _count?: CpsFileSequenceCountOrderByAggregateInput
+    _avg?: CpsFileSequenceAvgOrderByAggregateInput
+    _max?: CpsFileSequenceMaxOrderByAggregateInput
+    _min?: CpsFileSequenceMinOrderByAggregateInput
+    _sum?: CpsFileSequenceSumOrderByAggregateInput
+  }
+
+  export type CpsFileSequenceScalarWhereWithAggregatesInput = {
+    AND?: CpsFileSequenceScalarWhereWithAggregatesInput | CpsFileSequenceScalarWhereWithAggregatesInput[]
+    OR?: CpsFileSequenceScalarWhereWithAggregatesInput[]
+    NOT?: CpsFileSequenceScalarWhereWithAggregatesInput | CpsFileSequenceScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CpsFileSequence"> | string
+    clientProfileNumber?: StringWithAggregatesFilter<"CpsFileSequence"> | string
+    businessDate?: StringWithAggregatesFilter<"CpsFileSequence"> | string
+    sequenceNo?: IntWithAggregatesFilter<"CpsFileSequence"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"CpsFileSequence"> | Date | string
   }
 
   export type WebhookEndpointWhereInput = {
@@ -29172,6 +39994,91 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"ApiLog"> | Date | string
   }
 
+  export type MerchantUserWhereInput = {
+    AND?: MerchantUserWhereInput | MerchantUserWhereInput[]
+    OR?: MerchantUserWhereInput[]
+    NOT?: MerchantUserWhereInput | MerchantUserWhereInput[]
+    id?: StringFilter<"MerchantUser"> | string
+    merchantId?: StringFilter<"MerchantUser"> | string
+    email?: StringFilter<"MerchantUser"> | string
+    name?: StringFilter<"MerchantUser"> | string
+    role?: EnumMerchantUserRoleFilter<"MerchantUser"> | $Enums.MerchantUserRole
+    status?: EnumMerchantUserStatusFilter<"MerchantUser"> | $Enums.MerchantUserStatus
+    invitedByUserId?: StringNullableFilter<"MerchantUser"> | string | null
+    inviteTokenHash?: StringNullableFilter<"MerchantUser"> | string | null
+    inviteExpiresAt?: DateTimeNullableFilter<"MerchantUser"> | Date | string | null
+    createdAt?: DateTimeFilter<"MerchantUser"> | Date | string
+    updatedAt?: DateTimeFilter<"MerchantUser"> | Date | string
+    merchant?: XOR<MerchantRelationFilter, MerchantWhereInput>
+  }
+
+  export type MerchantUserOrderByWithRelationInput = {
+    id?: SortOrder
+    merchantId?: SortOrder
+    email?: SortOrder
+    name?: SortOrder
+    role?: SortOrder
+    status?: SortOrder
+    invitedByUserId?: SortOrderInput | SortOrder
+    inviteTokenHash?: SortOrderInput | SortOrder
+    inviteExpiresAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    merchant?: MerchantOrderByWithRelationInput
+  }
+
+  export type MerchantUserWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    email?: string
+    AND?: MerchantUserWhereInput | MerchantUserWhereInput[]
+    OR?: MerchantUserWhereInput[]
+    NOT?: MerchantUserWhereInput | MerchantUserWhereInput[]
+    merchantId?: StringFilter<"MerchantUser"> | string
+    name?: StringFilter<"MerchantUser"> | string
+    role?: EnumMerchantUserRoleFilter<"MerchantUser"> | $Enums.MerchantUserRole
+    status?: EnumMerchantUserStatusFilter<"MerchantUser"> | $Enums.MerchantUserStatus
+    invitedByUserId?: StringNullableFilter<"MerchantUser"> | string | null
+    inviteTokenHash?: StringNullableFilter<"MerchantUser"> | string | null
+    inviteExpiresAt?: DateTimeNullableFilter<"MerchantUser"> | Date | string | null
+    createdAt?: DateTimeFilter<"MerchantUser"> | Date | string
+    updatedAt?: DateTimeFilter<"MerchantUser"> | Date | string
+    merchant?: XOR<MerchantRelationFilter, MerchantWhereInput>
+  }, "id" | "email">
+
+  export type MerchantUserOrderByWithAggregationInput = {
+    id?: SortOrder
+    merchantId?: SortOrder
+    email?: SortOrder
+    name?: SortOrder
+    role?: SortOrder
+    status?: SortOrder
+    invitedByUserId?: SortOrderInput | SortOrder
+    inviteTokenHash?: SortOrderInput | SortOrder
+    inviteExpiresAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MerchantUserCountOrderByAggregateInput
+    _max?: MerchantUserMaxOrderByAggregateInput
+    _min?: MerchantUserMinOrderByAggregateInput
+  }
+
+  export type MerchantUserScalarWhereWithAggregatesInput = {
+    AND?: MerchantUserScalarWhereWithAggregatesInput | MerchantUserScalarWhereWithAggregatesInput[]
+    OR?: MerchantUserScalarWhereWithAggregatesInput[]
+    NOT?: MerchantUserScalarWhereWithAggregatesInput | MerchantUserScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MerchantUser"> | string
+    merchantId?: StringWithAggregatesFilter<"MerchantUser"> | string
+    email?: StringWithAggregatesFilter<"MerchantUser"> | string
+    name?: StringWithAggregatesFilter<"MerchantUser"> | string
+    role?: EnumMerchantUserRoleWithAggregatesFilter<"MerchantUser"> | $Enums.MerchantUserRole
+    status?: EnumMerchantUserStatusWithAggregatesFilter<"MerchantUser"> | $Enums.MerchantUserStatus
+    invitedByUserId?: StringNullableWithAggregatesFilter<"MerchantUser"> | string | null
+    inviteTokenHash?: StringNullableWithAggregatesFilter<"MerchantUser"> | string | null
+    inviteExpiresAt?: DateTimeNullableWithAggregatesFilter<"MerchantUser"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"MerchantUser"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MerchantUser"> | Date | string
+  }
+
   export type SystemUserWhereInput = {
     AND?: SystemUserWhereInput | SystemUserWhereInput[]
     OR?: SystemUserWhereInput[]
@@ -29610,6 +40517,226 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"ApprovalRequest"> | Date | string
   }
 
+  export type DomainEventOutboxWhereInput = {
+    AND?: DomainEventOutboxWhereInput | DomainEventOutboxWhereInput[]
+    OR?: DomainEventOutboxWhereInput[]
+    NOT?: DomainEventOutboxWhereInput | DomainEventOutboxWhereInput[]
+    id?: StringFilter<"DomainEventOutbox"> | string
+    stream?: StringFilter<"DomainEventOutbox"> | string
+    envelope?: JsonFilter<"DomainEventOutbox">
+    createdAt?: DateTimeFilter<"DomainEventOutbox"> | Date | string
+    availableAt?: DateTimeFilter<"DomainEventOutbox"> | Date | string
+    publishedAt?: DateTimeNullableFilter<"DomainEventOutbox"> | Date | string | null
+    attempts?: IntFilter<"DomainEventOutbox"> | number
+    lastError?: StringNullableFilter<"DomainEventOutbox"> | string | null
+  }
+
+  export type DomainEventOutboxOrderByWithRelationInput = {
+    id?: SortOrder
+    stream?: SortOrder
+    envelope?: SortOrder
+    createdAt?: SortOrder
+    availableAt?: SortOrder
+    publishedAt?: SortOrderInput | SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrderInput | SortOrder
+  }
+
+  export type DomainEventOutboxWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DomainEventOutboxWhereInput | DomainEventOutboxWhereInput[]
+    OR?: DomainEventOutboxWhereInput[]
+    NOT?: DomainEventOutboxWhereInput | DomainEventOutboxWhereInput[]
+    stream?: StringFilter<"DomainEventOutbox"> | string
+    envelope?: JsonFilter<"DomainEventOutbox">
+    createdAt?: DateTimeFilter<"DomainEventOutbox"> | Date | string
+    availableAt?: DateTimeFilter<"DomainEventOutbox"> | Date | string
+    publishedAt?: DateTimeNullableFilter<"DomainEventOutbox"> | Date | string | null
+    attempts?: IntFilter<"DomainEventOutbox"> | number
+    lastError?: StringNullableFilter<"DomainEventOutbox"> | string | null
+  }, "id">
+
+  export type DomainEventOutboxOrderByWithAggregationInput = {
+    id?: SortOrder
+    stream?: SortOrder
+    envelope?: SortOrder
+    createdAt?: SortOrder
+    availableAt?: SortOrder
+    publishedAt?: SortOrderInput | SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrderInput | SortOrder
+    _count?: DomainEventOutboxCountOrderByAggregateInput
+    _avg?: DomainEventOutboxAvgOrderByAggregateInput
+    _max?: DomainEventOutboxMaxOrderByAggregateInput
+    _min?: DomainEventOutboxMinOrderByAggregateInput
+    _sum?: DomainEventOutboxSumOrderByAggregateInput
+  }
+
+  export type DomainEventOutboxScalarWhereWithAggregatesInput = {
+    AND?: DomainEventOutboxScalarWhereWithAggregatesInput | DomainEventOutboxScalarWhereWithAggregatesInput[]
+    OR?: DomainEventOutboxScalarWhereWithAggregatesInput[]
+    NOT?: DomainEventOutboxScalarWhereWithAggregatesInput | DomainEventOutboxScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DomainEventOutbox"> | string
+    stream?: StringWithAggregatesFilter<"DomainEventOutbox"> | string
+    envelope?: JsonWithAggregatesFilter<"DomainEventOutbox">
+    createdAt?: DateTimeWithAggregatesFilter<"DomainEventOutbox"> | Date | string
+    availableAt?: DateTimeWithAggregatesFilter<"DomainEventOutbox"> | Date | string
+    publishedAt?: DateTimeNullableWithAggregatesFilter<"DomainEventOutbox"> | Date | string | null
+    attempts?: IntWithAggregatesFilter<"DomainEventOutbox"> | number
+    lastError?: StringNullableWithAggregatesFilter<"DomainEventOutbox"> | string | null
+  }
+
+  export type DomainEventReceiptWhereInput = {
+    AND?: DomainEventReceiptWhereInput | DomainEventReceiptWhereInput[]
+    OR?: DomainEventReceiptWhereInput[]
+    NOT?: DomainEventReceiptWhereInput | DomainEventReceiptWhereInput[]
+    id?: StringFilter<"DomainEventReceipt"> | string
+    processedAt?: DateTimeFilter<"DomainEventReceipt"> | Date | string
+  }
+
+  export type DomainEventReceiptOrderByWithRelationInput = {
+    id?: SortOrder
+    processedAt?: SortOrder
+  }
+
+  export type DomainEventReceiptWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DomainEventReceiptWhereInput | DomainEventReceiptWhereInput[]
+    OR?: DomainEventReceiptWhereInput[]
+    NOT?: DomainEventReceiptWhereInput | DomainEventReceiptWhereInput[]
+    processedAt?: DateTimeFilter<"DomainEventReceipt"> | Date | string
+  }, "id">
+
+  export type DomainEventReceiptOrderByWithAggregationInput = {
+    id?: SortOrder
+    processedAt?: SortOrder
+    _count?: DomainEventReceiptCountOrderByAggregateInput
+    _max?: DomainEventReceiptMaxOrderByAggregateInput
+    _min?: DomainEventReceiptMinOrderByAggregateInput
+  }
+
+  export type DomainEventReceiptScalarWhereWithAggregatesInput = {
+    AND?: DomainEventReceiptScalarWhereWithAggregatesInput | DomainEventReceiptScalarWhereWithAggregatesInput[]
+    OR?: DomainEventReceiptScalarWhereWithAggregatesInput[]
+    NOT?: DomainEventReceiptScalarWhereWithAggregatesInput | DomainEventReceiptScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DomainEventReceipt"> | string
+    processedAt?: DateTimeWithAggregatesFilter<"DomainEventReceipt"> | Date | string
+  }
+
+  export type DomainEventCursorWhereInput = {
+    AND?: DomainEventCursorWhereInput | DomainEventCursorWhereInput[]
+    OR?: DomainEventCursorWhereInput[]
+    NOT?: DomainEventCursorWhereInput | DomainEventCursorWhereInput[]
+    subject?: StringFilter<"DomainEventCursor"> | string
+    version?: IntFilter<"DomainEventCursor"> | number
+    occurredAt?: DateTimeFilter<"DomainEventCursor"> | Date | string
+  }
+
+  export type DomainEventCursorOrderByWithRelationInput = {
+    subject?: SortOrder
+    version?: SortOrder
+    occurredAt?: SortOrder
+  }
+
+  export type DomainEventCursorWhereUniqueInput = Prisma.AtLeast<{
+    subject?: string
+    AND?: DomainEventCursorWhereInput | DomainEventCursorWhereInput[]
+    OR?: DomainEventCursorWhereInput[]
+    NOT?: DomainEventCursorWhereInput | DomainEventCursorWhereInput[]
+    version?: IntFilter<"DomainEventCursor"> | number
+    occurredAt?: DateTimeFilter<"DomainEventCursor"> | Date | string
+  }, "subject">
+
+  export type DomainEventCursorOrderByWithAggregationInput = {
+    subject?: SortOrder
+    version?: SortOrder
+    occurredAt?: SortOrder
+    _count?: DomainEventCursorCountOrderByAggregateInput
+    _avg?: DomainEventCursorAvgOrderByAggregateInput
+    _max?: DomainEventCursorMaxOrderByAggregateInput
+    _min?: DomainEventCursorMinOrderByAggregateInput
+    _sum?: DomainEventCursorSumOrderByAggregateInput
+  }
+
+  export type DomainEventCursorScalarWhereWithAggregatesInput = {
+    AND?: DomainEventCursorScalarWhereWithAggregatesInput | DomainEventCursorScalarWhereWithAggregatesInput[]
+    OR?: DomainEventCursorScalarWhereWithAggregatesInput[]
+    NOT?: DomainEventCursorScalarWhereWithAggregatesInput | DomainEventCursorScalarWhereWithAggregatesInput[]
+    subject?: StringWithAggregatesFilter<"DomainEventCursor"> | string
+    version?: IntWithAggregatesFilter<"DomainEventCursor"> | number
+    occurredAt?: DateTimeWithAggregatesFilter<"DomainEventCursor"> | Date | string
+  }
+
+  export type DomainEventFailureWhereInput = {
+    AND?: DomainEventFailureWhereInput | DomainEventFailureWhereInput[]
+    OR?: DomainEventFailureWhereInput[]
+    NOT?: DomainEventFailureWhereInput | DomainEventFailureWhereInput[]
+    stream?: StringFilter<"DomainEventFailure"> | string
+    messageId?: StringFilter<"DomainEventFailure"> | string
+    fields?: JsonFilter<"DomainEventFailure">
+    attempts?: IntFilter<"DomainEventFailure"> | number
+    lastError?: StringFilter<"DomainEventFailure"> | string
+    failedAt?: DateTimeFilter<"DomainEventFailure"> | Date | string
+    deadAt?: DateTimeNullableFilter<"DomainEventFailure"> | Date | string | null
+    replayedAt?: DateTimeNullableFilter<"DomainEventFailure"> | Date | string | null
+  }
+
+  export type DomainEventFailureOrderByWithRelationInput = {
+    stream?: SortOrder
+    messageId?: SortOrder
+    fields?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+    failedAt?: SortOrder
+    deadAt?: SortOrderInput | SortOrder
+    replayedAt?: SortOrderInput | SortOrder
+  }
+
+  export type DomainEventFailureWhereUniqueInput = Prisma.AtLeast<{
+    stream_messageId?: DomainEventFailureStreamMessageIdCompoundUniqueInput
+    AND?: DomainEventFailureWhereInput | DomainEventFailureWhereInput[]
+    OR?: DomainEventFailureWhereInput[]
+    NOT?: DomainEventFailureWhereInput | DomainEventFailureWhereInput[]
+    stream?: StringFilter<"DomainEventFailure"> | string
+    messageId?: StringFilter<"DomainEventFailure"> | string
+    fields?: JsonFilter<"DomainEventFailure">
+    attempts?: IntFilter<"DomainEventFailure"> | number
+    lastError?: StringFilter<"DomainEventFailure"> | string
+    failedAt?: DateTimeFilter<"DomainEventFailure"> | Date | string
+    deadAt?: DateTimeNullableFilter<"DomainEventFailure"> | Date | string | null
+    replayedAt?: DateTimeNullableFilter<"DomainEventFailure"> | Date | string | null
+  }, "stream_messageId">
+
+  export type DomainEventFailureOrderByWithAggregationInput = {
+    stream?: SortOrder
+    messageId?: SortOrder
+    fields?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+    failedAt?: SortOrder
+    deadAt?: SortOrderInput | SortOrder
+    replayedAt?: SortOrderInput | SortOrder
+    _count?: DomainEventFailureCountOrderByAggregateInput
+    _avg?: DomainEventFailureAvgOrderByAggregateInput
+    _max?: DomainEventFailureMaxOrderByAggregateInput
+    _min?: DomainEventFailureMinOrderByAggregateInput
+    _sum?: DomainEventFailureSumOrderByAggregateInput
+  }
+
+  export type DomainEventFailureScalarWhereWithAggregatesInput = {
+    AND?: DomainEventFailureScalarWhereWithAggregatesInput | DomainEventFailureScalarWhereWithAggregatesInput[]
+    OR?: DomainEventFailureScalarWhereWithAggregatesInput[]
+    NOT?: DomainEventFailureScalarWhereWithAggregatesInput | DomainEventFailureScalarWhereWithAggregatesInput[]
+    stream?: StringWithAggregatesFilter<"DomainEventFailure"> | string
+    messageId?: StringWithAggregatesFilter<"DomainEventFailure"> | string
+    fields?: JsonWithAggregatesFilter<"DomainEventFailure">
+    attempts?: IntWithAggregatesFilter<"DomainEventFailure"> | number
+    lastError?: StringWithAggregatesFilter<"DomainEventFailure"> | string
+    failedAt?: DateTimeWithAggregatesFilter<"DomainEventFailure"> | Date | string
+    deadAt?: DateTimeNullableWithAggregatesFilter<"DomainEventFailure"> | Date | string | null
+    replayedAt?: DateTimeNullableWithAggregatesFilter<"DomainEventFailure"> | Date | string | null
+  }
+
   export type MerchantCreateInput = {
     id?: string
     name: string
@@ -29618,6 +40745,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -29632,6 +40763,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantUncheckedCreateInput = {
@@ -29642,6 +40774,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -29656,6 +40792,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitUncheckedCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserUncheckedCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantUpdateInput = {
@@ -29666,6 +40803,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -29680,6 +40821,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantUncheckedUpdateInput = {
@@ -29690,6 +40832,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -29704,6 +40850,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUncheckedUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUncheckedUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantCreateManyInput = {
@@ -29714,6 +40861,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -29726,6 +40877,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -29738,6 +40893,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -29918,6 +41077,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionCreateInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     direction: $Enums.PaymentDirection
     rail: $Enums.PspRail
@@ -29938,13 +41100,15 @@ export namespace Prisma {
     storedPaymentMethod?: StoredPaymentMethodCreateNestedOneWithoutPaymentInstructionsInput
     subscription?: SubscriptionCreateNestedOneWithoutPaymentInstructionsInput
     executions?: PaymentExecutionCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitCreateNestedOneWithoutCreditInstructionInput
   }
 
   export type PaymentInstructionUncheckedCreateInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     merchantId: string
     apiClientId: string
@@ -29965,13 +41129,15 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     executions?: PaymentExecutionUncheckedCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidUncheckedCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitUncheckedCreateNestedOneWithoutCreditInstructionInput
   }
 
   export type PaymentInstructionUpdateInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     rail?: EnumPspRailFieldUpdateOperationsInput | $Enums.PspRail
@@ -29992,13 +41158,15 @@ export namespace Prisma {
     storedPaymentMethod?: StoredPaymentMethodUpdateOneWithoutPaymentInstructionsNestedInput
     subscription?: SubscriptionUpdateOneWithoutPaymentInstructionsNestedInput
     executions?: PaymentExecutionUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUpdateOneWithoutCreditInstructionNestedInput
   }
 
   export type PaymentInstructionUncheckedUpdateInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
     apiClientId?: StringFieldUpdateOperationsInput | string
@@ -30019,13 +41187,15 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     executions?: PaymentExecutionUncheckedUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUncheckedUpdateOneWithoutCreditInstructionNestedInput
   }
 
   export type PaymentInstructionCreateManyInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     merchantId: string
     apiClientId: string
@@ -30048,6 +41218,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionUpdateManyMutationInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     rail?: EnumPspRailFieldUpdateOperationsInput | $Enums.PspRail
@@ -30066,6 +41239,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionUncheckedUpdateManyInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
     apiClientId?: StringFieldUpdateOperationsInput | string
@@ -30099,7 +41275,7 @@ export namespace Prisma {
     completedAt?: Date | string | null
     paymentInstruction: PaymentInstructionCreateNestedOneWithoutExecutionsInput
     pspMerchantConfig: MerchantPspConfigCreateNestedOneWithoutPaymentExecutionsInput
-    cpsBatch?: CpsBatchCreateNestedOneWithoutPaymentExecutionsInput
+    cpsTransaction?: CpsTransactionCreateNestedOneWithoutPaymentExecutionsInput
   }
 
   export type PaymentExecutionUncheckedCreateInput = {
@@ -30112,7 +41288,7 @@ export namespace Prisma {
     requestPayload: JsonNullValueInput | InputJsonValue
     responsePayload?: NullableJsonNullValueInput | InputJsonValue
     status?: $Enums.ExecutionStatus
-    cpsBatchId?: string | null
+    cpsTransactionId?: string | null
     executedAt?: Date | string
     completedAt?: Date | string | null
   }
@@ -30129,7 +41305,7 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     paymentInstruction?: PaymentInstructionUpdateOneRequiredWithoutExecutionsNestedInput
     pspMerchantConfig?: MerchantPspConfigUpdateOneRequiredWithoutPaymentExecutionsNestedInput
-    cpsBatch?: CpsBatchUpdateOneWithoutPaymentExecutionsNestedInput
+    cpsTransaction?: CpsTransactionUpdateOneWithoutPaymentExecutionsNestedInput
   }
 
   export type PaymentExecutionUncheckedUpdateInput = {
@@ -30142,7 +41318,7 @@ export namespace Prisma {
     requestPayload?: JsonNullValueInput | InputJsonValue
     responsePayload?: NullableJsonNullValueInput | InputJsonValue
     status?: EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
-    cpsBatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    cpsTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
     executedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -30157,7 +41333,7 @@ export namespace Prisma {
     requestPayload: JsonNullValueInput | InputJsonValue
     responsePayload?: NullableJsonNullValueInput | InputJsonValue
     status?: $Enums.ExecutionStatus
-    cpsBatchId?: string | null
+    cpsTransactionId?: string | null
     executedAt?: Date | string
     completedAt?: Date | string | null
   }
@@ -30184,7 +41360,7 @@ export namespace Prisma {
     requestPayload?: JsonNullValueInput | InputJsonValue
     responsePayload?: NullableJsonNullValueInput | InputJsonValue
     status?: EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
-    cpsBatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    cpsTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
     executedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -30735,167 +41911,688 @@ export namespace Prisma {
 
   export type CpsBatchCreateInput = {
     id?: string
-    sequenceNumber: number
-    fileContent: string
+    clientBatchReference: string
+    batchReference: string
+    fileName: string
+    fileSequenceNumber: number
+    fileType?: $Enums.CpsFileType
+    channel?: $Enums.CpsChannel
+    clientProfileNumber: string
+    nominatedAccount: string
+    chargesAccount?: string | null
+    totalTransactions: number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    hashTotal?: bigint | number | null
+    requestedActionDate: string
     status?: $Enums.CpsBatchStatus
-    submittedAt?: Date | string | null
-    acknowledgedAt?: Date | string | null
-    ackFileContent?: string | null
+    errorSummary?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    sentAt?: Date | string | null
+    ackReceivedAt?: Date | string | null
+    completedAt?: Date | string | null
     merchant: MerchantCreateNestedOneWithoutCpsBatchesInput
-    paymentExecutions?: PaymentExecutionCreateNestedManyWithoutCpsBatchInput
-    cpsUnpaids?: CpsUnpaidCreateNestedManyWithoutCpsBatchInput
+    transactions?: CpsTransactionCreateNestedManyWithoutBatchInput
+    files?: CpsFileLogCreateNestedManyWithoutBatchInput
   }
 
   export type CpsBatchUncheckedCreateInput = {
     id?: string
     merchantId: string
-    sequenceNumber: number
-    fileContent: string
+    clientBatchReference: string
+    batchReference: string
+    fileName: string
+    fileSequenceNumber: number
+    fileType?: $Enums.CpsFileType
+    channel?: $Enums.CpsChannel
+    clientProfileNumber: string
+    nominatedAccount: string
+    chargesAccount?: string | null
+    totalTransactions: number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    hashTotal?: bigint | number | null
+    requestedActionDate: string
     status?: $Enums.CpsBatchStatus
-    submittedAt?: Date | string | null
-    acknowledgedAt?: Date | string | null
-    ackFileContent?: string | null
+    errorSummary?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    paymentExecutions?: PaymentExecutionUncheckedCreateNestedManyWithoutCpsBatchInput
-    cpsUnpaids?: CpsUnpaidUncheckedCreateNestedManyWithoutCpsBatchInput
+    sentAt?: Date | string | null
+    ackReceivedAt?: Date | string | null
+    completedAt?: Date | string | null
+    transactions?: CpsTransactionUncheckedCreateNestedManyWithoutBatchInput
+    files?: CpsFileLogUncheckedCreateNestedManyWithoutBatchInput
   }
 
   export type CpsBatchUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    sequenceNumber?: IntFieldUpdateOperationsInput | number
-    fileContent?: StringFieldUpdateOperationsInput | string
+    clientBatchReference?: StringFieldUpdateOperationsInput | string
+    batchReference?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileSequenceNumber?: IntFieldUpdateOperationsInput | number
+    fileType?: EnumCpsFileTypeFieldUpdateOperationsInput | $Enums.CpsFileType
+    channel?: EnumCpsChannelFieldUpdateOperationsInput | $Enums.CpsChannel
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    nominatedAccount?: StringFieldUpdateOperationsInput | string
+    chargesAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTransactions?: IntFieldUpdateOperationsInput | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hashTotal?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    requestedActionDate?: StringFieldUpdateOperationsInput | string
     status?: EnumCpsBatchStatusFieldUpdateOperationsInput | $Enums.CpsBatchStatus
-    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    ackFileContent?: NullableStringFieldUpdateOperationsInput | string | null
+    errorSummary?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     merchant?: MerchantUpdateOneRequiredWithoutCpsBatchesNestedInput
-    paymentExecutions?: PaymentExecutionUpdateManyWithoutCpsBatchNestedInput
-    cpsUnpaids?: CpsUnpaidUpdateManyWithoutCpsBatchNestedInput
+    transactions?: CpsTransactionUpdateManyWithoutBatchNestedInput
+    files?: CpsFileLogUpdateManyWithoutBatchNestedInput
   }
 
   export type CpsBatchUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
-    sequenceNumber?: IntFieldUpdateOperationsInput | number
-    fileContent?: StringFieldUpdateOperationsInput | string
+    clientBatchReference?: StringFieldUpdateOperationsInput | string
+    batchReference?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileSequenceNumber?: IntFieldUpdateOperationsInput | number
+    fileType?: EnumCpsFileTypeFieldUpdateOperationsInput | $Enums.CpsFileType
+    channel?: EnumCpsChannelFieldUpdateOperationsInput | $Enums.CpsChannel
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    nominatedAccount?: StringFieldUpdateOperationsInput | string
+    chargesAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTransactions?: IntFieldUpdateOperationsInput | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hashTotal?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    requestedActionDate?: StringFieldUpdateOperationsInput | string
     status?: EnumCpsBatchStatusFieldUpdateOperationsInput | $Enums.CpsBatchStatus
-    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    ackFileContent?: NullableStringFieldUpdateOperationsInput | string | null
+    errorSummary?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    paymentExecutions?: PaymentExecutionUncheckedUpdateManyWithoutCpsBatchNestedInput
-    cpsUnpaids?: CpsUnpaidUncheckedUpdateManyWithoutCpsBatchNestedInput
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactions?: CpsTransactionUncheckedUpdateManyWithoutBatchNestedInput
+    files?: CpsFileLogUncheckedUpdateManyWithoutBatchNestedInput
   }
 
   export type CpsBatchCreateManyInput = {
     id?: string
     merchantId: string
-    sequenceNumber: number
-    fileContent: string
+    clientBatchReference: string
+    batchReference: string
+    fileName: string
+    fileSequenceNumber: number
+    fileType?: $Enums.CpsFileType
+    channel?: $Enums.CpsChannel
+    clientProfileNumber: string
+    nominatedAccount: string
+    chargesAccount?: string | null
+    totalTransactions: number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    hashTotal?: bigint | number | null
+    requestedActionDate: string
     status?: $Enums.CpsBatchStatus
-    submittedAt?: Date | string | null
-    acknowledgedAt?: Date | string | null
-    ackFileContent?: string | null
+    errorSummary?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    sentAt?: Date | string | null
+    ackReceivedAt?: Date | string | null
+    completedAt?: Date | string | null
   }
 
   export type CpsBatchUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    sequenceNumber?: IntFieldUpdateOperationsInput | number
-    fileContent?: StringFieldUpdateOperationsInput | string
+    clientBatchReference?: StringFieldUpdateOperationsInput | string
+    batchReference?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileSequenceNumber?: IntFieldUpdateOperationsInput | number
+    fileType?: EnumCpsFileTypeFieldUpdateOperationsInput | $Enums.CpsFileType
+    channel?: EnumCpsChannelFieldUpdateOperationsInput | $Enums.CpsChannel
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    nominatedAccount?: StringFieldUpdateOperationsInput | string
+    chargesAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTransactions?: IntFieldUpdateOperationsInput | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hashTotal?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    requestedActionDate?: StringFieldUpdateOperationsInput | string
     status?: EnumCpsBatchStatusFieldUpdateOperationsInput | $Enums.CpsBatchStatus
-    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    ackFileContent?: NullableStringFieldUpdateOperationsInput | string | null
+    errorSummary?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type CpsBatchUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
-    sequenceNumber?: IntFieldUpdateOperationsInput | number
-    fileContent?: StringFieldUpdateOperationsInput | string
+    clientBatchReference?: StringFieldUpdateOperationsInput | string
+    batchReference?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileSequenceNumber?: IntFieldUpdateOperationsInput | number
+    fileType?: EnumCpsFileTypeFieldUpdateOperationsInput | $Enums.CpsFileType
+    channel?: EnumCpsChannelFieldUpdateOperationsInput | $Enums.CpsChannel
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    nominatedAccount?: StringFieldUpdateOperationsInput | string
+    chargesAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTransactions?: IntFieldUpdateOperationsInput | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hashTotal?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    requestedActionDate?: StringFieldUpdateOperationsInput | string
     status?: EnumCpsBatchStatusFieldUpdateOperationsInput | $Enums.CpsBatchStatus
-    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    ackFileContent?: NullableStringFieldUpdateOperationsInput | string | null
+    errorSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type CpsTransactionCreateInput = {
+    id?: string
+    merchantId?: string | null
+    internalReference: string
+    paymentReferenceNumber?: string | null
+    transactionType: $Enums.CpsTransactionType
+    destinationBranchCode: string
+    destinationAccount: string
+    destinationAccountName: string
+    amount: Decimal | DecimalJsLike | number | string
+    actionDate: string
+    narrative: string
+    clientType?: string | null
+    serviceType: string
+    status?: $Enums.CpsTransactionStatus
+    cpsStatus?: string | null
+    rejectionReason?: string | null
+    unpaidReason?: string | null
+    externalStatementRef?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    batch?: CpsBatchCreateNestedOneWithoutTransactionsInput
+    statusHistory?: CpsStatusHistoryCreateNestedManyWithoutTransactionInput
+    reconciliation?: CpsReconciliationCreateNestedOneWithoutTransactionInput
+    paymentExecutions?: PaymentExecutionCreateNestedManyWithoutCpsTransactionInput
+  }
+
+  export type CpsTransactionUncheckedCreateInput = {
+    id?: string
+    batchId?: string | null
+    merchantId?: string | null
+    internalReference: string
+    paymentReferenceNumber?: string | null
+    transactionType: $Enums.CpsTransactionType
+    destinationBranchCode: string
+    destinationAccount: string
+    destinationAccountName: string
+    amount: Decimal | DecimalJsLike | number | string
+    actionDate: string
+    narrative: string
+    clientType?: string | null
+    serviceType: string
+    status?: $Enums.CpsTransactionStatus
+    cpsStatus?: string | null
+    rejectionReason?: string | null
+    unpaidReason?: string | null
+    externalStatementRef?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    statusHistory?: CpsStatusHistoryUncheckedCreateNestedManyWithoutTransactionInput
+    reconciliation?: CpsReconciliationUncheckedCreateNestedOneWithoutTransactionInput
+    paymentExecutions?: PaymentExecutionUncheckedCreateNestedManyWithoutCpsTransactionInput
+  }
+
+  export type CpsTransactionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    merchantId?: NullableStringFieldUpdateOperationsInput | string | null
+    internalReference?: StringFieldUpdateOperationsInput | string
+    paymentReferenceNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionType?: EnumCpsTransactionTypeFieldUpdateOperationsInput | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFieldUpdateOperationsInput | string
+    destinationAccount?: StringFieldUpdateOperationsInput | string
+    destinationAccountName?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actionDate?: StringFieldUpdateOperationsInput | string
+    narrative?: StringFieldUpdateOperationsInput | string
+    clientType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsTransactionStatusFieldUpdateOperationsInput | $Enums.CpsTransactionStatus
+    cpsStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    unpaidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatementRef?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    batch?: CpsBatchUpdateOneWithoutTransactionsNestedInput
+    statusHistory?: CpsStatusHistoryUpdateManyWithoutTransactionNestedInput
+    reconciliation?: CpsReconciliationUpdateOneWithoutTransactionNestedInput
+    paymentExecutions?: PaymentExecutionUpdateManyWithoutCpsTransactionNestedInput
+  }
+
+  export type CpsTransactionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    batchId?: NullableStringFieldUpdateOperationsInput | string | null
+    merchantId?: NullableStringFieldUpdateOperationsInput | string | null
+    internalReference?: StringFieldUpdateOperationsInput | string
+    paymentReferenceNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionType?: EnumCpsTransactionTypeFieldUpdateOperationsInput | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFieldUpdateOperationsInput | string
+    destinationAccount?: StringFieldUpdateOperationsInput | string
+    destinationAccountName?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actionDate?: StringFieldUpdateOperationsInput | string
+    narrative?: StringFieldUpdateOperationsInput | string
+    clientType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsTransactionStatusFieldUpdateOperationsInput | $Enums.CpsTransactionStatus
+    cpsStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    unpaidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatementRef?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    statusHistory?: CpsStatusHistoryUncheckedUpdateManyWithoutTransactionNestedInput
+    reconciliation?: CpsReconciliationUncheckedUpdateOneWithoutTransactionNestedInput
+    paymentExecutions?: PaymentExecutionUncheckedUpdateManyWithoutCpsTransactionNestedInput
+  }
+
+  export type CpsTransactionCreateManyInput = {
+    id?: string
+    batchId?: string | null
+    merchantId?: string | null
+    internalReference: string
+    paymentReferenceNumber?: string | null
+    transactionType: $Enums.CpsTransactionType
+    destinationBranchCode: string
+    destinationAccount: string
+    destinationAccountName: string
+    amount: Decimal | DecimalJsLike | number | string
+    actionDate: string
+    narrative: string
+    clientType?: string | null
+    serviceType: string
+    status?: $Enums.CpsTransactionStatus
+    cpsStatus?: string | null
+    rejectionReason?: string | null
+    unpaidReason?: string | null
+    externalStatementRef?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CpsTransactionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    merchantId?: NullableStringFieldUpdateOperationsInput | string | null
+    internalReference?: StringFieldUpdateOperationsInput | string
+    paymentReferenceNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionType?: EnumCpsTransactionTypeFieldUpdateOperationsInput | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFieldUpdateOperationsInput | string
+    destinationAccount?: StringFieldUpdateOperationsInput | string
+    destinationAccountName?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actionDate?: StringFieldUpdateOperationsInput | string
+    narrative?: StringFieldUpdateOperationsInput | string
+    clientType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsTransactionStatusFieldUpdateOperationsInput | $Enums.CpsTransactionStatus
+    cpsStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    unpaidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatementRef?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type CpsUnpaidCreateInput = {
-    id?: string
-    reasonCode: string
-    reasonDescription: string
-    unpaidDate: Date | string
-    createdAt?: Date | string
-    cpsBatch: CpsBatchCreateNestedOneWithoutCpsUnpaidsInput
-    paymentInstruction: PaymentInstructionCreateNestedOneWithoutCpsUnpaidsInput
-  }
-
-  export type CpsUnpaidUncheckedCreateInput = {
-    id?: string
-    cpsBatchId: string
-    paymentInstructionId: string
-    reasonCode: string
-    reasonDescription: string
-    unpaidDate: Date | string
-    createdAt?: Date | string
-  }
-
-  export type CpsUnpaidUpdateInput = {
+  export type CpsTransactionUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    reasonCode?: StringFieldUpdateOperationsInput | string
-    reasonDescription?: StringFieldUpdateOperationsInput | string
-    unpaidDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    batchId?: NullableStringFieldUpdateOperationsInput | string | null
+    merchantId?: NullableStringFieldUpdateOperationsInput | string | null
+    internalReference?: StringFieldUpdateOperationsInput | string
+    paymentReferenceNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionType?: EnumCpsTransactionTypeFieldUpdateOperationsInput | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFieldUpdateOperationsInput | string
+    destinationAccount?: StringFieldUpdateOperationsInput | string
+    destinationAccountName?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actionDate?: StringFieldUpdateOperationsInput | string
+    narrative?: StringFieldUpdateOperationsInput | string
+    clientType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsTransactionStatusFieldUpdateOperationsInput | $Enums.CpsTransactionStatus
+    cpsStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    unpaidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatementRef?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    cpsBatch?: CpsBatchUpdateOneRequiredWithoutCpsUnpaidsNestedInput
-    paymentInstruction?: PaymentInstructionUpdateOneRequiredWithoutCpsUnpaidsNestedInput
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type CpsUnpaidUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    cpsBatchId?: StringFieldUpdateOperationsInput | string
-    paymentInstructionId?: StringFieldUpdateOperationsInput | string
-    reasonCode?: StringFieldUpdateOperationsInput | string
-    reasonDescription?: StringFieldUpdateOperationsInput | string
-    unpaidDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type CpsUnpaidCreateManyInput = {
+  export type CpsFileLogCreateInput = {
     id?: string
-    cpsBatchId: string
-    paymentInstructionId: string
-    reasonCode: string
-    reasonDescription: string
-    unpaidDate: Date | string
+    fileName: string
+    direction: $Enums.CpsFileDirection
+    fileCategory: $Enums.CpsFileCategory
+    rawContentPath: string
+    checksum: string
+    processedFlag?: boolean
+    processedAt?: Date | string | null
+    parseStatus?: $Enums.CpsParseStatus
+    parseError?: string | null
+    createdAt?: Date | string
+    batch?: CpsBatchCreateNestedOneWithoutFilesInput
+  }
+
+  export type CpsFileLogUncheckedCreateInput = {
+    id?: string
+    batchId?: string | null
+    fileName: string
+    direction: $Enums.CpsFileDirection
+    fileCategory: $Enums.CpsFileCategory
+    rawContentPath: string
+    checksum: string
+    processedFlag?: boolean
+    processedAt?: Date | string | null
+    parseStatus?: $Enums.CpsParseStatus
+    parseError?: string | null
     createdAt?: Date | string
   }
 
-  export type CpsUnpaidUpdateManyMutationInput = {
+  export type CpsFileLogUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    reasonCode?: StringFieldUpdateOperationsInput | string
-    reasonDescription?: StringFieldUpdateOperationsInput | string
-    unpaidDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    direction?: EnumCpsFileDirectionFieldUpdateOperationsInput | $Enums.CpsFileDirection
+    fileCategory?: EnumCpsFileCategoryFieldUpdateOperationsInput | $Enums.CpsFileCategory
+    rawContentPath?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    processedFlag?: BoolFieldUpdateOperationsInput | boolean
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parseStatus?: EnumCpsParseStatusFieldUpdateOperationsInput | $Enums.CpsParseStatus
+    parseError?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    batch?: CpsBatchUpdateOneWithoutFilesNestedInput
+  }
+
+  export type CpsFileLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    batchId?: NullableStringFieldUpdateOperationsInput | string | null
+    fileName?: StringFieldUpdateOperationsInput | string
+    direction?: EnumCpsFileDirectionFieldUpdateOperationsInput | $Enums.CpsFileDirection
+    fileCategory?: EnumCpsFileCategoryFieldUpdateOperationsInput | $Enums.CpsFileCategory
+    rawContentPath?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    processedFlag?: BoolFieldUpdateOperationsInput | boolean
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parseStatus?: EnumCpsParseStatusFieldUpdateOperationsInput | $Enums.CpsParseStatus
+    parseError?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type CpsUnpaidUncheckedUpdateManyInput = {
+  export type CpsFileLogCreateManyInput = {
+    id?: string
+    batchId?: string | null
+    fileName: string
+    direction: $Enums.CpsFileDirection
+    fileCategory: $Enums.CpsFileCategory
+    rawContentPath: string
+    checksum: string
+    processedFlag?: boolean
+    processedAt?: Date | string | null
+    parseStatus?: $Enums.CpsParseStatus
+    parseError?: string | null
+    createdAt?: Date | string
+  }
+
+  export type CpsFileLogUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    cpsBatchId?: StringFieldUpdateOperationsInput | string
-    paymentInstructionId?: StringFieldUpdateOperationsInput | string
-    reasonCode?: StringFieldUpdateOperationsInput | string
-    reasonDescription?: StringFieldUpdateOperationsInput | string
-    unpaidDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    direction?: EnumCpsFileDirectionFieldUpdateOperationsInput | $Enums.CpsFileDirection
+    fileCategory?: EnumCpsFileCategoryFieldUpdateOperationsInput | $Enums.CpsFileCategory
+    rawContentPath?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    processedFlag?: BoolFieldUpdateOperationsInput | boolean
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parseStatus?: EnumCpsParseStatusFieldUpdateOperationsInput | $Enums.CpsParseStatus
+    parseError?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsFileLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    batchId?: NullableStringFieldUpdateOperationsInput | string | null
+    fileName?: StringFieldUpdateOperationsInput | string
+    direction?: EnumCpsFileDirectionFieldUpdateOperationsInput | $Enums.CpsFileDirection
+    fileCategory?: EnumCpsFileCategoryFieldUpdateOperationsInput | $Enums.CpsFileCategory
+    rawContentPath?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    processedFlag?: BoolFieldUpdateOperationsInput | boolean
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parseStatus?: EnumCpsParseStatusFieldUpdateOperationsInput | $Enums.CpsParseStatus
+    parseError?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsStatusHistoryCreateInput = {
+    id?: string
+    oldStatus?: string | null
+    newStatus: string
+    sourceFile?: string | null
+    sourceRecordType?: string | null
+    reasonCode?: string | null
+    reasonText?: string | null
+    changedAt?: Date | string
+    transaction: CpsTransactionCreateNestedOneWithoutStatusHistoryInput
+  }
+
+  export type CpsStatusHistoryUncheckedCreateInput = {
+    id?: string
+    transactionId: string
+    oldStatus?: string | null
+    newStatus: string
+    sourceFile?: string | null
+    sourceRecordType?: string | null
+    reasonCode?: string | null
+    reasonText?: string | null
+    changedAt?: Date | string
+  }
+
+  export type CpsStatusHistoryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    oldStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    newStatus?: StringFieldUpdateOperationsInput | string
+    sourceFile?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceRecordType?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonText?: NullableStringFieldUpdateOperationsInput | string | null
+    changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    transaction?: CpsTransactionUpdateOneRequiredWithoutStatusHistoryNestedInput
+  }
+
+  export type CpsStatusHistoryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    oldStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    newStatus?: StringFieldUpdateOperationsInput | string
+    sourceFile?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceRecordType?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonText?: NullableStringFieldUpdateOperationsInput | string | null
+    changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsStatusHistoryCreateManyInput = {
+    id?: string
+    transactionId: string
+    oldStatus?: string | null
+    newStatus: string
+    sourceFile?: string | null
+    sourceRecordType?: string | null
+    reasonCode?: string | null
+    reasonText?: string | null
+    changedAt?: Date | string
+  }
+
+  export type CpsStatusHistoryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    oldStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    newStatus?: StringFieldUpdateOperationsInput | string
+    sourceFile?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceRecordType?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonText?: NullableStringFieldUpdateOperationsInput | string | null
+    changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsStatusHistoryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    oldStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    newStatus?: StringFieldUpdateOperationsInput | string
+    sourceFile?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceRecordType?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonText?: NullableStringFieldUpdateOperationsInput | string | null
+    changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsReconciliationCreateInput = {
+    id?: string
+    statementRef?: string | null
+    matchedFlag?: boolean
+    matchedAt?: Date | string | null
+    settlementDate?: string | null
+    settlementAmount?: Decimal | DecimalJsLike | number | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    transaction: CpsTransactionCreateNestedOneWithoutReconciliationInput
+  }
+
+  export type CpsReconciliationUncheckedCreateInput = {
+    id?: string
+    transactionId: string
+    statementRef?: string | null
+    matchedFlag?: boolean
+    matchedAt?: Date | string | null
+    settlementDate?: string | null
+    settlementAmount?: Decimal | DecimalJsLike | number | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CpsReconciliationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    statementRef?: NullableStringFieldUpdateOperationsInput | string | null
+    matchedFlag?: BoolFieldUpdateOperationsInput | boolean
+    matchedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settlementDate?: NullableStringFieldUpdateOperationsInput | string | null
+    settlementAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    transaction?: CpsTransactionUpdateOneRequiredWithoutReconciliationNestedInput
+  }
+
+  export type CpsReconciliationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    statementRef?: NullableStringFieldUpdateOperationsInput | string | null
+    matchedFlag?: BoolFieldUpdateOperationsInput | boolean
+    matchedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settlementDate?: NullableStringFieldUpdateOperationsInput | string | null
+    settlementAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsReconciliationCreateManyInput = {
+    id?: string
+    transactionId: string
+    statementRef?: string | null
+    matchedFlag?: boolean
+    matchedAt?: Date | string | null
+    settlementDate?: string | null
+    settlementAmount?: Decimal | DecimalJsLike | number | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CpsReconciliationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    statementRef?: NullableStringFieldUpdateOperationsInput | string | null
+    matchedFlag?: BoolFieldUpdateOperationsInput | boolean
+    matchedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settlementDate?: NullableStringFieldUpdateOperationsInput | string | null
+    settlementAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsReconciliationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    transactionId?: StringFieldUpdateOperationsInput | string
+    statementRef?: NullableStringFieldUpdateOperationsInput | string | null
+    matchedFlag?: BoolFieldUpdateOperationsInput | boolean
+    matchedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settlementDate?: NullableStringFieldUpdateOperationsInput | string | null
+    settlementAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsFileSequenceCreateInput = {
+    id?: string
+    clientProfileNumber: string
+    businessDate: string
+    sequenceNo: number
+    createdAt?: Date | string
+  }
+
+  export type CpsFileSequenceUncheckedCreateInput = {
+    id?: string
+    clientProfileNumber: string
+    businessDate: string
+    sequenceNo: number
+    createdAt?: Date | string
+  }
+
+  export type CpsFileSequenceUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    businessDate?: StringFieldUpdateOperationsInput | string
+    sequenceNo?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsFileSequenceUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    businessDate?: StringFieldUpdateOperationsInput | string
+    sequenceNo?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsFileSequenceCreateManyInput = {
+    id?: string
+    clientProfileNumber: string
+    businessDate: string
+    sequenceNo: number
+    createdAt?: Date | string
+  }
+
+  export type CpsFileSequenceUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    businessDate?: StringFieldUpdateOperationsInput | string
+    sequenceNo?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsFileSequenceUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    businessDate?: StringFieldUpdateOperationsInput | string
+    sequenceNo?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -31385,6 +43082,103 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type MerchantUserCreateInput = {
+    id?: string
+    email: string
+    name: string
+    role?: $Enums.MerchantUserRole
+    status?: $Enums.MerchantUserStatus
+    invitedByUserId?: string | null
+    inviteTokenHash?: string | null
+    inviteExpiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    merchant: MerchantCreateNestedOneWithoutPortalUsersInput
+  }
+
+  export type MerchantUserUncheckedCreateInput = {
+    id?: string
+    merchantId: string
+    email: string
+    name: string
+    role?: $Enums.MerchantUserRole
+    status?: $Enums.MerchantUserStatus
+    invitedByUserId?: string | null
+    inviteTokenHash?: string | null
+    inviteExpiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MerchantUserUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumMerchantUserRoleFieldUpdateOperationsInput | $Enums.MerchantUserRole
+    status?: EnumMerchantUserStatusFieldUpdateOperationsInput | $Enums.MerchantUserStatus
+    invitedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    merchant?: MerchantUpdateOneRequiredWithoutPortalUsersNestedInput
+  }
+
+  export type MerchantUserUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    merchantId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumMerchantUserRoleFieldUpdateOperationsInput | $Enums.MerchantUserRole
+    status?: EnumMerchantUserStatusFieldUpdateOperationsInput | $Enums.MerchantUserStatus
+    invitedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MerchantUserCreateManyInput = {
+    id?: string
+    merchantId: string
+    email: string
+    name: string
+    role?: $Enums.MerchantUserRole
+    status?: $Enums.MerchantUserStatus
+    invitedByUserId?: string | null
+    inviteTokenHash?: string | null
+    inviteExpiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MerchantUserUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumMerchantUserRoleFieldUpdateOperationsInput | $Enums.MerchantUserRole
+    status?: EnumMerchantUserStatusFieldUpdateOperationsInput | $Enums.MerchantUserStatus
+    invitedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MerchantUserUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    merchantId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumMerchantUserRoleFieldUpdateOperationsInput | $Enums.MerchantUserRole
+    status?: EnumMerchantUserStatusFieldUpdateOperationsInput | $Enums.MerchantUserStatus
+    invitedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type SystemUserCreateInput = {
     id?: string
     email: string
@@ -31857,6 +43651,237 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DomainEventOutboxCreateInput = {
+    id?: string
+    stream: string
+    envelope: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    availableAt?: Date | string
+    publishedAt?: Date | string | null
+    attempts?: number
+    lastError?: string | null
+  }
+
+  export type DomainEventOutboxUncheckedCreateInput = {
+    id?: string
+    stream: string
+    envelope: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    availableAt?: Date | string
+    publishedAt?: Date | string | null
+    attempts?: number
+    lastError?: string | null
+  }
+
+  export type DomainEventOutboxUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stream?: StringFieldUpdateOperationsInput | string
+    envelope?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    availableAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type DomainEventOutboxUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stream?: StringFieldUpdateOperationsInput | string
+    envelope?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    availableAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type DomainEventOutboxCreateManyInput = {
+    id?: string
+    stream: string
+    envelope: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    availableAt?: Date | string
+    publishedAt?: Date | string | null
+    attempts?: number
+    lastError?: string | null
+  }
+
+  export type DomainEventOutboxUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stream?: StringFieldUpdateOperationsInput | string
+    envelope?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    availableAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type DomainEventOutboxUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stream?: StringFieldUpdateOperationsInput | string
+    envelope?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    availableAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type DomainEventReceiptCreateInput = {
+    id: string
+    processedAt?: Date | string
+  }
+
+  export type DomainEventReceiptUncheckedCreateInput = {
+    id: string
+    processedAt?: Date | string
+  }
+
+  export type DomainEventReceiptUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventReceiptUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventReceiptCreateManyInput = {
+    id: string
+    processedAt?: Date | string
+  }
+
+  export type DomainEventReceiptUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventReceiptUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventCursorCreateInput = {
+    subject: string
+    version?: number
+    occurredAt: Date | string
+  }
+
+  export type DomainEventCursorUncheckedCreateInput = {
+    subject: string
+    version?: number
+    occurredAt: Date | string
+  }
+
+  export type DomainEventCursorUpdateInput = {
+    subject?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventCursorUncheckedUpdateInput = {
+    subject?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventCursorCreateManyInput = {
+    subject: string
+    version?: number
+    occurredAt: Date | string
+  }
+
+  export type DomainEventCursorUpdateManyMutationInput = {
+    subject?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventCursorUncheckedUpdateManyInput = {
+    subject?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventFailureCreateInput = {
+    stream: string
+    messageId: string
+    fields: JsonNullValueInput | InputJsonValue
+    attempts?: number
+    lastError: string
+    failedAt?: Date | string
+    deadAt?: Date | string | null
+    replayedAt?: Date | string | null
+  }
+
+  export type DomainEventFailureUncheckedCreateInput = {
+    stream: string
+    messageId: string
+    fields: JsonNullValueInput | InputJsonValue
+    attempts?: number
+    lastError: string
+    failedAt?: Date | string
+    deadAt?: Date | string | null
+    replayedAt?: Date | string | null
+  }
+
+  export type DomainEventFailureUpdateInput = {
+    stream?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    fields?: JsonNullValueInput | InputJsonValue
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: StringFieldUpdateOperationsInput | string
+    failedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deadAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    replayedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type DomainEventFailureUncheckedUpdateInput = {
+    stream?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    fields?: JsonNullValueInput | InputJsonValue
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: StringFieldUpdateOperationsInput | string
+    failedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deadAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    replayedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type DomainEventFailureCreateManyInput = {
+    stream: string
+    messageId: string
+    fields: JsonNullValueInput | InputJsonValue
+    attempts?: number
+    lastError: string
+    failedAt?: Date | string
+    deadAt?: Date | string | null
+    replayedAt?: Date | string | null
+  }
+
+  export type DomainEventFailureUpdateManyMutationInput = {
+    stream?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    fields?: JsonNullValueInput | InputJsonValue
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: StringFieldUpdateOperationsInput | string
+    failedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deadAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    replayedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type DomainEventFailureUncheckedUpdateManyInput = {
+    stream?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    fields?: JsonNullValueInput | InputJsonValue
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: StringFieldUpdateOperationsInput | string
+    failedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deadAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    replayedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -31899,6 +43924,24 @@ export namespace Prisma {
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     mode?: QueryMode
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type EnumMerchantKybStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantKybStatus | EnumMerchantKybStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantKybStatus[] | ListEnumMerchantKybStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantKybStatus[] | ListEnumMerchantKybStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantKybStatusFilter<$PrismaModel> | $Enums.MerchantKybStatus
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type DateTimeFilter<$PrismaModel = never> = {
@@ -31984,6 +44027,12 @@ export namespace Prisma {
     none?: PaymentSplitWhereInput
   }
 
+  export type MerchantUserListRelationFilter = {
+    every?: MerchantUserWhereInput
+    some?: MerchantUserWhereInput
+    none?: MerchantUserWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -32037,6 +44086,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type MerchantUserOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type MerchantCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -32045,6 +44098,10 @@ export namespace Prisma {
     type?: SortOrder
     collectBillerId?: SortOrder
     collectOrganizationId?: SortOrder
+    kybStatus?: SortOrder
+    vetxCaseId?: SortOrder
+    kybReason?: SortOrder
+    kybDecidedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -32057,6 +44114,10 @@ export namespace Prisma {
     type?: SortOrder
     collectBillerId?: SortOrder
     collectOrganizationId?: SortOrder
+    kybStatus?: SortOrder
+    vetxCaseId?: SortOrder
+    kybReason?: SortOrder
+    kybDecidedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -32069,6 +44130,10 @@ export namespace Prisma {
     type?: SortOrder
     collectBillerId?: SortOrder
     collectOrganizationId?: SortOrder
+    kybStatus?: SortOrder
+    vetxCaseId?: SortOrder
+    kybReason?: SortOrder
+    kybDecidedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -32127,6 +44192,30 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type EnumMerchantKybStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantKybStatus | EnumMerchantKybStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantKybStatus[] | ListEnumMerchantKybStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantKybStatus[] | ListEnumMerchantKybStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantKybStatusWithAggregatesFilter<$PrismaModel> | $Enums.MerchantKybStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMerchantKybStatusFilter<$PrismaModel>
+    _max?: NestedEnumMerchantKybStatusFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -32275,17 +44364,6 @@ export namespace Prisma {
     not?: NestedEnumSourceSystemFilter<$PrismaModel> | $Enums.SourceSystem
   }
 
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
   export type ApiLogListRelationFilter = {
     every?: ApiLogWhereInput
     some?: ApiLogWhereInput
@@ -32345,18 +44423,15 @@ export namespace Prisma {
     _max?: NestedEnumSourceSystemFilter<$PrismaModel>
   }
 
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type EnumPaymentDirectionFilter<$PrismaModel = never> = {
@@ -32421,12 +44496,6 @@ export namespace Prisma {
     isNot?: SubscriptionWhereInput | null
   }
 
-  export type CpsUnpaidListRelationFilter = {
-    every?: CpsUnpaidWhereInput
-    some?: CpsUnpaidWhereInput
-    none?: CpsUnpaidWhereInput
-  }
-
   export type WebhookEventListRelationFilter = {
     every?: WebhookEventWhereInput
     some?: WebhookEventWhereInput
@@ -32438,15 +44507,14 @@ export namespace Prisma {
     isNot?: PaymentSplitWhereInput | null
   }
 
-  export type CpsUnpaidOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
   export type WebhookEventOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type PaymentInstructionCountOrderByAggregateInput = {
+    eventVersion?: SortOrder
+    eventPspReference?: SortOrder
+    eventFailureReason?: SortOrder
     id?: SortOrder
     merchantId?: SortOrder
     apiClientId?: SortOrder
@@ -32469,10 +44537,14 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionAvgOrderByAggregateInput = {
+    eventVersion?: SortOrder
     amount?: SortOrder
   }
 
   export type PaymentInstructionMaxOrderByAggregateInput = {
+    eventVersion?: SortOrder
+    eventPspReference?: SortOrder
+    eventFailureReason?: SortOrder
     id?: SortOrder
     merchantId?: SortOrder
     apiClientId?: SortOrder
@@ -32492,6 +44564,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionMinOrderByAggregateInput = {
+    eventVersion?: SortOrder
+    eventPspReference?: SortOrder
+    eventFailureReason?: SortOrder
     id?: SortOrder
     merchantId?: SortOrder
     apiClientId?: SortOrder
@@ -32511,7 +44586,24 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionSumOrderByAggregateInput = {
+    eventVersion?: SortOrder
     amount?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type EnumPaymentDirectionWithAggregatesFilter<$PrismaModel = never> = {
@@ -32575,17 +44667,6 @@ export namespace Prisma {
     _max?: NestedEnumPaymentStatusFilter<$PrismaModel>
   }
 
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
-  }
-
   export type EnumExecutionStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.ExecutionStatus | EnumExecutionStatusFieldRefInput<$PrismaModel>
     in?: $Enums.ExecutionStatus[] | ListEnumExecutionStatusFieldRefInput<$PrismaModel>
@@ -32603,9 +44684,9 @@ export namespace Prisma {
     isNot?: MerchantPspConfigWhereInput
   }
 
-  export type CpsBatchNullableRelationFilter = {
-    is?: CpsBatchWhereInput | null
-    isNot?: CpsBatchWhereInput | null
+  export type CpsTransactionNullableRelationFilter = {
+    is?: CpsTransactionWhereInput | null
+    isNot?: CpsTransactionWhereInput | null
   }
 
   export type PaymentExecutionPaymentInstructionIdAttemptCompoundUniqueInput = {
@@ -32623,7 +44704,7 @@ export namespace Prisma {
     requestPayload?: SortOrder
     responsePayload?: SortOrder
     status?: SortOrder
-    cpsBatchId?: SortOrder
+    cpsTransactionId?: SortOrder
     executedAt?: SortOrder
     completedAt?: SortOrder
   }
@@ -32640,7 +44721,7 @@ export namespace Prisma {
     pspMerchantConfigId?: SortOrder
     pspReference?: SortOrder
     status?: SortOrder
-    cpsBatchId?: SortOrder
+    cpsTransactionId?: SortOrder
     executedAt?: SortOrder
     completedAt?: SortOrder
   }
@@ -32653,29 +44734,13 @@ export namespace Prisma {
     pspMerchantConfigId?: SortOrder
     pspReference?: SortOrder
     status?: SortOrder
-    cpsBatchId?: SortOrder
+    cpsTransactionId?: SortOrder
     executedAt?: SortOrder
     completedAt?: SortOrder
   }
 
   export type PaymentExecutionSumOrderByAggregateInput = {
     attempt?: SortOrder
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type EnumExecutionStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -33044,6 +45109,31 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type EnumCpsFileTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsFileType | EnumCpsFileTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsFileType[] | ListEnumCpsFileTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsFileType[] | ListEnumCpsFileTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsFileTypeFilter<$PrismaModel> | $Enums.CpsFileType
+  }
+
+  export type EnumCpsChannelFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsChannel | EnumCpsChannelFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsChannel[] | ListEnumCpsChannelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsChannel[] | ListEnumCpsChannelFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsChannelFilter<$PrismaModel> | $Enums.CpsChannel
+  }
+
+  export type BigIntNullableFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel> | null
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntNullableFilter<$PrismaModel> | bigint | number | null
+  }
+
   export type EnumCpsBatchStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.CpsBatchStatus | EnumCpsBatchStatusFieldRefInput<$PrismaModel>
     in?: $Enums.CpsBatchStatus[] | ListEnumCpsBatchStatusFieldRefInput<$PrismaModel>
@@ -33051,56 +45141,149 @@ export namespace Prisma {
     not?: NestedEnumCpsBatchStatusFilter<$PrismaModel> | $Enums.CpsBatchStatus
   }
 
-  export type CpsBatchMerchantIdSequenceNumberCompoundUniqueInput = {
-    merchantId: string
-    sequenceNumber: number
+  export type CpsTransactionListRelationFilter = {
+    every?: CpsTransactionWhereInput
+    some?: CpsTransactionWhereInput
+    none?: CpsTransactionWhereInput
+  }
+
+  export type CpsFileLogListRelationFilter = {
+    every?: CpsFileLogWhereInput
+    some?: CpsFileLogWhereInput
+    none?: CpsFileLogWhereInput
+  }
+
+  export type CpsTransactionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CpsFileLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type CpsBatchCountOrderByAggregateInput = {
     id?: SortOrder
     merchantId?: SortOrder
-    sequenceNumber?: SortOrder
-    fileContent?: SortOrder
+    clientBatchReference?: SortOrder
+    batchReference?: SortOrder
+    fileName?: SortOrder
+    fileSequenceNumber?: SortOrder
+    fileType?: SortOrder
+    channel?: SortOrder
+    clientProfileNumber?: SortOrder
+    nominatedAccount?: SortOrder
+    chargesAccount?: SortOrder
+    totalTransactions?: SortOrder
+    totalAmount?: SortOrder
+    hashTotal?: SortOrder
+    requestedActionDate?: SortOrder
     status?: SortOrder
-    submittedAt?: SortOrder
-    acknowledgedAt?: SortOrder
-    ackFileContent?: SortOrder
+    errorSummary?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    sentAt?: SortOrder
+    ackReceivedAt?: SortOrder
+    completedAt?: SortOrder
   }
 
   export type CpsBatchAvgOrderByAggregateInput = {
-    sequenceNumber?: SortOrder
+    fileSequenceNumber?: SortOrder
+    totalTransactions?: SortOrder
+    totalAmount?: SortOrder
+    hashTotal?: SortOrder
   }
 
   export type CpsBatchMaxOrderByAggregateInput = {
     id?: SortOrder
     merchantId?: SortOrder
-    sequenceNumber?: SortOrder
-    fileContent?: SortOrder
+    clientBatchReference?: SortOrder
+    batchReference?: SortOrder
+    fileName?: SortOrder
+    fileSequenceNumber?: SortOrder
+    fileType?: SortOrder
+    channel?: SortOrder
+    clientProfileNumber?: SortOrder
+    nominatedAccount?: SortOrder
+    chargesAccount?: SortOrder
+    totalTransactions?: SortOrder
+    totalAmount?: SortOrder
+    hashTotal?: SortOrder
+    requestedActionDate?: SortOrder
     status?: SortOrder
-    submittedAt?: SortOrder
-    acknowledgedAt?: SortOrder
-    ackFileContent?: SortOrder
+    errorSummary?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    sentAt?: SortOrder
+    ackReceivedAt?: SortOrder
+    completedAt?: SortOrder
   }
 
   export type CpsBatchMinOrderByAggregateInput = {
     id?: SortOrder
     merchantId?: SortOrder
-    sequenceNumber?: SortOrder
-    fileContent?: SortOrder
+    clientBatchReference?: SortOrder
+    batchReference?: SortOrder
+    fileName?: SortOrder
+    fileSequenceNumber?: SortOrder
+    fileType?: SortOrder
+    channel?: SortOrder
+    clientProfileNumber?: SortOrder
+    nominatedAccount?: SortOrder
+    chargesAccount?: SortOrder
+    totalTransactions?: SortOrder
+    totalAmount?: SortOrder
+    hashTotal?: SortOrder
+    requestedActionDate?: SortOrder
     status?: SortOrder
-    submittedAt?: SortOrder
-    acknowledgedAt?: SortOrder
-    ackFileContent?: SortOrder
+    errorSummary?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    sentAt?: SortOrder
+    ackReceivedAt?: SortOrder
+    completedAt?: SortOrder
   }
 
   export type CpsBatchSumOrderByAggregateInput = {
-    sequenceNumber?: SortOrder
+    fileSequenceNumber?: SortOrder
+    totalTransactions?: SortOrder
+    totalAmount?: SortOrder
+    hashTotal?: SortOrder
+  }
+
+  export type EnumCpsFileTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsFileType | EnumCpsFileTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsFileType[] | ListEnumCpsFileTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsFileType[] | ListEnumCpsFileTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsFileTypeWithAggregatesFilter<$PrismaModel> | $Enums.CpsFileType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCpsFileTypeFilter<$PrismaModel>
+    _max?: NestedEnumCpsFileTypeFilter<$PrismaModel>
+  }
+
+  export type EnumCpsChannelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsChannel | EnumCpsChannelFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsChannel[] | ListEnumCpsChannelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsChannel[] | ListEnumCpsChannelFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsChannelWithAggregatesFilter<$PrismaModel> | $Enums.CpsChannel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCpsChannelFilter<$PrismaModel>
+    _max?: NestedEnumCpsChannelFilter<$PrismaModel>
+  }
+
+  export type BigIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel> | null
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntNullableWithAggregatesFilter<$PrismaModel> | bigint | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedBigIntNullableFilter<$PrismaModel>
+    _min?: NestedBigIntNullableFilter<$PrismaModel>
+    _max?: NestedBigIntNullableFilter<$PrismaModel>
   }
 
   export type EnumCpsBatchStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -33113,39 +45296,384 @@ export namespace Prisma {
     _max?: NestedEnumCpsBatchStatusFilter<$PrismaModel>
   }
 
-  export type CpsBatchRelationFilter = {
-    is?: CpsBatchWhereInput
-    isNot?: CpsBatchWhereInput
+  export type EnumCpsTransactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsTransactionType | EnumCpsTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsTransactionType[] | ListEnumCpsTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsTransactionType[] | ListEnumCpsTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsTransactionTypeFilter<$PrismaModel> | $Enums.CpsTransactionType
   }
 
-  export type CpsUnpaidCountOrderByAggregateInput = {
+  export type EnumCpsTransactionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsTransactionStatus | EnumCpsTransactionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsTransactionStatus[] | ListEnumCpsTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsTransactionStatus[] | ListEnumCpsTransactionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsTransactionStatusFilter<$PrismaModel> | $Enums.CpsTransactionStatus
+  }
+
+  export type CpsBatchNullableRelationFilter = {
+    is?: CpsBatchWhereInput | null
+    isNot?: CpsBatchWhereInput | null
+  }
+
+  export type CpsStatusHistoryListRelationFilter = {
+    every?: CpsStatusHistoryWhereInput
+    some?: CpsStatusHistoryWhereInput
+    none?: CpsStatusHistoryWhereInput
+  }
+
+  export type CpsReconciliationNullableRelationFilter = {
+    is?: CpsReconciliationWhereInput | null
+    isNot?: CpsReconciliationWhereInput | null
+  }
+
+  export type CpsStatusHistoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CpsTransactionCountOrderByAggregateInput = {
     id?: SortOrder
-    cpsBatchId?: SortOrder
-    paymentInstructionId?: SortOrder
-    reasonCode?: SortOrder
-    reasonDescription?: SortOrder
-    unpaidDate?: SortOrder
+    batchId?: SortOrder
+    merchantId?: SortOrder
+    internalReference?: SortOrder
+    paymentReferenceNumber?: SortOrder
+    transactionType?: SortOrder
+    destinationBranchCode?: SortOrder
+    destinationAccount?: SortOrder
+    destinationAccountName?: SortOrder
+    amount?: SortOrder
+    actionDate?: SortOrder
+    narrative?: SortOrder
+    clientType?: SortOrder
+    serviceType?: SortOrder
+    status?: SortOrder
+    cpsStatus?: SortOrder
+    rejectionReason?: SortOrder
+    unpaidReason?: SortOrder
+    externalStatementRef?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CpsTransactionAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type CpsTransactionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    batchId?: SortOrder
+    merchantId?: SortOrder
+    internalReference?: SortOrder
+    paymentReferenceNumber?: SortOrder
+    transactionType?: SortOrder
+    destinationBranchCode?: SortOrder
+    destinationAccount?: SortOrder
+    destinationAccountName?: SortOrder
+    amount?: SortOrder
+    actionDate?: SortOrder
+    narrative?: SortOrder
+    clientType?: SortOrder
+    serviceType?: SortOrder
+    status?: SortOrder
+    cpsStatus?: SortOrder
+    rejectionReason?: SortOrder
+    unpaidReason?: SortOrder
+    externalStatementRef?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CpsTransactionMinOrderByAggregateInput = {
+    id?: SortOrder
+    batchId?: SortOrder
+    merchantId?: SortOrder
+    internalReference?: SortOrder
+    paymentReferenceNumber?: SortOrder
+    transactionType?: SortOrder
+    destinationBranchCode?: SortOrder
+    destinationAccount?: SortOrder
+    destinationAccountName?: SortOrder
+    amount?: SortOrder
+    actionDate?: SortOrder
+    narrative?: SortOrder
+    clientType?: SortOrder
+    serviceType?: SortOrder
+    status?: SortOrder
+    cpsStatus?: SortOrder
+    rejectionReason?: SortOrder
+    unpaidReason?: SortOrder
+    externalStatementRef?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CpsTransactionSumOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type EnumCpsTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsTransactionType | EnumCpsTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsTransactionType[] | ListEnumCpsTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsTransactionType[] | ListEnumCpsTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsTransactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.CpsTransactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCpsTransactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumCpsTransactionTypeFilter<$PrismaModel>
+  }
+
+  export type EnumCpsTransactionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsTransactionStatus | EnumCpsTransactionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsTransactionStatus[] | ListEnumCpsTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsTransactionStatus[] | ListEnumCpsTransactionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsTransactionStatusWithAggregatesFilter<$PrismaModel> | $Enums.CpsTransactionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCpsTransactionStatusFilter<$PrismaModel>
+    _max?: NestedEnumCpsTransactionStatusFilter<$PrismaModel>
+  }
+
+  export type EnumCpsFileDirectionFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsFileDirection | EnumCpsFileDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsFileDirection[] | ListEnumCpsFileDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsFileDirection[] | ListEnumCpsFileDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsFileDirectionFilter<$PrismaModel> | $Enums.CpsFileDirection
+  }
+
+  export type EnumCpsFileCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsFileCategory | EnumCpsFileCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsFileCategory[] | ListEnumCpsFileCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsFileCategory[] | ListEnumCpsFileCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsFileCategoryFilter<$PrismaModel> | $Enums.CpsFileCategory
+  }
+
+  export type EnumCpsParseStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsParseStatus | EnumCpsParseStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsParseStatus[] | ListEnumCpsParseStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsParseStatus[] | ListEnumCpsParseStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsParseStatusFilter<$PrismaModel> | $Enums.CpsParseStatus
+  }
+
+  export type CpsFileLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    batchId?: SortOrder
+    fileName?: SortOrder
+    direction?: SortOrder
+    fileCategory?: SortOrder
+    rawContentPath?: SortOrder
+    checksum?: SortOrder
+    processedFlag?: SortOrder
+    processedAt?: SortOrder
+    parseStatus?: SortOrder
+    parseError?: SortOrder
     createdAt?: SortOrder
   }
 
-  export type CpsUnpaidMaxOrderByAggregateInput = {
+  export type CpsFileLogMaxOrderByAggregateInput = {
     id?: SortOrder
-    cpsBatchId?: SortOrder
-    paymentInstructionId?: SortOrder
-    reasonCode?: SortOrder
-    reasonDescription?: SortOrder
-    unpaidDate?: SortOrder
+    batchId?: SortOrder
+    fileName?: SortOrder
+    direction?: SortOrder
+    fileCategory?: SortOrder
+    rawContentPath?: SortOrder
+    checksum?: SortOrder
+    processedFlag?: SortOrder
+    processedAt?: SortOrder
+    parseStatus?: SortOrder
+    parseError?: SortOrder
     createdAt?: SortOrder
   }
 
-  export type CpsUnpaidMinOrderByAggregateInput = {
+  export type CpsFileLogMinOrderByAggregateInput = {
     id?: SortOrder
-    cpsBatchId?: SortOrder
-    paymentInstructionId?: SortOrder
-    reasonCode?: SortOrder
-    reasonDescription?: SortOrder
-    unpaidDate?: SortOrder
+    batchId?: SortOrder
+    fileName?: SortOrder
+    direction?: SortOrder
+    fileCategory?: SortOrder
+    rawContentPath?: SortOrder
+    checksum?: SortOrder
+    processedFlag?: SortOrder
+    processedAt?: SortOrder
+    parseStatus?: SortOrder
+    parseError?: SortOrder
     createdAt?: SortOrder
+  }
+
+  export type EnumCpsFileDirectionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsFileDirection | EnumCpsFileDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsFileDirection[] | ListEnumCpsFileDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsFileDirection[] | ListEnumCpsFileDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsFileDirectionWithAggregatesFilter<$PrismaModel> | $Enums.CpsFileDirection
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCpsFileDirectionFilter<$PrismaModel>
+    _max?: NestedEnumCpsFileDirectionFilter<$PrismaModel>
+  }
+
+  export type EnumCpsFileCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsFileCategory | EnumCpsFileCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsFileCategory[] | ListEnumCpsFileCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsFileCategory[] | ListEnumCpsFileCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsFileCategoryWithAggregatesFilter<$PrismaModel> | $Enums.CpsFileCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCpsFileCategoryFilter<$PrismaModel>
+    _max?: NestedEnumCpsFileCategoryFilter<$PrismaModel>
+  }
+
+  export type EnumCpsParseStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsParseStatus | EnumCpsParseStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsParseStatus[] | ListEnumCpsParseStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsParseStatus[] | ListEnumCpsParseStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsParseStatusWithAggregatesFilter<$PrismaModel> | $Enums.CpsParseStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCpsParseStatusFilter<$PrismaModel>
+    _max?: NestedEnumCpsParseStatusFilter<$PrismaModel>
+  }
+
+  export type CpsTransactionRelationFilter = {
+    is?: CpsTransactionWhereInput
+    isNot?: CpsTransactionWhereInput
+  }
+
+  export type CpsStatusHistoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    oldStatus?: SortOrder
+    newStatus?: SortOrder
+    sourceFile?: SortOrder
+    sourceRecordType?: SortOrder
+    reasonCode?: SortOrder
+    reasonText?: SortOrder
+    changedAt?: SortOrder
+  }
+
+  export type CpsStatusHistoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    oldStatus?: SortOrder
+    newStatus?: SortOrder
+    sourceFile?: SortOrder
+    sourceRecordType?: SortOrder
+    reasonCode?: SortOrder
+    reasonText?: SortOrder
+    changedAt?: SortOrder
+  }
+
+  export type CpsStatusHistoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    oldStatus?: SortOrder
+    newStatus?: SortOrder
+    sourceFile?: SortOrder
+    sourceRecordType?: SortOrder
+    reasonCode?: SortOrder
+    reasonText?: SortOrder
+    changedAt?: SortOrder
+  }
+
+  export type DecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type CpsReconciliationCountOrderByAggregateInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    statementRef?: SortOrder
+    matchedFlag?: SortOrder
+    matchedAt?: SortOrder
+    settlementDate?: SortOrder
+    settlementAmount?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CpsReconciliationAvgOrderByAggregateInput = {
+    settlementAmount?: SortOrder
+  }
+
+  export type CpsReconciliationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    statementRef?: SortOrder
+    matchedFlag?: SortOrder
+    matchedAt?: SortOrder
+    settlementDate?: SortOrder
+    settlementAmount?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CpsReconciliationMinOrderByAggregateInput = {
+    id?: SortOrder
+    transactionId?: SortOrder
+    statementRef?: SortOrder
+    matchedFlag?: SortOrder
+    matchedAt?: SortOrder
+    settlementDate?: SortOrder
+    settlementAmount?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CpsReconciliationSumOrderByAggregateInput = {
+    settlementAmount?: SortOrder
+  }
+
+  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
+  export type CpsFileSequenceClientProfileNumberBusinessDateSequenceNoCompoundUniqueInput = {
+    clientProfileNumber: string
+    businessDate: string
+    sequenceNo: number
+  }
+
+  export type CpsFileSequenceCountOrderByAggregateInput = {
+    id?: SortOrder
+    clientProfileNumber?: SortOrder
+    businessDate?: SortOrder
+    sequenceNo?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CpsFileSequenceAvgOrderByAggregateInput = {
+    sequenceNo?: SortOrder
+  }
+
+  export type CpsFileSequenceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clientProfileNumber?: SortOrder
+    businessDate?: SortOrder
+    sequenceNo?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CpsFileSequenceMinOrderByAggregateInput = {
+    id?: SortOrder
+    clientProfileNumber?: SortOrder
+    businessDate?: SortOrder
+    sequenceNo?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CpsFileSequenceSumOrderByAggregateInput = {
+    sequenceNo?: SortOrder
   }
 
   export type StringNullableListFilter<$PrismaModel = never> = {
@@ -33493,6 +46021,82 @@ export namespace Prisma {
     durationMs?: SortOrder
   }
 
+  export type EnumMerchantUserRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantUserRole | EnumMerchantUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantUserRole[] | ListEnumMerchantUserRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantUserRole[] | ListEnumMerchantUserRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantUserRoleFilter<$PrismaModel> | $Enums.MerchantUserRole
+  }
+
+  export type EnumMerchantUserStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantUserStatus | EnumMerchantUserStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantUserStatus[] | ListEnumMerchantUserStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantUserStatus[] | ListEnumMerchantUserStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantUserStatusFilter<$PrismaModel> | $Enums.MerchantUserStatus
+  }
+
+  export type MerchantUserCountOrderByAggregateInput = {
+    id?: SortOrder
+    merchantId?: SortOrder
+    email?: SortOrder
+    name?: SortOrder
+    role?: SortOrder
+    status?: SortOrder
+    invitedByUserId?: SortOrder
+    inviteTokenHash?: SortOrder
+    inviteExpiresAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MerchantUserMaxOrderByAggregateInput = {
+    id?: SortOrder
+    merchantId?: SortOrder
+    email?: SortOrder
+    name?: SortOrder
+    role?: SortOrder
+    status?: SortOrder
+    invitedByUserId?: SortOrder
+    inviteTokenHash?: SortOrder
+    inviteExpiresAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MerchantUserMinOrderByAggregateInput = {
+    id?: SortOrder
+    merchantId?: SortOrder
+    email?: SortOrder
+    name?: SortOrder
+    role?: SortOrder
+    status?: SortOrder
+    invitedByUserId?: SortOrder
+    inviteTokenHash?: SortOrder
+    inviteExpiresAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumMerchantUserRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantUserRole | EnumMerchantUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantUserRole[] | ListEnumMerchantUserRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantUserRole[] | ListEnumMerchantUserRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantUserRoleWithAggregatesFilter<$PrismaModel> | $Enums.MerchantUserRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMerchantUserRoleFilter<$PrismaModel>
+    _max?: NestedEnumMerchantUserRoleFilter<$PrismaModel>
+  }
+
+  export type EnumMerchantUserStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantUserStatus | EnumMerchantUserStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantUserStatus[] | ListEnumMerchantUserStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantUserStatus[] | ListEnumMerchantUserStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantUserStatusWithAggregatesFilter<$PrismaModel> | $Enums.MerchantUserStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMerchantUserStatusFilter<$PrismaModel>
+    _max?: NestedEnumMerchantUserStatusFilter<$PrismaModel>
+  }
+
   export type ApprovalRequestListRelationFilter = {
     every?: ApprovalRequestWhereInput
     some?: ApprovalRequestWhereInput
@@ -33753,6 +46357,130 @@ export namespace Prisma {
     _max?: NestedEnumApprovalStatusFilter<$PrismaModel>
   }
 
+  export type DomainEventOutboxCountOrderByAggregateInput = {
+    id?: SortOrder
+    stream?: SortOrder
+    envelope?: SortOrder
+    createdAt?: SortOrder
+    availableAt?: SortOrder
+    publishedAt?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+  }
+
+  export type DomainEventOutboxAvgOrderByAggregateInput = {
+    attempts?: SortOrder
+  }
+
+  export type DomainEventOutboxMaxOrderByAggregateInput = {
+    id?: SortOrder
+    stream?: SortOrder
+    createdAt?: SortOrder
+    availableAt?: SortOrder
+    publishedAt?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+  }
+
+  export type DomainEventOutboxMinOrderByAggregateInput = {
+    id?: SortOrder
+    stream?: SortOrder
+    createdAt?: SortOrder
+    availableAt?: SortOrder
+    publishedAt?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+  }
+
+  export type DomainEventOutboxSumOrderByAggregateInput = {
+    attempts?: SortOrder
+  }
+
+  export type DomainEventReceiptCountOrderByAggregateInput = {
+    id?: SortOrder
+    processedAt?: SortOrder
+  }
+
+  export type DomainEventReceiptMaxOrderByAggregateInput = {
+    id?: SortOrder
+    processedAt?: SortOrder
+  }
+
+  export type DomainEventReceiptMinOrderByAggregateInput = {
+    id?: SortOrder
+    processedAt?: SortOrder
+  }
+
+  export type DomainEventCursorCountOrderByAggregateInput = {
+    subject?: SortOrder
+    version?: SortOrder
+    occurredAt?: SortOrder
+  }
+
+  export type DomainEventCursorAvgOrderByAggregateInput = {
+    version?: SortOrder
+  }
+
+  export type DomainEventCursorMaxOrderByAggregateInput = {
+    subject?: SortOrder
+    version?: SortOrder
+    occurredAt?: SortOrder
+  }
+
+  export type DomainEventCursorMinOrderByAggregateInput = {
+    subject?: SortOrder
+    version?: SortOrder
+    occurredAt?: SortOrder
+  }
+
+  export type DomainEventCursorSumOrderByAggregateInput = {
+    version?: SortOrder
+  }
+
+  export type DomainEventFailureStreamMessageIdCompoundUniqueInput = {
+    stream: string
+    messageId: string
+  }
+
+  export type DomainEventFailureCountOrderByAggregateInput = {
+    stream?: SortOrder
+    messageId?: SortOrder
+    fields?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+    failedAt?: SortOrder
+    deadAt?: SortOrder
+    replayedAt?: SortOrder
+  }
+
+  export type DomainEventFailureAvgOrderByAggregateInput = {
+    attempts?: SortOrder
+  }
+
+  export type DomainEventFailureMaxOrderByAggregateInput = {
+    stream?: SortOrder
+    messageId?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+    failedAt?: SortOrder
+    deadAt?: SortOrder
+    replayedAt?: SortOrder
+  }
+
+  export type DomainEventFailureMinOrderByAggregateInput = {
+    stream?: SortOrder
+    messageId?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+    failedAt?: SortOrder
+    deadAt?: SortOrder
+    replayedAt?: SortOrder
+  }
+
+  export type DomainEventFailureSumOrderByAggregateInput = {
+    attempts?: SortOrder
+  }
+
   export type MerchantPspConfigCreateNestedManyWithoutMerchantInput = {
     create?: XOR<MerchantPspConfigCreateWithoutMerchantInput, MerchantPspConfigUncheckedCreateWithoutMerchantInput> | MerchantPspConfigCreateWithoutMerchantInput[] | MerchantPspConfigUncheckedCreateWithoutMerchantInput[]
     connectOrCreate?: MerchantPspConfigCreateOrConnectWithoutMerchantInput | MerchantPspConfigCreateOrConnectWithoutMerchantInput[]
@@ -33835,6 +46563,13 @@ export namespace Prisma {
     connectOrCreate?: PaymentSplitCreateOrConnectWithoutMerchantInput | PaymentSplitCreateOrConnectWithoutMerchantInput[]
     createMany?: PaymentSplitCreateManyMerchantInputEnvelope
     connect?: PaymentSplitWhereUniqueInput | PaymentSplitWhereUniqueInput[]
+  }
+
+  export type MerchantUserCreateNestedManyWithoutMerchantInput = {
+    create?: XOR<MerchantUserCreateWithoutMerchantInput, MerchantUserUncheckedCreateWithoutMerchantInput> | MerchantUserCreateWithoutMerchantInput[] | MerchantUserUncheckedCreateWithoutMerchantInput[]
+    connectOrCreate?: MerchantUserCreateOrConnectWithoutMerchantInput | MerchantUserCreateOrConnectWithoutMerchantInput[]
+    createMany?: MerchantUserCreateManyMerchantInputEnvelope
+    connect?: MerchantUserWhereUniqueInput | MerchantUserWhereUniqueInput[]
   }
 
   export type MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput = {
@@ -33921,6 +46656,13 @@ export namespace Prisma {
     connect?: PaymentSplitWhereUniqueInput | PaymentSplitWhereUniqueInput[]
   }
 
+  export type MerchantUserUncheckedCreateNestedManyWithoutMerchantInput = {
+    create?: XOR<MerchantUserCreateWithoutMerchantInput, MerchantUserUncheckedCreateWithoutMerchantInput> | MerchantUserCreateWithoutMerchantInput[] | MerchantUserUncheckedCreateWithoutMerchantInput[]
+    connectOrCreate?: MerchantUserCreateOrConnectWithoutMerchantInput | MerchantUserCreateOrConnectWithoutMerchantInput[]
+    createMany?: MerchantUserCreateManyMerchantInputEnvelope
+    connect?: MerchantUserWhereUniqueInput | MerchantUserWhereUniqueInput[]
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -33935,6 +46677,14 @@ export namespace Prisma {
 
   export type NullableStringFieldUpdateOperationsInput = {
     set?: string | null
+  }
+
+  export type EnumMerchantKybStatusFieldUpdateOperationsInput = {
+    set?: $Enums.MerchantKybStatus
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -34109,6 +46859,20 @@ export namespace Prisma {
     deleteMany?: PaymentSplitScalarWhereInput | PaymentSplitScalarWhereInput[]
   }
 
+  export type MerchantUserUpdateManyWithoutMerchantNestedInput = {
+    create?: XOR<MerchantUserCreateWithoutMerchantInput, MerchantUserUncheckedCreateWithoutMerchantInput> | MerchantUserCreateWithoutMerchantInput[] | MerchantUserUncheckedCreateWithoutMerchantInput[]
+    connectOrCreate?: MerchantUserCreateOrConnectWithoutMerchantInput | MerchantUserCreateOrConnectWithoutMerchantInput[]
+    upsert?: MerchantUserUpsertWithWhereUniqueWithoutMerchantInput | MerchantUserUpsertWithWhereUniqueWithoutMerchantInput[]
+    createMany?: MerchantUserCreateManyMerchantInputEnvelope
+    set?: MerchantUserWhereUniqueInput | MerchantUserWhereUniqueInput[]
+    disconnect?: MerchantUserWhereUniqueInput | MerchantUserWhereUniqueInput[]
+    delete?: MerchantUserWhereUniqueInput | MerchantUserWhereUniqueInput[]
+    connect?: MerchantUserWhereUniqueInput | MerchantUserWhereUniqueInput[]
+    update?: MerchantUserUpdateWithWhereUniqueWithoutMerchantInput | MerchantUserUpdateWithWhereUniqueWithoutMerchantInput[]
+    updateMany?: MerchantUserUpdateManyWithWhereWithoutMerchantInput | MerchantUserUpdateManyWithWhereWithoutMerchantInput[]
+    deleteMany?: MerchantUserScalarWhereInput | MerchantUserScalarWhereInput[]
+  }
+
   export type MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput = {
     create?: XOR<MerchantPspConfigCreateWithoutMerchantInput, MerchantPspConfigUncheckedCreateWithoutMerchantInput> | MerchantPspConfigCreateWithoutMerchantInput[] | MerchantPspConfigUncheckedCreateWithoutMerchantInput[]
     connectOrCreate?: MerchantPspConfigCreateOrConnectWithoutMerchantInput | MerchantPspConfigCreateOrConnectWithoutMerchantInput[]
@@ -34277,6 +47041,20 @@ export namespace Prisma {
     deleteMany?: PaymentSplitScalarWhereInput | PaymentSplitScalarWhereInput[]
   }
 
+  export type MerchantUserUncheckedUpdateManyWithoutMerchantNestedInput = {
+    create?: XOR<MerchantUserCreateWithoutMerchantInput, MerchantUserUncheckedCreateWithoutMerchantInput> | MerchantUserCreateWithoutMerchantInput[] | MerchantUserUncheckedCreateWithoutMerchantInput[]
+    connectOrCreate?: MerchantUserCreateOrConnectWithoutMerchantInput | MerchantUserCreateOrConnectWithoutMerchantInput[]
+    upsert?: MerchantUserUpsertWithWhereUniqueWithoutMerchantInput | MerchantUserUpsertWithWhereUniqueWithoutMerchantInput[]
+    createMany?: MerchantUserCreateManyMerchantInputEnvelope
+    set?: MerchantUserWhereUniqueInput | MerchantUserWhereUniqueInput[]
+    disconnect?: MerchantUserWhereUniqueInput | MerchantUserWhereUniqueInput[]
+    delete?: MerchantUserWhereUniqueInput | MerchantUserWhereUniqueInput[]
+    connect?: MerchantUserWhereUniqueInput | MerchantUserWhereUniqueInput[]
+    update?: MerchantUserUpdateWithWhereUniqueWithoutMerchantInput | MerchantUserUpdateWithWhereUniqueWithoutMerchantInput[]
+    updateMany?: MerchantUserUpdateManyWithWhereWithoutMerchantInput | MerchantUserUpdateManyWithWhereWithoutMerchantInput[]
+    deleteMany?: MerchantUserScalarWhereInput | MerchantUserScalarWhereInput[]
+  }
+
   export type MerchantCreateNestedOneWithoutPspConfigsInput = {
     create?: XOR<MerchantCreateWithoutPspConfigsInput, MerchantUncheckedCreateWithoutPspConfigsInput>
     connectOrCreate?: MerchantCreateOrConnectWithoutPspConfigsInput
@@ -34421,10 +47199,6 @@ export namespace Prisma {
     set?: $Enums.SourceSystem
   }
 
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
-  }
-
   export type MerchantUpdateOneRequiredWithoutApiClientsNestedInput = {
     create?: XOR<MerchantCreateWithoutApiClientsInput, MerchantUncheckedCreateWithoutApiClientsInput>
     connectOrCreate?: MerchantCreateOrConnectWithoutApiClientsInput
@@ -34520,13 +47294,6 @@ export namespace Prisma {
     connect?: PaymentExecutionWhereUniqueInput | PaymentExecutionWhereUniqueInput[]
   }
 
-  export type CpsUnpaidCreateNestedManyWithoutPaymentInstructionInput = {
-    create?: XOR<CpsUnpaidCreateWithoutPaymentInstructionInput, CpsUnpaidUncheckedCreateWithoutPaymentInstructionInput> | CpsUnpaidCreateWithoutPaymentInstructionInput[] | CpsUnpaidUncheckedCreateWithoutPaymentInstructionInput[]
-    connectOrCreate?: CpsUnpaidCreateOrConnectWithoutPaymentInstructionInput | CpsUnpaidCreateOrConnectWithoutPaymentInstructionInput[]
-    createMany?: CpsUnpaidCreateManyPaymentInstructionInputEnvelope
-    connect?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-  }
-
   export type WebhookEventCreateNestedManyWithoutPaymentInstructionInput = {
     create?: XOR<WebhookEventCreateWithoutPaymentInstructionInput, WebhookEventUncheckedCreateWithoutPaymentInstructionInput> | WebhookEventCreateWithoutPaymentInstructionInput[] | WebhookEventUncheckedCreateWithoutPaymentInstructionInput[]
     connectOrCreate?: WebhookEventCreateOrConnectWithoutPaymentInstructionInput | WebhookEventCreateOrConnectWithoutPaymentInstructionInput[]
@@ -34554,13 +47321,6 @@ export namespace Prisma {
     connect?: PaymentExecutionWhereUniqueInput | PaymentExecutionWhereUniqueInput[]
   }
 
-  export type CpsUnpaidUncheckedCreateNestedManyWithoutPaymentInstructionInput = {
-    create?: XOR<CpsUnpaidCreateWithoutPaymentInstructionInput, CpsUnpaidUncheckedCreateWithoutPaymentInstructionInput> | CpsUnpaidCreateWithoutPaymentInstructionInput[] | CpsUnpaidUncheckedCreateWithoutPaymentInstructionInput[]
-    connectOrCreate?: CpsUnpaidCreateOrConnectWithoutPaymentInstructionInput | CpsUnpaidCreateOrConnectWithoutPaymentInstructionInput[]
-    createMany?: CpsUnpaidCreateManyPaymentInstructionInputEnvelope
-    connect?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-  }
-
   export type WebhookEventUncheckedCreateNestedManyWithoutPaymentInstructionInput = {
     create?: XOR<WebhookEventCreateWithoutPaymentInstructionInput, WebhookEventUncheckedCreateWithoutPaymentInstructionInput> | WebhookEventCreateWithoutPaymentInstructionInput[] | WebhookEventUncheckedCreateWithoutPaymentInstructionInput[]
     connectOrCreate?: WebhookEventCreateOrConnectWithoutPaymentInstructionInput | WebhookEventCreateOrConnectWithoutPaymentInstructionInput[]
@@ -34579,6 +47339,14 @@ export namespace Prisma {
     create?: XOR<PaymentSplitCreateWithoutCreditInstructionInput, PaymentSplitUncheckedCreateWithoutCreditInstructionInput>
     connectOrCreate?: PaymentSplitCreateOrConnectWithoutCreditInstructionInput
     connect?: PaymentSplitWhereUniqueInput
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type EnumPaymentDirectionFieldUpdateOperationsInput = {
@@ -34647,20 +47415,6 @@ export namespace Prisma {
     deleteMany?: PaymentExecutionScalarWhereInput | PaymentExecutionScalarWhereInput[]
   }
 
-  export type CpsUnpaidUpdateManyWithoutPaymentInstructionNestedInput = {
-    create?: XOR<CpsUnpaidCreateWithoutPaymentInstructionInput, CpsUnpaidUncheckedCreateWithoutPaymentInstructionInput> | CpsUnpaidCreateWithoutPaymentInstructionInput[] | CpsUnpaidUncheckedCreateWithoutPaymentInstructionInput[]
-    connectOrCreate?: CpsUnpaidCreateOrConnectWithoutPaymentInstructionInput | CpsUnpaidCreateOrConnectWithoutPaymentInstructionInput[]
-    upsert?: CpsUnpaidUpsertWithWhereUniqueWithoutPaymentInstructionInput | CpsUnpaidUpsertWithWhereUniqueWithoutPaymentInstructionInput[]
-    createMany?: CpsUnpaidCreateManyPaymentInstructionInputEnvelope
-    set?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    disconnect?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    delete?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    connect?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    update?: CpsUnpaidUpdateWithWhereUniqueWithoutPaymentInstructionInput | CpsUnpaidUpdateWithWhereUniqueWithoutPaymentInstructionInput[]
-    updateMany?: CpsUnpaidUpdateManyWithWhereWithoutPaymentInstructionInput | CpsUnpaidUpdateManyWithWhereWithoutPaymentInstructionInput[]
-    deleteMany?: CpsUnpaidScalarWhereInput | CpsUnpaidScalarWhereInput[]
-  }
-
   export type WebhookEventUpdateManyWithoutPaymentInstructionNestedInput = {
     create?: XOR<WebhookEventCreateWithoutPaymentInstructionInput, WebhookEventUncheckedCreateWithoutPaymentInstructionInput> | WebhookEventCreateWithoutPaymentInstructionInput[] | WebhookEventUncheckedCreateWithoutPaymentInstructionInput[]
     connectOrCreate?: WebhookEventCreateOrConnectWithoutPaymentInstructionInput | WebhookEventCreateOrConnectWithoutPaymentInstructionInput[]
@@ -34713,20 +47467,6 @@ export namespace Prisma {
     deleteMany?: PaymentExecutionScalarWhereInput | PaymentExecutionScalarWhereInput[]
   }
 
-  export type CpsUnpaidUncheckedUpdateManyWithoutPaymentInstructionNestedInput = {
-    create?: XOR<CpsUnpaidCreateWithoutPaymentInstructionInput, CpsUnpaidUncheckedCreateWithoutPaymentInstructionInput> | CpsUnpaidCreateWithoutPaymentInstructionInput[] | CpsUnpaidUncheckedCreateWithoutPaymentInstructionInput[]
-    connectOrCreate?: CpsUnpaidCreateOrConnectWithoutPaymentInstructionInput | CpsUnpaidCreateOrConnectWithoutPaymentInstructionInput[]
-    upsert?: CpsUnpaidUpsertWithWhereUniqueWithoutPaymentInstructionInput | CpsUnpaidUpsertWithWhereUniqueWithoutPaymentInstructionInput[]
-    createMany?: CpsUnpaidCreateManyPaymentInstructionInputEnvelope
-    set?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    disconnect?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    delete?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    connect?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    update?: CpsUnpaidUpdateWithWhereUniqueWithoutPaymentInstructionInput | CpsUnpaidUpdateWithWhereUniqueWithoutPaymentInstructionInput[]
-    updateMany?: CpsUnpaidUpdateManyWithWhereWithoutPaymentInstructionInput | CpsUnpaidUpdateManyWithWhereWithoutPaymentInstructionInput[]
-    deleteMany?: CpsUnpaidScalarWhereInput | CpsUnpaidScalarWhereInput[]
-  }
-
   export type WebhookEventUncheckedUpdateManyWithoutPaymentInstructionNestedInput = {
     create?: XOR<WebhookEventCreateWithoutPaymentInstructionInput, WebhookEventUncheckedCreateWithoutPaymentInstructionInput> | WebhookEventCreateWithoutPaymentInstructionInput[] | WebhookEventUncheckedCreateWithoutPaymentInstructionInput[]
     connectOrCreate?: WebhookEventCreateOrConnectWithoutPaymentInstructionInput | WebhookEventCreateOrConnectWithoutPaymentInstructionInput[]
@@ -34777,18 +47517,10 @@ export namespace Prisma {
     connect?: MerchantPspConfigWhereUniqueInput
   }
 
-  export type CpsBatchCreateNestedOneWithoutPaymentExecutionsInput = {
-    create?: XOR<CpsBatchCreateWithoutPaymentExecutionsInput, CpsBatchUncheckedCreateWithoutPaymentExecutionsInput>
-    connectOrCreate?: CpsBatchCreateOrConnectWithoutPaymentExecutionsInput
-    connect?: CpsBatchWhereUniqueInput
-  }
-
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
+  export type CpsTransactionCreateNestedOneWithoutPaymentExecutionsInput = {
+    create?: XOR<CpsTransactionCreateWithoutPaymentExecutionsInput, CpsTransactionUncheckedCreateWithoutPaymentExecutionsInput>
+    connectOrCreate?: CpsTransactionCreateOrConnectWithoutPaymentExecutionsInput
+    connect?: CpsTransactionWhereUniqueInput
   }
 
   export type EnumExecutionStatusFieldUpdateOperationsInput = {
@@ -34811,14 +47543,14 @@ export namespace Prisma {
     update?: XOR<XOR<MerchantPspConfigUpdateToOneWithWhereWithoutPaymentExecutionsInput, MerchantPspConfigUpdateWithoutPaymentExecutionsInput>, MerchantPspConfigUncheckedUpdateWithoutPaymentExecutionsInput>
   }
 
-  export type CpsBatchUpdateOneWithoutPaymentExecutionsNestedInput = {
-    create?: XOR<CpsBatchCreateWithoutPaymentExecutionsInput, CpsBatchUncheckedCreateWithoutPaymentExecutionsInput>
-    connectOrCreate?: CpsBatchCreateOrConnectWithoutPaymentExecutionsInput
-    upsert?: CpsBatchUpsertWithoutPaymentExecutionsInput
-    disconnect?: CpsBatchWhereInput | boolean
-    delete?: CpsBatchWhereInput | boolean
-    connect?: CpsBatchWhereUniqueInput
-    update?: XOR<XOR<CpsBatchUpdateToOneWithWhereWithoutPaymentExecutionsInput, CpsBatchUpdateWithoutPaymentExecutionsInput>, CpsBatchUncheckedUpdateWithoutPaymentExecutionsInput>
+  export type CpsTransactionUpdateOneWithoutPaymentExecutionsNestedInput = {
+    create?: XOR<CpsTransactionCreateWithoutPaymentExecutionsInput, CpsTransactionUncheckedCreateWithoutPaymentExecutionsInput>
+    connectOrCreate?: CpsTransactionCreateOrConnectWithoutPaymentExecutionsInput
+    upsert?: CpsTransactionUpsertWithoutPaymentExecutionsInput
+    disconnect?: CpsTransactionWhereInput | boolean
+    delete?: CpsTransactionWhereInput | boolean
+    connect?: CpsTransactionWhereUniqueInput
+    update?: XOR<XOR<CpsTransactionUpdateToOneWithWhereWithoutPaymentExecutionsInput, CpsTransactionUpdateWithoutPaymentExecutionsInput>, CpsTransactionUncheckedUpdateWithoutPaymentExecutionsInput>
   }
 
   export type MerchantCreateNestedOneWithoutStoredPaymentMethodsInput = {
@@ -35177,32 +47909,48 @@ export namespace Prisma {
     connect?: MerchantWhereUniqueInput
   }
 
-  export type PaymentExecutionCreateNestedManyWithoutCpsBatchInput = {
-    create?: XOR<PaymentExecutionCreateWithoutCpsBatchInput, PaymentExecutionUncheckedCreateWithoutCpsBatchInput> | PaymentExecutionCreateWithoutCpsBatchInput[] | PaymentExecutionUncheckedCreateWithoutCpsBatchInput[]
-    connectOrCreate?: PaymentExecutionCreateOrConnectWithoutCpsBatchInput | PaymentExecutionCreateOrConnectWithoutCpsBatchInput[]
-    createMany?: PaymentExecutionCreateManyCpsBatchInputEnvelope
-    connect?: PaymentExecutionWhereUniqueInput | PaymentExecutionWhereUniqueInput[]
+  export type CpsTransactionCreateNestedManyWithoutBatchInput = {
+    create?: XOR<CpsTransactionCreateWithoutBatchInput, CpsTransactionUncheckedCreateWithoutBatchInput> | CpsTransactionCreateWithoutBatchInput[] | CpsTransactionUncheckedCreateWithoutBatchInput[]
+    connectOrCreate?: CpsTransactionCreateOrConnectWithoutBatchInput | CpsTransactionCreateOrConnectWithoutBatchInput[]
+    createMany?: CpsTransactionCreateManyBatchInputEnvelope
+    connect?: CpsTransactionWhereUniqueInput | CpsTransactionWhereUniqueInput[]
   }
 
-  export type CpsUnpaidCreateNestedManyWithoutCpsBatchInput = {
-    create?: XOR<CpsUnpaidCreateWithoutCpsBatchInput, CpsUnpaidUncheckedCreateWithoutCpsBatchInput> | CpsUnpaidCreateWithoutCpsBatchInput[] | CpsUnpaidUncheckedCreateWithoutCpsBatchInput[]
-    connectOrCreate?: CpsUnpaidCreateOrConnectWithoutCpsBatchInput | CpsUnpaidCreateOrConnectWithoutCpsBatchInput[]
-    createMany?: CpsUnpaidCreateManyCpsBatchInputEnvelope
-    connect?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
+  export type CpsFileLogCreateNestedManyWithoutBatchInput = {
+    create?: XOR<CpsFileLogCreateWithoutBatchInput, CpsFileLogUncheckedCreateWithoutBatchInput> | CpsFileLogCreateWithoutBatchInput[] | CpsFileLogUncheckedCreateWithoutBatchInput[]
+    connectOrCreate?: CpsFileLogCreateOrConnectWithoutBatchInput | CpsFileLogCreateOrConnectWithoutBatchInput[]
+    createMany?: CpsFileLogCreateManyBatchInputEnvelope
+    connect?: CpsFileLogWhereUniqueInput | CpsFileLogWhereUniqueInput[]
   }
 
-  export type PaymentExecutionUncheckedCreateNestedManyWithoutCpsBatchInput = {
-    create?: XOR<PaymentExecutionCreateWithoutCpsBatchInput, PaymentExecutionUncheckedCreateWithoutCpsBatchInput> | PaymentExecutionCreateWithoutCpsBatchInput[] | PaymentExecutionUncheckedCreateWithoutCpsBatchInput[]
-    connectOrCreate?: PaymentExecutionCreateOrConnectWithoutCpsBatchInput | PaymentExecutionCreateOrConnectWithoutCpsBatchInput[]
-    createMany?: PaymentExecutionCreateManyCpsBatchInputEnvelope
-    connect?: PaymentExecutionWhereUniqueInput | PaymentExecutionWhereUniqueInput[]
+  export type CpsTransactionUncheckedCreateNestedManyWithoutBatchInput = {
+    create?: XOR<CpsTransactionCreateWithoutBatchInput, CpsTransactionUncheckedCreateWithoutBatchInput> | CpsTransactionCreateWithoutBatchInput[] | CpsTransactionUncheckedCreateWithoutBatchInput[]
+    connectOrCreate?: CpsTransactionCreateOrConnectWithoutBatchInput | CpsTransactionCreateOrConnectWithoutBatchInput[]
+    createMany?: CpsTransactionCreateManyBatchInputEnvelope
+    connect?: CpsTransactionWhereUniqueInput | CpsTransactionWhereUniqueInput[]
   }
 
-  export type CpsUnpaidUncheckedCreateNestedManyWithoutCpsBatchInput = {
-    create?: XOR<CpsUnpaidCreateWithoutCpsBatchInput, CpsUnpaidUncheckedCreateWithoutCpsBatchInput> | CpsUnpaidCreateWithoutCpsBatchInput[] | CpsUnpaidUncheckedCreateWithoutCpsBatchInput[]
-    connectOrCreate?: CpsUnpaidCreateOrConnectWithoutCpsBatchInput | CpsUnpaidCreateOrConnectWithoutCpsBatchInput[]
-    createMany?: CpsUnpaidCreateManyCpsBatchInputEnvelope
-    connect?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
+  export type CpsFileLogUncheckedCreateNestedManyWithoutBatchInput = {
+    create?: XOR<CpsFileLogCreateWithoutBatchInput, CpsFileLogUncheckedCreateWithoutBatchInput> | CpsFileLogCreateWithoutBatchInput[] | CpsFileLogUncheckedCreateWithoutBatchInput[]
+    connectOrCreate?: CpsFileLogCreateOrConnectWithoutBatchInput | CpsFileLogCreateOrConnectWithoutBatchInput[]
+    createMany?: CpsFileLogCreateManyBatchInputEnvelope
+    connect?: CpsFileLogWhereUniqueInput | CpsFileLogWhereUniqueInput[]
+  }
+
+  export type EnumCpsFileTypeFieldUpdateOperationsInput = {
+    set?: $Enums.CpsFileType
+  }
+
+  export type EnumCpsChannelFieldUpdateOperationsInput = {
+    set?: $Enums.CpsChannel
+  }
+
+  export type NullableBigIntFieldUpdateOperationsInput = {
+    set?: bigint | number | null
+    increment?: bigint | number
+    decrement?: bigint | number
+    multiply?: bigint | number
+    divide?: bigint | number
   }
 
   export type EnumCpsBatchStatusFieldUpdateOperationsInput = {
@@ -35217,88 +47965,264 @@ export namespace Prisma {
     update?: XOR<XOR<MerchantUpdateToOneWithWhereWithoutCpsBatchesInput, MerchantUpdateWithoutCpsBatchesInput>, MerchantUncheckedUpdateWithoutCpsBatchesInput>
   }
 
-  export type PaymentExecutionUpdateManyWithoutCpsBatchNestedInput = {
-    create?: XOR<PaymentExecutionCreateWithoutCpsBatchInput, PaymentExecutionUncheckedCreateWithoutCpsBatchInput> | PaymentExecutionCreateWithoutCpsBatchInput[] | PaymentExecutionUncheckedCreateWithoutCpsBatchInput[]
-    connectOrCreate?: PaymentExecutionCreateOrConnectWithoutCpsBatchInput | PaymentExecutionCreateOrConnectWithoutCpsBatchInput[]
-    upsert?: PaymentExecutionUpsertWithWhereUniqueWithoutCpsBatchInput | PaymentExecutionUpsertWithWhereUniqueWithoutCpsBatchInput[]
-    createMany?: PaymentExecutionCreateManyCpsBatchInputEnvelope
+  export type CpsTransactionUpdateManyWithoutBatchNestedInput = {
+    create?: XOR<CpsTransactionCreateWithoutBatchInput, CpsTransactionUncheckedCreateWithoutBatchInput> | CpsTransactionCreateWithoutBatchInput[] | CpsTransactionUncheckedCreateWithoutBatchInput[]
+    connectOrCreate?: CpsTransactionCreateOrConnectWithoutBatchInput | CpsTransactionCreateOrConnectWithoutBatchInput[]
+    upsert?: CpsTransactionUpsertWithWhereUniqueWithoutBatchInput | CpsTransactionUpsertWithWhereUniqueWithoutBatchInput[]
+    createMany?: CpsTransactionCreateManyBatchInputEnvelope
+    set?: CpsTransactionWhereUniqueInput | CpsTransactionWhereUniqueInput[]
+    disconnect?: CpsTransactionWhereUniqueInput | CpsTransactionWhereUniqueInput[]
+    delete?: CpsTransactionWhereUniqueInput | CpsTransactionWhereUniqueInput[]
+    connect?: CpsTransactionWhereUniqueInput | CpsTransactionWhereUniqueInput[]
+    update?: CpsTransactionUpdateWithWhereUniqueWithoutBatchInput | CpsTransactionUpdateWithWhereUniqueWithoutBatchInput[]
+    updateMany?: CpsTransactionUpdateManyWithWhereWithoutBatchInput | CpsTransactionUpdateManyWithWhereWithoutBatchInput[]
+    deleteMany?: CpsTransactionScalarWhereInput | CpsTransactionScalarWhereInput[]
+  }
+
+  export type CpsFileLogUpdateManyWithoutBatchNestedInput = {
+    create?: XOR<CpsFileLogCreateWithoutBatchInput, CpsFileLogUncheckedCreateWithoutBatchInput> | CpsFileLogCreateWithoutBatchInput[] | CpsFileLogUncheckedCreateWithoutBatchInput[]
+    connectOrCreate?: CpsFileLogCreateOrConnectWithoutBatchInput | CpsFileLogCreateOrConnectWithoutBatchInput[]
+    upsert?: CpsFileLogUpsertWithWhereUniqueWithoutBatchInput | CpsFileLogUpsertWithWhereUniqueWithoutBatchInput[]
+    createMany?: CpsFileLogCreateManyBatchInputEnvelope
+    set?: CpsFileLogWhereUniqueInput | CpsFileLogWhereUniqueInput[]
+    disconnect?: CpsFileLogWhereUniqueInput | CpsFileLogWhereUniqueInput[]
+    delete?: CpsFileLogWhereUniqueInput | CpsFileLogWhereUniqueInput[]
+    connect?: CpsFileLogWhereUniqueInput | CpsFileLogWhereUniqueInput[]
+    update?: CpsFileLogUpdateWithWhereUniqueWithoutBatchInput | CpsFileLogUpdateWithWhereUniqueWithoutBatchInput[]
+    updateMany?: CpsFileLogUpdateManyWithWhereWithoutBatchInput | CpsFileLogUpdateManyWithWhereWithoutBatchInput[]
+    deleteMany?: CpsFileLogScalarWhereInput | CpsFileLogScalarWhereInput[]
+  }
+
+  export type CpsTransactionUncheckedUpdateManyWithoutBatchNestedInput = {
+    create?: XOR<CpsTransactionCreateWithoutBatchInput, CpsTransactionUncheckedCreateWithoutBatchInput> | CpsTransactionCreateWithoutBatchInput[] | CpsTransactionUncheckedCreateWithoutBatchInput[]
+    connectOrCreate?: CpsTransactionCreateOrConnectWithoutBatchInput | CpsTransactionCreateOrConnectWithoutBatchInput[]
+    upsert?: CpsTransactionUpsertWithWhereUniqueWithoutBatchInput | CpsTransactionUpsertWithWhereUniqueWithoutBatchInput[]
+    createMany?: CpsTransactionCreateManyBatchInputEnvelope
+    set?: CpsTransactionWhereUniqueInput | CpsTransactionWhereUniqueInput[]
+    disconnect?: CpsTransactionWhereUniqueInput | CpsTransactionWhereUniqueInput[]
+    delete?: CpsTransactionWhereUniqueInput | CpsTransactionWhereUniqueInput[]
+    connect?: CpsTransactionWhereUniqueInput | CpsTransactionWhereUniqueInput[]
+    update?: CpsTransactionUpdateWithWhereUniqueWithoutBatchInput | CpsTransactionUpdateWithWhereUniqueWithoutBatchInput[]
+    updateMany?: CpsTransactionUpdateManyWithWhereWithoutBatchInput | CpsTransactionUpdateManyWithWhereWithoutBatchInput[]
+    deleteMany?: CpsTransactionScalarWhereInput | CpsTransactionScalarWhereInput[]
+  }
+
+  export type CpsFileLogUncheckedUpdateManyWithoutBatchNestedInput = {
+    create?: XOR<CpsFileLogCreateWithoutBatchInput, CpsFileLogUncheckedCreateWithoutBatchInput> | CpsFileLogCreateWithoutBatchInput[] | CpsFileLogUncheckedCreateWithoutBatchInput[]
+    connectOrCreate?: CpsFileLogCreateOrConnectWithoutBatchInput | CpsFileLogCreateOrConnectWithoutBatchInput[]
+    upsert?: CpsFileLogUpsertWithWhereUniqueWithoutBatchInput | CpsFileLogUpsertWithWhereUniqueWithoutBatchInput[]
+    createMany?: CpsFileLogCreateManyBatchInputEnvelope
+    set?: CpsFileLogWhereUniqueInput | CpsFileLogWhereUniqueInput[]
+    disconnect?: CpsFileLogWhereUniqueInput | CpsFileLogWhereUniqueInput[]
+    delete?: CpsFileLogWhereUniqueInput | CpsFileLogWhereUniqueInput[]
+    connect?: CpsFileLogWhereUniqueInput | CpsFileLogWhereUniqueInput[]
+    update?: CpsFileLogUpdateWithWhereUniqueWithoutBatchInput | CpsFileLogUpdateWithWhereUniqueWithoutBatchInput[]
+    updateMany?: CpsFileLogUpdateManyWithWhereWithoutBatchInput | CpsFileLogUpdateManyWithWhereWithoutBatchInput[]
+    deleteMany?: CpsFileLogScalarWhereInput | CpsFileLogScalarWhereInput[]
+  }
+
+  export type CpsBatchCreateNestedOneWithoutTransactionsInput = {
+    create?: XOR<CpsBatchCreateWithoutTransactionsInput, CpsBatchUncheckedCreateWithoutTransactionsInput>
+    connectOrCreate?: CpsBatchCreateOrConnectWithoutTransactionsInput
+    connect?: CpsBatchWhereUniqueInput
+  }
+
+  export type CpsStatusHistoryCreateNestedManyWithoutTransactionInput = {
+    create?: XOR<CpsStatusHistoryCreateWithoutTransactionInput, CpsStatusHistoryUncheckedCreateWithoutTransactionInput> | CpsStatusHistoryCreateWithoutTransactionInput[] | CpsStatusHistoryUncheckedCreateWithoutTransactionInput[]
+    connectOrCreate?: CpsStatusHistoryCreateOrConnectWithoutTransactionInput | CpsStatusHistoryCreateOrConnectWithoutTransactionInput[]
+    createMany?: CpsStatusHistoryCreateManyTransactionInputEnvelope
+    connect?: CpsStatusHistoryWhereUniqueInput | CpsStatusHistoryWhereUniqueInput[]
+  }
+
+  export type CpsReconciliationCreateNestedOneWithoutTransactionInput = {
+    create?: XOR<CpsReconciliationCreateWithoutTransactionInput, CpsReconciliationUncheckedCreateWithoutTransactionInput>
+    connectOrCreate?: CpsReconciliationCreateOrConnectWithoutTransactionInput
+    connect?: CpsReconciliationWhereUniqueInput
+  }
+
+  export type PaymentExecutionCreateNestedManyWithoutCpsTransactionInput = {
+    create?: XOR<PaymentExecutionCreateWithoutCpsTransactionInput, PaymentExecutionUncheckedCreateWithoutCpsTransactionInput> | PaymentExecutionCreateWithoutCpsTransactionInput[] | PaymentExecutionUncheckedCreateWithoutCpsTransactionInput[]
+    connectOrCreate?: PaymentExecutionCreateOrConnectWithoutCpsTransactionInput | PaymentExecutionCreateOrConnectWithoutCpsTransactionInput[]
+    createMany?: PaymentExecutionCreateManyCpsTransactionInputEnvelope
+    connect?: PaymentExecutionWhereUniqueInput | PaymentExecutionWhereUniqueInput[]
+  }
+
+  export type CpsStatusHistoryUncheckedCreateNestedManyWithoutTransactionInput = {
+    create?: XOR<CpsStatusHistoryCreateWithoutTransactionInput, CpsStatusHistoryUncheckedCreateWithoutTransactionInput> | CpsStatusHistoryCreateWithoutTransactionInput[] | CpsStatusHistoryUncheckedCreateWithoutTransactionInput[]
+    connectOrCreate?: CpsStatusHistoryCreateOrConnectWithoutTransactionInput | CpsStatusHistoryCreateOrConnectWithoutTransactionInput[]
+    createMany?: CpsStatusHistoryCreateManyTransactionInputEnvelope
+    connect?: CpsStatusHistoryWhereUniqueInput | CpsStatusHistoryWhereUniqueInput[]
+  }
+
+  export type CpsReconciliationUncheckedCreateNestedOneWithoutTransactionInput = {
+    create?: XOR<CpsReconciliationCreateWithoutTransactionInput, CpsReconciliationUncheckedCreateWithoutTransactionInput>
+    connectOrCreate?: CpsReconciliationCreateOrConnectWithoutTransactionInput
+    connect?: CpsReconciliationWhereUniqueInput
+  }
+
+  export type PaymentExecutionUncheckedCreateNestedManyWithoutCpsTransactionInput = {
+    create?: XOR<PaymentExecutionCreateWithoutCpsTransactionInput, PaymentExecutionUncheckedCreateWithoutCpsTransactionInput> | PaymentExecutionCreateWithoutCpsTransactionInput[] | PaymentExecutionUncheckedCreateWithoutCpsTransactionInput[]
+    connectOrCreate?: PaymentExecutionCreateOrConnectWithoutCpsTransactionInput | PaymentExecutionCreateOrConnectWithoutCpsTransactionInput[]
+    createMany?: PaymentExecutionCreateManyCpsTransactionInputEnvelope
+    connect?: PaymentExecutionWhereUniqueInput | PaymentExecutionWhereUniqueInput[]
+  }
+
+  export type EnumCpsTransactionTypeFieldUpdateOperationsInput = {
+    set?: $Enums.CpsTransactionType
+  }
+
+  export type EnumCpsTransactionStatusFieldUpdateOperationsInput = {
+    set?: $Enums.CpsTransactionStatus
+  }
+
+  export type CpsBatchUpdateOneWithoutTransactionsNestedInput = {
+    create?: XOR<CpsBatchCreateWithoutTransactionsInput, CpsBatchUncheckedCreateWithoutTransactionsInput>
+    connectOrCreate?: CpsBatchCreateOrConnectWithoutTransactionsInput
+    upsert?: CpsBatchUpsertWithoutTransactionsInput
+    disconnect?: CpsBatchWhereInput | boolean
+    delete?: CpsBatchWhereInput | boolean
+    connect?: CpsBatchWhereUniqueInput
+    update?: XOR<XOR<CpsBatchUpdateToOneWithWhereWithoutTransactionsInput, CpsBatchUpdateWithoutTransactionsInput>, CpsBatchUncheckedUpdateWithoutTransactionsInput>
+  }
+
+  export type CpsStatusHistoryUpdateManyWithoutTransactionNestedInput = {
+    create?: XOR<CpsStatusHistoryCreateWithoutTransactionInput, CpsStatusHistoryUncheckedCreateWithoutTransactionInput> | CpsStatusHistoryCreateWithoutTransactionInput[] | CpsStatusHistoryUncheckedCreateWithoutTransactionInput[]
+    connectOrCreate?: CpsStatusHistoryCreateOrConnectWithoutTransactionInput | CpsStatusHistoryCreateOrConnectWithoutTransactionInput[]
+    upsert?: CpsStatusHistoryUpsertWithWhereUniqueWithoutTransactionInput | CpsStatusHistoryUpsertWithWhereUniqueWithoutTransactionInput[]
+    createMany?: CpsStatusHistoryCreateManyTransactionInputEnvelope
+    set?: CpsStatusHistoryWhereUniqueInput | CpsStatusHistoryWhereUniqueInput[]
+    disconnect?: CpsStatusHistoryWhereUniqueInput | CpsStatusHistoryWhereUniqueInput[]
+    delete?: CpsStatusHistoryWhereUniqueInput | CpsStatusHistoryWhereUniqueInput[]
+    connect?: CpsStatusHistoryWhereUniqueInput | CpsStatusHistoryWhereUniqueInput[]
+    update?: CpsStatusHistoryUpdateWithWhereUniqueWithoutTransactionInput | CpsStatusHistoryUpdateWithWhereUniqueWithoutTransactionInput[]
+    updateMany?: CpsStatusHistoryUpdateManyWithWhereWithoutTransactionInput | CpsStatusHistoryUpdateManyWithWhereWithoutTransactionInput[]
+    deleteMany?: CpsStatusHistoryScalarWhereInput | CpsStatusHistoryScalarWhereInput[]
+  }
+
+  export type CpsReconciliationUpdateOneWithoutTransactionNestedInput = {
+    create?: XOR<CpsReconciliationCreateWithoutTransactionInput, CpsReconciliationUncheckedCreateWithoutTransactionInput>
+    connectOrCreate?: CpsReconciliationCreateOrConnectWithoutTransactionInput
+    upsert?: CpsReconciliationUpsertWithoutTransactionInput
+    disconnect?: CpsReconciliationWhereInput | boolean
+    delete?: CpsReconciliationWhereInput | boolean
+    connect?: CpsReconciliationWhereUniqueInput
+    update?: XOR<XOR<CpsReconciliationUpdateToOneWithWhereWithoutTransactionInput, CpsReconciliationUpdateWithoutTransactionInput>, CpsReconciliationUncheckedUpdateWithoutTransactionInput>
+  }
+
+  export type PaymentExecutionUpdateManyWithoutCpsTransactionNestedInput = {
+    create?: XOR<PaymentExecutionCreateWithoutCpsTransactionInput, PaymentExecutionUncheckedCreateWithoutCpsTransactionInput> | PaymentExecutionCreateWithoutCpsTransactionInput[] | PaymentExecutionUncheckedCreateWithoutCpsTransactionInput[]
+    connectOrCreate?: PaymentExecutionCreateOrConnectWithoutCpsTransactionInput | PaymentExecutionCreateOrConnectWithoutCpsTransactionInput[]
+    upsert?: PaymentExecutionUpsertWithWhereUniqueWithoutCpsTransactionInput | PaymentExecutionUpsertWithWhereUniqueWithoutCpsTransactionInput[]
+    createMany?: PaymentExecutionCreateManyCpsTransactionInputEnvelope
     set?: PaymentExecutionWhereUniqueInput | PaymentExecutionWhereUniqueInput[]
     disconnect?: PaymentExecutionWhereUniqueInput | PaymentExecutionWhereUniqueInput[]
     delete?: PaymentExecutionWhereUniqueInput | PaymentExecutionWhereUniqueInput[]
     connect?: PaymentExecutionWhereUniqueInput | PaymentExecutionWhereUniqueInput[]
-    update?: PaymentExecutionUpdateWithWhereUniqueWithoutCpsBatchInput | PaymentExecutionUpdateWithWhereUniqueWithoutCpsBatchInput[]
-    updateMany?: PaymentExecutionUpdateManyWithWhereWithoutCpsBatchInput | PaymentExecutionUpdateManyWithWhereWithoutCpsBatchInput[]
+    update?: PaymentExecutionUpdateWithWhereUniqueWithoutCpsTransactionInput | PaymentExecutionUpdateWithWhereUniqueWithoutCpsTransactionInput[]
+    updateMany?: PaymentExecutionUpdateManyWithWhereWithoutCpsTransactionInput | PaymentExecutionUpdateManyWithWhereWithoutCpsTransactionInput[]
     deleteMany?: PaymentExecutionScalarWhereInput | PaymentExecutionScalarWhereInput[]
   }
 
-  export type CpsUnpaidUpdateManyWithoutCpsBatchNestedInput = {
-    create?: XOR<CpsUnpaidCreateWithoutCpsBatchInput, CpsUnpaidUncheckedCreateWithoutCpsBatchInput> | CpsUnpaidCreateWithoutCpsBatchInput[] | CpsUnpaidUncheckedCreateWithoutCpsBatchInput[]
-    connectOrCreate?: CpsUnpaidCreateOrConnectWithoutCpsBatchInput | CpsUnpaidCreateOrConnectWithoutCpsBatchInput[]
-    upsert?: CpsUnpaidUpsertWithWhereUniqueWithoutCpsBatchInput | CpsUnpaidUpsertWithWhereUniqueWithoutCpsBatchInput[]
-    createMany?: CpsUnpaidCreateManyCpsBatchInputEnvelope
-    set?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    disconnect?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    delete?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    connect?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    update?: CpsUnpaidUpdateWithWhereUniqueWithoutCpsBatchInput | CpsUnpaidUpdateWithWhereUniqueWithoutCpsBatchInput[]
-    updateMany?: CpsUnpaidUpdateManyWithWhereWithoutCpsBatchInput | CpsUnpaidUpdateManyWithWhereWithoutCpsBatchInput[]
-    deleteMany?: CpsUnpaidScalarWhereInput | CpsUnpaidScalarWhereInput[]
+  export type CpsStatusHistoryUncheckedUpdateManyWithoutTransactionNestedInput = {
+    create?: XOR<CpsStatusHistoryCreateWithoutTransactionInput, CpsStatusHistoryUncheckedCreateWithoutTransactionInput> | CpsStatusHistoryCreateWithoutTransactionInput[] | CpsStatusHistoryUncheckedCreateWithoutTransactionInput[]
+    connectOrCreate?: CpsStatusHistoryCreateOrConnectWithoutTransactionInput | CpsStatusHistoryCreateOrConnectWithoutTransactionInput[]
+    upsert?: CpsStatusHistoryUpsertWithWhereUniqueWithoutTransactionInput | CpsStatusHistoryUpsertWithWhereUniqueWithoutTransactionInput[]
+    createMany?: CpsStatusHistoryCreateManyTransactionInputEnvelope
+    set?: CpsStatusHistoryWhereUniqueInput | CpsStatusHistoryWhereUniqueInput[]
+    disconnect?: CpsStatusHistoryWhereUniqueInput | CpsStatusHistoryWhereUniqueInput[]
+    delete?: CpsStatusHistoryWhereUniqueInput | CpsStatusHistoryWhereUniqueInput[]
+    connect?: CpsStatusHistoryWhereUniqueInput | CpsStatusHistoryWhereUniqueInput[]
+    update?: CpsStatusHistoryUpdateWithWhereUniqueWithoutTransactionInput | CpsStatusHistoryUpdateWithWhereUniqueWithoutTransactionInput[]
+    updateMany?: CpsStatusHistoryUpdateManyWithWhereWithoutTransactionInput | CpsStatusHistoryUpdateManyWithWhereWithoutTransactionInput[]
+    deleteMany?: CpsStatusHistoryScalarWhereInput | CpsStatusHistoryScalarWhereInput[]
   }
 
-  export type PaymentExecutionUncheckedUpdateManyWithoutCpsBatchNestedInput = {
-    create?: XOR<PaymentExecutionCreateWithoutCpsBatchInput, PaymentExecutionUncheckedCreateWithoutCpsBatchInput> | PaymentExecutionCreateWithoutCpsBatchInput[] | PaymentExecutionUncheckedCreateWithoutCpsBatchInput[]
-    connectOrCreate?: PaymentExecutionCreateOrConnectWithoutCpsBatchInput | PaymentExecutionCreateOrConnectWithoutCpsBatchInput[]
-    upsert?: PaymentExecutionUpsertWithWhereUniqueWithoutCpsBatchInput | PaymentExecutionUpsertWithWhereUniqueWithoutCpsBatchInput[]
-    createMany?: PaymentExecutionCreateManyCpsBatchInputEnvelope
+  export type CpsReconciliationUncheckedUpdateOneWithoutTransactionNestedInput = {
+    create?: XOR<CpsReconciliationCreateWithoutTransactionInput, CpsReconciliationUncheckedCreateWithoutTransactionInput>
+    connectOrCreate?: CpsReconciliationCreateOrConnectWithoutTransactionInput
+    upsert?: CpsReconciliationUpsertWithoutTransactionInput
+    disconnect?: CpsReconciliationWhereInput | boolean
+    delete?: CpsReconciliationWhereInput | boolean
+    connect?: CpsReconciliationWhereUniqueInput
+    update?: XOR<XOR<CpsReconciliationUpdateToOneWithWhereWithoutTransactionInput, CpsReconciliationUpdateWithoutTransactionInput>, CpsReconciliationUncheckedUpdateWithoutTransactionInput>
+  }
+
+  export type PaymentExecutionUncheckedUpdateManyWithoutCpsTransactionNestedInput = {
+    create?: XOR<PaymentExecutionCreateWithoutCpsTransactionInput, PaymentExecutionUncheckedCreateWithoutCpsTransactionInput> | PaymentExecutionCreateWithoutCpsTransactionInput[] | PaymentExecutionUncheckedCreateWithoutCpsTransactionInput[]
+    connectOrCreate?: PaymentExecutionCreateOrConnectWithoutCpsTransactionInput | PaymentExecutionCreateOrConnectWithoutCpsTransactionInput[]
+    upsert?: PaymentExecutionUpsertWithWhereUniqueWithoutCpsTransactionInput | PaymentExecutionUpsertWithWhereUniqueWithoutCpsTransactionInput[]
+    createMany?: PaymentExecutionCreateManyCpsTransactionInputEnvelope
     set?: PaymentExecutionWhereUniqueInput | PaymentExecutionWhereUniqueInput[]
     disconnect?: PaymentExecutionWhereUniqueInput | PaymentExecutionWhereUniqueInput[]
     delete?: PaymentExecutionWhereUniqueInput | PaymentExecutionWhereUniqueInput[]
     connect?: PaymentExecutionWhereUniqueInput | PaymentExecutionWhereUniqueInput[]
-    update?: PaymentExecutionUpdateWithWhereUniqueWithoutCpsBatchInput | PaymentExecutionUpdateWithWhereUniqueWithoutCpsBatchInput[]
-    updateMany?: PaymentExecutionUpdateManyWithWhereWithoutCpsBatchInput | PaymentExecutionUpdateManyWithWhereWithoutCpsBatchInput[]
+    update?: PaymentExecutionUpdateWithWhereUniqueWithoutCpsTransactionInput | PaymentExecutionUpdateWithWhereUniqueWithoutCpsTransactionInput[]
+    updateMany?: PaymentExecutionUpdateManyWithWhereWithoutCpsTransactionInput | PaymentExecutionUpdateManyWithWhereWithoutCpsTransactionInput[]
     deleteMany?: PaymentExecutionScalarWhereInput | PaymentExecutionScalarWhereInput[]
   }
 
-  export type CpsUnpaidUncheckedUpdateManyWithoutCpsBatchNestedInput = {
-    create?: XOR<CpsUnpaidCreateWithoutCpsBatchInput, CpsUnpaidUncheckedCreateWithoutCpsBatchInput> | CpsUnpaidCreateWithoutCpsBatchInput[] | CpsUnpaidUncheckedCreateWithoutCpsBatchInput[]
-    connectOrCreate?: CpsUnpaidCreateOrConnectWithoutCpsBatchInput | CpsUnpaidCreateOrConnectWithoutCpsBatchInput[]
-    upsert?: CpsUnpaidUpsertWithWhereUniqueWithoutCpsBatchInput | CpsUnpaidUpsertWithWhereUniqueWithoutCpsBatchInput[]
-    createMany?: CpsUnpaidCreateManyCpsBatchInputEnvelope
-    set?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    disconnect?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    delete?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    connect?: CpsUnpaidWhereUniqueInput | CpsUnpaidWhereUniqueInput[]
-    update?: CpsUnpaidUpdateWithWhereUniqueWithoutCpsBatchInput | CpsUnpaidUpdateWithWhereUniqueWithoutCpsBatchInput[]
-    updateMany?: CpsUnpaidUpdateManyWithWhereWithoutCpsBatchInput | CpsUnpaidUpdateManyWithWhereWithoutCpsBatchInput[]
-    deleteMany?: CpsUnpaidScalarWhereInput | CpsUnpaidScalarWhereInput[]
-  }
-
-  export type CpsBatchCreateNestedOneWithoutCpsUnpaidsInput = {
-    create?: XOR<CpsBatchCreateWithoutCpsUnpaidsInput, CpsBatchUncheckedCreateWithoutCpsUnpaidsInput>
-    connectOrCreate?: CpsBatchCreateOrConnectWithoutCpsUnpaidsInput
+  export type CpsBatchCreateNestedOneWithoutFilesInput = {
+    create?: XOR<CpsBatchCreateWithoutFilesInput, CpsBatchUncheckedCreateWithoutFilesInput>
+    connectOrCreate?: CpsBatchCreateOrConnectWithoutFilesInput
     connect?: CpsBatchWhereUniqueInput
   }
 
-  export type PaymentInstructionCreateNestedOneWithoutCpsUnpaidsInput = {
-    create?: XOR<PaymentInstructionCreateWithoutCpsUnpaidsInput, PaymentInstructionUncheckedCreateWithoutCpsUnpaidsInput>
-    connectOrCreate?: PaymentInstructionCreateOrConnectWithoutCpsUnpaidsInput
-    connect?: PaymentInstructionWhereUniqueInput
+  export type EnumCpsFileDirectionFieldUpdateOperationsInput = {
+    set?: $Enums.CpsFileDirection
   }
 
-  export type CpsBatchUpdateOneRequiredWithoutCpsUnpaidsNestedInput = {
-    create?: XOR<CpsBatchCreateWithoutCpsUnpaidsInput, CpsBatchUncheckedCreateWithoutCpsUnpaidsInput>
-    connectOrCreate?: CpsBatchCreateOrConnectWithoutCpsUnpaidsInput
-    upsert?: CpsBatchUpsertWithoutCpsUnpaidsInput
+  export type EnumCpsFileCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.CpsFileCategory
+  }
+
+  export type EnumCpsParseStatusFieldUpdateOperationsInput = {
+    set?: $Enums.CpsParseStatus
+  }
+
+  export type CpsBatchUpdateOneWithoutFilesNestedInput = {
+    create?: XOR<CpsBatchCreateWithoutFilesInput, CpsBatchUncheckedCreateWithoutFilesInput>
+    connectOrCreate?: CpsBatchCreateOrConnectWithoutFilesInput
+    upsert?: CpsBatchUpsertWithoutFilesInput
+    disconnect?: CpsBatchWhereInput | boolean
+    delete?: CpsBatchWhereInput | boolean
     connect?: CpsBatchWhereUniqueInput
-    update?: XOR<XOR<CpsBatchUpdateToOneWithWhereWithoutCpsUnpaidsInput, CpsBatchUpdateWithoutCpsUnpaidsInput>, CpsBatchUncheckedUpdateWithoutCpsUnpaidsInput>
+    update?: XOR<XOR<CpsBatchUpdateToOneWithWhereWithoutFilesInput, CpsBatchUpdateWithoutFilesInput>, CpsBatchUncheckedUpdateWithoutFilesInput>
   }
 
-  export type PaymentInstructionUpdateOneRequiredWithoutCpsUnpaidsNestedInput = {
-    create?: XOR<PaymentInstructionCreateWithoutCpsUnpaidsInput, PaymentInstructionUncheckedCreateWithoutCpsUnpaidsInput>
-    connectOrCreate?: PaymentInstructionCreateOrConnectWithoutCpsUnpaidsInput
-    upsert?: PaymentInstructionUpsertWithoutCpsUnpaidsInput
-    connect?: PaymentInstructionWhereUniqueInput
-    update?: XOR<XOR<PaymentInstructionUpdateToOneWithWhereWithoutCpsUnpaidsInput, PaymentInstructionUpdateWithoutCpsUnpaidsInput>, PaymentInstructionUncheckedUpdateWithoutCpsUnpaidsInput>
+  export type CpsTransactionCreateNestedOneWithoutStatusHistoryInput = {
+    create?: XOR<CpsTransactionCreateWithoutStatusHistoryInput, CpsTransactionUncheckedCreateWithoutStatusHistoryInput>
+    connectOrCreate?: CpsTransactionCreateOrConnectWithoutStatusHistoryInput
+    connect?: CpsTransactionWhereUniqueInput
+  }
+
+  export type CpsTransactionUpdateOneRequiredWithoutStatusHistoryNestedInput = {
+    create?: XOR<CpsTransactionCreateWithoutStatusHistoryInput, CpsTransactionUncheckedCreateWithoutStatusHistoryInput>
+    connectOrCreate?: CpsTransactionCreateOrConnectWithoutStatusHistoryInput
+    upsert?: CpsTransactionUpsertWithoutStatusHistoryInput
+    connect?: CpsTransactionWhereUniqueInput
+    update?: XOR<XOR<CpsTransactionUpdateToOneWithWhereWithoutStatusHistoryInput, CpsTransactionUpdateWithoutStatusHistoryInput>, CpsTransactionUncheckedUpdateWithoutStatusHistoryInput>
+  }
+
+  export type CpsTransactionCreateNestedOneWithoutReconciliationInput = {
+    create?: XOR<CpsTransactionCreateWithoutReconciliationInput, CpsTransactionUncheckedCreateWithoutReconciliationInput>
+    connectOrCreate?: CpsTransactionCreateOrConnectWithoutReconciliationInput
+    connect?: CpsTransactionWhereUniqueInput
+  }
+
+  export type NullableDecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string | null
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type CpsTransactionUpdateOneRequiredWithoutReconciliationNestedInput = {
+    create?: XOR<CpsTransactionCreateWithoutReconciliationInput, CpsTransactionUncheckedCreateWithoutReconciliationInput>
+    connectOrCreate?: CpsTransactionCreateOrConnectWithoutReconciliationInput
+    upsert?: CpsTransactionUpsertWithoutReconciliationInput
+    connect?: CpsTransactionWhereUniqueInput
+    update?: XOR<XOR<CpsTransactionUpdateToOneWithWhereWithoutReconciliationInput, CpsTransactionUpdateWithoutReconciliationInput>, CpsTransactionUncheckedUpdateWithoutReconciliationInput>
   }
 
   export type WebhookEndpointCreateeventsInput = {
@@ -35504,6 +48428,28 @@ export namespace Prisma {
     delete?: ApiClientWhereInput | boolean
     connect?: ApiClientWhereUniqueInput
     update?: XOR<XOR<ApiClientUpdateToOneWithWhereWithoutApiLogsInput, ApiClientUpdateWithoutApiLogsInput>, ApiClientUncheckedUpdateWithoutApiLogsInput>
+  }
+
+  export type MerchantCreateNestedOneWithoutPortalUsersInput = {
+    create?: XOR<MerchantCreateWithoutPortalUsersInput, MerchantUncheckedCreateWithoutPortalUsersInput>
+    connectOrCreate?: MerchantCreateOrConnectWithoutPortalUsersInput
+    connect?: MerchantWhereUniqueInput
+  }
+
+  export type EnumMerchantUserRoleFieldUpdateOperationsInput = {
+    set?: $Enums.MerchantUserRole
+  }
+
+  export type EnumMerchantUserStatusFieldUpdateOperationsInput = {
+    set?: $Enums.MerchantUserStatus
+  }
+
+  export type MerchantUpdateOneRequiredWithoutPortalUsersNestedInput = {
+    create?: XOR<MerchantCreateWithoutPortalUsersInput, MerchantUncheckedCreateWithoutPortalUsersInput>
+    connectOrCreate?: MerchantCreateOrConnectWithoutPortalUsersInput
+    upsert?: MerchantUpsertWithoutPortalUsersInput
+    connect?: MerchantWhereUniqueInput
+    update?: XOR<XOR<MerchantUpdateToOneWithWhereWithoutPortalUsersInput, MerchantUpdateWithoutPortalUsersInput>, MerchantUncheckedUpdateWithoutPortalUsersInput>
   }
 
   export type MerchantMembershipCreateNestedManyWithoutUserInput = {
@@ -35904,6 +48850,24 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
+  export type NestedEnumMerchantKybStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantKybStatus | EnumMerchantKybStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantKybStatus[] | ListEnumMerchantKybStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantKybStatus[] | ListEnumMerchantKybStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantKybStatusFilter<$PrismaModel> | $Enums.MerchantKybStatus
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -35991,6 +48955,30 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedEnumMerchantKybStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantKybStatus | EnumMerchantKybStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantKybStatus[] | ListEnumMerchantKybStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantKybStatus[] | ListEnumMerchantKybStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantKybStatusWithAggregatesFilter<$PrismaModel> | $Enums.MerchantKybStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMerchantKybStatusFilter<$PrismaModel>
+    _max?: NestedEnumMerchantKybStatusFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -36064,17 +49052,6 @@ export namespace Prisma {
     not?: NestedEnumSourceSystemFilter<$PrismaModel> | $Enums.SourceSystem
   }
 
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
   export type NestedEnumSourceSystemWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.SourceSystem | EnumSourceSystemFieldRefInput<$PrismaModel>
     in?: $Enums.SourceSystem[] | ListEnumSourceSystemFieldRefInput<$PrismaModel>
@@ -36083,20 +49060,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumSourceSystemFilter<$PrismaModel>
     _max?: NestedEnumSourceSystemFilter<$PrismaModel>
-  }
-
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumPaymentDirectionFilter<$PrismaModel = never> = {
@@ -36122,6 +49085,33 @@ export namespace Prisma {
     in?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
+  }
+
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type NestedEnumPaymentDirectionWithAggregatesFilter<$PrismaModel = never> = {
@@ -36187,33 +49177,6 @@ export namespace Prisma {
     in?: $Enums.ExecutionStatus[] | ListEnumExecutionStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.ExecutionStatus[] | ListEnumExecutionStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumExecutionStatusFilter<$PrismaModel> | $Enums.ExecutionStatus
-  }
-
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
-  }
-
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type NestedEnumExecutionStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -36328,11 +49291,83 @@ export namespace Prisma {
     _max?: NestedEnumSubscriptionStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumCpsFileTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsFileType | EnumCpsFileTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsFileType[] | ListEnumCpsFileTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsFileType[] | ListEnumCpsFileTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsFileTypeFilter<$PrismaModel> | $Enums.CpsFileType
+  }
+
+  export type NestedEnumCpsChannelFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsChannel | EnumCpsChannelFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsChannel[] | ListEnumCpsChannelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsChannel[] | ListEnumCpsChannelFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsChannelFilter<$PrismaModel> | $Enums.CpsChannel
+  }
+
+  export type NestedBigIntNullableFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel> | null
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntNullableFilter<$PrismaModel> | bigint | number | null
+  }
+
   export type NestedEnumCpsBatchStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.CpsBatchStatus | EnumCpsBatchStatusFieldRefInput<$PrismaModel>
     in?: $Enums.CpsBatchStatus[] | ListEnumCpsBatchStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.CpsBatchStatus[] | ListEnumCpsBatchStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumCpsBatchStatusFilter<$PrismaModel> | $Enums.CpsBatchStatus
+  }
+
+  export type NestedEnumCpsFileTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsFileType | EnumCpsFileTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsFileType[] | ListEnumCpsFileTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsFileType[] | ListEnumCpsFileTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsFileTypeWithAggregatesFilter<$PrismaModel> | $Enums.CpsFileType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCpsFileTypeFilter<$PrismaModel>
+    _max?: NestedEnumCpsFileTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCpsChannelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsChannel | EnumCpsChannelFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsChannel[] | ListEnumCpsChannelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsChannel[] | ListEnumCpsChannelFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsChannelWithAggregatesFilter<$PrismaModel> | $Enums.CpsChannel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCpsChannelFilter<$PrismaModel>
+    _max?: NestedEnumCpsChannelFilter<$PrismaModel>
+  }
+
+  export type NestedBigIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: bigint | number | BigIntFieldRefInput<$PrismaModel> | null
+    in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    notIn?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel> | null
+    lt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    lte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
+    not?: NestedBigIntNullableWithAggregatesFilter<$PrismaModel> | bigint | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedBigIntNullableFilter<$PrismaModel>
+    _min?: NestedBigIntNullableFilter<$PrismaModel>
+    _max?: NestedBigIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedEnumCpsBatchStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -36343,6 +49378,118 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumCpsBatchStatusFilter<$PrismaModel>
     _max?: NestedEnumCpsBatchStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCpsTransactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsTransactionType | EnumCpsTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsTransactionType[] | ListEnumCpsTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsTransactionType[] | ListEnumCpsTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsTransactionTypeFilter<$PrismaModel> | $Enums.CpsTransactionType
+  }
+
+  export type NestedEnumCpsTransactionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsTransactionStatus | EnumCpsTransactionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsTransactionStatus[] | ListEnumCpsTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsTransactionStatus[] | ListEnumCpsTransactionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsTransactionStatusFilter<$PrismaModel> | $Enums.CpsTransactionStatus
+  }
+
+  export type NestedEnumCpsTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsTransactionType | EnumCpsTransactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsTransactionType[] | ListEnumCpsTransactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsTransactionType[] | ListEnumCpsTransactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsTransactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.CpsTransactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCpsTransactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumCpsTransactionTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCpsTransactionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsTransactionStatus | EnumCpsTransactionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsTransactionStatus[] | ListEnumCpsTransactionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsTransactionStatus[] | ListEnumCpsTransactionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsTransactionStatusWithAggregatesFilter<$PrismaModel> | $Enums.CpsTransactionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCpsTransactionStatusFilter<$PrismaModel>
+    _max?: NestedEnumCpsTransactionStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCpsFileDirectionFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsFileDirection | EnumCpsFileDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsFileDirection[] | ListEnumCpsFileDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsFileDirection[] | ListEnumCpsFileDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsFileDirectionFilter<$PrismaModel> | $Enums.CpsFileDirection
+  }
+
+  export type NestedEnumCpsFileCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsFileCategory | EnumCpsFileCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsFileCategory[] | ListEnumCpsFileCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsFileCategory[] | ListEnumCpsFileCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsFileCategoryFilter<$PrismaModel> | $Enums.CpsFileCategory
+  }
+
+  export type NestedEnumCpsParseStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsParseStatus | EnumCpsParseStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsParseStatus[] | ListEnumCpsParseStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsParseStatus[] | ListEnumCpsParseStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsParseStatusFilter<$PrismaModel> | $Enums.CpsParseStatus
+  }
+
+  export type NestedEnumCpsFileDirectionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsFileDirection | EnumCpsFileDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsFileDirection[] | ListEnumCpsFileDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsFileDirection[] | ListEnumCpsFileDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsFileDirectionWithAggregatesFilter<$PrismaModel> | $Enums.CpsFileDirection
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCpsFileDirectionFilter<$PrismaModel>
+    _max?: NestedEnumCpsFileDirectionFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCpsFileCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsFileCategory | EnumCpsFileCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsFileCategory[] | ListEnumCpsFileCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsFileCategory[] | ListEnumCpsFileCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsFileCategoryWithAggregatesFilter<$PrismaModel> | $Enums.CpsFileCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCpsFileCategoryFilter<$PrismaModel>
+    _max?: NestedEnumCpsFileCategoryFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCpsParseStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CpsParseStatus | EnumCpsParseStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CpsParseStatus[] | ListEnumCpsParseStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CpsParseStatus[] | ListEnumCpsParseStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCpsParseStatusWithAggregatesFilter<$PrismaModel> | $Enums.CpsParseStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCpsParseStatusFilter<$PrismaModel>
+    _max?: NestedEnumCpsParseStatusFilter<$PrismaModel>
+  }
+
+  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumWebhookDeliveryStatusFilter<$PrismaModel = never> = {
@@ -36402,17 +49549,6 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
-  export type NestedFloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
   export type NestedEnumPaymentLinkStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentLinkStatus | EnumPaymentLinkStatusFieldRefInput<$PrismaModel>
     in?: $Enums.PaymentLinkStatus[] | ListEnumPaymentLinkStatusFieldRefInput<$PrismaModel>
@@ -36421,6 +49557,40 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentLinkStatusFilter<$PrismaModel>
     _max?: NestedEnumPaymentLinkStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumMerchantUserRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantUserRole | EnumMerchantUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantUserRole[] | ListEnumMerchantUserRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantUserRole[] | ListEnumMerchantUserRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantUserRoleFilter<$PrismaModel> | $Enums.MerchantUserRole
+  }
+
+  export type NestedEnumMerchantUserStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantUserStatus | EnumMerchantUserStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantUserStatus[] | ListEnumMerchantUserStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantUserStatus[] | ListEnumMerchantUserStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantUserStatusFilter<$PrismaModel> | $Enums.MerchantUserStatus
+  }
+
+  export type NestedEnumMerchantUserRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantUserRole | EnumMerchantUserRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantUserRole[] | ListEnumMerchantUserRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantUserRole[] | ListEnumMerchantUserRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantUserRoleWithAggregatesFilter<$PrismaModel> | $Enums.MerchantUserRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMerchantUserRoleFilter<$PrismaModel>
+    _max?: NestedEnumMerchantUserRoleFilter<$PrismaModel>
+  }
+
+  export type NestedEnumMerchantUserStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MerchantUserStatus | EnumMerchantUserStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.MerchantUserStatus[] | ListEnumMerchantUserStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MerchantUserStatus[] | ListEnumMerchantUserStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumMerchantUserStatusWithAggregatesFilter<$PrismaModel> | $Enums.MerchantUserStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumMerchantUserStatusFilter<$PrismaModel>
+    _max?: NestedEnumMerchantUserStatusFilter<$PrismaModel>
   }
 
   export type NestedEnumApprovalStatusFilter<$PrismaModel = never> = {
@@ -36511,6 +49681,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionCreateWithoutMerchantInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     direction: $Enums.PaymentDirection
     rail: $Enums.PspRail
@@ -36530,13 +49703,15 @@ export namespace Prisma {
     storedPaymentMethod?: StoredPaymentMethodCreateNestedOneWithoutPaymentInstructionsInput
     subscription?: SubscriptionCreateNestedOneWithoutPaymentInstructionsInput
     executions?: PaymentExecutionCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitCreateNestedOneWithoutCreditInstructionInput
   }
 
   export type PaymentInstructionUncheckedCreateWithoutMerchantInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     apiClientId: string
     direction: $Enums.PaymentDirection
@@ -36556,7 +49731,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     executions?: PaymentExecutionUncheckedCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidUncheckedCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitUncheckedCreateNestedOneWithoutCreditInstructionInput
@@ -36768,30 +49942,54 @@ export namespace Prisma {
 
   export type CpsBatchCreateWithoutMerchantInput = {
     id?: string
-    sequenceNumber: number
-    fileContent: string
+    clientBatchReference: string
+    batchReference: string
+    fileName: string
+    fileSequenceNumber: number
+    fileType?: $Enums.CpsFileType
+    channel?: $Enums.CpsChannel
+    clientProfileNumber: string
+    nominatedAccount: string
+    chargesAccount?: string | null
+    totalTransactions: number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    hashTotal?: bigint | number | null
+    requestedActionDate: string
     status?: $Enums.CpsBatchStatus
-    submittedAt?: Date | string | null
-    acknowledgedAt?: Date | string | null
-    ackFileContent?: string | null
+    errorSummary?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    paymentExecutions?: PaymentExecutionCreateNestedManyWithoutCpsBatchInput
-    cpsUnpaids?: CpsUnpaidCreateNestedManyWithoutCpsBatchInput
+    sentAt?: Date | string | null
+    ackReceivedAt?: Date | string | null
+    completedAt?: Date | string | null
+    transactions?: CpsTransactionCreateNestedManyWithoutBatchInput
+    files?: CpsFileLogCreateNestedManyWithoutBatchInput
   }
 
   export type CpsBatchUncheckedCreateWithoutMerchantInput = {
     id?: string
-    sequenceNumber: number
-    fileContent: string
+    clientBatchReference: string
+    batchReference: string
+    fileName: string
+    fileSequenceNumber: number
+    fileType?: $Enums.CpsFileType
+    channel?: $Enums.CpsChannel
+    clientProfileNumber: string
+    nominatedAccount: string
+    chargesAccount?: string | null
+    totalTransactions: number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    hashTotal?: bigint | number | null
+    requestedActionDate: string
     status?: $Enums.CpsBatchStatus
-    submittedAt?: Date | string | null
-    acknowledgedAt?: Date | string | null
-    ackFileContent?: string | null
+    errorSummary?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    paymentExecutions?: PaymentExecutionUncheckedCreateNestedManyWithoutCpsBatchInput
-    cpsUnpaids?: CpsUnpaidUncheckedCreateNestedManyWithoutCpsBatchInput
+    sentAt?: Date | string | null
+    ackReceivedAt?: Date | string | null
+    completedAt?: Date | string | null
+    transactions?: CpsTransactionUncheckedCreateNestedManyWithoutBatchInput
+    files?: CpsFileLogUncheckedCreateNestedManyWithoutBatchInput
   }
 
   export type CpsBatchCreateOrConnectWithoutMerchantInput = {
@@ -36948,6 +50146,42 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type MerchantUserCreateWithoutMerchantInput = {
+    id?: string
+    email: string
+    name: string
+    role?: $Enums.MerchantUserRole
+    status?: $Enums.MerchantUserStatus
+    invitedByUserId?: string | null
+    inviteTokenHash?: string | null
+    inviteExpiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MerchantUserUncheckedCreateWithoutMerchantInput = {
+    id?: string
+    email: string
+    name: string
+    role?: $Enums.MerchantUserRole
+    status?: $Enums.MerchantUserStatus
+    invitedByUserId?: string | null
+    inviteTokenHash?: string | null
+    inviteExpiresAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MerchantUserCreateOrConnectWithoutMerchantInput = {
+    where: MerchantUserWhereUniqueInput
+    create: XOR<MerchantUserCreateWithoutMerchantInput, MerchantUserUncheckedCreateWithoutMerchantInput>
+  }
+
+  export type MerchantUserCreateManyMerchantInputEnvelope = {
+    data: MerchantUserCreateManyMerchantInput | MerchantUserCreateManyMerchantInput[]
+    skipDuplicates?: boolean
+  }
+
   export type MerchantPspConfigUpsertWithWhereUniqueWithoutMerchantInput = {
     where: MerchantPspConfigWhereUniqueInput
     update: XOR<MerchantPspConfigUpdateWithoutMerchantInput, MerchantPspConfigUncheckedUpdateWithoutMerchantInput>
@@ -37029,6 +50263,9 @@ export namespace Prisma {
     AND?: PaymentInstructionScalarWhereInput | PaymentInstructionScalarWhereInput[]
     OR?: PaymentInstructionScalarWhereInput[]
     NOT?: PaymentInstructionScalarWhereInput | PaymentInstructionScalarWhereInput[]
+    eventVersion?: IntFilter<"PaymentInstruction"> | number
+    eventPspReference?: StringNullableFilter<"PaymentInstruction"> | string | null
+    eventFailureReason?: StringNullableFilter<"PaymentInstruction"> | string | null
     id?: StringFilter<"PaymentInstruction"> | string
     merchantId?: StringFilter<"PaymentInstruction"> | string
     apiClientId?: StringFilter<"PaymentInstruction"> | string
@@ -37224,14 +50461,26 @@ export namespace Prisma {
     NOT?: CpsBatchScalarWhereInput | CpsBatchScalarWhereInput[]
     id?: StringFilter<"CpsBatch"> | string
     merchantId?: StringFilter<"CpsBatch"> | string
-    sequenceNumber?: IntFilter<"CpsBatch"> | number
-    fileContent?: StringFilter<"CpsBatch"> | string
+    clientBatchReference?: StringFilter<"CpsBatch"> | string
+    batchReference?: StringFilter<"CpsBatch"> | string
+    fileName?: StringFilter<"CpsBatch"> | string
+    fileSequenceNumber?: IntFilter<"CpsBatch"> | number
+    fileType?: EnumCpsFileTypeFilter<"CpsBatch"> | $Enums.CpsFileType
+    channel?: EnumCpsChannelFilter<"CpsBatch"> | $Enums.CpsChannel
+    clientProfileNumber?: StringFilter<"CpsBatch"> | string
+    nominatedAccount?: StringFilter<"CpsBatch"> | string
+    chargesAccount?: StringNullableFilter<"CpsBatch"> | string | null
+    totalTransactions?: IntFilter<"CpsBatch"> | number
+    totalAmount?: DecimalFilter<"CpsBatch"> | Decimal | DecimalJsLike | number | string
+    hashTotal?: BigIntNullableFilter<"CpsBatch"> | bigint | number | null
+    requestedActionDate?: StringFilter<"CpsBatch"> | string
     status?: EnumCpsBatchStatusFilter<"CpsBatch"> | $Enums.CpsBatchStatus
-    submittedAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
-    acknowledgedAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
-    ackFileContent?: StringNullableFilter<"CpsBatch"> | string | null
+    errorSummary?: StringNullableFilter<"CpsBatch"> | string | null
     createdAt?: DateTimeFilter<"CpsBatch"> | Date | string
     updatedAt?: DateTimeFilter<"CpsBatch"> | Date | string
+    sentAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
+    ackReceivedAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
+    completedAt?: DateTimeNullableFilter<"CpsBatch"> | Date | string | null
   }
 
   export type WebhookEndpointUpsertWithWhereUniqueWithoutMerchantInput = {
@@ -37365,6 +50614,39 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"PaymentSplit"> | Date | string
   }
 
+  export type MerchantUserUpsertWithWhereUniqueWithoutMerchantInput = {
+    where: MerchantUserWhereUniqueInput
+    update: XOR<MerchantUserUpdateWithoutMerchantInput, MerchantUserUncheckedUpdateWithoutMerchantInput>
+    create: XOR<MerchantUserCreateWithoutMerchantInput, MerchantUserUncheckedCreateWithoutMerchantInput>
+  }
+
+  export type MerchantUserUpdateWithWhereUniqueWithoutMerchantInput = {
+    where: MerchantUserWhereUniqueInput
+    data: XOR<MerchantUserUpdateWithoutMerchantInput, MerchantUserUncheckedUpdateWithoutMerchantInput>
+  }
+
+  export type MerchantUserUpdateManyWithWhereWithoutMerchantInput = {
+    where: MerchantUserScalarWhereInput
+    data: XOR<MerchantUserUpdateManyMutationInput, MerchantUserUncheckedUpdateManyWithoutMerchantInput>
+  }
+
+  export type MerchantUserScalarWhereInput = {
+    AND?: MerchantUserScalarWhereInput | MerchantUserScalarWhereInput[]
+    OR?: MerchantUserScalarWhereInput[]
+    NOT?: MerchantUserScalarWhereInput | MerchantUserScalarWhereInput[]
+    id?: StringFilter<"MerchantUser"> | string
+    merchantId?: StringFilter<"MerchantUser"> | string
+    email?: StringFilter<"MerchantUser"> | string
+    name?: StringFilter<"MerchantUser"> | string
+    role?: EnumMerchantUserRoleFilter<"MerchantUser"> | $Enums.MerchantUserRole
+    status?: EnumMerchantUserStatusFilter<"MerchantUser"> | $Enums.MerchantUserStatus
+    invitedByUserId?: StringNullableFilter<"MerchantUser"> | string | null
+    inviteTokenHash?: StringNullableFilter<"MerchantUser"> | string | null
+    inviteExpiresAt?: DateTimeNullableFilter<"MerchantUser"> | Date | string | null
+    createdAt?: DateTimeFilter<"MerchantUser"> | Date | string
+    updatedAt?: DateTimeFilter<"MerchantUser"> | Date | string
+  }
+
   export type MerchantCreateWithoutPspConfigsInput = {
     id?: string
     name: string
@@ -37373,6 +50655,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     apiClients?: ApiClientCreateNestedManyWithoutMerchantInput
@@ -37386,6 +50672,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantUncheckedCreateWithoutPspConfigsInput = {
@@ -37396,6 +50683,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     apiClients?: ApiClientUncheckedCreateNestedManyWithoutMerchantInput
@@ -37409,6 +50700,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitUncheckedCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserUncheckedCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantCreateOrConnectWithoutPspConfigsInput = {
@@ -37427,7 +50719,7 @@ export namespace Prisma {
     executedAt?: Date | string
     completedAt?: Date | string | null
     paymentInstruction: PaymentInstructionCreateNestedOneWithoutExecutionsInput
-    cpsBatch?: CpsBatchCreateNestedOneWithoutPaymentExecutionsInput
+    cpsTransaction?: CpsTransactionCreateNestedOneWithoutPaymentExecutionsInput
   }
 
   export type PaymentExecutionUncheckedCreateWithoutPspMerchantConfigInput = {
@@ -37439,7 +50731,7 @@ export namespace Prisma {
     requestPayload: JsonNullValueInput | InputJsonValue
     responsePayload?: NullableJsonNullValueInput | InputJsonValue
     status?: $Enums.ExecutionStatus
-    cpsBatchId?: string | null
+    cpsTransactionId?: string | null
     executedAt?: Date | string
     completedAt?: Date | string | null
   }
@@ -37523,6 +50815,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     apiClients?: ApiClientUpdateManyWithoutMerchantNestedInput
@@ -37536,6 +50832,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantUncheckedUpdateWithoutPspConfigsInput = {
@@ -37546,6 +50843,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     apiClients?: ApiClientUncheckedUpdateManyWithoutMerchantNestedInput
@@ -37559,6 +50860,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUncheckedUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUncheckedUpdateManyWithoutMerchantNestedInput
   }
 
   export type PaymentExecutionUpsertWithWhereUniqueWithoutPspMerchantConfigInput = {
@@ -37590,7 +50892,7 @@ export namespace Prisma {
     requestPayload?: JsonFilter<"PaymentExecution">
     responsePayload?: JsonNullableFilter<"PaymentExecution">
     status?: EnumExecutionStatusFilter<"PaymentExecution"> | $Enums.ExecutionStatus
-    cpsBatchId?: StringNullableFilter<"PaymentExecution"> | string | null
+    cpsTransactionId?: StringNullableFilter<"PaymentExecution"> | string | null
     executedAt?: DateTimeFilter<"PaymentExecution"> | Date | string
     completedAt?: DateTimeNullableFilter<"PaymentExecution"> | Date | string | null
   }
@@ -37619,6 +50921,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -37632,6 +50938,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantUncheckedCreateWithoutApiClientsInput = {
@@ -37642,6 +50949,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -37655,6 +50966,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitUncheckedCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserUncheckedCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantCreateOrConnectWithoutApiClientsInput = {
@@ -37663,6 +50975,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionCreateWithoutApiClientInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     direction: $Enums.PaymentDirection
     rail: $Enums.PspRail
@@ -37682,13 +50997,15 @@ export namespace Prisma {
     storedPaymentMethod?: StoredPaymentMethodCreateNestedOneWithoutPaymentInstructionsInput
     subscription?: SubscriptionCreateNestedOneWithoutPaymentInstructionsInput
     executions?: PaymentExecutionCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitCreateNestedOneWithoutCreditInstructionInput
   }
 
   export type PaymentInstructionUncheckedCreateWithoutApiClientInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     merchantId: string
     direction: $Enums.PaymentDirection
@@ -37708,7 +51025,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     executions?: PaymentExecutionUncheckedCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidUncheckedCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitUncheckedCreateNestedOneWithoutCreditInstructionInput
@@ -37775,6 +51091,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -37788,6 +51108,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantUncheckedUpdateWithoutApiClientsInput = {
@@ -37798,6 +51119,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -37811,6 +51136,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUncheckedUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUncheckedUpdateManyWithoutMerchantNestedInput
   }
 
   export type PaymentInstructionUpsertWithWhereUniqueWithoutApiClientInput = {
@@ -37868,6 +51194,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -37881,6 +51211,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantUncheckedCreateWithoutPaymentInstructionsInput = {
@@ -37891,6 +51222,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -37904,6 +51239,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitUncheckedCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserUncheckedCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantCreateOrConnectWithoutPaymentInstructionsInput = {
@@ -38061,7 +51397,7 @@ export namespace Prisma {
     executedAt?: Date | string
     completedAt?: Date | string | null
     pspMerchantConfig: MerchantPspConfigCreateNestedOneWithoutPaymentExecutionsInput
-    cpsBatch?: CpsBatchCreateNestedOneWithoutPaymentExecutionsInput
+    cpsTransaction?: CpsTransactionCreateNestedOneWithoutPaymentExecutionsInput
   }
 
   export type PaymentExecutionUncheckedCreateWithoutPaymentInstructionInput = {
@@ -38073,7 +51409,7 @@ export namespace Prisma {
     requestPayload: JsonNullValueInput | InputJsonValue
     responsePayload?: NullableJsonNullValueInput | InputJsonValue
     status?: $Enums.ExecutionStatus
-    cpsBatchId?: string | null
+    cpsTransactionId?: string | null
     executedAt?: Date | string
     completedAt?: Date | string | null
   }
@@ -38085,34 +51421,6 @@ export namespace Prisma {
 
   export type PaymentExecutionCreateManyPaymentInstructionInputEnvelope = {
     data: PaymentExecutionCreateManyPaymentInstructionInput | PaymentExecutionCreateManyPaymentInstructionInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type CpsUnpaidCreateWithoutPaymentInstructionInput = {
-    id?: string
-    reasonCode: string
-    reasonDescription: string
-    unpaidDate: Date | string
-    createdAt?: Date | string
-    cpsBatch: CpsBatchCreateNestedOneWithoutCpsUnpaidsInput
-  }
-
-  export type CpsUnpaidUncheckedCreateWithoutPaymentInstructionInput = {
-    id?: string
-    cpsBatchId: string
-    reasonCode: string
-    reasonDescription: string
-    unpaidDate: Date | string
-    createdAt?: Date | string
-  }
-
-  export type CpsUnpaidCreateOrConnectWithoutPaymentInstructionInput = {
-    where: CpsUnpaidWhereUniqueInput
-    create: XOR<CpsUnpaidCreateWithoutPaymentInstructionInput, CpsUnpaidUncheckedCreateWithoutPaymentInstructionInput>
-  }
-
-  export type CpsUnpaidCreateManyPaymentInstructionInputEnvelope = {
-    data: CpsUnpaidCreateManyPaymentInstructionInput | CpsUnpaidCreateManyPaymentInstructionInput[]
     skipDuplicates?: boolean
   }
 
@@ -38230,6 +51538,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -38243,6 +51555,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantUncheckedUpdateWithoutPaymentInstructionsInput = {
@@ -38253,6 +51566,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -38266,6 +51583,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUncheckedUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUncheckedUpdateManyWithoutMerchantNestedInput
   }
 
   export type ApiClientUpsertWithoutPaymentInstructionsInput = {
@@ -38441,35 +51759,6 @@ export namespace Prisma {
     data: XOR<PaymentExecutionUpdateManyMutationInput, PaymentExecutionUncheckedUpdateManyWithoutPaymentInstructionInput>
   }
 
-  export type CpsUnpaidUpsertWithWhereUniqueWithoutPaymentInstructionInput = {
-    where: CpsUnpaidWhereUniqueInput
-    update: XOR<CpsUnpaidUpdateWithoutPaymentInstructionInput, CpsUnpaidUncheckedUpdateWithoutPaymentInstructionInput>
-    create: XOR<CpsUnpaidCreateWithoutPaymentInstructionInput, CpsUnpaidUncheckedCreateWithoutPaymentInstructionInput>
-  }
-
-  export type CpsUnpaidUpdateWithWhereUniqueWithoutPaymentInstructionInput = {
-    where: CpsUnpaidWhereUniqueInput
-    data: XOR<CpsUnpaidUpdateWithoutPaymentInstructionInput, CpsUnpaidUncheckedUpdateWithoutPaymentInstructionInput>
-  }
-
-  export type CpsUnpaidUpdateManyWithWhereWithoutPaymentInstructionInput = {
-    where: CpsUnpaidScalarWhereInput
-    data: XOR<CpsUnpaidUpdateManyMutationInput, CpsUnpaidUncheckedUpdateManyWithoutPaymentInstructionInput>
-  }
-
-  export type CpsUnpaidScalarWhereInput = {
-    AND?: CpsUnpaidScalarWhereInput | CpsUnpaidScalarWhereInput[]
-    OR?: CpsUnpaidScalarWhereInput[]
-    NOT?: CpsUnpaidScalarWhereInput | CpsUnpaidScalarWhereInput[]
-    id?: StringFilter<"CpsUnpaid"> | string
-    cpsBatchId?: StringFilter<"CpsUnpaid"> | string
-    paymentInstructionId?: StringFilter<"CpsUnpaid"> | string
-    reasonCode?: StringFilter<"CpsUnpaid"> | string
-    reasonDescription?: StringFilter<"CpsUnpaid"> | string
-    unpaidDate?: DateTimeFilter<"CpsUnpaid"> | Date | string
-    createdAt?: DateTimeFilter<"CpsUnpaid"> | Date | string
-  }
-
   export type WebhookEventUpsertWithWhereUniqueWithoutPaymentInstructionInput = {
     where: WebhookEventWhereUniqueInput
     update: XOR<WebhookEventUpdateWithoutPaymentInstructionInput, WebhookEventUncheckedUpdateWithoutPaymentInstructionInput>
@@ -38553,6 +51842,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionCreateWithoutExecutionsInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     direction: $Enums.PaymentDirection
     rail: $Enums.PspRail
@@ -38572,13 +51864,15 @@ export namespace Prisma {
     apiClient: ApiClientCreateNestedOneWithoutPaymentInstructionsInput
     storedPaymentMethod?: StoredPaymentMethodCreateNestedOneWithoutPaymentInstructionsInput
     subscription?: SubscriptionCreateNestedOneWithoutPaymentInstructionsInput
-    cpsUnpaids?: CpsUnpaidCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitCreateNestedOneWithoutCreditInstructionInput
   }
 
   export type PaymentInstructionUncheckedCreateWithoutExecutionsInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     merchantId: string
     apiClientId: string
@@ -38598,7 +51892,6 @@ export namespace Prisma {
     subscriptionId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    cpsUnpaids?: CpsUnpaidUncheckedCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitUncheckedCreateNestedOneWithoutCreditInstructionInput
@@ -38636,37 +51929,61 @@ export namespace Prisma {
     create: XOR<MerchantPspConfigCreateWithoutPaymentExecutionsInput, MerchantPspConfigUncheckedCreateWithoutPaymentExecutionsInput>
   }
 
-  export type CpsBatchCreateWithoutPaymentExecutionsInput = {
+  export type CpsTransactionCreateWithoutPaymentExecutionsInput = {
     id?: string
-    sequenceNumber: number
-    fileContent: string
-    status?: $Enums.CpsBatchStatus
-    submittedAt?: Date | string | null
-    acknowledgedAt?: Date | string | null
-    ackFileContent?: string | null
+    merchantId?: string | null
+    internalReference: string
+    paymentReferenceNumber?: string | null
+    transactionType: $Enums.CpsTransactionType
+    destinationBranchCode: string
+    destinationAccount: string
+    destinationAccountName: string
+    amount: Decimal | DecimalJsLike | number | string
+    actionDate: string
+    narrative: string
+    clientType?: string | null
+    serviceType: string
+    status?: $Enums.CpsTransactionStatus
+    cpsStatus?: string | null
+    rejectionReason?: string | null
+    unpaidReason?: string | null
+    externalStatementRef?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    merchant: MerchantCreateNestedOneWithoutCpsBatchesInput
-    cpsUnpaids?: CpsUnpaidCreateNestedManyWithoutCpsBatchInput
+    batch?: CpsBatchCreateNestedOneWithoutTransactionsInput
+    statusHistory?: CpsStatusHistoryCreateNestedManyWithoutTransactionInput
+    reconciliation?: CpsReconciliationCreateNestedOneWithoutTransactionInput
   }
 
-  export type CpsBatchUncheckedCreateWithoutPaymentExecutionsInput = {
+  export type CpsTransactionUncheckedCreateWithoutPaymentExecutionsInput = {
     id?: string
-    merchantId: string
-    sequenceNumber: number
-    fileContent: string
-    status?: $Enums.CpsBatchStatus
-    submittedAt?: Date | string | null
-    acknowledgedAt?: Date | string | null
-    ackFileContent?: string | null
+    batchId?: string | null
+    merchantId?: string | null
+    internalReference: string
+    paymentReferenceNumber?: string | null
+    transactionType: $Enums.CpsTransactionType
+    destinationBranchCode: string
+    destinationAccount: string
+    destinationAccountName: string
+    amount: Decimal | DecimalJsLike | number | string
+    actionDate: string
+    narrative: string
+    clientType?: string | null
+    serviceType: string
+    status?: $Enums.CpsTransactionStatus
+    cpsStatus?: string | null
+    rejectionReason?: string | null
+    unpaidReason?: string | null
+    externalStatementRef?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    cpsUnpaids?: CpsUnpaidUncheckedCreateNestedManyWithoutCpsBatchInput
+    statusHistory?: CpsStatusHistoryUncheckedCreateNestedManyWithoutTransactionInput
+    reconciliation?: CpsReconciliationUncheckedCreateNestedOneWithoutTransactionInput
   }
 
-  export type CpsBatchCreateOrConnectWithoutPaymentExecutionsInput = {
-    where: CpsBatchWhereUniqueInput
-    create: XOR<CpsBatchCreateWithoutPaymentExecutionsInput, CpsBatchUncheckedCreateWithoutPaymentExecutionsInput>
+  export type CpsTransactionCreateOrConnectWithoutPaymentExecutionsInput = {
+    where: CpsTransactionWhereUniqueInput
+    create: XOR<CpsTransactionCreateWithoutPaymentExecutionsInput, CpsTransactionUncheckedCreateWithoutPaymentExecutionsInput>
   }
 
   export type PaymentInstructionUpsertWithoutExecutionsInput = {
@@ -38681,6 +51998,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionUpdateWithoutExecutionsInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     rail?: EnumPspRailFieldUpdateOperationsInput | $Enums.PspRail
@@ -38700,13 +52020,15 @@ export namespace Prisma {
     apiClient?: ApiClientUpdateOneRequiredWithoutPaymentInstructionsNestedInput
     storedPaymentMethod?: StoredPaymentMethodUpdateOneWithoutPaymentInstructionsNestedInput
     subscription?: SubscriptionUpdateOneWithoutPaymentInstructionsNestedInput
-    cpsUnpaids?: CpsUnpaidUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUpdateOneWithoutCreditInstructionNestedInput
   }
 
   export type PaymentInstructionUncheckedUpdateWithoutExecutionsInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
     apiClientId?: StringFieldUpdateOperationsInput | string
@@ -38726,7 +52048,6 @@ export namespace Prisma {
     subscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    cpsUnpaids?: CpsUnpaidUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUncheckedUpdateOneWithoutCreditInstructionNestedInput
@@ -38765,43 +52086,67 @@ export namespace Prisma {
     threeDsSessions?: ThreeDsSessionUncheckedUpdateManyWithoutMerchantPspConfigNestedInput
   }
 
-  export type CpsBatchUpsertWithoutPaymentExecutionsInput = {
-    update: XOR<CpsBatchUpdateWithoutPaymentExecutionsInput, CpsBatchUncheckedUpdateWithoutPaymentExecutionsInput>
-    create: XOR<CpsBatchCreateWithoutPaymentExecutionsInput, CpsBatchUncheckedCreateWithoutPaymentExecutionsInput>
-    where?: CpsBatchWhereInput
+  export type CpsTransactionUpsertWithoutPaymentExecutionsInput = {
+    update: XOR<CpsTransactionUpdateWithoutPaymentExecutionsInput, CpsTransactionUncheckedUpdateWithoutPaymentExecutionsInput>
+    create: XOR<CpsTransactionCreateWithoutPaymentExecutionsInput, CpsTransactionUncheckedCreateWithoutPaymentExecutionsInput>
+    where?: CpsTransactionWhereInput
   }
 
-  export type CpsBatchUpdateToOneWithWhereWithoutPaymentExecutionsInput = {
-    where?: CpsBatchWhereInput
-    data: XOR<CpsBatchUpdateWithoutPaymentExecutionsInput, CpsBatchUncheckedUpdateWithoutPaymentExecutionsInput>
+  export type CpsTransactionUpdateToOneWithWhereWithoutPaymentExecutionsInput = {
+    where?: CpsTransactionWhereInput
+    data: XOR<CpsTransactionUpdateWithoutPaymentExecutionsInput, CpsTransactionUncheckedUpdateWithoutPaymentExecutionsInput>
   }
 
-  export type CpsBatchUpdateWithoutPaymentExecutionsInput = {
+  export type CpsTransactionUpdateWithoutPaymentExecutionsInput = {
     id?: StringFieldUpdateOperationsInput | string
-    sequenceNumber?: IntFieldUpdateOperationsInput | number
-    fileContent?: StringFieldUpdateOperationsInput | string
-    status?: EnumCpsBatchStatusFieldUpdateOperationsInput | $Enums.CpsBatchStatus
-    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    ackFileContent?: NullableStringFieldUpdateOperationsInput | string | null
+    merchantId?: NullableStringFieldUpdateOperationsInput | string | null
+    internalReference?: StringFieldUpdateOperationsInput | string
+    paymentReferenceNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionType?: EnumCpsTransactionTypeFieldUpdateOperationsInput | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFieldUpdateOperationsInput | string
+    destinationAccount?: StringFieldUpdateOperationsInput | string
+    destinationAccountName?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actionDate?: StringFieldUpdateOperationsInput | string
+    narrative?: StringFieldUpdateOperationsInput | string
+    clientType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsTransactionStatusFieldUpdateOperationsInput | $Enums.CpsTransactionStatus
+    cpsStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    unpaidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatementRef?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    merchant?: MerchantUpdateOneRequiredWithoutCpsBatchesNestedInput
-    cpsUnpaids?: CpsUnpaidUpdateManyWithoutCpsBatchNestedInput
+    batch?: CpsBatchUpdateOneWithoutTransactionsNestedInput
+    statusHistory?: CpsStatusHistoryUpdateManyWithoutTransactionNestedInput
+    reconciliation?: CpsReconciliationUpdateOneWithoutTransactionNestedInput
   }
 
-  export type CpsBatchUncheckedUpdateWithoutPaymentExecutionsInput = {
+  export type CpsTransactionUncheckedUpdateWithoutPaymentExecutionsInput = {
     id?: StringFieldUpdateOperationsInput | string
-    merchantId?: StringFieldUpdateOperationsInput | string
-    sequenceNumber?: IntFieldUpdateOperationsInput | number
-    fileContent?: StringFieldUpdateOperationsInput | string
-    status?: EnumCpsBatchStatusFieldUpdateOperationsInput | $Enums.CpsBatchStatus
-    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    ackFileContent?: NullableStringFieldUpdateOperationsInput | string | null
+    batchId?: NullableStringFieldUpdateOperationsInput | string | null
+    merchantId?: NullableStringFieldUpdateOperationsInput | string | null
+    internalReference?: StringFieldUpdateOperationsInput | string
+    paymentReferenceNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionType?: EnumCpsTransactionTypeFieldUpdateOperationsInput | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFieldUpdateOperationsInput | string
+    destinationAccount?: StringFieldUpdateOperationsInput | string
+    destinationAccountName?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actionDate?: StringFieldUpdateOperationsInput | string
+    narrative?: StringFieldUpdateOperationsInput | string
+    clientType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsTransactionStatusFieldUpdateOperationsInput | $Enums.CpsTransactionStatus
+    cpsStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    unpaidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatementRef?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    cpsUnpaids?: CpsUnpaidUncheckedUpdateManyWithoutCpsBatchNestedInput
+    statusHistory?: CpsStatusHistoryUncheckedUpdateManyWithoutTransactionNestedInput
+    reconciliation?: CpsReconciliationUncheckedUpdateOneWithoutTransactionNestedInput
   }
 
   export type MerchantCreateWithoutStoredPaymentMethodsInput = {
@@ -38812,6 +52157,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -38825,6 +52174,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantUncheckedCreateWithoutStoredPaymentMethodsInput = {
@@ -38835,6 +52185,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -38848,6 +52202,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitUncheckedCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserUncheckedCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantCreateOrConnectWithoutStoredPaymentMethodsInput = {
@@ -38856,6 +52211,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionCreateWithoutStoredPaymentMethodInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     direction: $Enums.PaymentDirection
     rail: $Enums.PspRail
@@ -38875,13 +52233,15 @@ export namespace Prisma {
     apiClient: ApiClientCreateNestedOneWithoutPaymentInstructionsInput
     subscription?: SubscriptionCreateNestedOneWithoutPaymentInstructionsInput
     executions?: PaymentExecutionCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitCreateNestedOneWithoutCreditInstructionInput
   }
 
   export type PaymentInstructionUncheckedCreateWithoutStoredPaymentMethodInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     merchantId: string
     apiClientId: string
@@ -38901,7 +52261,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     executions?: PaymentExecutionUncheckedCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidUncheckedCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitUncheckedCreateNestedOneWithoutCreditInstructionInput
@@ -39042,6 +52401,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -39055,6 +52418,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantUncheckedUpdateWithoutStoredPaymentMethodsInput = {
@@ -39065,6 +52429,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -39078,6 +52446,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUncheckedUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUncheckedUpdateManyWithoutMerchantNestedInput
   }
 
   export type PaymentInstructionUpsertWithWhereUniqueWithoutStoredPaymentMethodInput = {
@@ -39136,6 +52505,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -39149,6 +52522,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantUncheckedCreateWithoutThreeDsSessionsInput = {
@@ -39159,6 +52533,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -39172,6 +52550,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitUncheckedCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserUncheckedCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantCreateOrConnectWithoutThreeDsSessionsInput = {
@@ -39331,6 +52710,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -39344,6 +52727,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantUncheckedUpdateWithoutThreeDsSessionsInput = {
@@ -39354,6 +52738,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -39367,6 +52755,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUncheckedUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUncheckedUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantPspConfigUpsertWithoutThreeDsSessionsInput = {
@@ -39528,6 +52917,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -39541,6 +52934,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantUncheckedCreateWithoutSubscriptionsInput = {
@@ -39551,6 +52945,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -39564,6 +52962,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitUncheckedCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserUncheckedCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantCreateOrConnectWithoutSubscriptionsInput = {
@@ -39627,6 +53026,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionCreateWithoutSubscriptionInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     direction: $Enums.PaymentDirection
     rail: $Enums.PspRail
@@ -39646,13 +53048,15 @@ export namespace Prisma {
     apiClient: ApiClientCreateNestedOneWithoutPaymentInstructionsInput
     storedPaymentMethod?: StoredPaymentMethodCreateNestedOneWithoutPaymentInstructionsInput
     executions?: PaymentExecutionCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitCreateNestedOneWithoutCreditInstructionInput
   }
 
   export type PaymentInstructionUncheckedCreateWithoutSubscriptionInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     merchantId: string
     apiClientId: string
@@ -39672,7 +53076,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     executions?: PaymentExecutionUncheckedCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidUncheckedCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitUncheckedCreateNestedOneWithoutCreditInstructionInput
@@ -39757,6 +53160,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -39770,6 +53177,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantUncheckedUpdateWithoutSubscriptionsInput = {
@@ -39780,6 +53188,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -39793,6 +53205,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUncheckedUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUncheckedUpdateManyWithoutMerchantNestedInput
   }
 
   export type StoredPaymentMethodUpsertWithoutSubscriptionsInput = {
@@ -39896,6 +53309,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -39909,6 +53326,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantUncheckedCreateWithoutPspSessionCachesInput = {
@@ -39919,6 +53337,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -39932,6 +53354,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitUncheckedCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserUncheckedCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantCreateOrConnectWithoutPspSessionCachesInput = {
@@ -39958,6 +53381,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -39971,6 +53398,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantUncheckedUpdateWithoutPspSessionCachesInput = {
@@ -39981,6 +53409,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -39994,6 +53426,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUncheckedUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUncheckedUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantCreateWithoutCpsBatchesInput = {
@@ -40004,6 +53437,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -40017,6 +53454,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantUncheckedCreateWithoutCpsBatchesInput = {
@@ -40027,6 +53465,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -40040,6 +53482,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitUncheckedCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserUncheckedCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantCreateOrConnectWithoutCpsBatchesInput = {
@@ -40047,69 +53490,103 @@ export namespace Prisma {
     create: XOR<MerchantCreateWithoutCpsBatchesInput, MerchantUncheckedCreateWithoutCpsBatchesInput>
   }
 
-  export type PaymentExecutionCreateWithoutCpsBatchInput = {
+  export type CpsTransactionCreateWithoutBatchInput = {
     id?: string
-    attempt: number
-    pspRail: $Enums.PspRail
-    pspReference?: string | null
-    requestPayload: JsonNullValueInput | InputJsonValue
-    responsePayload?: NullableJsonNullValueInput | InputJsonValue
-    status?: $Enums.ExecutionStatus
-    executedAt?: Date | string
-    completedAt?: Date | string | null
-    paymentInstruction: PaymentInstructionCreateNestedOneWithoutExecutionsInput
-    pspMerchantConfig: MerchantPspConfigCreateNestedOneWithoutPaymentExecutionsInput
+    merchantId?: string | null
+    internalReference: string
+    paymentReferenceNumber?: string | null
+    transactionType: $Enums.CpsTransactionType
+    destinationBranchCode: string
+    destinationAccount: string
+    destinationAccountName: string
+    amount: Decimal | DecimalJsLike | number | string
+    actionDate: string
+    narrative: string
+    clientType?: string | null
+    serviceType: string
+    status?: $Enums.CpsTransactionStatus
+    cpsStatus?: string | null
+    rejectionReason?: string | null
+    unpaidReason?: string | null
+    externalStatementRef?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    statusHistory?: CpsStatusHistoryCreateNestedManyWithoutTransactionInput
+    reconciliation?: CpsReconciliationCreateNestedOneWithoutTransactionInput
+    paymentExecutions?: PaymentExecutionCreateNestedManyWithoutCpsTransactionInput
   }
 
-  export type PaymentExecutionUncheckedCreateWithoutCpsBatchInput = {
+  export type CpsTransactionUncheckedCreateWithoutBatchInput = {
     id?: string
-    paymentInstructionId: string
-    attempt: number
-    pspRail: $Enums.PspRail
-    pspMerchantConfigId: string
-    pspReference?: string | null
-    requestPayload: JsonNullValueInput | InputJsonValue
-    responsePayload?: NullableJsonNullValueInput | InputJsonValue
-    status?: $Enums.ExecutionStatus
-    executedAt?: Date | string
-    completedAt?: Date | string | null
+    merchantId?: string | null
+    internalReference: string
+    paymentReferenceNumber?: string | null
+    transactionType: $Enums.CpsTransactionType
+    destinationBranchCode: string
+    destinationAccount: string
+    destinationAccountName: string
+    amount: Decimal | DecimalJsLike | number | string
+    actionDate: string
+    narrative: string
+    clientType?: string | null
+    serviceType: string
+    status?: $Enums.CpsTransactionStatus
+    cpsStatus?: string | null
+    rejectionReason?: string | null
+    unpaidReason?: string | null
+    externalStatementRef?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    statusHistory?: CpsStatusHistoryUncheckedCreateNestedManyWithoutTransactionInput
+    reconciliation?: CpsReconciliationUncheckedCreateNestedOneWithoutTransactionInput
+    paymentExecutions?: PaymentExecutionUncheckedCreateNestedManyWithoutCpsTransactionInput
   }
 
-  export type PaymentExecutionCreateOrConnectWithoutCpsBatchInput = {
-    where: PaymentExecutionWhereUniqueInput
-    create: XOR<PaymentExecutionCreateWithoutCpsBatchInput, PaymentExecutionUncheckedCreateWithoutCpsBatchInput>
+  export type CpsTransactionCreateOrConnectWithoutBatchInput = {
+    where: CpsTransactionWhereUniqueInput
+    create: XOR<CpsTransactionCreateWithoutBatchInput, CpsTransactionUncheckedCreateWithoutBatchInput>
   }
 
-  export type PaymentExecutionCreateManyCpsBatchInputEnvelope = {
-    data: PaymentExecutionCreateManyCpsBatchInput | PaymentExecutionCreateManyCpsBatchInput[]
+  export type CpsTransactionCreateManyBatchInputEnvelope = {
+    data: CpsTransactionCreateManyBatchInput | CpsTransactionCreateManyBatchInput[]
     skipDuplicates?: boolean
   }
 
-  export type CpsUnpaidCreateWithoutCpsBatchInput = {
+  export type CpsFileLogCreateWithoutBatchInput = {
     id?: string
-    reasonCode: string
-    reasonDescription: string
-    unpaidDate: Date | string
-    createdAt?: Date | string
-    paymentInstruction: PaymentInstructionCreateNestedOneWithoutCpsUnpaidsInput
-  }
-
-  export type CpsUnpaidUncheckedCreateWithoutCpsBatchInput = {
-    id?: string
-    paymentInstructionId: string
-    reasonCode: string
-    reasonDescription: string
-    unpaidDate: Date | string
+    fileName: string
+    direction: $Enums.CpsFileDirection
+    fileCategory: $Enums.CpsFileCategory
+    rawContentPath: string
+    checksum: string
+    processedFlag?: boolean
+    processedAt?: Date | string | null
+    parseStatus?: $Enums.CpsParseStatus
+    parseError?: string | null
     createdAt?: Date | string
   }
 
-  export type CpsUnpaidCreateOrConnectWithoutCpsBatchInput = {
-    where: CpsUnpaidWhereUniqueInput
-    create: XOR<CpsUnpaidCreateWithoutCpsBatchInput, CpsUnpaidUncheckedCreateWithoutCpsBatchInput>
+  export type CpsFileLogUncheckedCreateWithoutBatchInput = {
+    id?: string
+    fileName: string
+    direction: $Enums.CpsFileDirection
+    fileCategory: $Enums.CpsFileCategory
+    rawContentPath: string
+    checksum: string
+    processedFlag?: boolean
+    processedAt?: Date | string | null
+    parseStatus?: $Enums.CpsParseStatus
+    parseError?: string | null
+    createdAt?: Date | string
   }
 
-  export type CpsUnpaidCreateManyCpsBatchInputEnvelope = {
-    data: CpsUnpaidCreateManyCpsBatchInput | CpsUnpaidCreateManyCpsBatchInput[]
+  export type CpsFileLogCreateOrConnectWithoutBatchInput = {
+    where: CpsFileLogWhereUniqueInput
+    create: XOR<CpsFileLogCreateWithoutBatchInput, CpsFileLogUncheckedCreateWithoutBatchInput>
+  }
+
+  export type CpsFileLogCreateManyBatchInputEnvelope = {
+    data: CpsFileLogCreateManyBatchInput | CpsFileLogCreateManyBatchInput[]
     skipDuplicates?: boolean
   }
 
@@ -40132,6 +53609,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -40145,6 +53626,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantUncheckedUpdateWithoutCpsBatchesInput = {
@@ -40155,6 +53637,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -40168,230 +53654,741 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUncheckedUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUncheckedUpdateManyWithoutMerchantNestedInput
   }
 
-  export type PaymentExecutionUpsertWithWhereUniqueWithoutCpsBatchInput = {
-    where: PaymentExecutionWhereUniqueInput
-    update: XOR<PaymentExecutionUpdateWithoutCpsBatchInput, PaymentExecutionUncheckedUpdateWithoutCpsBatchInput>
-    create: XOR<PaymentExecutionCreateWithoutCpsBatchInput, PaymentExecutionUncheckedCreateWithoutCpsBatchInput>
+  export type CpsTransactionUpsertWithWhereUniqueWithoutBatchInput = {
+    where: CpsTransactionWhereUniqueInput
+    update: XOR<CpsTransactionUpdateWithoutBatchInput, CpsTransactionUncheckedUpdateWithoutBatchInput>
+    create: XOR<CpsTransactionCreateWithoutBatchInput, CpsTransactionUncheckedCreateWithoutBatchInput>
   }
 
-  export type PaymentExecutionUpdateWithWhereUniqueWithoutCpsBatchInput = {
-    where: PaymentExecutionWhereUniqueInput
-    data: XOR<PaymentExecutionUpdateWithoutCpsBatchInput, PaymentExecutionUncheckedUpdateWithoutCpsBatchInput>
+  export type CpsTransactionUpdateWithWhereUniqueWithoutBatchInput = {
+    where: CpsTransactionWhereUniqueInput
+    data: XOR<CpsTransactionUpdateWithoutBatchInput, CpsTransactionUncheckedUpdateWithoutBatchInput>
   }
 
-  export type PaymentExecutionUpdateManyWithWhereWithoutCpsBatchInput = {
-    where: PaymentExecutionScalarWhereInput
-    data: XOR<PaymentExecutionUpdateManyMutationInput, PaymentExecutionUncheckedUpdateManyWithoutCpsBatchInput>
+  export type CpsTransactionUpdateManyWithWhereWithoutBatchInput = {
+    where: CpsTransactionScalarWhereInput
+    data: XOR<CpsTransactionUpdateManyMutationInput, CpsTransactionUncheckedUpdateManyWithoutBatchInput>
   }
 
-  export type CpsUnpaidUpsertWithWhereUniqueWithoutCpsBatchInput = {
-    where: CpsUnpaidWhereUniqueInput
-    update: XOR<CpsUnpaidUpdateWithoutCpsBatchInput, CpsUnpaidUncheckedUpdateWithoutCpsBatchInput>
-    create: XOR<CpsUnpaidCreateWithoutCpsBatchInput, CpsUnpaidUncheckedCreateWithoutCpsBatchInput>
+  export type CpsTransactionScalarWhereInput = {
+    AND?: CpsTransactionScalarWhereInput | CpsTransactionScalarWhereInput[]
+    OR?: CpsTransactionScalarWhereInput[]
+    NOT?: CpsTransactionScalarWhereInput | CpsTransactionScalarWhereInput[]
+    id?: StringFilter<"CpsTransaction"> | string
+    batchId?: StringNullableFilter<"CpsTransaction"> | string | null
+    merchantId?: StringNullableFilter<"CpsTransaction"> | string | null
+    internalReference?: StringFilter<"CpsTransaction"> | string
+    paymentReferenceNumber?: StringNullableFilter<"CpsTransaction"> | string | null
+    transactionType?: EnumCpsTransactionTypeFilter<"CpsTransaction"> | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFilter<"CpsTransaction"> | string
+    destinationAccount?: StringFilter<"CpsTransaction"> | string
+    destinationAccountName?: StringFilter<"CpsTransaction"> | string
+    amount?: DecimalFilter<"CpsTransaction"> | Decimal | DecimalJsLike | number | string
+    actionDate?: StringFilter<"CpsTransaction"> | string
+    narrative?: StringFilter<"CpsTransaction"> | string
+    clientType?: StringNullableFilter<"CpsTransaction"> | string | null
+    serviceType?: StringFilter<"CpsTransaction"> | string
+    status?: EnumCpsTransactionStatusFilter<"CpsTransaction"> | $Enums.CpsTransactionStatus
+    cpsStatus?: StringNullableFilter<"CpsTransaction"> | string | null
+    rejectionReason?: StringNullableFilter<"CpsTransaction"> | string | null
+    unpaidReason?: StringNullableFilter<"CpsTransaction"> | string | null
+    externalStatementRef?: StringNullableFilter<"CpsTransaction"> | string | null
+    createdAt?: DateTimeFilter<"CpsTransaction"> | Date | string
+    updatedAt?: DateTimeFilter<"CpsTransaction"> | Date | string
   }
 
-  export type CpsUnpaidUpdateWithWhereUniqueWithoutCpsBatchInput = {
-    where: CpsUnpaidWhereUniqueInput
-    data: XOR<CpsUnpaidUpdateWithoutCpsBatchInput, CpsUnpaidUncheckedUpdateWithoutCpsBatchInput>
+  export type CpsFileLogUpsertWithWhereUniqueWithoutBatchInput = {
+    where: CpsFileLogWhereUniqueInput
+    update: XOR<CpsFileLogUpdateWithoutBatchInput, CpsFileLogUncheckedUpdateWithoutBatchInput>
+    create: XOR<CpsFileLogCreateWithoutBatchInput, CpsFileLogUncheckedCreateWithoutBatchInput>
   }
 
-  export type CpsUnpaidUpdateManyWithWhereWithoutCpsBatchInput = {
-    where: CpsUnpaidScalarWhereInput
-    data: XOR<CpsUnpaidUpdateManyMutationInput, CpsUnpaidUncheckedUpdateManyWithoutCpsBatchInput>
+  export type CpsFileLogUpdateWithWhereUniqueWithoutBatchInput = {
+    where: CpsFileLogWhereUniqueInput
+    data: XOR<CpsFileLogUpdateWithoutBatchInput, CpsFileLogUncheckedUpdateWithoutBatchInput>
   }
 
-  export type CpsBatchCreateWithoutCpsUnpaidsInput = {
+  export type CpsFileLogUpdateManyWithWhereWithoutBatchInput = {
+    where: CpsFileLogScalarWhereInput
+    data: XOR<CpsFileLogUpdateManyMutationInput, CpsFileLogUncheckedUpdateManyWithoutBatchInput>
+  }
+
+  export type CpsFileLogScalarWhereInput = {
+    AND?: CpsFileLogScalarWhereInput | CpsFileLogScalarWhereInput[]
+    OR?: CpsFileLogScalarWhereInput[]
+    NOT?: CpsFileLogScalarWhereInput | CpsFileLogScalarWhereInput[]
+    id?: StringFilter<"CpsFileLog"> | string
+    batchId?: StringNullableFilter<"CpsFileLog"> | string | null
+    fileName?: StringFilter<"CpsFileLog"> | string
+    direction?: EnumCpsFileDirectionFilter<"CpsFileLog"> | $Enums.CpsFileDirection
+    fileCategory?: EnumCpsFileCategoryFilter<"CpsFileLog"> | $Enums.CpsFileCategory
+    rawContentPath?: StringFilter<"CpsFileLog"> | string
+    checksum?: StringFilter<"CpsFileLog"> | string
+    processedFlag?: BoolFilter<"CpsFileLog"> | boolean
+    processedAt?: DateTimeNullableFilter<"CpsFileLog"> | Date | string | null
+    parseStatus?: EnumCpsParseStatusFilter<"CpsFileLog"> | $Enums.CpsParseStatus
+    parseError?: StringNullableFilter<"CpsFileLog"> | string | null
+    createdAt?: DateTimeFilter<"CpsFileLog"> | Date | string
+  }
+
+  export type CpsBatchCreateWithoutTransactionsInput = {
     id?: string
-    sequenceNumber: number
-    fileContent: string
+    clientBatchReference: string
+    batchReference: string
+    fileName: string
+    fileSequenceNumber: number
+    fileType?: $Enums.CpsFileType
+    channel?: $Enums.CpsChannel
+    clientProfileNumber: string
+    nominatedAccount: string
+    chargesAccount?: string | null
+    totalTransactions: number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    hashTotal?: bigint | number | null
+    requestedActionDate: string
     status?: $Enums.CpsBatchStatus
-    submittedAt?: Date | string | null
-    acknowledgedAt?: Date | string | null
-    ackFileContent?: string | null
+    errorSummary?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    sentAt?: Date | string | null
+    ackReceivedAt?: Date | string | null
+    completedAt?: Date | string | null
     merchant: MerchantCreateNestedOneWithoutCpsBatchesInput
-    paymentExecutions?: PaymentExecutionCreateNestedManyWithoutCpsBatchInput
+    files?: CpsFileLogCreateNestedManyWithoutBatchInput
   }
 
-  export type CpsBatchUncheckedCreateWithoutCpsUnpaidsInput = {
+  export type CpsBatchUncheckedCreateWithoutTransactionsInput = {
     id?: string
     merchantId: string
-    sequenceNumber: number
-    fileContent: string
+    clientBatchReference: string
+    batchReference: string
+    fileName: string
+    fileSequenceNumber: number
+    fileType?: $Enums.CpsFileType
+    channel?: $Enums.CpsChannel
+    clientProfileNumber: string
+    nominatedAccount: string
+    chargesAccount?: string | null
+    totalTransactions: number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    hashTotal?: bigint | number | null
+    requestedActionDate: string
     status?: $Enums.CpsBatchStatus
-    submittedAt?: Date | string | null
-    acknowledgedAt?: Date | string | null
-    ackFileContent?: string | null
+    errorSummary?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    paymentExecutions?: PaymentExecutionUncheckedCreateNestedManyWithoutCpsBatchInput
+    sentAt?: Date | string | null
+    ackReceivedAt?: Date | string | null
+    completedAt?: Date | string | null
+    files?: CpsFileLogUncheckedCreateNestedManyWithoutBatchInput
   }
 
-  export type CpsBatchCreateOrConnectWithoutCpsUnpaidsInput = {
+  export type CpsBatchCreateOrConnectWithoutTransactionsInput = {
     where: CpsBatchWhereUniqueInput
-    create: XOR<CpsBatchCreateWithoutCpsUnpaidsInput, CpsBatchUncheckedCreateWithoutCpsUnpaidsInput>
+    create: XOR<CpsBatchCreateWithoutTransactionsInput, CpsBatchUncheckedCreateWithoutTransactionsInput>
   }
 
-  export type PaymentInstructionCreateWithoutCpsUnpaidsInput = {
+  export type CpsStatusHistoryCreateWithoutTransactionInput = {
     id?: string
-    direction: $Enums.PaymentDirection
-    rail: $Enums.PspRail
-    sourceSystem: $Enums.SourceSystem
-    sourceReference?: string | null
-    idempotencyKey: string
-    payer: JsonNullValueInput | InputJsonValue
-    payee: JsonNullValueInput | InputJsonValue
-    amount: Decimal | DecimalJsLike | number | string
-    currency: string
-    description?: string | null
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    status?: $Enums.PaymentStatus
+    oldStatus?: string | null
+    newStatus: string
+    sourceFile?: string | null
+    sourceRecordType?: string | null
+    reasonCode?: string | null
+    reasonText?: string | null
+    changedAt?: Date | string
+  }
+
+  export type CpsStatusHistoryUncheckedCreateWithoutTransactionInput = {
+    id?: string
+    oldStatus?: string | null
+    newStatus: string
+    sourceFile?: string | null
+    sourceRecordType?: string | null
+    reasonCode?: string | null
+    reasonText?: string | null
+    changedAt?: Date | string
+  }
+
+  export type CpsStatusHistoryCreateOrConnectWithoutTransactionInput = {
+    where: CpsStatusHistoryWhereUniqueInput
+    create: XOR<CpsStatusHistoryCreateWithoutTransactionInput, CpsStatusHistoryUncheckedCreateWithoutTransactionInput>
+  }
+
+  export type CpsStatusHistoryCreateManyTransactionInputEnvelope = {
+    data: CpsStatusHistoryCreateManyTransactionInput | CpsStatusHistoryCreateManyTransactionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CpsReconciliationCreateWithoutTransactionInput = {
+    id?: string
+    statementRef?: string | null
+    matchedFlag?: boolean
+    matchedAt?: Date | string | null
+    settlementDate?: string | null
+    settlementAmount?: Decimal | DecimalJsLike | number | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    merchant: MerchantCreateNestedOneWithoutPaymentInstructionsInput
-    apiClient: ApiClientCreateNestedOneWithoutPaymentInstructionsInput
-    storedPaymentMethod?: StoredPaymentMethodCreateNestedOneWithoutPaymentInstructionsInput
-    subscription?: SubscriptionCreateNestedOneWithoutPaymentInstructionsInput
-    executions?: PaymentExecutionCreateNestedManyWithoutPaymentInstructionInput
-    webhookEvents?: WebhookEventCreateNestedManyWithoutPaymentInstructionInput
-    splits?: PaymentSplitCreateNestedManyWithoutPaymentInstructionInput
-    splitCredit?: PaymentSplitCreateNestedOneWithoutCreditInstructionInput
   }
 
-  export type PaymentInstructionUncheckedCreateWithoutCpsUnpaidsInput = {
+  export type CpsReconciliationUncheckedCreateWithoutTransactionInput = {
+    id?: string
+    statementRef?: string | null
+    matchedFlag?: boolean
+    matchedAt?: Date | string | null
+    settlementDate?: string | null
+    settlementAmount?: Decimal | DecimalJsLike | number | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CpsReconciliationCreateOrConnectWithoutTransactionInput = {
+    where: CpsReconciliationWhereUniqueInput
+    create: XOR<CpsReconciliationCreateWithoutTransactionInput, CpsReconciliationUncheckedCreateWithoutTransactionInput>
+  }
+
+  export type PaymentExecutionCreateWithoutCpsTransactionInput = {
+    id?: string
+    attempt: number
+    pspRail: $Enums.PspRail
+    pspReference?: string | null
+    requestPayload: JsonNullValueInput | InputJsonValue
+    responsePayload?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.ExecutionStatus
+    executedAt?: Date | string
+    completedAt?: Date | string | null
+    paymentInstruction: PaymentInstructionCreateNestedOneWithoutExecutionsInput
+    pspMerchantConfig: MerchantPspConfigCreateNestedOneWithoutPaymentExecutionsInput
+  }
+
+  export type PaymentExecutionUncheckedCreateWithoutCpsTransactionInput = {
+    id?: string
+    paymentInstructionId: string
+    attempt: number
+    pspRail: $Enums.PspRail
+    pspMerchantConfigId: string
+    pspReference?: string | null
+    requestPayload: JsonNullValueInput | InputJsonValue
+    responsePayload?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.ExecutionStatus
+    executedAt?: Date | string
+    completedAt?: Date | string | null
+  }
+
+  export type PaymentExecutionCreateOrConnectWithoutCpsTransactionInput = {
+    where: PaymentExecutionWhereUniqueInput
+    create: XOR<PaymentExecutionCreateWithoutCpsTransactionInput, PaymentExecutionUncheckedCreateWithoutCpsTransactionInput>
+  }
+
+  export type PaymentExecutionCreateManyCpsTransactionInputEnvelope = {
+    data: PaymentExecutionCreateManyCpsTransactionInput | PaymentExecutionCreateManyCpsTransactionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CpsBatchUpsertWithoutTransactionsInput = {
+    update: XOR<CpsBatchUpdateWithoutTransactionsInput, CpsBatchUncheckedUpdateWithoutTransactionsInput>
+    create: XOR<CpsBatchCreateWithoutTransactionsInput, CpsBatchUncheckedCreateWithoutTransactionsInput>
+    where?: CpsBatchWhereInput
+  }
+
+  export type CpsBatchUpdateToOneWithWhereWithoutTransactionsInput = {
+    where?: CpsBatchWhereInput
+    data: XOR<CpsBatchUpdateWithoutTransactionsInput, CpsBatchUncheckedUpdateWithoutTransactionsInput>
+  }
+
+  export type CpsBatchUpdateWithoutTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientBatchReference?: StringFieldUpdateOperationsInput | string
+    batchReference?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileSequenceNumber?: IntFieldUpdateOperationsInput | number
+    fileType?: EnumCpsFileTypeFieldUpdateOperationsInput | $Enums.CpsFileType
+    channel?: EnumCpsChannelFieldUpdateOperationsInput | $Enums.CpsChannel
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    nominatedAccount?: StringFieldUpdateOperationsInput | string
+    chargesAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTransactions?: IntFieldUpdateOperationsInput | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hashTotal?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    requestedActionDate?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsBatchStatusFieldUpdateOperationsInput | $Enums.CpsBatchStatus
+    errorSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    merchant?: MerchantUpdateOneRequiredWithoutCpsBatchesNestedInput
+    files?: CpsFileLogUpdateManyWithoutBatchNestedInput
+  }
+
+  export type CpsBatchUncheckedUpdateWithoutTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    merchantId?: StringFieldUpdateOperationsInput | string
+    clientBatchReference?: StringFieldUpdateOperationsInput | string
+    batchReference?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileSequenceNumber?: IntFieldUpdateOperationsInput | number
+    fileType?: EnumCpsFileTypeFieldUpdateOperationsInput | $Enums.CpsFileType
+    channel?: EnumCpsChannelFieldUpdateOperationsInput | $Enums.CpsChannel
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    nominatedAccount?: StringFieldUpdateOperationsInput | string
+    chargesAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTransactions?: IntFieldUpdateOperationsInput | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hashTotal?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    requestedActionDate?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsBatchStatusFieldUpdateOperationsInput | $Enums.CpsBatchStatus
+    errorSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    files?: CpsFileLogUncheckedUpdateManyWithoutBatchNestedInput
+  }
+
+  export type CpsStatusHistoryUpsertWithWhereUniqueWithoutTransactionInput = {
+    where: CpsStatusHistoryWhereUniqueInput
+    update: XOR<CpsStatusHistoryUpdateWithoutTransactionInput, CpsStatusHistoryUncheckedUpdateWithoutTransactionInput>
+    create: XOR<CpsStatusHistoryCreateWithoutTransactionInput, CpsStatusHistoryUncheckedCreateWithoutTransactionInput>
+  }
+
+  export type CpsStatusHistoryUpdateWithWhereUniqueWithoutTransactionInput = {
+    where: CpsStatusHistoryWhereUniqueInput
+    data: XOR<CpsStatusHistoryUpdateWithoutTransactionInput, CpsStatusHistoryUncheckedUpdateWithoutTransactionInput>
+  }
+
+  export type CpsStatusHistoryUpdateManyWithWhereWithoutTransactionInput = {
+    where: CpsStatusHistoryScalarWhereInput
+    data: XOR<CpsStatusHistoryUpdateManyMutationInput, CpsStatusHistoryUncheckedUpdateManyWithoutTransactionInput>
+  }
+
+  export type CpsStatusHistoryScalarWhereInput = {
+    AND?: CpsStatusHistoryScalarWhereInput | CpsStatusHistoryScalarWhereInput[]
+    OR?: CpsStatusHistoryScalarWhereInput[]
+    NOT?: CpsStatusHistoryScalarWhereInput | CpsStatusHistoryScalarWhereInput[]
+    id?: StringFilter<"CpsStatusHistory"> | string
+    transactionId?: StringFilter<"CpsStatusHistory"> | string
+    oldStatus?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    newStatus?: StringFilter<"CpsStatusHistory"> | string
+    sourceFile?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    sourceRecordType?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    reasonCode?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    reasonText?: StringNullableFilter<"CpsStatusHistory"> | string | null
+    changedAt?: DateTimeFilter<"CpsStatusHistory"> | Date | string
+  }
+
+  export type CpsReconciliationUpsertWithoutTransactionInput = {
+    update: XOR<CpsReconciliationUpdateWithoutTransactionInput, CpsReconciliationUncheckedUpdateWithoutTransactionInput>
+    create: XOR<CpsReconciliationCreateWithoutTransactionInput, CpsReconciliationUncheckedCreateWithoutTransactionInput>
+    where?: CpsReconciliationWhereInput
+  }
+
+  export type CpsReconciliationUpdateToOneWithWhereWithoutTransactionInput = {
+    where?: CpsReconciliationWhereInput
+    data: XOR<CpsReconciliationUpdateWithoutTransactionInput, CpsReconciliationUncheckedUpdateWithoutTransactionInput>
+  }
+
+  export type CpsReconciliationUpdateWithoutTransactionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    statementRef?: NullableStringFieldUpdateOperationsInput | string | null
+    matchedFlag?: BoolFieldUpdateOperationsInput | boolean
+    matchedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settlementDate?: NullableStringFieldUpdateOperationsInput | string | null
+    settlementAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsReconciliationUncheckedUpdateWithoutTransactionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    statementRef?: NullableStringFieldUpdateOperationsInput | string | null
+    matchedFlag?: BoolFieldUpdateOperationsInput | boolean
+    matchedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    settlementDate?: NullableStringFieldUpdateOperationsInput | string | null
+    settlementAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentExecutionUpsertWithWhereUniqueWithoutCpsTransactionInput = {
+    where: PaymentExecutionWhereUniqueInput
+    update: XOR<PaymentExecutionUpdateWithoutCpsTransactionInput, PaymentExecutionUncheckedUpdateWithoutCpsTransactionInput>
+    create: XOR<PaymentExecutionCreateWithoutCpsTransactionInput, PaymentExecutionUncheckedCreateWithoutCpsTransactionInput>
+  }
+
+  export type PaymentExecutionUpdateWithWhereUniqueWithoutCpsTransactionInput = {
+    where: PaymentExecutionWhereUniqueInput
+    data: XOR<PaymentExecutionUpdateWithoutCpsTransactionInput, PaymentExecutionUncheckedUpdateWithoutCpsTransactionInput>
+  }
+
+  export type PaymentExecutionUpdateManyWithWhereWithoutCpsTransactionInput = {
+    where: PaymentExecutionScalarWhereInput
+    data: XOR<PaymentExecutionUpdateManyMutationInput, PaymentExecutionUncheckedUpdateManyWithoutCpsTransactionInput>
+  }
+
+  export type CpsBatchCreateWithoutFilesInput = {
+    id?: string
+    clientBatchReference: string
+    batchReference: string
+    fileName: string
+    fileSequenceNumber: number
+    fileType?: $Enums.CpsFileType
+    channel?: $Enums.CpsChannel
+    clientProfileNumber: string
+    nominatedAccount: string
+    chargesAccount?: string | null
+    totalTransactions: number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    hashTotal?: bigint | number | null
+    requestedActionDate: string
+    status?: $Enums.CpsBatchStatus
+    errorSummary?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sentAt?: Date | string | null
+    ackReceivedAt?: Date | string | null
+    completedAt?: Date | string | null
+    merchant: MerchantCreateNestedOneWithoutCpsBatchesInput
+    transactions?: CpsTransactionCreateNestedManyWithoutBatchInput
+  }
+
+  export type CpsBatchUncheckedCreateWithoutFilesInput = {
     id?: string
     merchantId: string
-    apiClientId: string
-    direction: $Enums.PaymentDirection
-    rail: $Enums.PspRail
-    sourceSystem: $Enums.SourceSystem
-    sourceReference?: string | null
-    idempotencyKey: string
-    payer: JsonNullValueInput | InputJsonValue
-    payee: JsonNullValueInput | InputJsonValue
-    amount: Decimal | DecimalJsLike | number | string
-    currency: string
-    description?: string | null
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    status?: $Enums.PaymentStatus
-    storedPaymentMethodId?: string | null
-    subscriptionId?: string | null
+    clientBatchReference: string
+    batchReference: string
+    fileName: string
+    fileSequenceNumber: number
+    fileType?: $Enums.CpsFileType
+    channel?: $Enums.CpsChannel
+    clientProfileNumber: string
+    nominatedAccount: string
+    chargesAccount?: string | null
+    totalTransactions: number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    hashTotal?: bigint | number | null
+    requestedActionDate: string
+    status?: $Enums.CpsBatchStatus
+    errorSummary?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    executions?: PaymentExecutionUncheckedCreateNestedManyWithoutPaymentInstructionInput
-    webhookEvents?: WebhookEventUncheckedCreateNestedManyWithoutPaymentInstructionInput
-    splits?: PaymentSplitUncheckedCreateNestedManyWithoutPaymentInstructionInput
-    splitCredit?: PaymentSplitUncheckedCreateNestedOneWithoutCreditInstructionInput
+    sentAt?: Date | string | null
+    ackReceivedAt?: Date | string | null
+    completedAt?: Date | string | null
+    transactions?: CpsTransactionUncheckedCreateNestedManyWithoutBatchInput
   }
 
-  export type PaymentInstructionCreateOrConnectWithoutCpsUnpaidsInput = {
-    where: PaymentInstructionWhereUniqueInput
-    create: XOR<PaymentInstructionCreateWithoutCpsUnpaidsInput, PaymentInstructionUncheckedCreateWithoutCpsUnpaidsInput>
+  export type CpsBatchCreateOrConnectWithoutFilesInput = {
+    where: CpsBatchWhereUniqueInput
+    create: XOR<CpsBatchCreateWithoutFilesInput, CpsBatchUncheckedCreateWithoutFilesInput>
   }
 
-  export type CpsBatchUpsertWithoutCpsUnpaidsInput = {
-    update: XOR<CpsBatchUpdateWithoutCpsUnpaidsInput, CpsBatchUncheckedUpdateWithoutCpsUnpaidsInput>
-    create: XOR<CpsBatchCreateWithoutCpsUnpaidsInput, CpsBatchUncheckedCreateWithoutCpsUnpaidsInput>
+  export type CpsBatchUpsertWithoutFilesInput = {
+    update: XOR<CpsBatchUpdateWithoutFilesInput, CpsBatchUncheckedUpdateWithoutFilesInput>
+    create: XOR<CpsBatchCreateWithoutFilesInput, CpsBatchUncheckedCreateWithoutFilesInput>
     where?: CpsBatchWhereInput
   }
 
-  export type CpsBatchUpdateToOneWithWhereWithoutCpsUnpaidsInput = {
+  export type CpsBatchUpdateToOneWithWhereWithoutFilesInput = {
     where?: CpsBatchWhereInput
-    data: XOR<CpsBatchUpdateWithoutCpsUnpaidsInput, CpsBatchUncheckedUpdateWithoutCpsUnpaidsInput>
+    data: XOR<CpsBatchUpdateWithoutFilesInput, CpsBatchUncheckedUpdateWithoutFilesInput>
   }
 
-  export type CpsBatchUpdateWithoutCpsUnpaidsInput = {
+  export type CpsBatchUpdateWithoutFilesInput = {
     id?: StringFieldUpdateOperationsInput | string
-    sequenceNumber?: IntFieldUpdateOperationsInput | number
-    fileContent?: StringFieldUpdateOperationsInput | string
+    clientBatchReference?: StringFieldUpdateOperationsInput | string
+    batchReference?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileSequenceNumber?: IntFieldUpdateOperationsInput | number
+    fileType?: EnumCpsFileTypeFieldUpdateOperationsInput | $Enums.CpsFileType
+    channel?: EnumCpsChannelFieldUpdateOperationsInput | $Enums.CpsChannel
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    nominatedAccount?: StringFieldUpdateOperationsInput | string
+    chargesAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTransactions?: IntFieldUpdateOperationsInput | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hashTotal?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    requestedActionDate?: StringFieldUpdateOperationsInput | string
     status?: EnumCpsBatchStatusFieldUpdateOperationsInput | $Enums.CpsBatchStatus
-    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    ackFileContent?: NullableStringFieldUpdateOperationsInput | string | null
+    errorSummary?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     merchant?: MerchantUpdateOneRequiredWithoutCpsBatchesNestedInput
-    paymentExecutions?: PaymentExecutionUpdateManyWithoutCpsBatchNestedInput
+    transactions?: CpsTransactionUpdateManyWithoutBatchNestedInput
   }
 
-  export type CpsBatchUncheckedUpdateWithoutCpsUnpaidsInput = {
+  export type CpsBatchUncheckedUpdateWithoutFilesInput = {
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
-    sequenceNumber?: IntFieldUpdateOperationsInput | number
-    fileContent?: StringFieldUpdateOperationsInput | string
+    clientBatchReference?: StringFieldUpdateOperationsInput | string
+    batchReference?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileSequenceNumber?: IntFieldUpdateOperationsInput | number
+    fileType?: EnumCpsFileTypeFieldUpdateOperationsInput | $Enums.CpsFileType
+    channel?: EnumCpsChannelFieldUpdateOperationsInput | $Enums.CpsChannel
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    nominatedAccount?: StringFieldUpdateOperationsInput | string
+    chargesAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTransactions?: IntFieldUpdateOperationsInput | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hashTotal?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    requestedActionDate?: StringFieldUpdateOperationsInput | string
     status?: EnumCpsBatchStatusFieldUpdateOperationsInput | $Enums.CpsBatchStatus
-    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    ackFileContent?: NullableStringFieldUpdateOperationsInput | string | null
+    errorSummary?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    paymentExecutions?: PaymentExecutionUncheckedUpdateManyWithoutCpsBatchNestedInput
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactions?: CpsTransactionUncheckedUpdateManyWithoutBatchNestedInput
   }
 
-  export type PaymentInstructionUpsertWithoutCpsUnpaidsInput = {
-    update: XOR<PaymentInstructionUpdateWithoutCpsUnpaidsInput, PaymentInstructionUncheckedUpdateWithoutCpsUnpaidsInput>
-    create: XOR<PaymentInstructionCreateWithoutCpsUnpaidsInput, PaymentInstructionUncheckedCreateWithoutCpsUnpaidsInput>
-    where?: PaymentInstructionWhereInput
+  export type CpsTransactionCreateWithoutStatusHistoryInput = {
+    id?: string
+    merchantId?: string | null
+    internalReference: string
+    paymentReferenceNumber?: string | null
+    transactionType: $Enums.CpsTransactionType
+    destinationBranchCode: string
+    destinationAccount: string
+    destinationAccountName: string
+    amount: Decimal | DecimalJsLike | number | string
+    actionDate: string
+    narrative: string
+    clientType?: string | null
+    serviceType: string
+    status?: $Enums.CpsTransactionStatus
+    cpsStatus?: string | null
+    rejectionReason?: string | null
+    unpaidReason?: string | null
+    externalStatementRef?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    batch?: CpsBatchCreateNestedOneWithoutTransactionsInput
+    reconciliation?: CpsReconciliationCreateNestedOneWithoutTransactionInput
+    paymentExecutions?: PaymentExecutionCreateNestedManyWithoutCpsTransactionInput
   }
 
-  export type PaymentInstructionUpdateToOneWithWhereWithoutCpsUnpaidsInput = {
-    where?: PaymentInstructionWhereInput
-    data: XOR<PaymentInstructionUpdateWithoutCpsUnpaidsInput, PaymentInstructionUncheckedUpdateWithoutCpsUnpaidsInput>
+  export type CpsTransactionUncheckedCreateWithoutStatusHistoryInput = {
+    id?: string
+    batchId?: string | null
+    merchantId?: string | null
+    internalReference: string
+    paymentReferenceNumber?: string | null
+    transactionType: $Enums.CpsTransactionType
+    destinationBranchCode: string
+    destinationAccount: string
+    destinationAccountName: string
+    amount: Decimal | DecimalJsLike | number | string
+    actionDate: string
+    narrative: string
+    clientType?: string | null
+    serviceType: string
+    status?: $Enums.CpsTransactionStatus
+    cpsStatus?: string | null
+    rejectionReason?: string | null
+    unpaidReason?: string | null
+    externalStatementRef?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reconciliation?: CpsReconciliationUncheckedCreateNestedOneWithoutTransactionInput
+    paymentExecutions?: PaymentExecutionUncheckedCreateNestedManyWithoutCpsTransactionInput
   }
 
-  export type PaymentInstructionUpdateWithoutCpsUnpaidsInput = {
+  export type CpsTransactionCreateOrConnectWithoutStatusHistoryInput = {
+    where: CpsTransactionWhereUniqueInput
+    create: XOR<CpsTransactionCreateWithoutStatusHistoryInput, CpsTransactionUncheckedCreateWithoutStatusHistoryInput>
+  }
+
+  export type CpsTransactionUpsertWithoutStatusHistoryInput = {
+    update: XOR<CpsTransactionUpdateWithoutStatusHistoryInput, CpsTransactionUncheckedUpdateWithoutStatusHistoryInput>
+    create: XOR<CpsTransactionCreateWithoutStatusHistoryInput, CpsTransactionUncheckedCreateWithoutStatusHistoryInput>
+    where?: CpsTransactionWhereInput
+  }
+
+  export type CpsTransactionUpdateToOneWithWhereWithoutStatusHistoryInput = {
+    where?: CpsTransactionWhereInput
+    data: XOR<CpsTransactionUpdateWithoutStatusHistoryInput, CpsTransactionUncheckedUpdateWithoutStatusHistoryInput>
+  }
+
+  export type CpsTransactionUpdateWithoutStatusHistoryInput = {
     id?: StringFieldUpdateOperationsInput | string
-    direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
-    rail?: EnumPspRailFieldUpdateOperationsInput | $Enums.PspRail
-    sourceSystem?: EnumSourceSystemFieldUpdateOperationsInput | $Enums.SourceSystem
-    sourceReference?: NullableStringFieldUpdateOperationsInput | string | null
-    idempotencyKey?: StringFieldUpdateOperationsInput | string
-    payer?: JsonNullValueInput | InputJsonValue
-    payee?: JsonNullValueInput | InputJsonValue
+    merchantId?: NullableStringFieldUpdateOperationsInput | string | null
+    internalReference?: StringFieldUpdateOperationsInput | string
+    paymentReferenceNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionType?: EnumCpsTransactionTypeFieldUpdateOperationsInput | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFieldUpdateOperationsInput | string
+    destinationAccount?: StringFieldUpdateOperationsInput | string
+    destinationAccountName?: StringFieldUpdateOperationsInput | string
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    currency?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    actionDate?: StringFieldUpdateOperationsInput | string
+    narrative?: StringFieldUpdateOperationsInput | string
+    clientType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsTransactionStatusFieldUpdateOperationsInput | $Enums.CpsTransactionStatus
+    cpsStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    unpaidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatementRef?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    merchant?: MerchantUpdateOneRequiredWithoutPaymentInstructionsNestedInput
-    apiClient?: ApiClientUpdateOneRequiredWithoutPaymentInstructionsNestedInput
-    storedPaymentMethod?: StoredPaymentMethodUpdateOneWithoutPaymentInstructionsNestedInput
-    subscription?: SubscriptionUpdateOneWithoutPaymentInstructionsNestedInput
-    executions?: PaymentExecutionUpdateManyWithoutPaymentInstructionNestedInput
-    webhookEvents?: WebhookEventUpdateManyWithoutPaymentInstructionNestedInput
-    splits?: PaymentSplitUpdateManyWithoutPaymentInstructionNestedInput
-    splitCredit?: PaymentSplitUpdateOneWithoutCreditInstructionNestedInput
+    batch?: CpsBatchUpdateOneWithoutTransactionsNestedInput
+    reconciliation?: CpsReconciliationUpdateOneWithoutTransactionNestedInput
+    paymentExecutions?: PaymentExecutionUpdateManyWithoutCpsTransactionNestedInput
   }
 
-  export type PaymentInstructionUncheckedUpdateWithoutCpsUnpaidsInput = {
+  export type CpsTransactionUncheckedUpdateWithoutStatusHistoryInput = {
     id?: StringFieldUpdateOperationsInput | string
-    merchantId?: StringFieldUpdateOperationsInput | string
-    apiClientId?: StringFieldUpdateOperationsInput | string
-    direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
-    rail?: EnumPspRailFieldUpdateOperationsInput | $Enums.PspRail
-    sourceSystem?: EnumSourceSystemFieldUpdateOperationsInput | $Enums.SourceSystem
-    sourceReference?: NullableStringFieldUpdateOperationsInput | string | null
-    idempotencyKey?: StringFieldUpdateOperationsInput | string
-    payer?: JsonNullValueInput | InputJsonValue
-    payee?: JsonNullValueInput | InputJsonValue
+    batchId?: NullableStringFieldUpdateOperationsInput | string | null
+    merchantId?: NullableStringFieldUpdateOperationsInput | string | null
+    internalReference?: StringFieldUpdateOperationsInput | string
+    paymentReferenceNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionType?: EnumCpsTransactionTypeFieldUpdateOperationsInput | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFieldUpdateOperationsInput | string
+    destinationAccount?: StringFieldUpdateOperationsInput | string
+    destinationAccountName?: StringFieldUpdateOperationsInput | string
     amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    currency?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
-    storedPaymentMethodId?: NullableStringFieldUpdateOperationsInput | string | null
-    subscriptionId?: NullableStringFieldUpdateOperationsInput | string | null
+    actionDate?: StringFieldUpdateOperationsInput | string
+    narrative?: StringFieldUpdateOperationsInput | string
+    clientType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsTransactionStatusFieldUpdateOperationsInput | $Enums.CpsTransactionStatus
+    cpsStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    unpaidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatementRef?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    executions?: PaymentExecutionUncheckedUpdateManyWithoutPaymentInstructionNestedInput
-    webhookEvents?: WebhookEventUncheckedUpdateManyWithoutPaymentInstructionNestedInput
-    splits?: PaymentSplitUncheckedUpdateManyWithoutPaymentInstructionNestedInput
-    splitCredit?: PaymentSplitUncheckedUpdateOneWithoutCreditInstructionNestedInput
+    reconciliation?: CpsReconciliationUncheckedUpdateOneWithoutTransactionNestedInput
+    paymentExecutions?: PaymentExecutionUncheckedUpdateManyWithoutCpsTransactionNestedInput
+  }
+
+  export type CpsTransactionCreateWithoutReconciliationInput = {
+    id?: string
+    merchantId?: string | null
+    internalReference: string
+    paymentReferenceNumber?: string | null
+    transactionType: $Enums.CpsTransactionType
+    destinationBranchCode: string
+    destinationAccount: string
+    destinationAccountName: string
+    amount: Decimal | DecimalJsLike | number | string
+    actionDate: string
+    narrative: string
+    clientType?: string | null
+    serviceType: string
+    status?: $Enums.CpsTransactionStatus
+    cpsStatus?: string | null
+    rejectionReason?: string | null
+    unpaidReason?: string | null
+    externalStatementRef?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    batch?: CpsBatchCreateNestedOneWithoutTransactionsInput
+    statusHistory?: CpsStatusHistoryCreateNestedManyWithoutTransactionInput
+    paymentExecutions?: PaymentExecutionCreateNestedManyWithoutCpsTransactionInput
+  }
+
+  export type CpsTransactionUncheckedCreateWithoutReconciliationInput = {
+    id?: string
+    batchId?: string | null
+    merchantId?: string | null
+    internalReference: string
+    paymentReferenceNumber?: string | null
+    transactionType: $Enums.CpsTransactionType
+    destinationBranchCode: string
+    destinationAccount: string
+    destinationAccountName: string
+    amount: Decimal | DecimalJsLike | number | string
+    actionDate: string
+    narrative: string
+    clientType?: string | null
+    serviceType: string
+    status?: $Enums.CpsTransactionStatus
+    cpsStatus?: string | null
+    rejectionReason?: string | null
+    unpaidReason?: string | null
+    externalStatementRef?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    statusHistory?: CpsStatusHistoryUncheckedCreateNestedManyWithoutTransactionInput
+    paymentExecutions?: PaymentExecutionUncheckedCreateNestedManyWithoutCpsTransactionInput
+  }
+
+  export type CpsTransactionCreateOrConnectWithoutReconciliationInput = {
+    where: CpsTransactionWhereUniqueInput
+    create: XOR<CpsTransactionCreateWithoutReconciliationInput, CpsTransactionUncheckedCreateWithoutReconciliationInput>
+  }
+
+  export type CpsTransactionUpsertWithoutReconciliationInput = {
+    update: XOR<CpsTransactionUpdateWithoutReconciliationInput, CpsTransactionUncheckedUpdateWithoutReconciliationInput>
+    create: XOR<CpsTransactionCreateWithoutReconciliationInput, CpsTransactionUncheckedCreateWithoutReconciliationInput>
+    where?: CpsTransactionWhereInput
+  }
+
+  export type CpsTransactionUpdateToOneWithWhereWithoutReconciliationInput = {
+    where?: CpsTransactionWhereInput
+    data: XOR<CpsTransactionUpdateWithoutReconciliationInput, CpsTransactionUncheckedUpdateWithoutReconciliationInput>
+  }
+
+  export type CpsTransactionUpdateWithoutReconciliationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    merchantId?: NullableStringFieldUpdateOperationsInput | string | null
+    internalReference?: StringFieldUpdateOperationsInput | string
+    paymentReferenceNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionType?: EnumCpsTransactionTypeFieldUpdateOperationsInput | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFieldUpdateOperationsInput | string
+    destinationAccount?: StringFieldUpdateOperationsInput | string
+    destinationAccountName?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actionDate?: StringFieldUpdateOperationsInput | string
+    narrative?: StringFieldUpdateOperationsInput | string
+    clientType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsTransactionStatusFieldUpdateOperationsInput | $Enums.CpsTransactionStatus
+    cpsStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    unpaidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatementRef?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    batch?: CpsBatchUpdateOneWithoutTransactionsNestedInput
+    statusHistory?: CpsStatusHistoryUpdateManyWithoutTransactionNestedInput
+    paymentExecutions?: PaymentExecutionUpdateManyWithoutCpsTransactionNestedInput
+  }
+
+  export type CpsTransactionUncheckedUpdateWithoutReconciliationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    batchId?: NullableStringFieldUpdateOperationsInput | string | null
+    merchantId?: NullableStringFieldUpdateOperationsInput | string | null
+    internalReference?: StringFieldUpdateOperationsInput | string
+    paymentReferenceNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionType?: EnumCpsTransactionTypeFieldUpdateOperationsInput | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFieldUpdateOperationsInput | string
+    destinationAccount?: StringFieldUpdateOperationsInput | string
+    destinationAccountName?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actionDate?: StringFieldUpdateOperationsInput | string
+    narrative?: StringFieldUpdateOperationsInput | string
+    clientType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsTransactionStatusFieldUpdateOperationsInput | $Enums.CpsTransactionStatus
+    cpsStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    unpaidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatementRef?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    statusHistory?: CpsStatusHistoryUncheckedUpdateManyWithoutTransactionNestedInput
+    paymentExecutions?: PaymentExecutionUncheckedUpdateManyWithoutCpsTransactionNestedInput
   }
 
   export type MerchantCreateWithoutWebhookEndpointsInput = {
@@ -40402,6 +54399,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -40415,6 +54416,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantUncheckedCreateWithoutWebhookEndpointsInput = {
@@ -40425,6 +54427,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -40438,6 +54444,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitUncheckedCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserUncheckedCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantCreateOrConnectWithoutWebhookEndpointsInput = {
@@ -40500,6 +54507,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -40513,6 +54524,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantUncheckedUpdateWithoutWebhookEndpointsInput = {
@@ -40523,6 +54535,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -40536,6 +54552,7 @@ export namespace Prisma {
     userMemberships?: MerchantMembershipUncheckedUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUncheckedUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUncheckedUpdateManyWithoutMerchantNestedInput
   }
 
   export type WebhookEventUpsertWithWhereUniqueWithoutEndpointInput = {
@@ -40582,6 +54599,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionCreateWithoutWebhookEventsInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     direction: $Enums.PaymentDirection
     rail: $Enums.PspRail
@@ -40602,12 +54622,14 @@ export namespace Prisma {
     storedPaymentMethod?: StoredPaymentMethodCreateNestedOneWithoutPaymentInstructionsInput
     subscription?: SubscriptionCreateNestedOneWithoutPaymentInstructionsInput
     executions?: PaymentExecutionCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitCreateNestedOneWithoutCreditInstructionInput
   }
 
   export type PaymentInstructionUncheckedCreateWithoutWebhookEventsInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     merchantId: string
     apiClientId: string
@@ -40628,7 +54650,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     executions?: PaymentExecutionUncheckedCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitUncheckedCreateNestedOneWithoutCreditInstructionInput
   }
@@ -40683,6 +54704,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionUpdateWithoutWebhookEventsInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     rail?: EnumPspRailFieldUpdateOperationsInput | $Enums.PspRail
@@ -40703,12 +54727,14 @@ export namespace Prisma {
     storedPaymentMethod?: StoredPaymentMethodUpdateOneWithoutPaymentInstructionsNestedInput
     subscription?: SubscriptionUpdateOneWithoutPaymentInstructionsNestedInput
     executions?: PaymentExecutionUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUpdateOneWithoutCreditInstructionNestedInput
   }
 
   export type PaymentInstructionUncheckedUpdateWithoutWebhookEventsInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
     apiClientId?: StringFieldUpdateOperationsInput | string
@@ -40729,12 +54755,14 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     executions?: PaymentExecutionUncheckedUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUncheckedUpdateOneWithoutCreditInstructionNestedInput
   }
 
   export type PaymentInstructionCreateWithoutSplitsInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     direction: $Enums.PaymentDirection
     rail: $Enums.PspRail
@@ -40755,12 +54783,14 @@ export namespace Prisma {
     storedPaymentMethod?: StoredPaymentMethodCreateNestedOneWithoutPaymentInstructionsInput
     subscription?: SubscriptionCreateNestedOneWithoutPaymentInstructionsInput
     executions?: PaymentExecutionCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitCreateNestedOneWithoutCreditInstructionInput
   }
 
   export type PaymentInstructionUncheckedCreateWithoutSplitsInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     merchantId: string
     apiClientId: string
@@ -40781,7 +54811,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     executions?: PaymentExecutionUncheckedCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidUncheckedCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splitCredit?: PaymentSplitUncheckedCreateNestedOneWithoutCreditInstructionInput
   }
@@ -40799,6 +54828,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -40812,6 +54845,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutMerchantInput
     userMemberships?: MerchantMembershipCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantUncheckedCreateWithoutReceivedSplitsInput = {
@@ -40822,6 +54856,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -40835,6 +54873,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutMerchantInput
     userMemberships?: MerchantMembershipUncheckedCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserUncheckedCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantCreateOrConnectWithoutReceivedSplitsInput = {
@@ -40843,6 +54882,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionCreateWithoutSplitCreditInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     direction: $Enums.PaymentDirection
     rail: $Enums.PspRail
@@ -40863,12 +54905,14 @@ export namespace Prisma {
     storedPaymentMethod?: StoredPaymentMethodCreateNestedOneWithoutPaymentInstructionsInput
     subscription?: SubscriptionCreateNestedOneWithoutPaymentInstructionsInput
     executions?: PaymentExecutionCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitCreateNestedManyWithoutPaymentInstructionInput
   }
 
   export type PaymentInstructionUncheckedCreateWithoutSplitCreditInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     merchantId: string
     apiClientId: string
@@ -40889,7 +54933,6 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     executions?: PaymentExecutionUncheckedCreateNestedManyWithoutPaymentInstructionInput
-    cpsUnpaids?: CpsUnpaidUncheckedCreateNestedManyWithoutPaymentInstructionInput
     webhookEvents?: WebhookEventUncheckedCreateNestedManyWithoutPaymentInstructionInput
     splits?: PaymentSplitUncheckedCreateNestedManyWithoutPaymentInstructionInput
   }
@@ -40911,6 +54954,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionUpdateWithoutSplitsInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     rail?: EnumPspRailFieldUpdateOperationsInput | $Enums.PspRail
@@ -40931,12 +54977,14 @@ export namespace Prisma {
     storedPaymentMethod?: StoredPaymentMethodUpdateOneWithoutPaymentInstructionsNestedInput
     subscription?: SubscriptionUpdateOneWithoutPaymentInstructionsNestedInput
     executions?: PaymentExecutionUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUpdateOneWithoutCreditInstructionNestedInput
   }
 
   export type PaymentInstructionUncheckedUpdateWithoutSplitsInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
     apiClientId?: StringFieldUpdateOperationsInput | string
@@ -40957,7 +55005,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     executions?: PaymentExecutionUncheckedUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUncheckedUpdateOneWithoutCreditInstructionNestedInput
   }
@@ -40981,6 +55028,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -40994,6 +55045,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUpdateManyWithoutMerchantNestedInput
     userMemberships?: MerchantMembershipUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantUncheckedUpdateWithoutReceivedSplitsInput = {
@@ -41004,6 +55056,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -41017,6 +55073,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutMerchantNestedInput
     userMemberships?: MerchantMembershipUncheckedUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUncheckedUpdateManyWithoutMerchantNestedInput
   }
 
   export type PaymentInstructionUpsertWithoutSplitCreditInput = {
@@ -41031,6 +55088,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionUpdateWithoutSplitCreditInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     rail?: EnumPspRailFieldUpdateOperationsInput | $Enums.PspRail
@@ -41051,12 +55111,14 @@ export namespace Prisma {
     storedPaymentMethod?: StoredPaymentMethodUpdateOneWithoutPaymentInstructionsNestedInput
     subscription?: SubscriptionUpdateOneWithoutPaymentInstructionsNestedInput
     executions?: PaymentExecutionUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUpdateManyWithoutPaymentInstructionNestedInput
   }
 
   export type PaymentInstructionUncheckedUpdateWithoutSplitCreditInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
     apiClientId?: StringFieldUpdateOperationsInput | string
@@ -41077,7 +55139,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     executions?: PaymentExecutionUncheckedUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUncheckedUpdateManyWithoutPaymentInstructionNestedInput
   }
@@ -41090,6 +55151,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -41103,6 +55168,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutMerchantInput
     userMemberships?: MerchantMembershipCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantUncheckedCreateWithoutPaymentLinksInput = {
@@ -41113,6 +55179,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -41126,6 +55196,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutMerchantInput
     userMemberships?: MerchantMembershipUncheckedCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitUncheckedCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserUncheckedCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantCreateOrConnectWithoutPaymentLinksInput = {
@@ -41152,6 +55223,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -41165,6 +55240,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUpdateManyWithoutMerchantNestedInput
     userMemberships?: MerchantMembershipUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantUncheckedUpdateWithoutPaymentLinksInput = {
@@ -41175,6 +55251,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -41188,6 +55268,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutMerchantNestedInput
     userMemberships?: MerchantMembershipUncheckedUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUncheckedUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUncheckedUpdateManyWithoutMerchantNestedInput
   }
 
   export type ApiClientCreateWithoutApiLogsInput = {
@@ -41260,6 +55341,134 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentInstructions?: PaymentInstructionUncheckedUpdateManyWithoutApiClientNestedInput
+  }
+
+  export type MerchantCreateWithoutPortalUsersInput = {
+    id?: string
+    name: string
+    slug: string
+    status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
+    apiClients?: ApiClientCreateNestedManyWithoutMerchantInput
+    paymentInstructions?: PaymentInstructionCreateNestedManyWithoutMerchantInput
+    storedPaymentMethods?: StoredPaymentMethodCreateNestedManyWithoutMerchantInput
+    threeDsSessions?: ThreeDsSessionCreateNestedManyWithoutMerchantInput
+    subscriptions?: SubscriptionCreateNestedManyWithoutMerchantInput
+    pspSessionCaches?: PspSessionCacheCreateNestedManyWithoutMerchantInput
+    cpsBatches?: CpsBatchCreateNestedManyWithoutMerchantInput
+    webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutMerchantInput
+    userMemberships?: MerchantMembershipCreateNestedManyWithoutMerchantInput
+    paymentLinks?: PaymentLinkCreateNestedManyWithoutMerchantInput
+    receivedSplits?: PaymentSplitCreateNestedManyWithoutMerchantInput
+  }
+
+  export type MerchantUncheckedCreateWithoutPortalUsersInput = {
+    id?: string
+    name: string
+    slug: string
+    status?: $Enums.MerchantStatus
+    type?: $Enums.MerchantType
+    collectBillerId?: string | null
+    collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
+    apiClients?: ApiClientUncheckedCreateNestedManyWithoutMerchantInput
+    paymentInstructions?: PaymentInstructionUncheckedCreateNestedManyWithoutMerchantInput
+    storedPaymentMethods?: StoredPaymentMethodUncheckedCreateNestedManyWithoutMerchantInput
+    threeDsSessions?: ThreeDsSessionUncheckedCreateNestedManyWithoutMerchantInput
+    subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutMerchantInput
+    pspSessionCaches?: PspSessionCacheUncheckedCreateNestedManyWithoutMerchantInput
+    cpsBatches?: CpsBatchUncheckedCreateNestedManyWithoutMerchantInput
+    webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutMerchantInput
+    userMemberships?: MerchantMembershipUncheckedCreateNestedManyWithoutMerchantInput
+    paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutMerchantInput
+    receivedSplits?: PaymentSplitUncheckedCreateNestedManyWithoutMerchantInput
+  }
+
+  export type MerchantCreateOrConnectWithoutPortalUsersInput = {
+    where: MerchantWhereUniqueInput
+    create: XOR<MerchantCreateWithoutPortalUsersInput, MerchantUncheckedCreateWithoutPortalUsersInput>
+  }
+
+  export type MerchantUpsertWithoutPortalUsersInput = {
+    update: XOR<MerchantUpdateWithoutPortalUsersInput, MerchantUncheckedUpdateWithoutPortalUsersInput>
+    create: XOR<MerchantCreateWithoutPortalUsersInput, MerchantUncheckedCreateWithoutPortalUsersInput>
+    where?: MerchantWhereInput
+  }
+
+  export type MerchantUpdateToOneWithWhereWithoutPortalUsersInput = {
+    where?: MerchantWhereInput
+    data: XOR<MerchantUpdateWithoutPortalUsersInput, MerchantUncheckedUpdateWithoutPortalUsersInput>
+  }
+
+  export type MerchantUpdateWithoutPortalUsersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
+    apiClients?: ApiClientUpdateManyWithoutMerchantNestedInput
+    paymentInstructions?: PaymentInstructionUpdateManyWithoutMerchantNestedInput
+    storedPaymentMethods?: StoredPaymentMethodUpdateManyWithoutMerchantNestedInput
+    threeDsSessions?: ThreeDsSessionUpdateManyWithoutMerchantNestedInput
+    subscriptions?: SubscriptionUpdateManyWithoutMerchantNestedInput
+    pspSessionCaches?: PspSessionCacheUpdateManyWithoutMerchantNestedInput
+    cpsBatches?: CpsBatchUpdateManyWithoutMerchantNestedInput
+    webhookEndpoints?: WebhookEndpointUpdateManyWithoutMerchantNestedInput
+    userMemberships?: MerchantMembershipUpdateManyWithoutMerchantNestedInput
+    paymentLinks?: PaymentLinkUpdateManyWithoutMerchantNestedInput
+    receivedSplits?: PaymentSplitUpdateManyWithoutMerchantNestedInput
+  }
+
+  export type MerchantUncheckedUpdateWithoutPortalUsersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    status?: EnumMerchantStatusFieldUpdateOperationsInput | $Enums.MerchantStatus
+    type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
+    collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
+    collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
+    apiClients?: ApiClientUncheckedUpdateManyWithoutMerchantNestedInput
+    paymentInstructions?: PaymentInstructionUncheckedUpdateManyWithoutMerchantNestedInput
+    storedPaymentMethods?: StoredPaymentMethodUncheckedUpdateManyWithoutMerchantNestedInput
+    threeDsSessions?: ThreeDsSessionUncheckedUpdateManyWithoutMerchantNestedInput
+    subscriptions?: SubscriptionUncheckedUpdateManyWithoutMerchantNestedInput
+    pspSessionCaches?: PspSessionCacheUncheckedUpdateManyWithoutMerchantNestedInput
+    cpsBatches?: CpsBatchUncheckedUpdateManyWithoutMerchantNestedInput
+    webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutMerchantNestedInput
+    userMemberships?: MerchantMembershipUncheckedUpdateManyWithoutMerchantNestedInput
+    paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutMerchantNestedInput
+    receivedSplits?: PaymentSplitUncheckedUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantMembershipCreateWithoutUserInput = {
@@ -41727,6 +55936,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigCreateNestedManyWithoutMerchantInput
@@ -41740,6 +55953,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantUncheckedCreateWithoutUserMembershipsInput = {
@@ -41750,6 +55964,10 @@ export namespace Prisma {
     type?: $Enums.MerchantType
     collectBillerId?: string | null
     collectOrganizationId?: string | null
+    kybStatus?: $Enums.MerchantKybStatus
+    vetxCaseId?: string | null
+    kybReason?: string | null
+    kybDecidedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     pspConfigs?: MerchantPspConfigUncheckedCreateNestedManyWithoutMerchantInput
@@ -41763,6 +55981,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutMerchantInput
     paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutMerchantInput
     receivedSplits?: PaymentSplitUncheckedCreateNestedManyWithoutMerchantInput
+    portalUsers?: MerchantUserUncheckedCreateNestedManyWithoutMerchantInput
   }
 
   export type MerchantCreateOrConnectWithoutUserMembershipsInput = {
@@ -41853,6 +56072,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUpdateManyWithoutMerchantNestedInput
@@ -41866,6 +56089,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUpdateManyWithoutMerchantNestedInput
   }
 
   export type MerchantUncheckedUpdateWithoutUserMembershipsInput = {
@@ -41876,6 +56100,10 @@ export namespace Prisma {
     type?: EnumMerchantTypeFieldUpdateOperationsInput | $Enums.MerchantType
     collectBillerId?: NullableStringFieldUpdateOperationsInput | string | null
     collectOrganizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybStatus?: EnumMerchantKybStatusFieldUpdateOperationsInput | $Enums.MerchantKybStatus
+    vetxCaseId?: NullableStringFieldUpdateOperationsInput | string | null
+    kybReason?: NullableStringFieldUpdateOperationsInput | string | null
+    kybDecidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pspConfigs?: MerchantPspConfigUncheckedUpdateManyWithoutMerchantNestedInput
@@ -41889,6 +56117,7 @@ export namespace Prisma {
     webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutMerchantNestedInput
     paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutMerchantNestedInput
     receivedSplits?: PaymentSplitUncheckedUpdateManyWithoutMerchantNestedInput
+    portalUsers?: MerchantUserUncheckedUpdateManyWithoutMerchantNestedInput
   }
 
   export type SystemRoleUpsertWithoutMembershipsInput = {
@@ -42082,6 +56311,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionCreateManyMerchantInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     apiClientId: string
     direction: $Enums.PaymentDirection
@@ -42176,14 +56408,26 @@ export namespace Prisma {
 
   export type CpsBatchCreateManyMerchantInput = {
     id?: string
-    sequenceNumber: number
-    fileContent: string
+    clientBatchReference: string
+    batchReference: string
+    fileName: string
+    fileSequenceNumber: number
+    fileType?: $Enums.CpsFileType
+    channel?: $Enums.CpsChannel
+    clientProfileNumber: string
+    nominatedAccount: string
+    chargesAccount?: string | null
+    totalTransactions: number
+    totalAmount: Decimal | DecimalJsLike | number | string
+    hashTotal?: bigint | number | null
+    requestedActionDate: string
     status?: $Enums.CpsBatchStatus
-    submittedAt?: Date | string | null
-    acknowledgedAt?: Date | string | null
-    ackFileContent?: string | null
+    errorSummary?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    sentAt?: Date | string | null
+    ackReceivedAt?: Date | string | null
+    completedAt?: Date | string | null
   }
 
   export type WebhookEndpointCreateManyMerchantInput = {
@@ -42233,6 +56477,19 @@ export namespace Prisma {
     description?: string | null
     status?: $Enums.SplitStatus
     creditInstructionId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MerchantUserCreateManyMerchantInput = {
+    id?: string
+    email: string
+    name: string
+    role?: $Enums.MerchantUserRole
+    status?: $Enums.MerchantUserStatus
+    invitedByUserId?: string | null
+    inviteTokenHash?: string | null
+    inviteExpiresAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -42309,6 +56566,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionUpdateWithoutMerchantInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     rail?: EnumPspRailFieldUpdateOperationsInput | $Enums.PspRail
@@ -42328,13 +56588,15 @@ export namespace Prisma {
     storedPaymentMethod?: StoredPaymentMethodUpdateOneWithoutPaymentInstructionsNestedInput
     subscription?: SubscriptionUpdateOneWithoutPaymentInstructionsNestedInput
     executions?: PaymentExecutionUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUpdateOneWithoutCreditInstructionNestedInput
   }
 
   export type PaymentInstructionUncheckedUpdateWithoutMerchantInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     apiClientId?: StringFieldUpdateOperationsInput | string
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
@@ -42354,13 +56616,15 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     executions?: PaymentExecutionUncheckedUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUncheckedUpdateOneWithoutCreditInstructionNestedInput
   }
 
   export type PaymentInstructionUncheckedUpdateManyWithoutMerchantInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     apiClientId?: StringFieldUpdateOperationsInput | string
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
@@ -42609,42 +56873,78 @@ export namespace Prisma {
 
   export type CpsBatchUpdateWithoutMerchantInput = {
     id?: StringFieldUpdateOperationsInput | string
-    sequenceNumber?: IntFieldUpdateOperationsInput | number
-    fileContent?: StringFieldUpdateOperationsInput | string
+    clientBatchReference?: StringFieldUpdateOperationsInput | string
+    batchReference?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileSequenceNumber?: IntFieldUpdateOperationsInput | number
+    fileType?: EnumCpsFileTypeFieldUpdateOperationsInput | $Enums.CpsFileType
+    channel?: EnumCpsChannelFieldUpdateOperationsInput | $Enums.CpsChannel
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    nominatedAccount?: StringFieldUpdateOperationsInput | string
+    chargesAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTransactions?: IntFieldUpdateOperationsInput | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hashTotal?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    requestedActionDate?: StringFieldUpdateOperationsInput | string
     status?: EnumCpsBatchStatusFieldUpdateOperationsInput | $Enums.CpsBatchStatus
-    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    ackFileContent?: NullableStringFieldUpdateOperationsInput | string | null
+    errorSummary?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    paymentExecutions?: PaymentExecutionUpdateManyWithoutCpsBatchNestedInput
-    cpsUnpaids?: CpsUnpaidUpdateManyWithoutCpsBatchNestedInput
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactions?: CpsTransactionUpdateManyWithoutBatchNestedInput
+    files?: CpsFileLogUpdateManyWithoutBatchNestedInput
   }
 
   export type CpsBatchUncheckedUpdateWithoutMerchantInput = {
     id?: StringFieldUpdateOperationsInput | string
-    sequenceNumber?: IntFieldUpdateOperationsInput | number
-    fileContent?: StringFieldUpdateOperationsInput | string
+    clientBatchReference?: StringFieldUpdateOperationsInput | string
+    batchReference?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileSequenceNumber?: IntFieldUpdateOperationsInput | number
+    fileType?: EnumCpsFileTypeFieldUpdateOperationsInput | $Enums.CpsFileType
+    channel?: EnumCpsChannelFieldUpdateOperationsInput | $Enums.CpsChannel
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    nominatedAccount?: StringFieldUpdateOperationsInput | string
+    chargesAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTransactions?: IntFieldUpdateOperationsInput | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hashTotal?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    requestedActionDate?: StringFieldUpdateOperationsInput | string
     status?: EnumCpsBatchStatusFieldUpdateOperationsInput | $Enums.CpsBatchStatus
-    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    ackFileContent?: NullableStringFieldUpdateOperationsInput | string | null
+    errorSummary?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    paymentExecutions?: PaymentExecutionUncheckedUpdateManyWithoutCpsBatchNestedInput
-    cpsUnpaids?: CpsUnpaidUncheckedUpdateManyWithoutCpsBatchNestedInput
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    transactions?: CpsTransactionUncheckedUpdateManyWithoutBatchNestedInput
+    files?: CpsFileLogUncheckedUpdateManyWithoutBatchNestedInput
   }
 
   export type CpsBatchUncheckedUpdateManyWithoutMerchantInput = {
     id?: StringFieldUpdateOperationsInput | string
-    sequenceNumber?: IntFieldUpdateOperationsInput | number
-    fileContent?: StringFieldUpdateOperationsInput | string
+    clientBatchReference?: StringFieldUpdateOperationsInput | string
+    batchReference?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileSequenceNumber?: IntFieldUpdateOperationsInput | number
+    fileType?: EnumCpsFileTypeFieldUpdateOperationsInput | $Enums.CpsFileType
+    channel?: EnumCpsChannelFieldUpdateOperationsInput | $Enums.CpsChannel
+    clientProfileNumber?: StringFieldUpdateOperationsInput | string
+    nominatedAccount?: StringFieldUpdateOperationsInput | string
+    chargesAccount?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTransactions?: IntFieldUpdateOperationsInput | number
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hashTotal?: NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+    requestedActionDate?: StringFieldUpdateOperationsInput | string
     status?: EnumCpsBatchStatusFieldUpdateOperationsInput | $Enums.CpsBatchStatus
-    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    ackFileContent?: NullableStringFieldUpdateOperationsInput | string | null
+    errorSummary?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type WebhookEndpointUpdateWithoutMerchantInput = {
@@ -42802,6 +57102,45 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type MerchantUserUpdateWithoutMerchantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumMerchantUserRoleFieldUpdateOperationsInput | $Enums.MerchantUserRole
+    status?: EnumMerchantUserStatusFieldUpdateOperationsInput | $Enums.MerchantUserStatus
+    invitedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MerchantUserUncheckedUpdateWithoutMerchantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumMerchantUserRoleFieldUpdateOperationsInput | $Enums.MerchantUserRole
+    status?: EnumMerchantUserStatusFieldUpdateOperationsInput | $Enums.MerchantUserStatus
+    invitedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MerchantUserUncheckedUpdateManyWithoutMerchantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumMerchantUserRoleFieldUpdateOperationsInput | $Enums.MerchantUserRole
+    status?: EnumMerchantUserStatusFieldUpdateOperationsInput | $Enums.MerchantUserStatus
+    invitedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
+    inviteExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type PaymentExecutionCreateManyPspMerchantConfigInput = {
     id?: string
     paymentInstructionId: string
@@ -42811,7 +57150,7 @@ export namespace Prisma {
     requestPayload: JsonNullValueInput | InputJsonValue
     responsePayload?: NullableJsonNullValueInput | InputJsonValue
     status?: $Enums.ExecutionStatus
-    cpsBatchId?: string | null
+    cpsTransactionId?: string | null
     executedAt?: Date | string
     completedAt?: Date | string | null
   }
@@ -42847,7 +57186,7 @@ export namespace Prisma {
     executedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     paymentInstruction?: PaymentInstructionUpdateOneRequiredWithoutExecutionsNestedInput
-    cpsBatch?: CpsBatchUpdateOneWithoutPaymentExecutionsNestedInput
+    cpsTransaction?: CpsTransactionUpdateOneWithoutPaymentExecutionsNestedInput
   }
 
   export type PaymentExecutionUncheckedUpdateWithoutPspMerchantConfigInput = {
@@ -42859,7 +57198,7 @@ export namespace Prisma {
     requestPayload?: JsonNullValueInput | InputJsonValue
     responsePayload?: NullableJsonNullValueInput | InputJsonValue
     status?: EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
-    cpsBatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    cpsTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
     executedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -42873,7 +57212,7 @@ export namespace Prisma {
     requestPayload?: JsonNullValueInput | InputJsonValue
     responsePayload?: NullableJsonNullValueInput | InputJsonValue
     status?: EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
-    cpsBatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    cpsTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
     executedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -42939,6 +57278,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionCreateManyApiClientInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     merchantId: string
     direction: $Enums.PaymentDirection
@@ -42971,6 +57313,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionUpdateWithoutApiClientInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     rail?: EnumPspRailFieldUpdateOperationsInput | $Enums.PspRail
@@ -42990,13 +57335,15 @@ export namespace Prisma {
     storedPaymentMethod?: StoredPaymentMethodUpdateOneWithoutPaymentInstructionsNestedInput
     subscription?: SubscriptionUpdateOneWithoutPaymentInstructionsNestedInput
     executions?: PaymentExecutionUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUpdateOneWithoutCreditInstructionNestedInput
   }
 
   export type PaymentInstructionUncheckedUpdateWithoutApiClientInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
@@ -43016,13 +57363,15 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     executions?: PaymentExecutionUncheckedUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUncheckedUpdateOneWithoutCreditInstructionNestedInput
   }
 
   export type PaymentInstructionUncheckedUpdateManyWithoutApiClientInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
@@ -43085,18 +57434,9 @@ export namespace Prisma {
     requestPayload: JsonNullValueInput | InputJsonValue
     responsePayload?: NullableJsonNullValueInput | InputJsonValue
     status?: $Enums.ExecutionStatus
-    cpsBatchId?: string | null
+    cpsTransactionId?: string | null
     executedAt?: Date | string
     completedAt?: Date | string | null
-  }
-
-  export type CpsUnpaidCreateManyPaymentInstructionInput = {
-    id?: string
-    cpsBatchId: string
-    reasonCode: string
-    reasonDescription: string
-    unpaidDate: Date | string
-    createdAt?: Date | string
   }
 
   export type WebhookEventCreateManyPaymentInstructionInput = {
@@ -43134,7 +57474,7 @@ export namespace Prisma {
     executedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     pspMerchantConfig?: MerchantPspConfigUpdateOneRequiredWithoutPaymentExecutionsNestedInput
-    cpsBatch?: CpsBatchUpdateOneWithoutPaymentExecutionsNestedInput
+    cpsTransaction?: CpsTransactionUpdateOneWithoutPaymentExecutionsNestedInput
   }
 
   export type PaymentExecutionUncheckedUpdateWithoutPaymentInstructionInput = {
@@ -43146,7 +57486,7 @@ export namespace Prisma {
     requestPayload?: JsonNullValueInput | InputJsonValue
     responsePayload?: NullableJsonNullValueInput | InputJsonValue
     status?: EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
-    cpsBatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    cpsTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
     executedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -43160,36 +57500,9 @@ export namespace Prisma {
     requestPayload?: JsonNullValueInput | InputJsonValue
     responsePayload?: NullableJsonNullValueInput | InputJsonValue
     status?: EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
-    cpsBatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    cpsTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
     executedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type CpsUnpaidUpdateWithoutPaymentInstructionInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    reasonCode?: StringFieldUpdateOperationsInput | string
-    reasonDescription?: StringFieldUpdateOperationsInput | string
-    unpaidDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    cpsBatch?: CpsBatchUpdateOneRequiredWithoutCpsUnpaidsNestedInput
-  }
-
-  export type CpsUnpaidUncheckedUpdateWithoutPaymentInstructionInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    cpsBatchId?: StringFieldUpdateOperationsInput | string
-    reasonCode?: StringFieldUpdateOperationsInput | string
-    reasonDescription?: StringFieldUpdateOperationsInput | string
-    unpaidDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type CpsUnpaidUncheckedUpdateManyWithoutPaymentInstructionInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    cpsBatchId?: StringFieldUpdateOperationsInput | string
-    reasonCode?: StringFieldUpdateOperationsInput | string
-    reasonDescription?: StringFieldUpdateOperationsInput | string
-    unpaidDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type WebhookEventUpdateWithoutPaymentInstructionInput = {
@@ -43265,6 +57578,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionCreateManyStoredPaymentMethodInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     merchantId: string
     apiClientId: string
@@ -43327,6 +57643,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionUpdateWithoutStoredPaymentMethodInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     rail?: EnumPspRailFieldUpdateOperationsInput | $Enums.PspRail
@@ -43346,13 +57665,15 @@ export namespace Prisma {
     apiClient?: ApiClientUpdateOneRequiredWithoutPaymentInstructionsNestedInput
     subscription?: SubscriptionUpdateOneWithoutPaymentInstructionsNestedInput
     executions?: PaymentExecutionUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUpdateOneWithoutCreditInstructionNestedInput
   }
 
   export type PaymentInstructionUncheckedUpdateWithoutStoredPaymentMethodInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
     apiClientId?: StringFieldUpdateOperationsInput | string
@@ -43372,13 +57693,15 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     executions?: PaymentExecutionUncheckedUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUncheckedUpdateOneWithoutCreditInstructionNestedInput
   }
 
   export type PaymentInstructionUncheckedUpdateManyWithoutStoredPaymentMethodInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
     apiClientId?: StringFieldUpdateOperationsInput | string
@@ -43527,6 +57850,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionCreateManySubscriptionInput = {
+    eventVersion?: number
+    eventPspReference?: string | null
+    eventFailureReason?: string | null
     id?: string
     merchantId: string
     apiClientId: string
@@ -43568,6 +57894,9 @@ export namespace Prisma {
   }
 
   export type PaymentInstructionUpdateWithoutSubscriptionInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     direction?: EnumPaymentDirectionFieldUpdateOperationsInput | $Enums.PaymentDirection
     rail?: EnumPspRailFieldUpdateOperationsInput | $Enums.PspRail
@@ -43587,13 +57916,15 @@ export namespace Prisma {
     apiClient?: ApiClientUpdateOneRequiredWithoutPaymentInstructionsNestedInput
     storedPaymentMethod?: StoredPaymentMethodUpdateOneWithoutPaymentInstructionsNestedInput
     executions?: PaymentExecutionUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUpdateOneWithoutCreditInstructionNestedInput
   }
 
   export type PaymentInstructionUncheckedUpdateWithoutSubscriptionInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
     apiClientId?: StringFieldUpdateOperationsInput | string
@@ -43613,13 +57944,15 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     executions?: PaymentExecutionUncheckedUpdateManyWithoutPaymentInstructionNestedInput
-    cpsUnpaids?: CpsUnpaidUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     webhookEvents?: WebhookEventUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splits?: PaymentSplitUncheckedUpdateManyWithoutPaymentInstructionNestedInput
     splitCredit?: PaymentSplitUncheckedUpdateOneWithoutCreditInstructionNestedInput
   }
 
   export type PaymentInstructionUncheckedUpdateManyWithoutSubscriptionInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
+    eventPspReference?: NullableStringFieldUpdateOperationsInput | string | null
+    eventFailureReason?: NullableStringFieldUpdateOperationsInput | string | null
     id?: StringFieldUpdateOperationsInput | string
     merchantId?: StringFieldUpdateOperationsInput | string
     apiClientId?: StringFieldUpdateOperationsInput | string
@@ -43700,7 +58033,172 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type PaymentExecutionCreateManyCpsBatchInput = {
+  export type CpsTransactionCreateManyBatchInput = {
+    id?: string
+    merchantId?: string | null
+    internalReference: string
+    paymentReferenceNumber?: string | null
+    transactionType: $Enums.CpsTransactionType
+    destinationBranchCode: string
+    destinationAccount: string
+    destinationAccountName: string
+    amount: Decimal | DecimalJsLike | number | string
+    actionDate: string
+    narrative: string
+    clientType?: string | null
+    serviceType: string
+    status?: $Enums.CpsTransactionStatus
+    cpsStatus?: string | null
+    rejectionReason?: string | null
+    unpaidReason?: string | null
+    externalStatementRef?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CpsFileLogCreateManyBatchInput = {
+    id?: string
+    fileName: string
+    direction: $Enums.CpsFileDirection
+    fileCategory: $Enums.CpsFileCategory
+    rawContentPath: string
+    checksum: string
+    processedFlag?: boolean
+    processedAt?: Date | string | null
+    parseStatus?: $Enums.CpsParseStatus
+    parseError?: string | null
+    createdAt?: Date | string
+  }
+
+  export type CpsTransactionUpdateWithoutBatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    merchantId?: NullableStringFieldUpdateOperationsInput | string | null
+    internalReference?: StringFieldUpdateOperationsInput | string
+    paymentReferenceNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionType?: EnumCpsTransactionTypeFieldUpdateOperationsInput | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFieldUpdateOperationsInput | string
+    destinationAccount?: StringFieldUpdateOperationsInput | string
+    destinationAccountName?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actionDate?: StringFieldUpdateOperationsInput | string
+    narrative?: StringFieldUpdateOperationsInput | string
+    clientType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsTransactionStatusFieldUpdateOperationsInput | $Enums.CpsTransactionStatus
+    cpsStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    unpaidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatementRef?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    statusHistory?: CpsStatusHistoryUpdateManyWithoutTransactionNestedInput
+    reconciliation?: CpsReconciliationUpdateOneWithoutTransactionNestedInput
+    paymentExecutions?: PaymentExecutionUpdateManyWithoutCpsTransactionNestedInput
+  }
+
+  export type CpsTransactionUncheckedUpdateWithoutBatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    merchantId?: NullableStringFieldUpdateOperationsInput | string | null
+    internalReference?: StringFieldUpdateOperationsInput | string
+    paymentReferenceNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionType?: EnumCpsTransactionTypeFieldUpdateOperationsInput | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFieldUpdateOperationsInput | string
+    destinationAccount?: StringFieldUpdateOperationsInput | string
+    destinationAccountName?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actionDate?: StringFieldUpdateOperationsInput | string
+    narrative?: StringFieldUpdateOperationsInput | string
+    clientType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsTransactionStatusFieldUpdateOperationsInput | $Enums.CpsTransactionStatus
+    cpsStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    unpaidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatementRef?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    statusHistory?: CpsStatusHistoryUncheckedUpdateManyWithoutTransactionNestedInput
+    reconciliation?: CpsReconciliationUncheckedUpdateOneWithoutTransactionNestedInput
+    paymentExecutions?: PaymentExecutionUncheckedUpdateManyWithoutCpsTransactionNestedInput
+  }
+
+  export type CpsTransactionUncheckedUpdateManyWithoutBatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    merchantId?: NullableStringFieldUpdateOperationsInput | string | null
+    internalReference?: StringFieldUpdateOperationsInput | string
+    paymentReferenceNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionType?: EnumCpsTransactionTypeFieldUpdateOperationsInput | $Enums.CpsTransactionType
+    destinationBranchCode?: StringFieldUpdateOperationsInput | string
+    destinationAccount?: StringFieldUpdateOperationsInput | string
+    destinationAccountName?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actionDate?: StringFieldUpdateOperationsInput | string
+    narrative?: StringFieldUpdateOperationsInput | string
+    clientType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: StringFieldUpdateOperationsInput | string
+    status?: EnumCpsTransactionStatusFieldUpdateOperationsInput | $Enums.CpsTransactionStatus
+    cpsStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    rejectionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    unpaidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatementRef?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsFileLogUpdateWithoutBatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    direction?: EnumCpsFileDirectionFieldUpdateOperationsInput | $Enums.CpsFileDirection
+    fileCategory?: EnumCpsFileCategoryFieldUpdateOperationsInput | $Enums.CpsFileCategory
+    rawContentPath?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    processedFlag?: BoolFieldUpdateOperationsInput | boolean
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parseStatus?: EnumCpsParseStatusFieldUpdateOperationsInput | $Enums.CpsParseStatus
+    parseError?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsFileLogUncheckedUpdateWithoutBatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    direction?: EnumCpsFileDirectionFieldUpdateOperationsInput | $Enums.CpsFileDirection
+    fileCategory?: EnumCpsFileCategoryFieldUpdateOperationsInput | $Enums.CpsFileCategory
+    rawContentPath?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    processedFlag?: BoolFieldUpdateOperationsInput | boolean
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parseStatus?: EnumCpsParseStatusFieldUpdateOperationsInput | $Enums.CpsParseStatus
+    parseError?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsFileLogUncheckedUpdateManyWithoutBatchInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    direction?: EnumCpsFileDirectionFieldUpdateOperationsInput | $Enums.CpsFileDirection
+    fileCategory?: EnumCpsFileCategoryFieldUpdateOperationsInput | $Enums.CpsFileCategory
+    rawContentPath?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    processedFlag?: BoolFieldUpdateOperationsInput | boolean
+    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parseStatus?: EnumCpsParseStatusFieldUpdateOperationsInput | $Enums.CpsParseStatus
+    parseError?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsStatusHistoryCreateManyTransactionInput = {
+    id?: string
+    oldStatus?: string | null
+    newStatus: string
+    sourceFile?: string | null
+    sourceRecordType?: string | null
+    reasonCode?: string | null
+    reasonText?: string | null
+    changedAt?: Date | string
+  }
+
+  export type PaymentExecutionCreateManyCpsTransactionInput = {
     id?: string
     paymentInstructionId: string
     attempt: number
@@ -43714,16 +58212,40 @@ export namespace Prisma {
     completedAt?: Date | string | null
   }
 
-  export type CpsUnpaidCreateManyCpsBatchInput = {
-    id?: string
-    paymentInstructionId: string
-    reasonCode: string
-    reasonDescription: string
-    unpaidDate: Date | string
-    createdAt?: Date | string
+  export type CpsStatusHistoryUpdateWithoutTransactionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    oldStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    newStatus?: StringFieldUpdateOperationsInput | string
+    sourceFile?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceRecordType?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonText?: NullableStringFieldUpdateOperationsInput | string | null
+    changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type PaymentExecutionUpdateWithoutCpsBatchInput = {
+  export type CpsStatusHistoryUncheckedUpdateWithoutTransactionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    oldStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    newStatus?: StringFieldUpdateOperationsInput | string
+    sourceFile?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceRecordType?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonText?: NullableStringFieldUpdateOperationsInput | string | null
+    changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CpsStatusHistoryUncheckedUpdateManyWithoutTransactionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    oldStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    newStatus?: StringFieldUpdateOperationsInput | string
+    sourceFile?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceRecordType?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonText?: NullableStringFieldUpdateOperationsInput | string | null
+    changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentExecutionUpdateWithoutCpsTransactionInput = {
     id?: StringFieldUpdateOperationsInput | string
     attempt?: IntFieldUpdateOperationsInput | number
     pspRail?: EnumPspRailFieldUpdateOperationsInput | $Enums.PspRail
@@ -43737,7 +58259,7 @@ export namespace Prisma {
     pspMerchantConfig?: MerchantPspConfigUpdateOneRequiredWithoutPaymentExecutionsNestedInput
   }
 
-  export type PaymentExecutionUncheckedUpdateWithoutCpsBatchInput = {
+  export type PaymentExecutionUncheckedUpdateWithoutCpsTransactionInput = {
     id?: StringFieldUpdateOperationsInput | string
     paymentInstructionId?: StringFieldUpdateOperationsInput | string
     attempt?: IntFieldUpdateOperationsInput | number
@@ -43751,7 +58273,7 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type PaymentExecutionUncheckedUpdateManyWithoutCpsBatchInput = {
+  export type PaymentExecutionUncheckedUpdateManyWithoutCpsTransactionInput = {
     id?: StringFieldUpdateOperationsInput | string
     paymentInstructionId?: StringFieldUpdateOperationsInput | string
     attempt?: IntFieldUpdateOperationsInput | number
@@ -43763,33 +58285,6 @@ export namespace Prisma {
     status?: EnumExecutionStatusFieldUpdateOperationsInput | $Enums.ExecutionStatus
     executedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type CpsUnpaidUpdateWithoutCpsBatchInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    reasonCode?: StringFieldUpdateOperationsInput | string
-    reasonDescription?: StringFieldUpdateOperationsInput | string
-    unpaidDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    paymentInstruction?: PaymentInstructionUpdateOneRequiredWithoutCpsUnpaidsNestedInput
-  }
-
-  export type CpsUnpaidUncheckedUpdateWithoutCpsBatchInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    paymentInstructionId?: StringFieldUpdateOperationsInput | string
-    reasonCode?: StringFieldUpdateOperationsInput | string
-    reasonDescription?: StringFieldUpdateOperationsInput | string
-    unpaidDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type CpsUnpaidUncheckedUpdateManyWithoutCpsBatchInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    paymentInstructionId?: StringFieldUpdateOperationsInput | string
-    reasonCode?: StringFieldUpdateOperationsInput | string
-    reasonDescription?: StringFieldUpdateOperationsInput | string
-    unpaidDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type WebhookEventCreateManyEndpointInput = {
@@ -44134,6 +58629,10 @@ export namespace Prisma {
      */
     export type CpsBatchCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CpsBatchCountOutputTypeDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use CpsTransactionCountOutputTypeDefaultArgs instead
+     */
+    export type CpsTransactionCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CpsTransactionCountOutputTypeDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use WebhookEndpointCountOutputTypeDefaultArgs instead
      */
     export type WebhookEndpointCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = WebhookEndpointCountOutputTypeDefaultArgs<ExtArgs>
@@ -44190,9 +58689,25 @@ export namespace Prisma {
      */
     export type CpsBatchArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CpsBatchDefaultArgs<ExtArgs>
     /**
-     * @deprecated Use CpsUnpaidDefaultArgs instead
+     * @deprecated Use CpsTransactionDefaultArgs instead
      */
-    export type CpsUnpaidArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CpsUnpaidDefaultArgs<ExtArgs>
+    export type CpsTransactionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CpsTransactionDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use CpsFileLogDefaultArgs instead
+     */
+    export type CpsFileLogArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CpsFileLogDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use CpsStatusHistoryDefaultArgs instead
+     */
+    export type CpsStatusHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CpsStatusHistoryDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use CpsReconciliationDefaultArgs instead
+     */
+    export type CpsReconciliationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CpsReconciliationDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use CpsFileSequenceDefaultArgs instead
+     */
+    export type CpsFileSequenceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CpsFileSequenceDefaultArgs<ExtArgs>
     /**
      * @deprecated Use WebhookEndpointDefaultArgs instead
      */
@@ -44213,6 +58728,10 @@ export namespace Prisma {
      * @deprecated Use ApiLogDefaultArgs instead
      */
     export type ApiLogArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ApiLogDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use MerchantUserDefaultArgs instead
+     */
+    export type MerchantUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MerchantUserDefaultArgs<ExtArgs>
     /**
      * @deprecated Use SystemUserDefaultArgs instead
      */
@@ -44237,6 +58756,22 @@ export namespace Prisma {
      * @deprecated Use ApprovalRequestDefaultArgs instead
      */
     export type ApprovalRequestArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ApprovalRequestDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use DomainEventOutboxDefaultArgs instead
+     */
+    export type DomainEventOutboxArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DomainEventOutboxDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use DomainEventReceiptDefaultArgs instead
+     */
+    export type DomainEventReceiptArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DomainEventReceiptDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use DomainEventCursorDefaultArgs instead
+     */
+    export type DomainEventCursorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DomainEventCursorDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use DomainEventFailureDefaultArgs instead
+     */
+    export type DomainEventFailureArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DomainEventFailureDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

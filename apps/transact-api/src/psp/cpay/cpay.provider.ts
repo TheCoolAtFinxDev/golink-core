@@ -1,3 +1,4 @@
+import { uncertainOutcome } from '../uncertain-outcome';
 import { Injectable, Logger } from '@nestjs/common';
 import axios from 'axios';
 import * as crypto from 'crypto';
@@ -14,8 +15,8 @@ import type {
 } from '../payment-provider.interface';
 import type { CpayConfig, CpayTransactionResponse, CpayStatusResponse } from './cpay.types';
 
-// C-Pay UAT uses a self-signed cert; disable verification for non-prod
-const httpsAgent = new https.Agent({ rejectUnauthorized: false });
+// Trust an approved private CA through NODE_EXTRA_CA_CERTS when needed in UAT.
+const httpsAgent = new https.Agent({ rejectUnauthorized: true });
 
 /**
  * C-Pay ("Chaperone Payments") exposes two independent collection mechanisms and one
@@ -54,17 +55,6 @@ export class CpayPaymentProvider implements PaymentProvider {
    */
   private normalizeMsisdn(msisdn: string): string {
     return msisdn.replace(/^\+?266/, '').replace(/^0/, '');
-  }
-
-  /** Extract C-Pay's human-readable description from an axios error response body (preferred over raw axios message). */
-  private errDesc(e: { response?: { data?: unknown }; message?: string }, fallback: string): string {
-    const body = e?.response?.data as Record<string, unknown> | undefined;
-    if (body) {
-      const inner = (body['return'] as Record<string, unknown> | undefined) ?? body;
-      const desc = (inner['description'] ?? inner['Description']) as string | undefined;
-      if (desc) return desc;
-    }
-    return e?.message ?? fallback;
   }
 
   /**
@@ -135,7 +125,7 @@ export class CpayPaymentProvider implements PaymentProvider {
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown }; message?: string };
       this.logger.error(`C-Pay USSD collection failed paymentId=${params.paymentId}`, e?.message);
-      return { status: 'FAILED', pspReference: null, failureReason: this.errDesc(e, 'C-Pay request failed'), rawResponse: e?.response?.data ?? null };
+      return uncertainOutcome();
     }
   }
 
@@ -185,7 +175,7 @@ export class CpayPaymentProvider implements PaymentProvider {
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown }; message?: string };
       this.logger.error(`C-Pay OTP initiate failed paymentId=${params.paymentId}`, e?.message);
-      return { status: 'FAILED', pspReference: null, failureReason: this.errDesc(e, 'C-Pay OTP request failed'), rawResponse: e?.response?.data ?? null };
+      return uncertainOutcome();
     }
   }
 
@@ -231,7 +221,7 @@ export class CpayPaymentProvider implements PaymentProvider {
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown }; message?: string };
       this.logger.error(`C-Pay OTP confirm failed paymentId=${params.paymentId}`, e?.message);
-      return { status: 'FAILED', pspReference: params.pspReference, failureReason: this.errDesc(e, 'C-Pay confirm request failed'), rawResponse: e?.response?.data ?? null };
+      return uncertainOutcome();
     }
   }
 
@@ -293,7 +283,7 @@ export class CpayPaymentProvider implements PaymentProvider {
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown }; message?: string };
       this.logger.error(`C-Pay disbursement failed paymentId=${params.paymentId}`, e?.message);
-      return { status: 'FAILED', pspReference: null, failureReason: this.errDesc(e, 'C-Pay disbursement request failed'), rawResponse: e?.response?.data ?? null };
+      return uncertainOutcome();
     }
   }
 

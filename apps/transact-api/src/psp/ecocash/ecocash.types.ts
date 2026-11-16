@@ -22,7 +22,7 @@ export interface EcocashPayMerchantResponse {
 
 export interface EcocashStatusResponse {
   message?: string;
-  code?: number;
+  code?: number | string; // accept "0" as well as 0 until the UAT contract is confirmed
   transaction?: unknown;
 }
 

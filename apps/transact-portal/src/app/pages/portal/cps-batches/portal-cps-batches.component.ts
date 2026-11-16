@@ -1,5 +1,11 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { CpsBatch, PortalApiService } from '../shared/portal-api.service';
+import { Component, OnInit } from '@angular/core';
+import { forkJoin } from 'rxjs';
+import { CpsBatch, CpsQueuedItem, Merchant, PortalApiService } from '../shared/portal-api.service';
+
+/** Today's date in Lesotho (Africa/Maseru) as YYYY-MM-DD — Nedbank only processes a file on its action date. */
+function maseruToday(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Maseru', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
 
 @Component({
   selector: 'app-portal-cps-batches',
@@ -9,76 +15,142 @@ import { CpsBatch, PortalApiService } from '../shared/portal-api.service';
 })
 export class PortalCpsBatchesComponent implements OnInit {
   loading = true;
-  uploading = false;
+  generating = false;
+  busyBatchId = '';
   error = '';
   successMessage = '';
 
+  merchants: Merchant[] = [];
   batches: CpsBatch[] = [];
-  merchantId = '';
-  selectedFile: File | null = null;
+  queue: CpsQueuedItem[] = [];
 
-  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+  merchantId = '';
+  actionDate = maseruToday();
+  upload = true;
+  readonly today = maseruToday();
 
   constructor(private readonly api: PortalApiService) {}
 
   ngOnInit(): void {
+    this.api.getMerchants().subscribe({
+      next: (merchants) => (this.merchants = merchants),
+      error: () => undefined,
+    });
     this.load();
   }
 
   load(): void {
     this.loading = true;
-    this.api.getCpsBatches(this.merchantId || undefined).subscribe({
-      next: (batches) => { this.batches = batches; this.loading = false; setTimeout(() => window.dispatchEvent(new Event('resize')), 50); },
-      error: (err) => { this.error = err?.error?.message || 'Failed to load batches.'; this.loading = false; },
+    const merchantId = this.merchantId || undefined;
+    forkJoin({ batches: this.api.getCpsBatches(merchantId), queue: this.api.getCpsQueue(merchantId) }).subscribe({
+      next: ({ batches, queue }) => {
+        this.batches = batches;
+        this.queue = queue;
+        this.loading = false;
+        setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
+      },
+      error: (err) => {
+        this.error = err?.error?.message || 'Failed to load CPS data.';
+        this.loading = false;
+      },
     });
   }
 
-  onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.selectedFile = input.files?.[0] ?? null;
+  get isToday(): boolean { return this.actionDate === this.today; }
+  get compactActionDate(): string { return this.actionDate.replace(/-/g, ''); }
+
+  /** Items the generator will take: queued for this merchant, scheduled on or before the action date. */
+  get dueItems(): CpsQueuedItem[] {
+    return this.queue.filter((q) => (!this.merchantId || q.merchantId === this.merchantId) && q.actionDate <= this.compactActionDate);
+  }
+  get dueTotal(): number { return this.dueItems.reduce((sum, q) => sum + Number(q.amount), 0); }
+
+  onDateChange(): void {
+    if (!this.isToday) this.upload = false;
   }
 
-  upload(): void {
-    if (!this.selectedFile || !this.merchantId) {
-      this.error = 'Select a merchant and a CSV file before uploading.';
-      return;
-    }
-    this.uploading = true;
+  generateNow(): void {
+    if (!this.merchantId) { this.error = 'Choose a merchant first.'; return; }
+    const upload = this.upload && this.isToday;
+    const what = `${this.dueItems.length} item(s), LSL ${this.dueTotal.toFixed(2)}, action date ${this.actionDate}`;
+    if (!confirm(`Generate one CPS file now (${what})${upload ? ' and upload it to Nedbank SPEG' : ' — file only, no upload'}?`)) return;
+
+    this.generating = true;
     this.error = '';
-    this.api.uploadCpsBatch(this.merchantId, this.selectedFile).subscribe({
-      next: (batch) => {
-        this.uploading = false;
-        this.successMessage = `Batch #${batch.sequenceNumber} uploaded (status: DRAFT).`;
-        this.selectedFile = null;
-        if (this.fileInput) this.fileInput.nativeElement.value = '';
+    this.successMessage = '';
+    this.api.generateCpsBatch({ merchantId: this.merchantId, actionDate: this.actionDate, upload }).subscribe({
+      next: (res) => {
+        this.generating = false;
+        const amount = `LSL ${Number(res.totalAmount).toFixed(2)}`;
+        if (res.uploadError) {
+          this.error = `${res.fileName} generated (${res.totalTransactions} items, ${amount}) but the upload failed: ${res.uploadError}. Use Upload to retry.`;
+        } else {
+          this.successMessage = `${res.fileName} generated — ${res.totalTransactions} items, ${amount}${res.uploaded ? `, uploaded to ${res.remotePath}` : ' (not uploaded)'}.`;
+        }
         this.load();
       },
-      error: (err) => { this.error = err?.error?.message || 'Upload failed.'; this.uploading = false; },
+      error: (err) => {
+        this.generating = false;
+        this.error = err?.error?.message || 'Generate failed.';
+      },
     });
+  }
+
+  download(batch: CpsBatch): void {
+    this.busyBatchId = batch.id;
+    this.api.downloadCpsBatchFile(batch.id).subscribe({
+      next: (blob) => {
+        this.busyBatchId = '';
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = batch.fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+      },
+      error: () => { this.busyBatchId = ''; this.error = `Could not download ${batch.fileName}.`; },
+    });
+  }
+
+  canUpload(batch: CpsBatch): boolean {
+    return batch.status === 'FILE_GENERATED' && batch.requestedActionDate === this.today.replace(/-/g, '');
   }
 
   submit(batch: CpsBatch): void {
-    if (!confirm(`Submit batch #${batch.sequenceNumber} to the clearing house?`)) return;
+    if (!confirm(`Upload ${batch.fileName} (${batch.totalTransactions} items) to Nedbank SPEG?`)) return;
+    this.busyBatchId = batch.id;
     this.api.submitCpsBatch(batch.id).subscribe({
-      next: (updated) => {
-        this.successMessage = `Batch #${updated.sequenceNumber} submitted.`;
-        this.batches = this.batches.map((b) => (b.id === updated.id ? updated : b));
-      },
-      error: (err) => { this.error = err?.error?.message || 'Submit failed.'; },
+      next: (res) => { this.busyBatchId = ''; this.successMessage = `${batch.fileName} uploaded to ${res.remotePath}.`; this.load(); },
+      error: (err) => { this.busyBatchId = ''; this.error = err?.error?.message || 'Upload failed.'; },
     });
   }
 
-  get draftCount(): number { return this.batches.filter((b) => b.status === 'DRAFT').length; }
-  get submittedCount(): number { return this.batches.filter((b) => b.status === 'SUBMITTED').length; }
+  discard(batch: CpsBatch): void {
+    const reason = prompt(`Discard ${batch.fileName}? Its ${batch.totalTransactions} item(s) go back to the queue. Reason:`, 'Regenerate requested');
+    if (reason === null) return;
+    this.busyBatchId = batch.id;
+    this.api.discardCpsBatch(batch.id, reason).subscribe({
+      next: (res) => { this.busyBatchId = ''; this.successMessage = `${res.fileName} discarded — ${res.requeued} item(s) re-queued.`; this.load(); },
+      error: (err) => { this.busyBatchId = ''; this.error = err?.error?.message || 'Discard failed.'; },
+    });
+  }
+
+  formatDate(yyyymmdd: string): string {
+    return yyyymmdd?.length === 8 ? `${yyyymmdd.slice(0, 4)}-${yyyymmdd.slice(4, 6)}-${yyyymmdd.slice(6, 8)}` : yyyymmdd;
+  }
 
   statusBadge(status: string): string {
     switch (status) {
-      case 'DRAFT':            return 'bg-secondary-subtle text-secondary';
-      case 'SUBMITTED':        return 'bg-info-subtle text-info';
-      case 'ACK':              return 'bg-success-subtle text-success';
-      case 'NACK':             return 'bg-danger-subtle text-danger';
-      case 'PARTIALLY_FAILED': return 'bg-warning-subtle text-warning';
-      default:                 return 'bg-secondary-subtle text-secondary';
+      case 'FILE_GENERATED':     return 'bg-secondary-subtle text-secondary';
+      case 'SENT':               return 'bg-info-subtle text-info';
+      case 'ACK_RECEIVED':
+      case 'SETTLED':
+      case 'COMPLETED':          return 'bg-success-subtle text-success';
+      case 'PARTIALLY_ACCEPTED': return 'bg-warning-subtle text-warning';
+      case 'REJECTED':
+      case 'FAILED':
+      case 'RESPONSE_PROCESSING_FAILED': return 'bg-danger-subtle text-danger';
+      default:                   return 'bg-secondary-subtle text-secondary';
     }
   }
 }

@@ -10,11 +10,14 @@
     "target": "es2021",
     "resolveJsonModule": true
   },
-  "include": ["src/**/*.ts"],
+  "include": ["src/**/*.ts", "src/**/*.json"],
   "exclude": ["src/**/*.spec.ts"],
   "references": [
     {
       "path": "../../libs/domain-events/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/vetx-client/tsconfig.lib.json"
     }
   ]
 }

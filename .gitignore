@@ -69,3 +69,8 @@ error.log
 __screenshots__/
 
 test-output
+
+# Nedbank-confidential CPS material (spec, QA sample, generator with sheet password) — kept in Drive, not in git
+documentation/*.xlsm
+documentation/CPS File Layout*.docx
+documentation/CPS Sample Input*

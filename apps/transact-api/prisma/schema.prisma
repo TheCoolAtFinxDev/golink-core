@@ -15,6 +15,17 @@ enum MerchantStatus {
   SUSPENDED
 }
 
+// Merchant KYB as decided in Golink VetX. Only APPROVED merchants may take
+// live payments; merchants that existed before KYB was introduced were
+// grandfathered to APPROVED by the migration.
+enum MerchantKybStatus {
+  NOT_STARTED
+  PENDING
+  IN_REVIEW
+  APPROVED
+  REJECTED
+}
+
 // MERCHANT: adhoc-pay profile (existing use case). BILLER: mirrors a Biller
 // onboarded in Collect, kept in sync via the collect.biller.rail_configured event.
 // A single partner may have one row of each type, or only a BILLER row.
@@ -91,11 +102,66 @@ enum SubscriptionStatus {
 }
 
 enum CpsBatchStatus {
-  DRAFT
-  SUBMITTED
+  PENDING
+  VALIDATED
+  FILE_GENERATED
+  SENT
+  ACK_RECEIVED
+  PARTIALLY_ACCEPTED
+  REJECTED
+  SETTLED
+  COMPLETED
+  FAILED
+  RESPONSE_PROCESSING_FAILED
+}
+
+enum CpsFileType {
+  PAYMENTS
+  COLLECTIONS
+  MIXED
+}
+
+enum CpsChannel {
+  SFTP
+  CONNECT_DIRECT
+}
+
+enum CpsTransactionType {
+  DEBIT_0000
+  CREDIT_9999
+}
+
+enum CpsTransactionStatus {
+  QUEUED
+  PENDING
+  VALIDATED
+  SENT
+  ACCEPTED
+  REJECTED
+  UNPAID
+  REDIRECTED
+  SETTLED
+  FAILED
+}
+
+enum CpsFileDirection {
+  OUTBOUND
+  INBOUND
+}
+
+enum CpsFileCategory {
+  INPUT
   ACK
   NACK
-  PARTIALLY_FAILED
+  UNPAID
+  STATEMENT
+}
+
+enum CpsParseStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  QUARANTINED
 }
 
 enum WebhookDeliveryStatus {
@@ -120,18 +186,25 @@ enum PaymentLinkStatus {
 // ─── Models ───────────────────────────────────────────────────────────────────
 
 model Merchant {
-  id        String         @id @default(uuid())
-  name      String
-  slug      String         @unique
-  status    MerchantStatus @default(ACTIVE)
-  type      MerchantType   @default(MERCHANT)
+  id     String         @id @default(uuid())
+  name   String
+  slug   String         @unique
+  status MerchantStatus @default(ACTIVE)
+  type   MerchantType   @default(MERCHANT)
 
   // Soft link to a Biller/Organization in collect-api. Cross-service — not a real FK.
   collectBillerId       String? @unique
   collectOrganizationId String?
 
-  createdAt DateTime       @default(now())
-  updatedAt DateTime       @updatedAt
+  kybStatus    MerchantKybStatus @default(NOT_STARTED)
+  // The current VetX case (KycCase.id in vetx-api). Cross-service, not a FK.
+  // A rejected merchant re-applies with a new case, replacing this.
+  vetxCaseId   String?           @unique
+  kybReason    String?
+  kybDecidedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   pspConfigs           MerchantPspConfig[]
   apiClients           ApiClient[]
@@ -145,6 +218,7 @@ model Merchant {
   userMemberships      MerchantMembership[]
   paymentLinks         PaymentLink[]
   receivedSplits       PaymentSplit[]
+  portalUsers          MerchantUser[]
 }
 
 model MerchantPspConfig {
@@ -183,6 +257,9 @@ model ApiClient {
 }
 
 model PaymentInstruction {
+  eventVersion          Int              @default(0)
+  eventPspReference     String?
+  eventFailureReason    String?
   id                    String           @id @default(uuid())
   merchantId            String
   apiClientId           String
@@ -208,7 +285,6 @@ model PaymentInstruction {
   storedPaymentMethod StoredPaymentMethod? @relation(fields: [storedPaymentMethodId], references: [id])
   subscription        Subscription?        @relation(fields: [subscriptionId], references: [id])
   executions          PaymentExecution[]
-  cpsUnpaids          CpsUnpaid[]
   webhookEvents       WebhookEvent[]
   splits              PaymentSplit[]       @relation("SplitSource")
   splitCredit         PaymentSplit?        @relation("SplitCredit")
@@ -227,37 +303,37 @@ model PaymentExecution {
   requestPayload       Json
   responsePayload      Json?
   status               ExecutionStatus @default(PENDING)
-  cpsBatchId           String?
+  cpsTransactionId     String?
   executedAt           DateTime        @default(now())
   completedAt          DateTime?
 
   paymentInstruction PaymentInstruction @relation(fields: [paymentInstructionId], references: [id])
   pspMerchantConfig  MerchantPspConfig  @relation(fields: [pspMerchantConfigId], references: [id])
-  cpsBatch           CpsBatch?          @relation(fields: [cpsBatchId], references: [id])
+  cpsTransaction     CpsTransaction?    @relation(fields: [cpsTransactionId], references: [id])
 
   @@unique([paymentInstructionId, attempt])
 }
 
 model StoredPaymentMethod {
-  id               String            @id @default(uuid())
-  merchantId       String
-  kind             PaymentMethodKind
+  id                  String            @id @default(uuid())
+  merchantId          String
+  kind                PaymentMethodKind
   // Card (iVeri MIT token)
-  transactionIndex String?           @unique
-  maskedPan        String?
-  expiryMMYY       String?
-  scheme           String?
+  transactionIndex    String?           @unique
+  maskedPan           String?
+  expiryMMYY          String?
+  scheme              String?
   // Mobile wallet
-  mobileNumber     String?
-  walletRail       PspRail?
+  mobileNumber        String?
+  walletRail          PspRail?
   // M-PESA Direct Debit mandate
-  mandateId        String?
-  msisdnToken      String?
-  mandateReference String?
+  mandateId           String?
+  msisdnToken         String?
+  mandateReference    String?
   // Bank account
-  accountNumber    String?
-  bankCode         String?
-  accountName      String?
+  accountNumber       String?
+  bankCode            String?
+  accountName         String?
   // Soft reference to Collect's customer
   customerId          String?
   isActive            Boolean           @default(true)
@@ -317,10 +393,10 @@ model Subscription {
   createdAt             DateTime             @default(now())
   updatedAt             DateTime             @updatedAt
 
-  payer               Json?
-  description         String?
-  sourceReference     String?
-  metadata            Json?
+  payer           Json?
+  description     String?
+  sourceReference String?
+  metadata        Json?
 
   merchant            Merchant             @relation(fields: [merchantId], references: [id])
   storedPaymentMethod StoredPaymentMethod  @relation(fields: [storedPaymentMethodId], references: [id])
@@ -345,35 +421,140 @@ model PspSessionCache {
 }
 
 model CpsBatch {
-  id             String         @id @default(uuid())
-  merchantId     String
-  sequenceNumber Int
-  fileContent    String         @db.Text
-  status         CpsBatchStatus @default(DRAFT)
-  submittedAt    DateTime?
-  acknowledgedAt DateTime?
-  ackFileContent String?        @db.Text
-  createdAt      DateTime       @default(now())
-  updatedAt      DateTime       @updatedAt
+  id                   String         @id @default(uuid())
+  merchantId           String
+  clientBatchReference String         @unique
+  batchReference       String         @unique
+  // Not globally unique: the Nedbank CPS filename convention has no date component (just a
+  // 3-digit sequence that resets per business day per clientProfileNumber), so the same
+  // rendered filename legitimately recurs across different days.
+  fileName             String
+  fileSequenceNumber   Int
+  fileType             CpsFileType    @default(PAYMENTS)
+  channel              CpsChannel     @default(SFTP)
+  clientProfileNumber  String
+  nominatedAccount     String
+  chargesAccount       String?
+  totalTransactions    Int
+  totalAmount          Decimal        @db.Decimal(18, 2)
+  hashTotal            BigInt?
+  requestedActionDate  String
+  status               CpsBatchStatus @default(PENDING)
+  errorSummary         String?
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+  sentAt               DateTime?
+  ackReceivedAt        DateTime?
+  completedAt          DateTime?
 
-  merchant          Merchant           @relation(fields: [merchantId], references: [id])
-  paymentExecutions PaymentExecution[]
-  cpsUnpaids        CpsUnpaid[]
+  merchant     Merchant         @relation(fields: [merchantId], references: [id])
+  transactions CpsTransaction[]
+  files        CpsFileLog[]
 
-  @@unique([merchantId, sequenceNumber])
+  @@index([status, createdAt])
+  @@index([merchantId, createdAt])
+  @@index([clientProfileNumber, createdAt])
+  @@index([fileName])
 }
 
-model CpsUnpaid {
-  id                   String   @id @default(uuid())
-  cpsBatchId           String
-  paymentInstructionId String
-  reasonCode           String
-  reasonDescription    String
-  unpaidDate           DateTime
-  createdAt            DateTime @default(now())
+model CpsTransaction {
+  id                     String               @id @default(uuid())
+  // Null while QUEUED — an item joins a batch (and gets its 34-digit payment reference, which
+  // embeds the file sequence) only when a file is generated for its merchant.
+  batchId                String?
+  merchantId             String?
+  internalReference      String               @unique
+  paymentReferenceNumber String?              @unique
+  transactionType        CpsTransactionType
+  destinationBranchCode  String
+  destinationAccount     String
+  destinationAccountName String
+  amount                 Decimal              @db.Decimal(18, 2)
+  actionDate             String
+  narrative              String
+  clientType             String?
+  serviceType            String
+  status                 CpsTransactionStatus @default(PENDING)
+  cpsStatus              String?
+  rejectionReason        String?
+  unpaidReason           String?
+  externalStatementRef   String?
+  createdAt              DateTime             @default(now())
+  updatedAt              DateTime             @updatedAt
 
-  cpsBatch           CpsBatch           @relation(fields: [cpsBatchId], references: [id])
-  paymentInstruction PaymentInstruction @relation(fields: [paymentInstructionId], references: [id])
+  batch             CpsBatch?          @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  statusHistory     CpsStatusHistory[]
+  reconciliation    CpsReconciliation?
+  paymentExecutions PaymentExecution[]
+
+  @@index([batchId, status])
+  @@index([merchantId, status, actionDate])
+  @@index([actionDate])
+}
+
+model CpsFileLog {
+  id             String           @id @default(uuid())
+  batchId        String?
+  // Not globally unique: same recurrence reason as CpsBatch.fileName above. Dedup logic
+  // looks up the most recent matching entry, not a hard DB constraint.
+  fileName       String
+  direction      CpsFileDirection
+  fileCategory   CpsFileCategory
+  rawContentPath String
+  checksum       String
+  processedFlag  Boolean          @default(false)
+  processedAt    DateTime?
+  parseStatus    CpsParseStatus   @default(PENDING)
+  parseError     String?
+  createdAt      DateTime         @default(now())
+
+  batch CpsBatch? @relation(fields: [batchId], references: [id], onDelete: SetNull)
+
+  @@index([direction, fileCategory, createdAt])
+  @@index([processedFlag, createdAt])
+  @@index([checksum])
+  @@index([fileName])
+}
+
+model CpsStatusHistory {
+  id               String   @id @default(uuid())
+  transactionId    String
+  oldStatus        String?
+  newStatus        String
+  sourceFile       String?
+  sourceRecordType String?
+  reasonCode       String?
+  reasonText       String?
+  changedAt        DateTime @default(now())
+
+  transaction CpsTransaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+
+  @@index([transactionId, changedAt])
+}
+
+model CpsReconciliation {
+  id               String    @id @default(uuid())
+  transactionId    String    @unique
+  statementRef     String?
+  matchedFlag      Boolean   @default(false)
+  matchedAt        DateTime?
+  settlementDate   String?
+  settlementAmount Decimal?  @db.Decimal(18, 2)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  transaction CpsTransaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+}
+
+model CpsFileSequence {
+  id                  String   @id @default(uuid())
+  clientProfileNumber String
+  businessDate        String
+  sequenceNo          Int
+  createdAt           DateTime @default(now())
+
+  @@unique([clientProfileNumber, businessDate, sequenceNo])
+  @@index([businessDate])
 }
 
 model WebhookEndpoint {
@@ -471,6 +652,37 @@ model ApiLog {
 }
 
 // ─── RBAC ─────────────────────────────────────────────────────────────────────
+
+enum MerchantUserRole {
+  ADMIN
+  VIEWER
+}
+
+enum MerchantUserStatus {
+  PENDING
+  ACTIVE
+  DISABLED
+}
+
+model MerchantUser {
+  id         String             @id @default(cuid())
+  merchantId String
+  email      String             @unique
+  name       String
+  role       MerchantUserRole   @default(VIEWER)
+  status     MerchantUserStatus @default(PENDING)
+
+  invitedByUserId String?
+  inviteTokenHash String?
+  inviteExpiresAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  merchant Merchant @relation(fields: [merchantId], references: [id])
+
+  @@index([merchantId, status])
+}
 
 model SystemUser {
   id           String   @id @default(cuid())
@@ -571,4 +783,42 @@ model ApprovalRequest {
 
   @@index([status, createdAt])
   @@index([requesterId])
+}
+
+// Durable transport state. Database triggers own outbox insertion.
+model DomainEventOutbox {
+  id          String    @id @default(uuid())
+  stream      String
+  envelope    Json
+  createdAt   DateTime  @default(now())
+  availableAt DateTime  @default(now())
+  publishedAt DateTime?
+  attempts    Int       @default(0)
+  lastError   String?
+
+  @@index([publishedAt, availableAt, createdAt])
+}
+
+model DomainEventReceipt {
+  id          String   @id
+  processedAt DateTime @default(now())
+}
+
+model DomainEventCursor {
+  subject    String   @id
+  version    Int      @default(0)
+  occurredAt DateTime
+}
+
+model DomainEventFailure {
+  stream     String
+  messageId  String
+  fields     Json
+  attempts   Int       @default(0)
+  lastError  String
+  failedAt   DateTime  @default(now())
+  deadAt     DateTime?
+  replayedAt DateTime?
+
+  @@id([stream, messageId])
 }

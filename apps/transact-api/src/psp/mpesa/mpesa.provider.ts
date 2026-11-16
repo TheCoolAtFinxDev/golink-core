@@ -1,3 +1,4 @@
+import { uncertainOutcome } from '../uncertain-outcome';
 import { Injectable, Logger } from '@nestjs/common';
 import { publicEncrypt, constants, createPublicKey, randomUUID } from 'node:crypto';
 import axios from 'axios';
@@ -87,6 +88,16 @@ const INS_ERROR_MESSAGES: Record<string, string> = {
   'INS-2051': 'Invalid MSISDN — check the phone number format (266XXXXXXXXX)',
 };
 
+// Codes proving the financial request was rejected without moving money. Vodacom returns
+// these with HTTP 4xx as well as 2xx. Anything else — INS-1 internal error, INS-9 timeout,
+// INS-10 duplicate (the original may have succeeded) or an unknown code — stays unresolved.
+const DEFINITIVE_FAILURE_CODES = new Set([
+  'INS-5', 'INS-6', 'INS-13', 'INS-15', 'INS-17', 'INS-18', 'INS-19', 'INS-20', 'INS-21',
+  'INS-26', 'INS-28', 'INS-30', 'INS-31', 'INS-35', 'INS-50', 'INS-51', 'INS-52', 'INS-56',
+  'INS-57', 'INS-58', 'INS-989', 'INS-990', 'INS-991', 'INS-992', 'INS-993', 'INS-994',
+  'INS-995', 'INS-996', 'INS-997', 'INS-998', 'INS-999', 'INS-2006', 'INS-2051',
+]);
+
 @Injectable()
 export class MpesaPaymentProvider implements PaymentProvider {
   readonly rail: PspRail = 'MPESA';
@@ -157,6 +168,25 @@ export class MpesaPaymentProvider implements PaymentProvider {
 
   private resolveErrorMessage(code: string, desc?: string): string {
     return INS_ERROR_MESSAGES[code] ?? desc ?? `M-PESA error ${code}`;
+  }
+
+  // Shared interpretation of a financial response body (C2B, B2C, B2B, Direct Debit, reversal).
+  private interpretFinancial(body: MpesaC2bResponse | undefined, pspReference: string | null): PaymentExecutionResult {
+    const code = body?.output_ResponseCode ?? '';
+    if (code === 'INS-0') {
+      return { status: body?.output_TransactionID ? 'SUCCESS' : 'PENDING', pspReference, failureReason: null, rawResponse: body };
+    }
+    if (DEFINITIVE_FAILURE_CODES.has(code)) {
+      return { status: 'FAILED', pspReference, failureReason: this.resolveErrorMessage(code, body?.output_ResponseDesc), rawResponse: body };
+    }
+    return { ...uncertainOutcome(pspReference), rawResponse: body ?? null };
+  }
+
+  // An HTTP error with an M-PESA response body is still a provider answer; without one it is unknown.
+  private interpretHttpError(err: { response?: { data?: unknown; status?: number } }): PaymentExecutionResult {
+    const body = err?.response?.data as MpesaC2bResponse | undefined;
+    if (!body || typeof body !== 'object' || !body.output_ResponseCode) return uncertainOutcome();
+    return this.interpretFinancial(body, body.output_TransactionID ?? body.output_ConversationID ?? null);
   }
 
   // ── Session management ────────────────────────────────────────────────────────
@@ -275,13 +305,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       );
 
       const body = response.data;
-      const code = body?.output_ResponseCode ?? '';
-      const pspReference = body?.output_TransactionID ?? body?.output_ConversationID ?? null;
-
-      if (code === 'INS-0') {
-        return { status: body?.output_TransactionID ? 'SUCCESS' : 'PENDING', pspReference, failureReason: null, rawResponse: body };
-      }
-      return { status: 'FAILED', pspReference, failureReason: this.resolveErrorMessage(code, body?.output_ResponseDesc), rawResponse: body };
+      return this.interpretFinancial(body, body?.output_TransactionID ?? body?.output_ConversationID ?? null);
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown; status?: number }; message?: string };
       if (e?.response?.status === 401 && !isRetry) {
@@ -290,7 +314,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
         return this.doC2B(config, params, msisdn, convId, ref, description, true);
       }
       this.logger.error(`M-PESA C2B failed paymentId=${params.paymentId}`, e?.message);
-      return { status: 'FAILED', pspReference: null, failureReason: e?.message ?? 'M-PESA C2B request failed', rawResponse: e?.response?.data ?? null };
+      return this.interpretHttpError(e);
     }
   }
 
@@ -332,13 +356,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       );
 
       const body = response.data;
-      const code = body?.output_ResponseCode ?? '';
-      const pspReference = body?.output_TransactionID ?? body?.output_ConversationID ?? null;
-
-      if (code === 'INS-0') {
-        return { status: body?.output_TransactionID ? 'SUCCESS' : 'PENDING', pspReference, failureReason: null, rawResponse: body };
-      }
-      return { status: 'FAILED', pspReference, failureReason: this.resolveErrorMessage(code, body?.output_ResponseDesc), rawResponse: body };
+      return this.interpretFinancial(body, body?.output_TransactionID ?? body?.output_ConversationID ?? null);
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown; status?: number }; message?: string };
       if (e?.response?.status === 401 && !isRetry) {
@@ -347,7 +365,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
         return this.doB2C(config, params, msisdn, convId, ref, description, true);
       }
       this.logger.error(`M-PESA B2C failed paymentId=${params.paymentId}`, e?.message);
-      return { status: 'FAILED', pspReference: null, failureReason: e?.message ?? 'M-PESA B2C request failed', rawResponse: e?.response?.data ?? null };
+      return this.interpretHttpError(e);
     }
   }
 
@@ -389,13 +407,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       );
 
       const body = response.data;
-      const code = body?.output_ResponseCode ?? '';
-      const pspReference = body?.output_TransactionID ?? body?.output_ConversationID ?? null;
-
-      if (code === 'INS-0') {
-        return { status: body?.output_TransactionID ? 'SUCCESS' : 'PENDING', pspReference, failureReason: null, rawResponse: body };
-      }
-      return { status: 'FAILED', pspReference, failureReason: this.resolveErrorMessage(code, body?.output_ResponseDesc), rawResponse: body };
+      return this.interpretFinancial(body, body?.output_TransactionID ?? body?.output_ConversationID ?? null);
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown; status?: number }; message?: string };
       if (e?.response?.status === 401 && !isRetry) {
@@ -404,7 +416,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
         return this.doB2B(config, params, receiverShortCode, convId, ref, description, true);
       }
       this.logger.error(`M-PESA B2B failed paymentId=${params.paymentId}`, e?.message);
-      return { status: 'FAILED', pspReference: null, failureReason: e?.message ?? 'M-PESA B2B request failed', rawResponse: e?.response?.data ?? null };
+      return this.interpretHttpError(e);
     }
   }
 
@@ -456,13 +468,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       );
 
       const data = response.data;
-      const code = data?.output_ResponseCode ?? '';
-      const pspReference = data?.output_TransactionID ?? data?.output_ConversationID ?? null;
-
-      if (code === 'INS-0') {
-        return { status: data?.output_TransactionID ? 'SUCCESS' : 'PENDING', pspReference, failureReason: null, rawResponse: data };
-      }
-      return { status: 'FAILED', pspReference, failureReason: this.resolveErrorMessage(code, data?.output_ResponseDesc), rawResponse: data };
+      return this.interpretFinancial(data, data?.output_TransactionID ?? data?.output_ConversationID ?? null);
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown; status?: number }; message?: string };
       if (e?.response?.status === 401 && !isRetry) {
@@ -471,7 +477,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
         return this.doDirectDebitPayment(config, params, convId, true);
       }
       this.logger.error(`Direct Debit payment failed paymentId=${params.paymentId}`, e?.message);
-      return { status: 'FAILED', pspReference: null, failureReason: e?.message ?? 'Direct Debit payment failed', rawResponse: e?.response?.data ?? null };
+      return this.interpretHttpError(e);
     }
   }
 
@@ -527,7 +533,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       }
       return { success: false, failureReason: this.resolveErrorMessage(code, data?.output_ResponseDesc), rawResponse: data };
     } catch (err: unknown) {
-      const e = err as { response?: { data?: unknown }; message?: string };
+      const e = err as { response?: { data?: unknown; status?: number }; message?: string };
       this.logger.error(`Direct Debit creation failed merchantId=${params.merchantId}`, e?.message);
       return { success: false, failureReason: e?.message ?? 'Direct Debit creation failed', rawResponse: e?.response?.data ?? null };
     }
@@ -598,7 +604,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       }
       return { found: false, failureReason: this.resolveErrorMessage(code, data?.output_ResponseDesc) };
     } catch (err: unknown) {
-      const e = err as { response?: { data?: unknown }; message?: string };
+      const e = err as { response?: { data?: unknown; status?: number }; message?: string };
       this.logger.error(`queryDirectDebit failed HTTP=${e?.response?.status} body=${JSON.stringify(e?.response?.data)} msg=${e?.message}`);
       return { found: false, failureReason: e?.message ?? 'Direct debit query failed' };
     }
@@ -643,7 +649,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       if (code === 'INS-0') return { success: true };
       return { success: false, failureReason: this.resolveErrorMessage(code, response.data?.output_ResponseDesc) };
     } catch (err: unknown) {
-      const e = err as { response?: { data?: { output_ResponseCode?: string; output_ResponseDesc?: string } }; message?: string };
+      const e = err as { response?: { data?: { output_ResponseCode?: string; output_ResponseDesc?: string }; status?: number }; message?: string };
       const code = e?.response?.data?.output_ResponseCode ?? '';
       this.logger.error(`cancelDirectDebit HTTP=${e?.response?.status} body=${JSON.stringify(e?.response?.data)} msg=${e?.message}`);
       // INS-6: mandate already doesn't exist on Vodacom's side — treat as already cancelled
@@ -695,7 +701,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       }
       return { found: false, failureReason: this.resolveErrorMessage(code, data?.output_ResponseDesc) };
     } catch (err: unknown) {
-      const e = err as { response?: { data?: unknown }; message?: string };
+      const e = err as { response?: { data?: unknown; status?: number }; message?: string };
       return { found: false, failureReason: e?.message ?? 'Beneficiary query failed' };
     }
   }
@@ -765,7 +771,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
 
       return { status: 'PENDING', pspReference: resolvedId, failureReason: null, rawResponse: data };
     } catch (err: unknown) {
-      const e = err as { response?: { data?: unknown }; message?: string };
+      const e = err as { response?: { data?: unknown; status?: number }; message?: string };
       this.logger.warn(`getStatus request failed paymentId=${params.paymentId}`, e?.message);
       return { status: 'PENDING', pspReference: params.pspReference, failureReason: null, rawResponse: e?.response?.data ?? null };
     }
@@ -822,13 +828,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       );
 
       const data = response.data;
-      const code = data?.output_ResponseCode ?? '';
-      const pspReference = data?.output_ConversationID ?? data?.output_TransactionID ?? null;
-
-      if (code === 'INS-0') {
-        return { status: data?.output_TransactionID ? 'SUCCESS' : 'PENDING', pspReference, failureReason: null, rawResponse: data };
-      }
-      return { status: 'FAILED', pspReference, failureReason: this.resolveErrorMessage(code, data?.output_ResponseDesc), rawResponse: data };
+      return this.interpretFinancial(data, data?.output_ConversationID ?? data?.output_TransactionID ?? null);
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown; status?: number }; message?: string };
       if (e?.response?.status === 401 && !isRetry) {
@@ -837,7 +837,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
         return this.doReversal(config, merchantId, params, true);
       }
       this.logger.error(`M-PESA Reversal failed paymentId=${params.paymentId}`, e?.message);
-      return { status: 'FAILED', pspReference: null, failureReason: e?.message ?? 'M-PESA reversal request failed', rawResponse: e?.response?.data ?? null };
+      return this.interpretHttpError(e);
     }
   }
 }

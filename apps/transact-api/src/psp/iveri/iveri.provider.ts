@@ -1,3 +1,4 @@
+import { uncertainOutcome } from '../uncertain-outcome';
 import { Injectable, Logger } from '@nestjs/common';
 import axios from 'axios';
 import type {
@@ -98,8 +99,12 @@ export class IveriPaymentProvider implements PaymentProvider {
       });
 
       const body = response.data;
-      const { success, description } = this.interpretSuccess(body);
       const pspReference = body?.Transaction?.TransactionIndex ?? null;
+      // A repeat of an already-successful debit is not a decline: the original charge stands.
+      if (/already successful/i.test(String(body?.Transaction?.Result?.Description ?? ''))) {
+        return { ...uncertainOutcome(pspReference), rawResponse: body };
+      }
+      const { success, description } = this.interpretSuccess(body);
 
       return {
         status: success ? 'SUCCESS' : 'FAILED',
@@ -110,12 +115,7 @@ export class IveriPaymentProvider implements PaymentProvider {
     } catch (err: unknown) {
       const axiosErr = err as { response?: { data?: unknown; status?: number }; message?: string };
       this.logger.error(`iVeri POST failed paymentId=${paymentId}`, axiosErr?.message);
-      return {
-        status: 'FAILED',
-        pspReference: null,
-        failureReason: axiosErr?.message ?? 'iVeri request failed',
-        rawResponse: axiosErr?.response?.data ?? null,
-      };
+      return uncertainOutcome();
     }
   }
 
@@ -217,12 +217,13 @@ export class IveriPaymentProvider implements PaymentProvider {
     return this.post(config.url, payload, params.paymentId);
   }
 
-  async getStatus(_params: GetStatusParams): Promise<PaymentExecutionResult> {
-    // iVeri is synchronous — status is always known from execute() response
+  async getStatus(params: GetStatusParams): Promise<PaymentExecutionResult> {
+    // iVeri is synchronous and this adapter has no lookup. An unknown card outcome must stay
+    // unresolved for manual review — reporting FAILED could hide a completed charge.
     return {
-      status: 'FAILED',
-      pspReference: null,
-      failureReason: 'iVeri does not support async status polling',
+      status: 'PENDING',
+      pspReference: params.pspReference ?? null,
+      failureReason: 'iVeri status lookup not supported; manual review required',
       rawResponse: null,
     };
   }

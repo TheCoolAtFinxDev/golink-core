@@ -68,7 +68,7 @@ Tokens are valid for 24 hours. Re-authenticate when a 401 is received.`,
     summary: 'Bootstrap super admin',
     description: `One-time setup: creates the first super admin account and seeds all RBAC permissions and built-in roles.
 
-**Run once** after deploying to a fresh database. Subsequent calls are safe (idempotent upsert).`,
+**Run once** after deploying to a fresh database. Refused with 403 once any user exists.`,
   })
   @ApiResponse({ status: 201, description: 'Super admin created and RBAC seeded' })
   seed(@Body() dto: CreateAdminDto) {

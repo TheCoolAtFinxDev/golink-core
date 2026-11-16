@@ -4,13 +4,14 @@ import { PrismaService } from '../prisma/prisma.service';
 import { PspRegistryService } from '../psp/psp-registry.service';
 import { RedisPublisherService } from '../events/redis-publisher.service';
 import { WebhooksService } from '../webhooks/webhooks.service';
-import type { PaymentStatus, PspRail } from '../../generated/prisma';
+import type { PspRail } from '../../generated/prisma';
+import { reconcilePayment } from './reconcile-payment';
 
 // Rails that use async PSP flows and may have payments stuck in PROCESSING
 const ASYNC_RAILS: PspRail[] = ['MPESA', 'ECOCASH', 'CPAY'];
 
 const POLL_AFTER_MS = 10 * 60 * 1000;   // start polling after 10 min (callback should arrive before this)
-const TIMEOUT_AFTER_MS = 24 * 60 * 60 * 1000; // give up after 24 h
+const TIMEOUT_AFTER_MS = 24 * 60 * 60 * 1000; // escalate for reconciliation after 24 h
 
 @Injectable()
 export class PaymentPollerService {
@@ -20,7 +21,7 @@ export class PaymentPollerService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly pspRegistry: PspRegistryService,
-    private readonly publisher: RedisPublisherService,
+    _publisher: RedisPublisherService,
     private readonly webhooks: WebhooksService,
   ) {}
 
@@ -70,145 +71,13 @@ export class PaymentPollerService {
         continue;
       }
 
-      // Hard timeout — give up after 24 h
+      // Elapsed time alone does not prove the provider rejected the payment.
       if (instruction.updatedAt <= cutoffMax) {
-        this.logger.warn(`Poller: paymentId=${instruction.id} exceeded 24 h timeout — marking FAILED`);
-        await this.finalise(instruction.id, instruction.merchantId, execution.id, instruction.rail, 'FAILED', execution.pspReference, 'PSP callback not received within 24 hours');
-        continue;
+        this.logger.warn(`Poller: paymentId=${instruction.id} unresolved after 24 h — reconciliation required`);
       }
 
-      const pspConfig = await this.prisma.merchantPspConfig.findUnique({
-        where: { merchantId_rail: { merchantId: instruction.merchantId, rail: instruction.rail } },
-      });
-
-      if (!pspConfig || !pspConfig.isActive) {
-        this.logger.warn(`Poller: no active PSP config for paymentId=${instruction.id} rail=${instruction.rail}`);
-        continue;
-      }
-
-      try {
-        const provider = this.pspRegistry.get(instruction.rail);
-        const statusResult = await provider.getStatus({
-          paymentId: instruction.id,
-          merchantId: instruction.merchantId,
-          pspReference: execution.pspReference,
-          pspConfig: pspConfig.config as Record<string, unknown>,
-        });
-
-        this.logger.log(`Poller: paymentId=${instruction.id} pspStatus=${statusResult.status} pspRef=${statusResult.pspReference ?? execution.pspReference}`);
-
-        if (statusResult.status === 'PENDING') {
-          // Still waiting — leave as PROCESSING, will retry next tick
-          continue;
-        }
-
-        const resolvedRef = statusResult.pspReference ?? execution.pspReference;
-        const newStatus: PaymentStatus = statusResult.status === 'SUCCESS' ? 'SUCCEEDED' : 'FAILED';
-
-        await this.finalise(
-          instruction.id,
-          instruction.merchantId,
-          execution.id,
-          instruction.rail,
-          newStatus,
-          resolvedRef,
-          statusResult.failureReason,
-          statusResult.rawResponse,
-        );
-      } catch (err: unknown) {
-        const e = err as { message?: string };
-        this.logger.error(`Poller: getStatus failed for paymentId=${instruction.id}: ${e?.message ?? String(err)}`);
-      }
+      await reconcilePayment(this.prisma, this.pspRegistry, this.webhooks, instruction.id);
     }
   }
 
-  private async finalise(
-    paymentId: string,
-    merchantId: string,
-    executionId: string,
-    rail: PspRail,
-    newStatus: PaymentStatus,
-    pspReference: string,
-    failureReason: string | null | undefined,
-    rawResponse?: unknown,
-  ) {
-    await this.prisma.paymentExecution.update({
-      where: { id: executionId },
-      data: {
-        status: newStatus === 'SUCCEEDED' ? 'SUCCESS' : 'FAILED',
-        pspReference,
-        ...(rawResponse !== undefined ? { responsePayload: rawResponse as object } : {}),
-        completedAt: new Date(),
-      },
-    });
-
-    await this.prisma.paymentInstruction.update({
-      where: { id: paymentId },
-      data: { status: newStatus },
-    });
-
-    if (newStatus === 'SUCCEEDED') {
-      await this.settleSplits(paymentId);
-    }
-
-    await this.publisher.publishPaymentStatusChanged({
-      paymentId,
-      billId: null,
-      merchantId,
-      previousStatus: 'PROCESSING',
-      newStatus,
-      rail,
-      pspReference,
-      failureReason: failureReason ?? null,
-    });
-
-    await this.webhooks.dispatch(
-      paymentId,
-      newStatus === 'SUCCEEDED' ? 'payment.succeeded' : 'payment.failed',
-    );
-
-    this.logger.log(`Poller: finalised paymentId=${paymentId} status=${newStatus} pspRef=${pspReference}`);
-  }
-
-  // Duplicated from PaymentsService to avoid circular dependency
-  private async settleSplits(paymentInstructionId: string) {
-    const instruction = await this.prisma.paymentInstruction.findUnique({
-      where: { id: paymentInstructionId },
-      include: { splits: { where: { status: 'PENDING' } } },
-    });
-    if (!instruction?.splits.length) return;
-
-    for (const split of instruction.splits) {
-      const splitMerchant = await this.prisma.merchant.findUnique({
-        where: { id: split.merchantId },
-        select: { name: true },
-      });
-
-      const creditInstruction = await this.prisma.paymentInstruction.create({
-        data: {
-          merchantId: split.merchantId,
-          apiClientId: instruction.apiClientId,
-          direction: 'CREDIT',
-          rail: instruction.rail,
-          sourceSystem: 'OTHER',
-          sourceReference: `split:${split.id}`,
-          idempotencyKey: `split:${split.id}:credit`,
-          payer: instruction.payer,
-          payee: { name: splitMerchant?.name ?? 'Merchant' },
-          amount: split.amountMinor / 100,
-          currency: instruction.currency,
-          description: split.description ?? instruction.description,
-          metadata: { splitId: split.id, sourcePaymentId: paymentInstructionId },
-          status: 'PENDING',
-        },
-      });
-
-      await this.prisma.paymentSplit.update({
-        where: { id: split.id },
-        data: { status: 'SETTLED', creditInstructionId: creditInstruction.id },
-      });
-
-      this.logger.log(`Poller: split settled splitId=${split.id} creditId=${creditInstruction.id}`);
-    }
-  }
 }

@@ -1,4 +1,4 @@
-import { ConflictException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import { ConflictException, ForbiddenException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '../prisma/prisma.service';
 import { hashPassword, verifyPassword } from '../auth/password.util';
@@ -37,7 +37,13 @@ export class AdminAuthService {
     };
   }
 
+  /** First-run bootstrap only. The seed endpoints are unauthenticated, so once any user exists
+   *  they must refuse — otherwise anyone could mint a super admin. Further users are created by an
+   *  authenticated admin through POST /users. */
   async createAdmin(email: string, name: string, password: string) {
+    if ((await this.prisma.systemUser.count()) > 0) {
+      throw new ForbiddenException('Bootstrap is already complete — ask an existing admin to create your account');
+    }
     const normalizedEmail = email.toLowerCase().trim();
     const existing = await this.prisma.systemUser.findUnique({ where: { email: normalizedEmail } });
     if (existing) throw new ConflictException(`User ${normalizedEmail} already exists`);

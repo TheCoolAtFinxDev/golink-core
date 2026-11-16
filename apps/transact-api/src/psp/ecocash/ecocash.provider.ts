@@ -1,3 +1,4 @@
+import { uncertainOutcome } from '../uncertain-outcome';
 import { Injectable, Logger } from '@nestjs/common';
 import axios from 'axios';
 import { PspSessionCacheService } from '../psp-session-cache.service';
@@ -120,13 +121,15 @@ export class EcocashPaymentProvider implements PaymentProvider {
       const txn = (body?.extra_data as { transaction?: { transaction_id?: string } } | undefined)?.transaction;
       const pspReference = txn?.transaction_id ?? body?.request_id ?? requestId;
       const msg = (body?.message ?? '').toLowerCase();
+      // "unsuccessful"/"not successful" contain "success" — never read those as a completed payment.
+      const negative = /unsuccess|not success|fail|declin|reject|cancel|insufficient|error/.test(msg);
 
       this.logger.log(
         `EcoCash pay-merchant paymentId=${params.paymentId} pspRef=${pspReference} message=${body?.message}`,
       );
 
       // UAT returns synchronous result; check message for success
-      if (msg.includes('success')) {
+      if (!negative && /\bsuccess/.test(msg)) {
         return { status: 'SUCCESS', pspReference, failureReason: null, rawResponse: body };
       }
 
@@ -138,12 +141,7 @@ export class EcocashPaymentProvider implements PaymentProvider {
         await this.sessionCache.invalidate(params.merchantId, 'ECOCASH');
       }
       this.logger.error(`EcoCash pay-merchant failed paymentId=${params.paymentId}`, e?.message);
-      return {
-        status: 'FAILED',
-        pspReference: null,
-        failureReason: e?.message ?? 'EcoCash request failed',
-        rawResponse: e?.response?.data ?? null,
-      };
+      return uncertainOutcome();
     }
   }
 
@@ -181,8 +179,8 @@ export class EcocashPaymentProvider implements PaymentProvider {
         `EcoCash getStatus paymentId=${params.paymentId} ref=${params.pspReference} code=${code} message=${body?.message}`,
       );
 
-      // code 0 = success; other codes may mean pending or failed
-      if (code === 0) {
+      // code 0 = success; other codes may mean pending or failed (EcoCash gives no explicit failure here)
+      if (String(code ?? '') === '0') {
         return { status: 'SUCCESS', pspReference: params.pspReference, failureReason: null, rawResponse: body };
       }
 

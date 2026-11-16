@@ -10,18 +10,17 @@ import {
   NotFoundException,
   Param,
   Post,
-  RawBodyRequest,
   Req,
   Res,
   UnprocessableEntityException,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { Request, Response } from 'express';
+import type { RawBodyRequest } from '@nestjs/common';
+import type { Request, Response } from 'express';
 import { ThreeDsService } from './three-ds.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { PspRegistryService } from '../psp/psp-registry.service';
 import { RedisPublisherService } from '../events/redis-publisher.service';
-import type { IveriConfig } from '../psp/iveri/iveri.types';
 import { InitCardDto } from './dto/init-card.dto';
 import { IsOptional, IsString } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
@@ -39,8 +38,8 @@ export class ThreeDsController {
   constructor(
     private readonly threeDs: ThreeDsService,
     private readonly prisma: PrismaService,
-    private readonly pspRegistry: PspRegistryService,
-    private readonly publisher: RedisPublisherService,
+    _pspRegistry: PspRegistryService,
+    _publisher: RedisPublisherService,
   ) {}
 
   // ---------------------------------------------------------------------------
@@ -62,13 +61,13 @@ export class ThreeDsController {
   }
 
   // ---------------------------------------------------------------------------
-  // POST /3ds/init-subscription  —  Start 3DS for an existing PENDING subscription
+  // POST /3ds/init-subscription  —  Legacy subscription onboarding (unavailable)
   // ---------------------------------------------------------------------------
 
   @Post('init-subscription')
   @Header('Content-Type', 'text/html; charset=utf-8')
-  @ApiOperation({ summary: 'Initiate 3DS card onboarding for a PENDING subscription' })
-  async initSubscription(@Body() dto: InitSubscription3dsDto, @Res() res: Response) {
+  @ApiOperation({ summary: 'Direct subscription card onboarding is unavailable' })
+  async initSubscription(@Body() dto: InitSubscription3dsDto, @Res() _res: Response) {
     if (!dto.subscriptionId) {
       throw new UnprocessableEntityException('subscriptionId is required');
     }
@@ -77,71 +76,9 @@ export class ThreeDsController {
       where: { id: dto.subscriptionId },
     });
     if (!subscription) throw new NotFoundException(`Subscription ${dto.subscriptionId} not found`);
-    if (subscription.status !== 'PENDING') {
-      throw new UnprocessableEntityException(`Subscription is ${subscription.status}, expected PENDING`);
-    }
-
-    const pspConfig = await this.prisma.merchantPspConfig.findUnique({
-      where: { merchantId_rail: { merchantId: subscription.merchantId, rail: 'CARD' } },
-    });
-    if (!pspConfig || !pspConfig.isActive) {
-      throw new UnprocessableEntityException('No active CARD PSP config for this merchant');
-    }
-
-    const amountMinor = Math.round(Number(subscription.amount) * 100);
-    const apiClient = await this.prisma.apiClient.findFirst({ where: { merchantId: subscription.merchantId } });
-
-    const instruction = await this.prisma.paymentInstruction.create({
-      data: {
-        merchantId: subscription.merchantId,
-        apiClientId: apiClient?.id ?? '',
-        direction: 'DEBIT',
-        rail: 'CARD',
-        sourceSystem: 'OTHER',
-        idempotencyKey: `sub-onboard:${dto.subscriptionId}:${Date.now()}`,
-        payer: { name: dto.payerName ?? 'Customer' },
-        payee: {},
-        amount: amountMinor / 100,
-        currency: subscription.currency,
-        description: 'Subscription onboarding',
-        subscriptionId: dto.subscriptionId,
-        status: 'PENDING',
-      },
-    });
-
-    const execution = await this.prisma.paymentExecution.create({
-      data: {
-        paymentInstructionId: instruction.id,
-        attempt: 1,
-        pspRail: 'CARD',
-        pspMerchantConfigId: pspConfig.id,
-        requestPayload: {},
-        status: 'PENDING',
-      },
-    });
-
-    const { html, proxyClientId } = await this.threeDs.initiateSession({
-      merchantId: subscription.merchantId,
-      merchantPspConfigId: pspConfig.id,
-      pspConfig: pspConfig.config as unknown as IveriConfig,
-      paymentInstructionId: instruction.id,
-      paymentExecutionId: execution.id,
-      pan: dto.pan,
-      expiryMMYY: dto.expiryMMYY,
-      cvv: dto.cvv,
-      amountMinor,
-      currency: subscription.currency,
-      kind: 'SUBSCRIPTION',
-      subscriptionId: dto.subscriptionId,
-    });
-
-    res.cookie('gk3dsproxy', proxyClientId, {
-      httpOnly: true, sameSite: 'lax', secure: true,
-      path: '/api/3ds/portal', maxAge: 30 * 60 * 1000,
-    });
-
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    return res.send(html);
+    // No PENDING subscription state exists. Keep this legacy route unavailable
+    // until an explicit onboarding lifecycle and authorization are implemented.
+    throw new UnprocessableEntityException('Direct subscription card onboarding is not supported');
   }
 
   // ---------------------------------------------------------------------------

@@ -101,10 +101,10 @@ This is the single most important thing to understand before integrating.
 
 For async rails, **two independent mechanisms** resolve the final status, and only one of them involves you:
 
-1. **PSP-to-platform callback** (internal): Vodacom / EcoCash / C-Pay call Golink directly on a webhook URL registered with the PSP, not with you. This is not part of the merchant-facing API and is not documented here — you never see or configure it.
-2. **Golink-to-merchant webhook** (this is the one you integrate with): once Golink resolves the final status — from the PSP callback above, or from the background poller if the callback never arrives — Golink delivers a \`payment.succeeded\` / \`payment.failed\` event to **your** registered webhook URL (see Webhooks section).
+1. **PSP-to-platform callback** (internal): Configured providers or verified ingress gateways authenticate to Golink using a merchant-and-rail-scoped callback credential. Callback notifications trigger a provider status query; their claimed status is not trusted. This is not part of the merchant-facing API and is not documented here — you never see or configure it.
+2. **Golink-to-merchant webhook** (this is the one you integrate with): once Golink confirms the final status through the provider API — after an authenticated callback or a background status query — Golink delivers a \`payment.succeeded\` / \`payment.failed\` event to **your** registered webhook URL (see Webhooks section).
 
-If neither callback nor poller resolves a payment within 24 hours, the platform marks it \`FAILED\` with reason \`"PSP callback not received within 24 hours"\` and fires \`payment.failed\` to you. The poller checks PROCESSING payments on async rails every 5 minutes once they're 10+ minutes old, so in practice almost all stuck payments resolve well under that window.
+Unresolved payments remain \`PROCESSING\`, including after 24 hours. Elapsed time does not establish failure. Operators must reconcile the original request; do not submit a new key to bypass an unknown outcome. The poller queries eligible async payments every five minutes once they are at least ten minutes old.
 
 ---
 
@@ -180,7 +180,7 @@ Set \`payer.otpMedium\` (\`sms\` / \`email\` / \`ussd\`) to use the OTP flow ins
 
 ## Idempotency
 
-All \`POST /payments\` calls require an \`idempotencyKey\` (string, scoped per merchant). Submitting the same key twice returns the original response — no second charge. Safe to retry on network timeouts.
+All \`POST /payments\` calls require an \`idempotencyKey\` (string, scoped per merchant). Replaying the same key and business intent returns the current payment state without a second charge. Changed intent returns HTTP 409. Reuse the same key after a network timeout; never replace it to bypass an unresolved outcome.
 
 ---
 

@@ -7,3 +7,11 @@ export interface AuthUser {
   permissionsRequiring4Eyes: string[];
   merchantIds: string[];
 }
+
+export interface MerchantAuthUser {
+  id: string;
+  merchantId: string;
+  email: string;
+  name: string;
+  role: 'ADMIN' | 'VIEWER';
+}

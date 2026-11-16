@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   HttpCode,
+  Headers,
   HttpStatus,
   Param,
   Post,
@@ -61,10 +62,11 @@ import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
 import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
 import { PermissionCodes } from '../auth/permissions.constants';
-import { AuthUser } from '../auth/auth.types';
+import type { AuthUser } from '../auth/auth.types';
 import { ApprovalsService } from '../approvals/approvals.service';
 import { PaymentsService } from './payments.service';
-import { CreatePaymentDto } from './dto/create-payment.dto';
+import { CreatePaymentDto, RailDto } from './dto/create-payment.dto';
+import { CollectInternalKeyGuard } from './collect-internal-key.guard';
 
 class AdminPaymentActionDto {
   @IsOptional() @IsString() reason?: string;
@@ -84,6 +86,20 @@ class AdminCreatePaymentDto {
   @IsObject() payee!: Record<string, unknown>;
   @IsOptional() @IsString() description?: string;
   @IsOptional() @IsString() sourceReference?: string;
+}
+
+class InternalCollectCreatePaymentDto {
+  @IsNotEmpty() @IsString() billId!: string;
+  @IsNotEmpty() @IsString() billerId!: string;
+  @IsNotEmpty() @IsString() organizationId!: string;
+  @IsEnum(RailDto) rail!: RailDto;
+  @IsNotEmpty() @IsString() idempotencyKey!: string;
+  @IsInt() @Min(1) amountMinor!: number;
+  @IsNotEmpty() @IsString() currency!: string;
+  @IsObject() payer!: Record<string, unknown>;
+  @IsOptional() @IsString() description?: string;
+  @IsOptional() @IsString() sourceReference?: string;
+  @IsOptional() @IsObject() metadata?: Record<string, unknown>;
 }
 
 @ApiTags('Payments')
@@ -321,6 +337,21 @@ export class AdminPaymentsController {
     });
   }
 
+  @Get('reconciliation')
+  @RequirePermission(PermissionCodes.PAYMENTS_READ)
+  @ApiOperation({ summary: 'List unresolved attempted payments, oldest first' })
+  reconciliationQueue(@Query('limit') limit?: string, @Query('offset') offset?: string) {
+    return this.paymentsService.reconciliationQueue(limit === undefined ? 100 : Number(limit), offset === undefined ? 0 : Number(offset));
+  }
+
+  @Post(':id/reconcile')
+  @RequirePermission(PermissionCodes.PAYMENTS_RECONCILE)
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Query provider status without re-executing a payment' })
+  reconcile(@Param('id') id: string, @Req() req: { user: AuthUser }) {
+    return this.paymentsService.reconcile(id, req.user.id);
+  }
+
   @Get(':id')
   @RequirePermission(PermissionCodes.PAYMENTS_READ)
   @ApiOperation({ summary: 'Get a payment (admin)' })
@@ -372,7 +403,7 @@ export class AdminPaymentsController {
   @Post(':id/retry')
   @RequirePermission(PermissionCodes.PAYMENTS_RETRY)
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Retry a failed payment' })
+  @ApiOperation({ summary: 'Re-execution blocked until provider reconciliation is established' })
   retry(@Param('id') id: string) {
     return this.paymentsService.retry(id);
   }
@@ -386,22 +417,37 @@ export class AdminPaymentsController {
 }
 
 @ApiExcludeController()
+@Controller('internal/collect/payments')
+@UseGuards(CollectInternalKeyGuard)
+export class InternalCollectPaymentsController {
+  constructor(private readonly paymentsService: PaymentsService) {}
+
+  @Post()
+  create(@Body() dto: InternalCollectCreatePaymentDto) {
+    return this.paymentsService.submitFromCollect(dto);
+  }
+}
+
+@ApiExcludeController()
 @Controller('psp')
 export class PspCallbackController {
   constructor(private readonly paymentsService: PaymentsService) {}
 
   @Post('mpesa/callback')
-  mpesaCallback(@Body() body: unknown) {
-    return this.paymentsService.handlePspCallback('MPESA', body);
+  @HttpCode(HttpStatus.OK)
+  mpesaCallback(@Body() body: unknown, @Headers('x-callback-merchant-id') merchant: string, @Headers('x-callback-key') key: string) {
+    return this.paymentsService.handlePspCallback('MPESA', body, merchant, key);
   }
 
   @Post('ecocash/callback')
-  ecocashCallback(@Body() body: unknown) {
-    return this.paymentsService.handlePspCallback('ECOCASH', body);
+  @HttpCode(HttpStatus.OK)
+  ecocashCallback(@Body() body: unknown, @Headers('x-callback-merchant-id') merchant: string, @Headers('x-callback-key') key: string) {
+    return this.paymentsService.handlePspCallback('ECOCASH', body, merchant, key);
   }
 
   @Post('cpay/callback')
-  cpayCallback(@Body() body: unknown) {
-    return this.paymentsService.handlePspCallback('CPAY', body);
+  @HttpCode(HttpStatus.OK)
+  cpayCallback(@Body() body: unknown, @Headers('x-callback-merchant-id') merchant: string, @Headers('x-callback-key') key: string) {
+    return this.paymentsService.handlePspCallback('CPAY', body, merchant, key);
   }
 }

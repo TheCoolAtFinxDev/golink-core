@@ -130,6 +130,10 @@ exports.Prisma.MerchantScalarFieldEnum = {
   type: 'type',
   collectBillerId: 'collectBillerId',
   collectOrganizationId: 'collectOrganizationId',
+  kybStatus: 'kybStatus',
+  vetxCaseId: 'vetxCaseId',
+  kybReason: 'kybReason',
+  kybDecidedAt: 'kybDecidedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -158,6 +162,9 @@ exports.Prisma.ApiClientScalarFieldEnum = {
 };
 
 exports.Prisma.PaymentInstructionScalarFieldEnum = {
+  eventVersion: 'eventVersion',
+  eventPspReference: 'eventPspReference',
+  eventFailureReason: 'eventFailureReason',
   id: 'id',
   merchantId: 'merchantId',
   apiClientId: 'apiClientId',
@@ -189,7 +196,7 @@ exports.Prisma.PaymentExecutionScalarFieldEnum = {
   requestPayload: 'requestPayload',
   responsePayload: 'responsePayload',
   status: 'status',
-  cpsBatchId: 'cpsBatchId',
+  cpsTransactionId: 'cpsTransactionId',
   executedAt: 'executedAt',
   completedAt: 'completedAt'
 };
@@ -273,23 +280,96 @@ exports.Prisma.PspSessionCacheScalarFieldEnum = {
 exports.Prisma.CpsBatchScalarFieldEnum = {
   id: 'id',
   merchantId: 'merchantId',
-  sequenceNumber: 'sequenceNumber',
-  fileContent: 'fileContent',
+  clientBatchReference: 'clientBatchReference',
+  batchReference: 'batchReference',
+  fileName: 'fileName',
+  fileSequenceNumber: 'fileSequenceNumber',
+  fileType: 'fileType',
+  channel: 'channel',
+  clientProfileNumber: 'clientProfileNumber',
+  nominatedAccount: 'nominatedAccount',
+  chargesAccount: 'chargesAccount',
+  totalTransactions: 'totalTransactions',
+  totalAmount: 'totalAmount',
+  hashTotal: 'hashTotal',
+  requestedActionDate: 'requestedActionDate',
   status: 'status',
-  submittedAt: 'submittedAt',
-  acknowledgedAt: 'acknowledgedAt',
-  ackFileContent: 'ackFileContent',
+  errorSummary: 'errorSummary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  sentAt: 'sentAt',
+  ackReceivedAt: 'ackReceivedAt',
+  completedAt: 'completedAt'
+};
+
+exports.Prisma.CpsTransactionScalarFieldEnum = {
+  id: 'id',
+  batchId: 'batchId',
+  merchantId: 'merchantId',
+  internalReference: 'internalReference',
+  paymentReferenceNumber: 'paymentReferenceNumber',
+  transactionType: 'transactionType',
+  destinationBranchCode: 'destinationBranchCode',
+  destinationAccount: 'destinationAccount',
+  destinationAccountName: 'destinationAccountName',
+  amount: 'amount',
+  actionDate: 'actionDate',
+  narrative: 'narrative',
+  clientType: 'clientType',
+  serviceType: 'serviceType',
+  status: 'status',
+  cpsStatus: 'cpsStatus',
+  rejectionReason: 'rejectionReason',
+  unpaidReason: 'unpaidReason',
+  externalStatementRef: 'externalStatementRef',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
 
-exports.Prisma.CpsUnpaidScalarFieldEnum = {
+exports.Prisma.CpsFileLogScalarFieldEnum = {
   id: 'id',
-  cpsBatchId: 'cpsBatchId',
-  paymentInstructionId: 'paymentInstructionId',
+  batchId: 'batchId',
+  fileName: 'fileName',
+  direction: 'direction',
+  fileCategory: 'fileCategory',
+  rawContentPath: 'rawContentPath',
+  checksum: 'checksum',
+  processedFlag: 'processedFlag',
+  processedAt: 'processedAt',
+  parseStatus: 'parseStatus',
+  parseError: 'parseError',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.CpsStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  transactionId: 'transactionId',
+  oldStatus: 'oldStatus',
+  newStatus: 'newStatus',
+  sourceFile: 'sourceFile',
+  sourceRecordType: 'sourceRecordType',
   reasonCode: 'reasonCode',
-  reasonDescription: 'reasonDescription',
-  unpaidDate: 'unpaidDate',
+  reasonText: 'reasonText',
+  changedAt: 'changedAt'
+};
+
+exports.Prisma.CpsReconciliationScalarFieldEnum = {
+  id: 'id',
+  transactionId: 'transactionId',
+  statementRef: 'statementRef',
+  matchedFlag: 'matchedFlag',
+  matchedAt: 'matchedAt',
+  settlementDate: 'settlementDate',
+  settlementAmount: 'settlementAmount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CpsFileSequenceScalarFieldEnum = {
+  id: 'id',
+  clientProfileNumber: 'clientProfileNumber',
+  businessDate: 'businessDate',
+  sequenceNo: 'sequenceNo',
   createdAt: 'createdAt'
 };
 
@@ -363,6 +443,20 @@ exports.Prisma.ApiLogScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.MerchantUserScalarFieldEnum = {
+  id: 'id',
+  merchantId: 'merchantId',
+  email: 'email',
+  name: 'name',
+  role: 'role',
+  status: 'status',
+  invitedByUserId: 'invitedByUserId',
+  inviteTokenHash: 'inviteTokenHash',
+  inviteExpiresAt: 'inviteExpiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SystemUserScalarFieldEnum = {
   id: 'id',
   email: 'email',
@@ -428,6 +522,39 @@ exports.Prisma.ApprovalRequestScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.DomainEventOutboxScalarFieldEnum = {
+  id: 'id',
+  stream: 'stream',
+  envelope: 'envelope',
+  createdAt: 'createdAt',
+  availableAt: 'availableAt',
+  publishedAt: 'publishedAt',
+  attempts: 'attempts',
+  lastError: 'lastError'
+};
+
+exports.Prisma.DomainEventReceiptScalarFieldEnum = {
+  id: 'id',
+  processedAt: 'processedAt'
+};
+
+exports.Prisma.DomainEventCursorScalarFieldEnum = {
+  subject: 'subject',
+  version: 'version',
+  occurredAt: 'occurredAt'
+};
+
+exports.Prisma.DomainEventFailureScalarFieldEnum = {
+  stream: 'stream',
+  messageId: 'messageId',
+  fields: 'fields',
+  attempts: 'attempts',
+  lastError: 'lastError',
+  failedAt: 'failedAt',
+  deadAt: 'deadAt',
+  replayedAt: 'replayedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -465,6 +592,14 @@ exports.MerchantStatus = exports.$Enums.MerchantStatus = {
 exports.MerchantType = exports.$Enums.MerchantType = {
   MERCHANT: 'MERCHANT',
   BILLER: 'BILLER'
+};
+
+exports.MerchantKybStatus = exports.$Enums.MerchantKybStatus = {
+  NOT_STARTED: 'NOT_STARTED',
+  PENDING: 'PENDING',
+  IN_REVIEW: 'IN_REVIEW',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
 };
 
 exports.PspRail = exports.$Enums.PspRail = {
@@ -534,12 +669,67 @@ exports.SubscriptionStatus = exports.$Enums.SubscriptionStatus = {
   EXHAUSTED: 'EXHAUSTED'
 };
 
+exports.CpsFileType = exports.$Enums.CpsFileType = {
+  PAYMENTS: 'PAYMENTS',
+  COLLECTIONS: 'COLLECTIONS',
+  MIXED: 'MIXED'
+};
+
+exports.CpsChannel = exports.$Enums.CpsChannel = {
+  SFTP: 'SFTP',
+  CONNECT_DIRECT: 'CONNECT_DIRECT'
+};
+
 exports.CpsBatchStatus = exports.$Enums.CpsBatchStatus = {
-  DRAFT: 'DRAFT',
-  SUBMITTED: 'SUBMITTED',
+  PENDING: 'PENDING',
+  VALIDATED: 'VALIDATED',
+  FILE_GENERATED: 'FILE_GENERATED',
+  SENT: 'SENT',
+  ACK_RECEIVED: 'ACK_RECEIVED',
+  PARTIALLY_ACCEPTED: 'PARTIALLY_ACCEPTED',
+  REJECTED: 'REJECTED',
+  SETTLED: 'SETTLED',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  RESPONSE_PROCESSING_FAILED: 'RESPONSE_PROCESSING_FAILED'
+};
+
+exports.CpsTransactionType = exports.$Enums.CpsTransactionType = {
+  DEBIT_0000: 'DEBIT_0000',
+  CREDIT_9999: 'CREDIT_9999'
+};
+
+exports.CpsTransactionStatus = exports.$Enums.CpsTransactionStatus = {
+  QUEUED: 'QUEUED',
+  PENDING: 'PENDING',
+  VALIDATED: 'VALIDATED',
+  SENT: 'SENT',
+  ACCEPTED: 'ACCEPTED',
+  REJECTED: 'REJECTED',
+  UNPAID: 'UNPAID',
+  REDIRECTED: 'REDIRECTED',
+  SETTLED: 'SETTLED',
+  FAILED: 'FAILED'
+};
+
+exports.CpsFileDirection = exports.$Enums.CpsFileDirection = {
+  OUTBOUND: 'OUTBOUND',
+  INBOUND: 'INBOUND'
+};
+
+exports.CpsFileCategory = exports.$Enums.CpsFileCategory = {
+  INPUT: 'INPUT',
   ACK: 'ACK',
   NACK: 'NACK',
-  PARTIALLY_FAILED: 'PARTIALLY_FAILED'
+  UNPAID: 'UNPAID',
+  STATEMENT: 'STATEMENT'
+};
+
+exports.CpsParseStatus = exports.$Enums.CpsParseStatus = {
+  PENDING: 'PENDING',
+  SUCCESS: 'SUCCESS',
+  FAILED: 'FAILED',
+  QUARANTINED: 'QUARANTINED'
 };
 
 exports.WebhookDeliveryStatus = exports.$Enums.WebhookDeliveryStatus = {
@@ -561,6 +751,17 @@ exports.PaymentLinkStatus = exports.$Enums.PaymentLinkStatus = {
   CANCELLED: 'CANCELLED'
 };
 
+exports.MerchantUserRole = exports.$Enums.MerchantUserRole = {
+  ADMIN: 'ADMIN',
+  VIEWER: 'VIEWER'
+};
+
+exports.MerchantUserStatus = exports.$Enums.MerchantUserStatus = {
+  PENDING: 'PENDING',
+  ACTIVE: 'ACTIVE',
+  DISABLED: 'DISABLED'
+};
+
 exports.ApprovalStatus = exports.$Enums.ApprovalStatus = {
   PENDING: 'PENDING',
   APPROVED: 'APPROVED',
@@ -579,18 +780,27 @@ exports.Prisma.ModelName = {
   Subscription: 'Subscription',
   PspSessionCache: 'PspSessionCache',
   CpsBatch: 'CpsBatch',
-  CpsUnpaid: 'CpsUnpaid',
+  CpsTransaction: 'CpsTransaction',
+  CpsFileLog: 'CpsFileLog',
+  CpsStatusHistory: 'CpsStatusHistory',
+  CpsReconciliation: 'CpsReconciliation',
+  CpsFileSequence: 'CpsFileSequence',
   WebhookEndpoint: 'WebhookEndpoint',
   WebhookEvent: 'WebhookEvent',
   PaymentSplit: 'PaymentSplit',
   PaymentLink: 'PaymentLink',
   ApiLog: 'ApiLog',
+  MerchantUser: 'MerchantUser',
   SystemUser: 'SystemUser',
   SystemRole: 'SystemRole',
   Permission: 'Permission',
   RolePermission: 'RolePermission',
   MerchantMembership: 'MerchantMembership',
-  ApprovalRequest: 'ApprovalRequest'
+  ApprovalRequest: 'ApprovalRequest',
+  DomainEventOutbox: 'DomainEventOutbox',
+  DomainEventReceipt: 'DomainEventReceipt',
+  DomainEventCursor: 'DomainEventCursor',
+  DomainEventFailure: 'DomainEventFailure'
 };
 
 /**

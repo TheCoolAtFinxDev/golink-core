@@ -1,3 +1,4 @@
+import { Prisma } from '../../generated/prisma';
 import {
   Injectable,
   Logger,
@@ -9,8 +10,11 @@ import { PrismaService } from '../prisma/prisma.service';
 import { PspRegistryService } from '../psp/psp-registry.service';
 import { RedisPublisherService } from '../events/redis-publisher.service';
 import { WebhooksService } from '../webhooks/webhooks.service';
+import { resolveTransactionType } from '../psp/payment-provider.interface';
 import type { ExecuteParams } from '../psp/payment-provider.interface';
 import type { PspRail, PaymentStatus, SubscriptionInterval } from '../../generated/prisma';
+import { extractBillIdFromMetadata } from '../payments/payment-bill-id.util';
+import { eligibleMerchantWhere } from '../merchants/merchant-eligibility';
 
 export interface CreateSubscriptionDto {
   storedPaymentMethodId: string;
@@ -85,10 +89,10 @@ export class SubscriptionsService {
         nextRunAt: startAt,
         attempt: 0,
         maxAttempts: dto.maxAttempts ?? 3,
-        payer,
+        payer: payer as Prisma.InputJsonObject,
         description: dto.description ?? null,
         sourceReference: dto.sourceReference ?? null,
-        metadata: dto.metadata ?? undefined,
+        metadata: dto.metadata as Prisma.InputJsonObject | undefined,
       },
     });
   }
@@ -148,7 +152,9 @@ export class SubscriptionsService {
   @Cron(CronExpression.EVERY_MINUTE)
   async runDue(): Promise<void> {
     const due = await this.prisma.subscription.findMany({
-      where: { status: 'ACTIVE', nextRunAt: { lte: new Date() } },
+      // Subscriptions of suspended / not-yet-approved merchants simply wait;
+      // the overdue cycle fires once the merchant is eligible again.
+      where: { status: 'ACTIVE', nextRunAt: { lte: new Date() }, merchant: eligibleMerchantWhere() },
       include: { storedPaymentMethod: true },
       take: 100,
       orderBy: { nextRunAt: 'asc' },
@@ -168,9 +174,7 @@ export class SubscriptionsService {
   // ---------------------------------------------------------------------------
 
   private async executeSubscriptionCycle(
-    sub: Awaited<ReturnType<typeof this.prisma.subscription.findFirst>> & {
-      storedPaymentMethod: Awaited<ReturnType<typeof this.prisma.storedPaymentMethod.findFirst>>;
-    },
+    sub: Prisma.SubscriptionGetPayload<{ include: { storedPaymentMethod: true } }>,
   ): Promise<void> {
     if (!sub || !sub.storedPaymentMethod) return;
 
@@ -212,7 +216,7 @@ export class SubscriptionsService {
         sourceSystem: 'OTHER',
         sourceReference: sub.sourceReference ?? null,
         idempotencyKey,
-        payer,
+        payer: payer as Prisma.InputJsonObject,
         payee,
         amount: sub.amount,
         currency: sub.currency,
@@ -240,7 +244,7 @@ export class SubscriptionsService {
       ? { transactionIndex: spm.transactionIndex ?? undefined, maskedPan: spm.maskedPan ?? undefined, expiryMMYY: spm.expiryMMYY ?? undefined }
       : { mobileNumber: spm.mobileNumber ?? undefined };
 
-    const execParams: ExecuteParams = {
+    const execParams: Omit<ExecuteParams, 'transactionType'> = {
       paymentId: instruction.id,
       merchantId: sub.merchantId,
       direction: 'DEBIT',
@@ -254,7 +258,7 @@ export class SubscriptionsService {
     };
 
     const provider = this.pspRegistry.get(sub.rail as PspRail);
-    const result = await provider.execute(execParams);
+    const result = await provider.execute({ ...execParams, transactionType: resolveTransactionType(execParams, sub.rail) });
 
     this.logger.log(`Subscription ${sub.id} cycle paymentId=${instruction.id} pspStatus=${result.status}`);
 
@@ -310,9 +314,9 @@ export class SubscriptionsService {
       await this.webhooks.dispatch(instruction.id, 'payment.failed');
     }
 
-    await this.publisher.publishPaymentStatusChanged({
+    await this.publisher.recordPaymentOutcome({
       paymentId: instruction.id,
-      billId: null,
+      billId: sub.billId ?? extractBillIdFromMetadata(instruction.metadata),
       merchantId: sub.merchantId,
       previousStatus: 'PENDING',
       newStatus,

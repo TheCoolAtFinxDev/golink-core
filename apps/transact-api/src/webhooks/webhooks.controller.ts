@@ -9,7 +9,7 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { ApiHeader, ApiOperation, ApiParam, ApiProperty, ApiPropertyOptional, ApiResponse, ApiSecurity, ApiTags } from '@nestjs/swagger';
+import { ApiHeader, ApiOperation, ApiParam, ApiProperty, ApiResponse, ApiSecurity, ApiTags } from '@nestjs/swagger';
 import { IsArray, IsString, IsUrl, ArrayNotEmpty } from 'class-validator';
 import { ApiKeyGuard } from '../auth/api-key.guard';
 import { ApiClient } from '../auth/api-key-context.decorator';

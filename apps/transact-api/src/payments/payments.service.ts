@@ -1,10 +1,13 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   Logger,
   NotFoundException,
   UnprocessableEntityException,
 } from '@nestjs/common';
+import { randomBytes } from 'node:crypto';
+import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
 import { PspRegistryService } from '../psp/psp-registry.service';
 import { RedisPublisherService } from '../events/redis-publisher.service';
@@ -13,7 +16,15 @@ import type { ApiClientContext } from '../auth/api-key.guard';
 import type { CreatePaymentDto } from './dto/create-payment.dto';
 import { resolveTransactionType } from '../psp/payment-provider.interface';
 import type { ExecuteParams } from '../psp/payment-provider.interface';
+import { Prisma } from '../../generated/prisma';
+import { assertSamePayment, applyPaymentResult, settlePaymentSplits } from './payment-consistency';
+import { authenticateCallback } from './callback-auth';
+import { reconcilePayment } from './reconcile-payment';
+import { uncertainOutcome } from '../psp/uncertain-outcome';
+import type { PaymentExecutionResult } from '../psp/payment-provider.interface';
 import type { PaymentStatus } from '../../generated/prisma';
+import { extractBillIdFromMetadata } from './payment-bill-id.util';
+import { assertMerchantCanTransact, eligibleMerchantWhere } from '../merchants/merchant-eligibility';
 
 @Injectable()
 export class PaymentsService {
@@ -26,24 +37,59 @@ export class PaymentsService {
     private readonly webhooks: WebhooksService,
   ) {}
 
+  private getBillId(metadata: unknown): string | null {
+    return extractBillIdFromMetadata(metadata);
+  }
+
+  private async ensureCollectApiClient(merchantId: string): Promise<{ id: string }> {
+    const existing = await this.prisma.apiClient.findFirst({
+      where: { merchantId, isActive: true, sourceSystem: 'GOLINK_COLLECT' },
+      select: { id: true },
+      orderBy: { createdAt: 'asc' },
+    });
+    if (existing) return existing;
+
+    const rawKey = `collect-internal-${merchantId}-${randomBytes(12).toString('hex')}`;
+    const keyPrefix = randomBytes(8).toString('hex').slice(0, 8);
+    const keyHash = await bcrypt.hash(rawKey, 10);
+
+    return this.prisma.apiClient.create({
+      data: {
+        merchantId,
+        name: 'collect-internal',
+        sourceSystem: 'GOLINK_COLLECT',
+        keyHash,
+        keyPrefix,
+      },
+      select: { id: true },
+    });
+  }
+
   async submit(dto: CreatePaymentDto, clientCtx: ApiClientContext) {
     const { merchantId, apiClientId, sourceSystem } = clientCtx;
 
+    if (!dto.idempotencyKey?.trim() || !Number.isSafeInteger(dto.amountMinor) || dto.amountMinor < 1) {
+      throw new BadRequestException('A non-empty idempotency key and positive integer amountMinor are required');
+    }
     // 1. Idempotency check
     const fullKey = `${merchantId}:${dto.idempotencyKey}`;
     const existing = await this.prisma.paymentInstruction.findUnique({
       where: { idempotencyKey: fullKey },
       include: { splits: true },
     });
-    if (existing) return existing;
+    if (existing) { assertSamePayment(existing, dto, sourceSystem); return existing; }
 
     // 2. Resolve PSP config + merchant identity
     const [pspConfig, merchant] = await Promise.all([
       this.prisma.merchantPspConfig.findUnique({
         where: { merchantId_rail: { merchantId, rail: dto.rail } },
       }),
-      this.prisma.merchant.findUnique({ where: { id: merchantId }, select: { name: true } }),
+      this.prisma.merchant.findUnique({
+        where: { id: merchantId },
+        select: { id: true, name: true, status: true, kybStatus: true },
+      }),
     ]);
+    assertMerchantCanTransact(merchant);
     if (!pspConfig || !pspConfig.isActive) {
       throw new UnprocessableEntityException(`No active PSP config for rail ${dto.rail}`);
     }
@@ -63,14 +109,14 @@ export class PaymentsService {
         );
       }
       const splitMerchants = await this.prisma.merchant.findMany({
-        where: { id: { in: dto.splits.map(s => s.merchantId) }, status: 'ACTIVE' },
+        where: { id: { in: dto.splits.map(s => s.merchantId) }, ...eligibleMerchantWhere() },
         select: { id: true },
       });
       const foundIds = new Set(splitMerchants.map(m => m.id));
       const missing = dto.splits.find(s => !foundIds.has(s.merchantId));
       if (missing) {
         throw new UnprocessableEntityException(
-          `Split merchant ${missing.merchantId} not found or is not active`,
+          `Split merchant ${missing.merchantId} not found, suspended, or not KYB-approved`,
         );
       }
     }
@@ -95,64 +141,35 @@ export class PaymentsService {
       };
     }
 
-    // 4. Create PaymentInstruction
-    const instruction = await this.prisma.paymentInstruction.create({
-      data: {
-        merchantId,
-        apiClientId,
-        direction: dto.direction,
-        rail: dto.rail,
-        sourceSystem,
-        sourceReference: dto.sourceReference,
-        idempotencyKey: fullKey,
-        payer: dto.payer,
-        payee: resolvedPayee,
-        amount: dto.amountMinor / 100,
-        currency: dto.currency,
-        description: dto.description,
-        metadata: dto.metadata,
-        storedPaymentMethodId: dto.storedPaymentMethodId,
-        subscriptionId: dto.subscriptionId,
-        status: 'PENDING',
-      },
-    });
-
-    // 4b. Create PaymentSplit records
-    if (dto.splits?.length) {
-      await this.prisma.paymentSplit.createMany({
-        data: dto.splits.map(s => ({
-          paymentInstructionId: instruction.id,
-          merchantId: s.merchantId,
-          amountMinor: s.amountMinor,
-          description: s.description ?? null,
-        })),
-      });
-    }
-
-    // 5. Publish payment.created event + dispatch webhook
-    await this.publisher.publishPaymentCreated({
-      paymentId: instruction.id,
-      billId: null,
-      merchantId,
-      amount: dto.amountMinor / 100,
-      currency: dto.currency,
-      rail: dto.rail,
-      status: 'PENDING',
-      sourceReference: dto.sourceReference ?? null,
-    });
-    await this.webhooks.dispatch(instruction.id, 'payment.created');
-
-    // 6. Create PaymentExecution record
-    const execution = await this.prisma.paymentExecution.create({
-      data: {
-        paymentInstructionId: instruction.id,
-        attempt: 1,
-        pspRail: dto.rail,
-        pspMerchantConfigId: pspConfig.id,
-        requestPayload: {},
-        status: 'PENDING',
-      },
-    });
+    // The unique key, source instruction, splits and first attempt commit together.
+    // Only the caller that creates this record is allowed to contact the PSP.
+    const instruction = await (async () => {
+      try {
+        return await this.prisma.paymentInstruction.create({
+          data: {
+            merchantId, apiClientId, direction: dto.direction, rail: dto.rail,
+            sourceSystem: sourceSystem as Prisma.PaymentInstructionUncheckedCreateInput['sourceSystem'],
+            sourceReference: dto.sourceReference, idempotencyKey: fullKey,
+            payer: dto.payer as Prisma.InputJsonValue, payee: resolvedPayee as Prisma.InputJsonValue,
+            amount: dto.amountMinor / 100, currency: dto.currency, description: dto.description,
+            metadata: dto.metadata as Prisma.InputJsonValue | undefined,
+            storedPaymentMethodId: dto.storedPaymentMethodId, subscriptionId: dto.subscriptionId,
+            status: 'PROCESSING',
+            splits: { create: (dto.splits ?? []).map(split => ({ ...split })) },
+            executions: { create: { attempt: 1, pspRail: dto.rail, pspMerchantConfigId: pspConfig.id, requestPayload: {}, status: 'PENDING' } },
+          }, include: { splits: true, executions: true },
+        });
+      } catch (error) {
+        if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2002') throw error;
+        const winner = await this.prisma.paymentInstruction.findUnique({ where: { idempotencyKey: fullKey }, include: { splits: true } });
+        if (!winner) throw error;
+        assertSamePayment(winner, dto, sourceSystem);
+        return null;
+      }
+    })();
+    if (!instruction) return this.prisma.paymentInstruction.findUniqueOrThrow({ where: { idempotencyKey: fullKey }, include: { splits: true } });
+    const execution = instruction.executions[0];
+    await this.safeWebhook(instruction.id, 'payment.created');
 
     // 7. Execute against PSP
     const provider = this.pspRegistry.get(dto.rail);
@@ -168,17 +185,18 @@ export class PaymentsService {
       direction: dto.direction,
       amountMinor: dto.amountMinor,
       currency: dto.currency,
-      payer: dto.payer,
+      payer: dto.payer as Prisma.InputJsonObject,
       payee: resolvedPayee,
       merchantReference,
       pspConfig: pspConfig.config as Record<string, unknown>,
       storedToken,
       cardData: dto.cardData,
+      scheduledDate: dto.scheduledDate?.replace(/-/g, ''),
     };
     const transactionType = resolveTransactionType(partialParams, dto.rail);
 
     if (!provider.capabilities.has(transactionType)) {
-      await this.prisma.paymentInstruction.update({ where: { id: instruction.id }, data: { status: 'FAILED' } });
+      await this.finalizeExecution(instruction.id, execution.id, merchantId, dto.rail, { status: 'FAILED', pspReference: null, failureReason: 'Unsupported transaction type', rawResponse: null }, 'PROCESSING');
       throw new UnprocessableEntityException(
         `Rail ${dto.rail} does not support transaction type ${transactionType}`,
       );
@@ -201,7 +219,7 @@ export class PaymentsService {
         // payment to proceed — a PSP-side query failure is not confirmation the mandate is invalid.
         const mandateStatus = mandateCheck.mandateStatus?.toLowerCase();
         if (mandateCheck.found && mandateStatus && mandateStatus !== 'active') {
-          await this.prisma.paymentInstruction.update({ where: { id: instruction.id }, data: { status: 'FAILED' } });
+          await this.finalizeExecution(instruction.id, execution.id, merchantId, dto.rail, { status: 'FAILED', pspReference: null, failureReason: 'Mandate is not active', rawResponse: null }, 'PROCESSING');
           throw new UnprocessableEntityException(
             `Direct debit mandate is not active: ${mandateCheck.mandateStatus}`,
           );
@@ -233,12 +251,12 @@ export class PaymentsService {
       transactionType,
     };
 
-    const result = await provider.execute(execParams);
+    const result = await this.executeConservatively(() => provider.execute(execParams));
     this.logger.log(`PSP result paymentId=${instruction.id} status=${result.status} pspRef=${result.pspReference}`);
 
     await this.prisma.paymentExecution.update({
       where: { id: execution.id },
-      data: { requestPayload: execParams as unknown as object },
+      data: { requestPayload: { paymentId: instruction.id, amountMinor: dto.amountMinor, currency: dto.currency } },
     });
 
     const responseBody = await this.finalizeExecution(
@@ -276,57 +294,27 @@ export class PaymentsService {
   private async finalizeExecution(
     instructionId: string,
     executionId: string,
-    merchantId: string,
-    rail: CreatePaymentDto['rail'],
-    result: { status: 'SUCCESS' | 'FAILED' | 'PENDING'; pspReference: string | null; failureReason: string | null; rawResponse: unknown },
-    previousStatus: PaymentStatus,
+    _merchantId: string,
+    _rail: CreatePaymentDto['rail'],
+    result: { status: 'SUCCESS' | 'FAILED' | 'PENDING'; pspReference: string | null; failureReason: string | null; rawResponse: unknown; cpsTransactionId?: string },
+    _previousStatus: PaymentStatus,
   ) {
-    await this.prisma.paymentExecution.update({
-      where: { id: executionId },
-      data: {
-        pspReference: result.pspReference,
-        responsePayload: result.rawResponse as object ?? {},
-        status: result.status === 'SUCCESS' ? 'SUCCESS' : result.status === 'PENDING' ? 'PENDING' : 'FAILED',
-        completedAt: result.status !== 'PENDING' ? new Date() : null,
-      },
-    });
-
-    const newStatus: PaymentStatus =
-      result.status === 'SUCCESS' ? 'SUCCEEDED'
-      : result.status === 'PENDING' ? 'PROCESSING'
-      : 'FAILED';
-
-    const updatedInstruction = await this.prisma.paymentInstruction.update({
-      where: { id: instructionId },
-      data: { status: newStatus },
-    });
-
-    const responseBody = newStatus === 'FAILED'
-      ? { ...updatedInstruction, failureReason: result.failureReason ?? 'Payment failed' }
-      : updatedInstruction;
-
-    if (newStatus === 'SUCCEEDED') {
-      await this.settleSplits(instructionId);
+    const outcome = await applyPaymentResult(this.prisma, instructionId, executionId, result);
+    const instruction = outcome.instruction;
+    if (outcome.changed && ['SUCCEEDED', 'FAILED'].includes(instruction.status)) {
+      await this.safeWebhook(instructionId, instruction.status === 'SUCCEEDED' ? 'payment.succeeded' : 'payment.failed');
     }
+    return instruction.status === 'FAILED' ? { ...instruction, failureReason: instruction.eventFailureReason ?? 'Payment failed' } : instruction;
+  }
 
-    if (newStatus !== 'PROCESSING') {
-      await this.publisher.publishPaymentStatusChanged({
-        paymentId: instructionId,
-        billId: null,
-        merchantId,
-        previousStatus,
-        newStatus,
-        rail,
-        pspReference: result.pspReference,
-        failureReason: result.failureReason,
-      });
-      await this.webhooks.dispatch(
-        instructionId,
-        newStatus === 'SUCCEEDED' ? 'payment.succeeded' : 'payment.failed',
-      );
-    }
+  private async executeConservatively(work: () => Promise<PaymentExecutionResult>): Promise<PaymentExecutionResult> {
+    try { return await work(); }
+    catch { this.logger.error('Provider request interrupted; payment requires reconciliation'); return uncertainOutcome(); }
+  }
 
-    return responseBody;
+  private async safeWebhook(id: string, event: 'payment.created' | 'payment.succeeded' | 'payment.failed') {
+    try { await this.webhooks.dispatch(id, event); }
+    catch { this.logger.error('Payment committed but webhook dispatch failed; delivery requires recovery'); }
   }
 
   // Second step of a C-Pay OTP-confirmed collection — call after the customer reads back the OTP.
@@ -357,18 +345,27 @@ export class PaymentsService {
       throw new UnprocessableEntityException(`Rail ${instruction.rail} does not support OTP confirmation`);
     }
 
-    const result = await provider.confirmOtp({
+    const claimed = await this.prisma.$transaction(async tx => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`payment-result:${id}`}, 0))`;
+      const current = await tx.paymentInstruction.findUnique({ where: { id }, include: { executions: { orderBy: { attempt: 'desc' }, take: 1 } } });
+      if (current?.status !== 'PROCESSING' || current.executions[0]?.id !== execution.id) return 0;
+      return tx.$executeRaw`UPDATE "PaymentExecution"
+        SET "requestPayload" = "requestPayload" || '{"otpConfirmationStarted":true}'::jsonb
+        WHERE id = ${execution.id} AND ("requestPayload"->>'otpConfirmationStarted') IS DISTINCT FROM 'true'`;
+    });
+    if (!claimed) throw new ConflictException('OTP confirmation already submitted; reconcile its outcome before another attempt');
+    const result = await this.executeConservatively(() => provider.confirmOtp!({
       paymentId: id,
       merchantId,
-      pspReference: execution.pspReference,
+      pspReference: execution.pspReference!,
       amountMinor: Math.round(Number(instruction.amount) * 100),
       currency: instruction.currency,
       payer: instruction.payer as Record<string, unknown>,
       otp,
       pspConfig: pspConfig.config as Record<string, unknown>,
-    });
+    }));
 
-    return this.finalizeExecution(instruction.id, execution.id, merchantId, instruction.rail, result, 'PROCESSING');
+    return this.finalizeExecution(instruction.id, execution.id, merchantId, instruction.rail as CreatePaymentDto['rail'], result, 'PROCESSING');
   }
 
   async findAll(
@@ -458,84 +455,20 @@ export class PaymentsService {
   }
 
   async cancel(id: string) {
-    const instruction = await this.prisma.paymentInstruction.findUnique({ where: { id } });
+    const instruction = await this.prisma.paymentInstruction.findUnique({ where: { id }, include: { executions: true } });
     if (!instruction) throw new NotFoundException(`Payment ${id} not found`);
-    if (instruction.status !== 'PENDING' && instruction.status !== 'PROCESSING') {
+    if (instruction.status !== 'PENDING' || instruction.executions.length) {
       throw new UnprocessableEntityException(`Payment ${id} is not cancellable (status: ${instruction.status})`);
     }
     return this.prisma.paymentInstruction.update({ where: { id }, data: { status: 'CANCELLED' } });
   }
 
   async retry(id: string) {
-    const instruction = await this.prisma.paymentInstruction.findUnique({
-      where: { id },
-      include: { executions: { orderBy: { attempt: 'desc' }, take: 1 } },
-    });
+    const instruction = await this.prisma.paymentInstruction.findUnique({ where: { id }, include: { executions: true } });
     if (!instruction) throw new NotFoundException(`Payment ${id} not found`);
-    if (instruction.status !== 'FAILED' && instruction.status !== 'PENDING') {
-      throw new UnprocessableEntityException(`Only FAILED or stuck PENDING payments can be retried (status: ${instruction.status})`);
-    }
-
-    const pspConfig = await this.prisma.merchantPspConfig.findUnique({
-      where: { merchantId_rail: { merchantId: instruction.merchantId, rail: instruction.rail } },
-    });
-    if (!pspConfig || !pspConfig.isActive) {
-      throw new UnprocessableEntityException(`No active PSP config for rail ${instruction.rail}`);
-    }
-
-    const lastAttempt = instruction.executions[0]?.attempt ?? 0;
-    const execution = await this.prisma.paymentExecution.create({
-      data: {
-        paymentInstructionId: id,
-        attempt: lastAttempt + 1,
-        pspRail: instruction.rail,
-        pspMerchantConfigId: pspConfig.id,
-        requestPayload: {},
-        status: 'PENDING',
-      },
-    });
-
-    await this.prisma.paymentInstruction.update({ where: { id }, data: { status: 'PROCESSING' } });
-
-    const provider = this.pspRegistry.get(instruction.rail);
-    const retryPartial = {
-      paymentId: id,
-      merchantId: instruction.merchantId,
-      direction: instruction.direction,
-      amountMinor: Number(instruction.amount) * 100,
-      currency: instruction.currency,
-      payer: instruction.payer as Record<string, unknown>,
-      payee: instruction.payee as Record<string, unknown>,
-      merchantReference: id,
-      pspConfig: pspConfig.config as Record<string, unknown>,
-    };
-    const execParams: ExecuteParams = {
-      ...retryPartial,
-      transactionType: resolveTransactionType(retryPartial, instruction.rail),
-    };
-
-    const result = await provider.execute(execParams);
-    this.logger.log(`Retry PSP result paymentId=${id} status=${result.status}`);
-
-    await this.prisma.paymentExecution.update({
-      where: { id: execution.id },
-      data: {
-        pspReference: result.pspReference,
-        responsePayload: result.rawResponse as object ?? {},
-        requestPayload: execParams as unknown as object,
-        status: result.status === 'SUCCESS' ? 'SUCCESS' : result.status === 'PENDING' ? 'PENDING' : 'FAILED',
-        completedAt: result.status !== 'PENDING' ? new Date() : null,
-      },
-    });
-
-    const newStatus: PaymentStatus =
-      result.status === 'SUCCESS' ? 'SUCCEEDED' : result.status === 'PENDING' ? 'PROCESSING' : 'FAILED';
-
-    return this.prisma.paymentInstruction.update({
-      where: { id },
-      data: { status: newStatus },
-      include: { executions: { orderBy: { attempt: 'desc' }, take: 1 } },
-    });
+    // Historical FAILED/PENDING records may represent accepted provider requests.
+    // There is no provider-confirmed safe-retry proof in the current data model.
+    throw new ConflictException('Automatic re-execution is disabled. Reconcile the existing payment with the provider before creating a new request');
   }
 
   async adminCreate(dto: {
@@ -550,6 +483,12 @@ export class PaymentsService {
     sourceReference?: string;
     paymentLinkId?: string;
   }) {
+    assertMerchantCanTransact(
+      await this.prisma.merchant.findUnique({
+        where: { id: dto.merchantId },
+        select: { id: true, status: true, kybStatus: true },
+      }),
+    );
     const pspConfig = await this.prisma.merchantPspConfig.findUnique({
       where: { merchantId_rail: { merchantId: dto.merchantId, rail: dto.rail as any } },
     });
@@ -568,8 +507,8 @@ export class PaymentsService {
         sourceSystem: 'OTHER',
         sourceReference: dto.sourceReference,
         idempotencyKey,
-        payer: dto.payer,
-        payee: dto.payee,
+        payer: dto.payer as Prisma.InputJsonObject,
+        payee: dto.payee as Prisma.InputJsonObject,
         amount: dto.amountMinor / 100,
         currency: dto.currency,
         description: dto.description,
@@ -596,8 +535,8 @@ export class PaymentsService {
       direction: dto.direction,
       amountMinor: dto.amountMinor,
       currency: dto.currency,
-      payer: dto.payer,
-      payee: dto.payee,
+      payer: dto.payer as Prisma.InputJsonObject,
+      payee: dto.payee as Prisma.InputJsonObject,
       merchantReference: instruction.id,
       pspConfig: pspConfig.config as Record<string, unknown>,
     };
@@ -606,14 +545,14 @@ export class PaymentsService {
       transactionType: resolveTransactionType(adminPartial, dto.rail as any),
     };
 
-    const result = await provider.execute(execParams);
+    const result = await this.executeConservatively(() => provider.execute(execParams));
 
     await this.prisma.paymentExecution.update({
       where: { id: execution.id },
       data: {
         pspReference: result.pspReference,
         responsePayload: result.rawResponse as object ?? {},
-        requestPayload: execParams as unknown as object,
+        requestPayload: { paymentId: instruction.id, amountMinor: dto.amountMinor, currency: dto.currency },
         status: result.status === 'SUCCESS' ? 'SUCCESS' : result.status === 'PENDING' ? 'PENDING' : 'FAILED',
         completedAt: result.status !== 'PENDING' ? new Date() : null,
       },
@@ -627,6 +566,60 @@ export class PaymentsService {
       data: { status: newStatus },
       include: { executions: { orderBy: { attempt: 'desc' }, take: 1 } },
     });
+  }
+
+  async submitFromCollect(dto: {
+    billId: string;
+    billerId: string;
+    organizationId: string;
+    rail: CreatePaymentDto['rail'];
+    idempotencyKey: string;
+    amountMinor: number;
+    currency: string;
+    payer: Record<string, unknown>;
+    description?: string;
+    sourceReference?: string;
+    metadata?: Record<string, unknown>;
+  }) {
+    const merchant = await this.prisma.merchant.findFirst({
+      where: {
+        collectBillerId: dto.billerId,
+        collectOrganizationId: dto.organizationId,
+        status: 'ACTIVE',
+      },
+      select: { id: true },
+    });
+    if (!merchant) {
+      throw new UnprocessableEntityException(
+        `No active Transact merchant is linked to Collect biller ${dto.billerId}`,
+      );
+    }
+
+    const apiClient = await this.ensureCollectApiClient(merchant.id);
+
+    return this.submit(
+      {
+        direction: 'DEBIT' as CreatePaymentDto['direction'],
+        rail: dto.rail as CreatePaymentDto['rail'],
+        idempotencyKey: dto.idempotencyKey,
+        amountMinor: dto.amountMinor,
+        currency: dto.currency,
+        payer: dto.payer as Prisma.InputJsonObject,
+        sourceReference: dto.sourceReference,
+        description: dto.description,
+        metadata: {
+          ...(dto.metadata ?? {}),
+          billId: dto.billId,
+          billerId: dto.billerId,
+          organizationId: dto.organizationId,
+        },
+      },
+      {
+        merchantId: merchant.id,
+        apiClientId: apiClient.id,
+        sourceSystem: 'GOLINK_COLLECT',
+      },
+    );
   }
 
   async dispatchWebhook(paymentInstructionId: string, eventType: 'payment.succeeded' | 'payment.failed' | 'payment.created' | 'payment.cancelled' | 'payment.refunded'): Promise<void> {
@@ -656,10 +649,10 @@ export class PaymentsService {
       );
     }
 
-    // 2. Prevent duplicate refunds — only block if a SUCCEEDED refund already exists.
-    // A FAILED refund can be retried (e.g. transient PSP error on first attempt).
+    // 2. Block completed and unresolved refunds; an uncertain outcome must not
+    // authorize another request. Concurrent refund reservation still needs hardening.
     const existingSucceeded = await this.prisma.paymentInstruction.findFirst({
-      where: { merchantId, sourceReference: `refund:${id}`, direction: 'CREDIT', status: 'SUCCEEDED' },
+      where: { merchantId, sourceReference: `refund:${id}`, direction: 'CREDIT', status: { in: ['SUCCEEDED', 'PENDING', 'PROCESSING'] } },
     });
     if (existingSucceeded) {
       throw new UnprocessableEntityException(
@@ -696,8 +689,8 @@ export class PaymentsService {
         sourceSystem: instruction.sourceSystem,
         sourceReference: `refund:${id}`,
         idempotencyKey: `refund:${id}:${refundAmountMinor}:${priorAttempts}`,
-        payer: instruction.payer,
-        payee: instruction.payee,
+        payer: instruction.payer ?? Prisma.JsonNull,
+        payee: instruction.payee ?? Prisma.JsonNull,
         amount: refundAmountMinor / 100,
         currency: instruction.currency,
         description: reason ? `Refund: ${reason}` : `Refund of payment ${id}`,
@@ -738,12 +731,12 @@ export class PaymentsService {
         pspReference: result.pspReference,
         responsePayload: result.rawResponse as object ?? {},
         requestPayload: { originalPspReference: originalExecution.pspReference, amountMinor: refundAmountMinor } as object,
-        status: result.status === 'SUCCESS' ? 'SUCCESS' : 'FAILED',
-        completedAt: new Date(),
+        status: result.status,
+        completedAt: result.status === 'PENDING' ? null : new Date(),
       },
     });
 
-    const newStatus: PaymentStatus = result.status === 'SUCCESS' ? 'SUCCEEDED' : 'FAILED';
+    const newStatus: PaymentStatus = result.status === 'SUCCESS' ? 'SUCCEEDED' : result.status === 'PENDING' ? 'PROCESSING' : 'FAILED';
 
     const updated = await this.prisma.paymentInstruction.update({
       where: { id: refundInstruction.id },
@@ -755,9 +748,9 @@ export class PaymentsService {
       await this.webhooks.dispatch(refundInstruction.id, 'payment.refunded');
     }
 
-    await this.publisher.publishPaymentStatusChanged({
+    await this.publisher.recordPaymentOutcome({
       paymentId: refundInstruction.id,
-      billId: null,
+      billId: this.getBillId(instruction.metadata),
       merchantId,
       previousStatus: 'PENDING',
       newStatus,
@@ -774,248 +767,60 @@ export class PaymentsService {
   }
 
   async settleSplits(paymentInstructionId: string): Promise<void> {
-    const instruction = await this.prisma.paymentInstruction.findUnique({
-      where: { id: paymentInstructionId },
-      include: { splits: { where: { status: 'PENDING' } } },
+    await this.prisma.$transaction(async tx => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`payment-result:${paymentInstructionId}`}, 0))`;
+      await settlePaymentSplits(tx, paymentInstructionId);
     });
-    if (!instruction?.splits.length) return;
+  }
 
-    for (const split of instruction.splits) {
-      const splitMerchant = await this.prisma.merchant.findUnique({
-        where: { id: split.merchantId },
-        select: { name: true },
-      });
+  async reconciliationQueue(limit = 100, offset = 0) {
+    if (!Number.isInteger(limit) || limit < 1 || limit > 500 || !Number.isInteger(offset) || offset < 0) throw new BadRequestException('Invalid pagination');
+    return this.prisma.paymentInstruction.findMany({
+      where: { status: { in: ['PENDING', 'PROCESSING'] }, executions: { some: {} } },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }], take: limit, skip: offset,
+      select: { id: true, merchantId: true, rail: true, status: true, amount: true, currency: true, createdAt: true,
+        executions: { orderBy: { attempt: 'desc' }, take: 1, select: { id: true, pspReference: true, status: true, executedAt: true } } },
+    });
+  }
 
-      const creditInstruction = await this.prisma.paymentInstruction.create({
-        data: {
-          merchantId: split.merchantId,
-          apiClientId: instruction.apiClientId,
-          direction: 'CREDIT',
-          rail: instruction.rail,
-          sourceSystem: 'OTHER',
-          sourceReference: `split:${split.id}`,
-          idempotencyKey: `split:${split.id}:credit`,
-          payer: instruction.payer,
-          payee: { name: splitMerchant?.name ?? 'Merchant' },
-          amount: split.amountMinor / 100,
-          currency: instruction.currency,
-          description: split.description ?? instruction.description,
-          metadata: { splitId: split.id, sourcePaymentId: paymentInstructionId },
-          status: 'PENDING',
-        },
-      });
-
-      await this.prisma.paymentSplit.update({
-        where: { id: split.id },
-        data: { status: 'SETTLED', creditInstructionId: creditInstruction.id },
-      });
-
-      this.logger.log(
-        `Split settled splitId=${split.id} creditId=${creditInstruction.id} merchantId=${split.merchantId} amountMinor=${split.amountMinor}`,
-      );
+  async reconcile(id: string, actorId: string) {
+    // Persist actor and intent before a status query can change financial state.
+    const audit = await this.prisma.apiLog.create({ data: { method: 'POST', path: `/admin/payments/${id}/reconcile`, statusCode: 202, durationMs: 0, requestBody: { actorId, paymentId: id, action: 'payments.reconcile' } } });
+    const started = Date.now();
+    try {
+      const outcome = await reconcilePayment(this.prisma, this.pspRegistry, this.webhooks, id);
+      await this.prisma.apiLog.update({ where: { id: audit.id }, data: { statusCode: 200, durationMs: Date.now() - started, responseBody: outcome } });
+      return outcome;
+    } catch (error) {
+      await this.prisma.apiLog.update({ where: { id: audit.id }, data: { statusCode: error instanceof NotFoundException ? 404 : 500, durationMs: Date.now() - started } });
+      throw error;
     }
   }
 
-  async handlePspCallback(rail: string, body: unknown): Promise<Record<string, unknown> | void> {
-    this.logger.log(`PSP callback received rail=${rail} body=${JSON.stringify(body)}`);
-    if (rail === 'MPESA') return this.handleMpesaCallback(body as Record<string, unknown>);
-    else if (rail === 'ECOCASH') await this.handleEcocashCallback(body as Record<string, unknown>);
-    else if (rail === 'CPAY') await this.handleCpayCallback(body as Record<string, unknown>);
-  }
-
-  private async handleCpayCallback(body: Record<string, unknown>): Promise<void> {
-    // C-Pay sends extTransactionId (our GLNK- correlation ID) and paymentRequestStatus
-    const extTransactionId = (body['extTransactionId'] ?? body['requestReference']) as string | undefined;
-    const cPayTransactionId = body['cPayTransactionId'] as string | undefined;
-    const paymentRequestStatus = ((body['paymentRequestStatus'] as string | undefined) ?? '').toLowerCase();
-
-    if (!extTransactionId) {
-      this.logger.warn('C-Pay callback missing extTransactionId');
-      return;
+  async handlePspCallback(rail: string, body: unknown, merchant?: unknown, key?: unknown): Promise<Record<string, unknown>> {
+    const merchantId = authenticateCallback(rail, merchant, key);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) throw new BadRequestException('Invalid callback body');
+    const payload = body as Record<string, unknown>;
+    const fields = rail === 'MPESA' ? ['input_OriginalConversationID'] : rail === 'CPAY' ? ['cPayTransactionId', 'extTransactionId', 'requestReference'] : ['transactionId', 'transaction_id', 'request_id'];
+    const refs: string[] = [];
+    for (const field of fields) {
+      const value = payload[field];
+      if (value === undefined) continue;
+      if (typeof value !== 'string' || !value.trim() || value.length > 256) throw new BadRequestException('Invalid callback reference');
+      refs.push(value);
     }
-
-    // Our pspReference is either the cPayTransactionId (if returned in initiation) or extTransactionId
-    const execution = await this.prisma.paymentExecution.findFirst({
-      where: { pspReference: { in: [cPayTransactionId ?? '', extTransactionId].filter(Boolean) }, pspRail: 'CPAY' },
+    if (!refs.length) throw new BadRequestException('Missing callback reference');
+    const executions = await this.prisma.paymentExecution.findMany({
+      where: { pspRail: rail as CreatePaymentDto['rail'], pspReference: { in: refs }, paymentInstruction: { merchantId, rail: rail as CreatePaymentDto['rail'] } },
+      take: 2,
     });
-
-    if (!execution) {
-      this.logger.warn(`C-Pay callback: no execution for extTransactionId=${extTransactionId}`);
-      return;
-    }
-
-    const success = paymentRequestStatus === 'processed' || paymentRequestStatus === 'success';
-    const failed = ['denied', 'canceled', 'cancelled', 'expired', 'reversed', 'failed'].includes(paymentRequestStatus);
-
-    if (!success && !failed) {
-      this.logger.log(`C-Pay callback: intermediate status=${paymentRequestStatus} — ignoring`);
-      return;
-    }
-
-    const newExecStatus = success ? 'SUCCESS' : 'FAILED';
-    const newStatus: PaymentStatus = success ? 'SUCCEEDED' : 'FAILED';
-
-    await this.prisma.paymentExecution.update({
-      where: { id: execution.id },
-      data: {
-        status: newExecStatus,
-        pspReference: cPayTransactionId ?? execution.pspReference,
-        responsePayload: body as object,
-        completedAt: new Date(),
-      },
-    });
-
-    const instruction = await this.prisma.paymentInstruction.findUnique({
-      where: { id: execution.paymentInstructionId },
-    });
-    if (!instruction || instruction.status !== 'PROCESSING') return;
-
-    await this.prisma.paymentInstruction.update({ where: { id: instruction.id }, data: { status: newStatus } });
-
-    if (newStatus === 'SUCCEEDED') {
-      await this.settleSplits(instruction.id);
-    }
-
-    await this.publisher.publishPaymentStatusChanged({
-      paymentId: instruction.id,
-      billId: null,
-      merchantId: instruction.merchantId,
-      previousStatus: 'PROCESSING',
-      newStatus,
-      rail: 'CPAY',
-      pspReference: cPayTransactionId ?? extTransactionId,
-      failureReason: success ? null : ((body['description'] as string | undefined) ?? 'C-Pay payment failed'),
-    });
-    await this.webhooks.dispatch(instruction.id, newStatus === 'SUCCEEDED' ? 'payment.succeeded' : 'payment.failed');
-  }
-
-  private async handleEcocashCallback(body: Record<string, unknown>): Promise<void> {
-    // EcoCash may send callback with request_id or transaction_id
-    const txnId = (body['transactionId'] ?? body['transaction_id']) as string | undefined;
-    const requestId = body['request_id'] as string | undefined;
-    const pspRef = txnId ?? requestId ?? null;
-
-    if (!pspRef) {
-      this.logger.warn('EcoCash callback missing transaction reference');
-      return;
-    }
-
-    const execution = await this.prisma.paymentExecution.findFirst({
-      where: { pspReference: pspRef, pspRail: 'ECOCASH' },
-    });
-
-    if (!execution) {
-      this.logger.warn(`EcoCash callback: no execution found for pspReference=${pspRef}`);
-      return;
-    }
-
-    const code = body['code'];
-    const message = ((body['message'] as string | undefined) ?? '').toLowerCase();
-    const success = code === 0 || code === '0' || message.includes('success');
-    const newExecStatus = success ? 'SUCCESS' : 'FAILED';
-    const newStatus: PaymentStatus = success ? 'SUCCEEDED' : 'FAILED';
-
-    await this.prisma.paymentExecution.update({
-      where: { id: execution.id },
-      data: { status: newExecStatus, responsePayload: body as object, completedAt: new Date() },
-    });
-
-    const instruction = await this.prisma.paymentInstruction.findUnique({
-      where: { id: execution.paymentInstructionId },
-    });
-    if (!instruction || instruction.status !== 'PROCESSING') return;
-
-    await this.prisma.paymentInstruction.update({
-      where: { id: instruction.id },
-      data: { status: newStatus },
-    });
-
-    if (newStatus === 'SUCCEEDED') {
-      await this.settleSplits(instruction.id);
-    }
-
-    await this.publisher.publishPaymentStatusChanged({
-      paymentId: instruction.id,
-      billId: null,
-      merchantId: instruction.merchantId,
-      previousStatus: 'PROCESSING',
-      newStatus,
-      rail: 'ECOCASH',
-      pspReference: pspRef,
-      failureReason: success ? null : ((body['message'] as string | undefined) ?? 'EcoCash payment failed'),
-    });
-    await this.webhooks.dispatch(
-      instruction.id,
-      newStatus === 'SUCCEEDED' ? 'payment.succeeded' : 'payment.failed',
-    );
-  }
-
-  private async handleMpesaCallback(body: Record<string, unknown>): Promise<Record<string, unknown>> {
-    // Vodacom async callback fields (differ from the initial sync response fields)
-    const resultCode = body['input_ResultCode'] as string | undefined;
-    const conversationId = body['input_OriginalConversationID'] as string | undefined;
-    const transactionId = body['input_TransactionID'] as string | undefined;
-    const thirdPartyConvId = (body['input_ThirdPartyConversationID'] as string | undefined) ?? '';
-
-    if (!conversationId) {
-      this.logger.warn('M-PESA callback missing input_OriginalConversationID');
-      return this.mpesaAck('', thirdPartyConvId);
-    }
-
-    const execution = await this.prisma.paymentExecution.findFirst({
-      where: { pspReference: conversationId, pspRail: 'MPESA' },
-    });
-
-    if (!execution) {
-      this.logger.warn(`M-PESA callback: no execution found for conversationId=${conversationId}`);
-      return this.mpesaAck(conversationId, thirdPartyConvId);
-    }
-
-    const success = resultCode === 'INS-0';
-    const newExecStatus = success ? 'SUCCESS' : 'FAILED';
-    const newStatus: PaymentStatus = success ? 'SUCCEEDED' : 'FAILED';
-
-    await this.prisma.paymentExecution.update({
-      where: { id: execution.id },
-      data: {
-        status: newExecStatus,
-        pspReference: transactionId ?? conversationId,
-        responsePayload: body as object,
-        completedAt: new Date(),
-      },
-    });
-
-    const instruction = await this.prisma.paymentInstruction.findUnique({
-      where: { id: execution.paymentInstructionId },
-    });
-
-    if (instruction && instruction.status === 'PROCESSING') {
-      await this.prisma.paymentInstruction.update({
-        where: { id: instruction.id },
-        data: { status: newStatus },
-      });
-
-      if (newStatus === 'SUCCEEDED') {
-        await this.settleSplits(instruction.id);
-      }
-
-      await this.publisher.publishPaymentStatusChanged({
-        paymentId: instruction.id,
-        billId: null,
-        merchantId: instruction.merchantId,
-        previousStatus: 'PROCESSING',
-        newStatus,
-        rail: 'MPESA',
-        pspReference: transactionId ?? conversationId,
-        failureReason: success ? null : ((body['input_ResultDesc'] as string | undefined) ?? `M-PESA code ${resultCode}`),
-      });
-      await this.webhooks.dispatch(
-        instruction.id,
-        newStatus === 'SUCCEEDED' ? 'payment.succeeded' : 'payment.failed',
-      );
-    }
-
-    return this.mpesaAck(conversationId, thirdPartyConvId);
+    if (executions.length !== 1) throw new ConflictException('Callback reference is unknown or ambiguous');
+    const execution = executions[0];
+    const latest = await this.prisma.paymentExecution.findFirst({ where: { paymentInstructionId: execution.paymentInstructionId }, orderBy: { attempt: 'desc' } });
+    if (latest?.id !== execution.id) throw new ConflictException('Callback references a superseded attempt');
+    // A callback is only a wake-up signal. Its claimed status is never evidence.
+    await reconcilePayment(this.prisma, this.pspRegistry, this.webhooks, execution.paymentInstructionId);
+    return rail === 'MPESA' ? this.mpesaAck(refs[0], typeof payload['input_ThirdPartyConversationID'] === 'string' ? payload['input_ThirdPartyConversationID'] : '') : { accepted: true };
   }
 
   private mpesaAck(conversationId: string, thirdPartyConvId: string): Record<string, unknown> {

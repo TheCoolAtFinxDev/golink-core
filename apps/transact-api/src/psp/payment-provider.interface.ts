@@ -57,6 +57,9 @@ export interface ExecuteParams {
   pspConfig: Record<string, unknown>;
   cardData?: CitCardData;
   storedToken?: StoredTokenData;
+  /** EFT (Nedbank CPS) only: business date (YYYYMMDD) the collection/payment should go out on.
+   *  The item is queued and joins the file generated on that date. Defaults to today. */
+  scheduledDate?: string;
 }
 
 /**
@@ -104,6 +107,9 @@ export interface PaymentExecutionResult {
   pspReference: string | null;
   failureReason: string | null;
   rawResponse: unknown;
+  /** CPS (EFT) only — links this PaymentExecution to the CpsTransaction line item so the
+   *  inbound ACK/NACK/UNPAID pipeline can resolve status independently of the payment poller. */
+  cpsTransactionId?: string;
 }
 
 export interface CreateMandateParams {

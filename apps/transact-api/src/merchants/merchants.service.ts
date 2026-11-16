@@ -1,3 +1,4 @@
+import { Prisma } from '../../generated/prisma';
 import {
   ConflictException,
   Injectable,
@@ -46,11 +47,11 @@ export class MerchantsService {
     if (existing) {
       return this.prisma.merchantPspConfig.update({
         where: { merchantId_rail: { merchantId, rail: dto.rail } },
-        data: { config: dto.config, isActive: dto.isActive ?? true },
+        data: { config: dto.config as Prisma.InputJsonObject, isActive: dto.isActive ?? true },
       });
     }
     return this.prisma.merchantPspConfig.create({
-      data: { merchantId, rail: dto.rail, config: dto.config, isActive: dto.isActive ?? true },
+      data: { merchantId, rail: dto.rail, config: dto.config as Prisma.InputJsonObject, isActive: dto.isActive ?? true },
     });
   }
 

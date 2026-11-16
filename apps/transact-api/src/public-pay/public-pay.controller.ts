@@ -2,7 +2,6 @@ import {
   Body,
   Controller,
   Get,
-  Header,
   HttpCode,
   HttpStatus,
   Param,
@@ -12,10 +11,11 @@ import {
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { IsEnum, IsInt, IsObject, IsOptional, IsString, Length, Matches, Min } from 'class-validator';
-import { Response } from 'express';
+import type { Response } from 'express';
 import { PaymentLinksService } from '../payment-links/payment-links.service';
 import { PaymentsService } from '../payments/payments.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { assertMerchantCanTransact } from '../merchants/merchant-eligibility';
 import { ThreeDsService } from '../three-ds/three-ds.service';
 import type { IveriConfig } from '../psp/iveri/iveri.types';
 
@@ -57,6 +57,12 @@ export class PublicPayController {
       await this.prisma.paymentLink.update({ where: { id: link.id }, data: { status: 'EXPIRED' } });
       throw new UnprocessableEntityException('This payment link has expired');
     }
+    assertMerchantCanTransact(
+      await this.prisma.merchant.findUnique({
+        where: { id: link.merchantId },
+        select: { id: true, status: true, kybStatus: true },
+      }),
+    );
     return link;
   }
 

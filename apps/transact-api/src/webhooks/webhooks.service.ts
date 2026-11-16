@@ -1,3 +1,4 @@
+import { Prisma } from '../../generated/prisma';
 import { Injectable, Logger, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { createHmac, randomBytes } from 'node:crypto';
@@ -101,7 +102,7 @@ export class WebhooksService {
           endpointId: endpoint.id,
           paymentInstructionId,
           eventType,
-          payload,
+          payload: payload as Prisma.InputJsonObject,
           status: 'PENDING',
         },
       });

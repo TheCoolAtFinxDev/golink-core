@@ -104,7 +104,7 @@ describe('CpayPaymentProvider', () => {
       });
     });
 
-    it('extracts the description from a thrown axios error response body', async () => {
+    it('keeps gateway errors unresolved instead of declaring a failed payment', async () => {
       mockedAxios.post.mockRejectedValue({
         response: { data: { return: { Description: 'Timeout at gateway' } } },
         message: 'Request failed with status code 504',
@@ -112,8 +112,9 @@ describe('CpayPaymentProvider', () => {
 
       const result = await provider.execute(baseParams());
 
-      expect(result.status).toBe('FAILED');
-      expect(result.failureReason).toBe('Timeout at gateway');
+      expect(result.status).toBe('PENDING');
+      expect(result.failureReason).toContain('reconcile');
+      expect(result.rawResponse).toBeNull();
     });
   });
 

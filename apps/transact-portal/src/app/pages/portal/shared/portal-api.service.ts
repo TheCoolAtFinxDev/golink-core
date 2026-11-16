@@ -882,15 +882,55 @@ export interface AdminCreatePaymentInput {
 
 // ─── CPS Batch Types ────────────────────────────────────────────────────────
 
+export type CpsBatchStatus =
+  | 'PENDING' | 'VALIDATED' | 'FILE_GENERATED' | 'SENT' | 'ACK_RECEIVED' | 'PARTIALLY_ACCEPTED'
+  | 'REJECTED' | 'SETTLED' | 'COMPLETED' | 'FAILED' | 'RESPONSE_PROCESSING_FAILED';
+
 export interface CpsBatch {
   id: string;
   merchantId: string;
-  sequenceNumber: number;
-  status: 'DRAFT' | 'SUBMITTED' | 'ACK' | 'NACK' | 'PARTIALLY_FAILED';
-  submittedAt?: string | null;
-  acknowledgedAt?: string | null;
+  merchant?: { id: string; name: string; slug: string };
+  batchReference: string;
+  fileName: string;
+  fileSequenceNumber: number;
+  fileType: 'PAYMENTS' | 'COLLECTIONS' | 'MIXED';
+  clientProfileNumber: string;
+  totalTransactions: number;
+  totalAmount: string;
+  requestedActionDate: string;
+  status: CpsBatchStatus;
+  errorSummary?: string | null;
+  sentAt?: string | null;
+  ackReceivedAt?: string | null;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface CpsQueuedItem {
+  id: string;
+  merchantId: string;
+  merchantName: string | null;
+  paymentId: string;
+  transactionType: 'DEBIT_0000' | 'CREDIT_9999';
+  destinationBranchCode: string;
+  destinationAccount: string;
+  destinationAccountName: string;
+  amount: string;
+  actionDate: string;
+  narrative: string;
+  createdAt: string;
+}
+
+export interface CpsGenerateResult {
+  batchId: string;
+  fileName: string;
+  actionDate: string;
+  totalTransactions: number;
+  totalAmount: string;
+  status: CpsBatchStatus;
+  uploaded: boolean;
+  uploadError?: string;
+  remotePath?: string;
 }
 
 // ─── Payment Link Types ─────────────────────────────────────────────────────
@@ -1568,14 +1608,25 @@ export class PortalApiService {
     return this.http.get<CpsBatch[]>(url);
   }
 
-  uploadCpsBatch(merchantId: string, file: File): Observable<CpsBatch> {
-    const form = new FormData();
-    form.append('file', file);
-    return this.http.post<CpsBatch>(`/api/admin/cps-batches/upload?merchantId=${merchantId}`, form);
+  getCpsQueue(merchantId?: string): Observable<CpsQueuedItem[]> {
+    const url = merchantId ? `/api/admin/cps-batches/queue?merchantId=${merchantId}` : '/api/admin/cps-batches/queue';
+    return this.http.get<CpsQueuedItem[]>(url);
   }
 
-  submitCpsBatch(id: string): Observable<CpsBatch> {
-    return this.http.post<CpsBatch>(`/api/admin/cps-batches/${id}/submit`, {});
+  generateCpsBatch(body: { merchantId: string; actionDate?: string; upload: boolean }): Observable<CpsGenerateResult> {
+    return this.http.post<CpsGenerateResult>('/api/admin/cps-batches/generate', body);
+  }
+
+  submitCpsBatch(id: string): Observable<{ status: CpsBatchStatus; remotePath?: string }> {
+    return this.http.post<{ status: CpsBatchStatus; remotePath?: string }>(`/api/admin/cps-batches/${id}/submit`, {});
+  }
+
+  discardCpsBatch(id: string, reason?: string): Observable<{ batchId: string; fileName: string; requeued: number }> {
+    return this.http.post<{ batchId: string; fileName: string; requeued: number }>(`/api/admin/cps-batches/${id}/discard`, { reason });
+  }
+
+  downloadCpsBatchFile(id: string): Observable<Blob> {
+    return this.http.get(`/api/admin/cps-batches/${id}/file`, { responseType: 'blob' });
   }
 
   // ─── Payment Links ──────────────────────────────────────────────────────────

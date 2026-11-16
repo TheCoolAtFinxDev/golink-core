@@ -1,4 +1,4 @@
-import { Injectable, Logger, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createCipheriv, createDecipheriv, randomBytes, randomUUID } from 'node:crypto';
 import axios from 'axios';
@@ -368,6 +368,7 @@ export class ThreeDsService {
       paymentId: instruction.id,
       merchantId: session.merchantId,
       direction: 'DEBIT',
+      transactionType: 'CARD_CIT',
       amountMinor: Math.round(Number(session.amount) * 100),
       currency: session.currency,
       payer: instruction.payer as Record<string, unknown>,
@@ -412,9 +413,9 @@ export class ThreeDsService {
       await this.payments.settleSplits(instruction.id);
     }
 
-    await this.publisher.publishPaymentStatusChanged({
+    await this.publisher.recordPaymentOutcome({
       paymentId: instruction.id,
-      billId: null,
+      billId: session.billId ?? null,
       merchantId: session.merchantId,
       previousStatus: 'PENDING',
       newStatus,
