@@ -1,0 +1,550 @@
+{
+  "checkedAt": "2026-10-13T16:36:17.732017+02:00",
+  "scope": "Read-only local/deployment/database configuration discovery; no financial or file submissions",
+  "configuration": {
+    "environments": {
+      "production": {
+        "environmentFile": "apps/transact-api/.env",
+        "nodeEnv": "development",
+        "cps": {
+          "CPS_SFTP_HOST": {
+            "present": true
+          },
+          "CPS_SFTP_PORT": {
+            "present": true
+          },
+          "CPS_SFTP_USERNAME": {
+            "present": true
+          },
+          "CPS_SFTP_HOST_KEY_FINGERPRINT": {
+            "present": true
+          },
+          "CPS_SFTP_PRIVATE_KEY_PATH": {
+            "present": true
+          },
+          "CPS_SFTP_REMOTE_OUTBOUND_DIR": {
+            "present": true
+          },
+          "CPS_SFTP_REMOTE_INBOUND_DIR": {
+            "present": true
+          },
+          "keyPath": "/home/octoadmin/golink-secrets/cps-sftp/qa/id_ed25519",
+          "keyExists": true,
+          "fingerprintFormat": true,
+          "mode": "real",
+          "startupVerification": "true"
+        },
+        "card": {
+          "IVERI_3DS_URL": {
+            "https": true,
+            "host": "portal.nedsecure.co.za",
+            "path": "/threedsecure/EnrollmentInitial",
+            "hasQuery": false,
+            "embeddedCredentials": false
+          },
+          "CHECKOUT_RETURN_URL": {
+            "https": true,
+            "host": "transact.golink.co.ls",
+            "path": "/api/3ds/return",
+            "hasQuery": false,
+            "embeddedCredentials": false
+          },
+          "CHECKOUT_SUCCESS_URL": {
+            "https": true,
+            "host": "transact.golink.co.ls",
+            "path": "/pay/success",
+            "hasQuery": false,
+            "embeddedCredentials": false
+          },
+          "CHECKOUT_FAIL_URL": {
+            "https": true,
+            "host": "transact.golink.co.ls",
+            "path": "/pay/failed",
+            "hasQuery": false,
+            "embeddedCredentials": false
+          },
+          "sessionEncryptionKeyValid": true
+        },
+        "providers": [
+          {
+            "rowId": "c4956302-2106-47d3-90bf-c2d23ddd2f78",
+            "merchantId": "fe5496a7-6180-4375-9548-00b0e56413f8",
+            "rail": "CARD",
+            "active": true,
+            "missingFields": [],
+            "mode": "LIVE",
+            "endpoint": {
+              "https": true,
+              "host": "portal.nedsecure.co.za",
+              "path": "/api/transactions",
+              "hasQuery": false,
+              "embeddedCredentials": false
+            },
+            "applicationIdsGuidShaped": true,
+            "citEqualsMit": false,
+            "matchesLegacyProduction": {
+              "certId": true,
+              "cit": true,
+              "mit": true,
+              "profile": true
+            }
+          },
+          {
+            "rowId": "2cb0aec2-954d-4520-9e2b-523b2eb47e34",
+            "merchantId": "aa45c940-ce22-482d-93af-d033eb6c4d75",
+            "rail": "EFT",
+            "active": true,
+            "missingFields": [],
+            "profileFitsField": true,
+            "accountValid": true,
+            "chargesAccountValid": true,
+            "indicatorValid": true,
+            "filenamePrefixSafe": true
+          }
+        ]
+      },
+      "qa": {
+        "environmentFile": "apps/transact-api/.env.sandbox",
+        "nodeEnv": "sandbox",
+        "cps": {
+          "CPS_SFTP_HOST": {
+            "present": false
+          },
+          "CPS_SFTP_PORT": {
+            "present": true
+          },
+          "CPS_SFTP_USERNAME": {
+            "present": true
+          },
+          "CPS_SFTP_HOST_KEY_FINGERPRINT": {
+            "present": false
+          },
+          "CPS_SFTP_PRIVATE_KEY_PATH": {
+            "present": true
+          },
+          "CPS_SFTP_REMOTE_OUTBOUND_DIR": {
+            "present": true
+          },
+          "CPS_SFTP_REMOTE_INBOUND_DIR": {
+            "present": true
+          },
+          "keyPath": "/secrets/cps-sftp/qa/id_ed25519",
+          "keyExists": false,
+          "fingerprintFormat": false,
+          "mode": "real",
+          "startupVerification": "true"
+        },
+        "card": {
+          "IVERI_3DS_URL": {
+            "https": true,
+            "host": "portal.nedsecure.co.za",
+            "path": "/threedsecure/EnrollmentInitial",
+            "hasQuery": false,
+            "embeddedCredentials": false
+          },
+          "CHECKOUT_RETURN_URL": {
+            "https": true,
+            "host": "sandbox.transact.golink.co.ls",
+            "path": "/api/3ds/return",
+            "hasQuery": false,
+            "embeddedCredentials": false
+          },
+          "CHECKOUT_SUCCESS_URL": {
+            "https": true,
+            "host": "sandbox.transact.golink.co.ls",
+            "path": "/pay/success",
+            "hasQuery": false,
+            "embeddedCredentials": false
+          },
+          "CHECKOUT_FAIL_URL": {
+            "https": true,
+            "host": "sandbox.transact.golink.co.ls",
+            "path": "/pay/failed",
+            "hasQuery": false,
+            "embeddedCredentials": false
+          },
+          "sessionEncryptionKeyValid": true
+        },
+        "providers": [
+          {
+            "rowId": "ed772ada-900f-46a7-8880-f1bfbbb8eaf5",
+            "merchantId": "3a420a52-f02d-4d66-81cd-85e69feacdb5",
+            "rail": "CARD",
+            "active": true,
+            "missingFields": [],
+            "mode": "TEST",
+            "endpoint": {
+              "https": true,
+              "host": "portal.iveri.net",
+              "path": "/Lite/Transactions/Execute.aspx",
+              "hasQuery": false,
+              "embeddedCredentials": false
+            },
+            "applicationIdsGuidShaped": false,
+            "citEqualsMit": false,
+            "matchesLegacyProduction": {
+              "certId": false,
+              "cit": false,
+              "mit": false,
+              "profile": false
+            }
+          },
+          {
+            "rowId": "6e682814-a5f1-4ddc-aabf-7d3f53f5ea51",
+            "merchantId": "68711e34-ec5d-4a2c-93a7-8184fc3dc126",
+            "rail": "CARD",
+            "active": true,
+            "missingFields": [],
+            "mode": "TEST",
+            "endpoint": {
+              "https": true,
+              "host": "portal.iveri.net",
+              "path": "/Lite/Transactions/Execute.aspx",
+              "hasQuery": false,
+              "embeddedCredentials": false
+            },
+            "applicationIdsGuidShaped": false,
+            "citEqualsMit": false,
+            "matchesLegacyProduction": {
+              "certId": false,
+              "cit": false,
+              "mit": false,
+              "profile": false
+            }
+          },
+          {
+            "rowId": "4271c9d9-60b6-4a10-8909-d4d8e5781a9d",
+            "merchantId": "3a420a52-f02d-4d66-81cd-85e69feacdb5",
+            "rail": "EFT",
+            "active": true,
+            "missingFields": [],
+            "profileFitsField": true,
+            "accountValid": true,
+            "chargesAccountValid": true,
+            "indicatorValid": true,
+            "filenamePrefixSafe": true
+          }
+        ]
+      }
+    },
+    "crossEnvironment": {
+      "databaseDistinct": true,
+      "cardSessionKeysDistinct": true,
+      "cpsUserDistinct": false,
+      "qaPrivateKeyIsProductionEnvKey": true,
+      "cpsProfilesShared": false,
+      "cardIdsShared": false
+    },
+    "keys": {
+      "qa": {
+        "exists": true,
+        "permissions": "600",
+        "parseable": true,
+        "matchesPublicFile": true
+      },
+      "prod": {
+        "exists": true,
+        "permissions": "600",
+        "parseable": true,
+        "matchesPublicFile": true
+      }
+    },
+    "legacy": {
+      "keys": [
+        {
+          "key": "IVERI_URL",
+          "present": true
+        },
+        {
+          "key": "IVERI_MODE",
+          "present": true
+        },
+        {
+          "key": "IVERI_3DS_URL",
+          "present": true
+        },
+        {
+          "key": "CERT_ID_PROD",
+          "present": true
+        },
+        {
+          "key": "APP_ID_CIT_PROD",
+          "present": true
+        },
+        {
+          "key": "APP_ID_MIT_PROD",
+          "present": true
+        },
+        {
+          "key": "DEFAULT_MERCHANT_PROFILE_ID",
+          "present": true
+        },
+        {
+          "key": "IVERI_RECURRING_CARDHOLDER_PRESENCE",
+          "present": true
+        },
+        {
+          "key": "IVERI_RECURRING_PAN_FORMAT",
+          "present": true
+        },
+        {
+          "key": "IVERI_RECURRING_PROFILE_OVERRIDES",
+          "present": false
+        }
+      ]
+    },
+    "runtime": []
+  },
+  "containers": [
+    {
+      "container": "/transact-api",
+      "state": "exited",
+      "nodeEnv": "production",
+      "workdir": "/workspace",
+      "mounts": [
+        {
+          "source": "/home/developer/golink-suite",
+          "destination": "/workspace",
+          "readOnly": false
+        }
+      ],
+      "providerFields": [
+        {
+          "field": "IVERI_3DS_URL",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CHECKOUT_RETURN_URL",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CHECKOUT_SUCCESS_URL",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CHECKOUT_FAIL_URL",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CARD_SESSION_ENCRYPTION_KEY",
+          "present": true,
+          "matchesWorkspace": true
+        }
+      ],
+      "databaseHost": "pg",
+      "databasePath": "/golink_transact",
+      "databaseMatchesWorkspace": false
+    },
+    {
+      "container": "/transact-api-sandbox",
+      "state": "exited",
+      "nodeEnv": "sandbox",
+      "workdir": "/workspace",
+      "mounts": [
+        {
+          "source": "/home/octoadmin/golink-secrets",
+          "destination": "/secrets",
+          "readOnly": true
+        },
+        {
+          "source": "/home/developer/golink-suite",
+          "destination": "/workspace",
+          "readOnly": false
+        }
+      ],
+      "providerFields": [
+        {
+          "field": "IVERI_3DS_URL",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CPS_SFTP_USERNAME",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CPS_SFTP_HOST_KEY_FINGERPRINT",
+          "present": true,
+          "matchesWorkspace": false
+        },
+        {
+          "field": "CPS_POLL_CRON",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CHECKOUT_SUCCESS_URL",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CPS_SFTP_HOST",
+          "present": true,
+          "matchesWorkspace": false
+        },
+        {
+          "field": "CPS_SFTP_REMOTE_INBOUND_DIR",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CPS_LOCAL_ARCHIVE_DIR",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CPS_SFTP_VERIFY_ON_STARTUP",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CHECKOUT_RETURN_URL",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CHECKOUT_FAIL_URL",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CARD_SESSION_ENCRYPTION_KEY",
+          "present": true,
+          "matchesWorkspace": false
+        },
+        {
+          "field": "CPS_SFTP_MODE",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CPS_SFTP_PRIVATE_KEY_PATH",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CPS_SFTP_PORT",
+          "present": true,
+          "matchesWorkspace": true
+        },
+        {
+          "field": "CPS_SFTP_REMOTE_OUTBOUND_DIR",
+          "present": true,
+          "matchesWorkspace": true
+        }
+      ],
+      "CPS_SFTP_PRIVATE_KEY_PATH": "/secrets/cps-sftp/qa/id_ed25519",
+      "CPS_SFTP_MODE": "real",
+      "CPS_SFTP_VERIFY_ON_STARTUP": "true",
+      "databaseHost": "pg",
+      "databasePath": "/golink_transact_sandbox",
+      "databaseMatchesWorkspace": false
+    }
+  ],
+  "effectiveConnectivity": [
+    {
+      "environment": "Production",
+      "keyAccessibleViaMount": false,
+      "cps": {
+        "blocker": "Configured absolute key path is not covered by any container mount"
+      },
+      "urls": {
+        "IVERI_3DS_URL": {
+          "tls": true,
+          "status": 405
+        },
+        "CHECKOUT_RETURN_URL": {
+          "tls": false,
+          "error": "ENOTFOUND"
+        },
+        "CHECKOUT_SUCCESS_URL": {
+          "tls": false,
+          "error": "ENOTFOUND"
+        },
+        "CHECKOUT_FAIL_URL": {
+          "tls": false,
+          "error": "ENOTFOUND"
+        }
+      }
+    },
+    {
+      "environment": "QA",
+      "keyAccessibleViaMount": true,
+      "cps": {
+        "authenticated": true,
+        "directories": {
+          "outbound": "exists and listing permitted",
+          "inbound": "exists and listing permitted",
+          "ACK": "exists and listing permitted",
+          "NACK": "exists and listing permitted",
+          "UNPAID": "exists and listing permitted",
+          "STATEMENT": "exists and listing permitted"
+        },
+        "pinnedHostVerified": true
+      },
+      "urls": {
+        "IVERI_3DS_URL": {
+          "tls": true,
+          "status": 405
+        },
+        "CHECKOUT_RETURN_URL": {
+          "tls": false,
+          "error": "ENOTFOUND"
+        },
+        "CHECKOUT_SUCCESS_URL": {
+          "tls": false,
+          "error": "ENOTFOUND"
+        },
+        "CHECKOUT_FAIL_URL": {
+          "tls": false,
+          "error": "ENOTFOUND"
+        }
+      }
+    },
+    {
+      "providerEndpoint": "portal.nedsecure.co.za/api/transactions",
+      "result": {
+        "tls": true,
+        "status": 405
+      }
+    },
+    {
+      "providerEndpoint": "portal.iveri.net/Lite/Transactions/Execute.aspx",
+      "result": {
+        "tls": true,
+        "status": 404
+      }
+    }
+  ],
+  "documentedAccountChecks": [
+    {
+      "environment": "QA",
+      "documentedHostMatchesPinnedHost": true,
+      "authenticated": false,
+      "errorCategory": "ERR_GENERIC_CLIENT",
+      "authenticationRejected": true,
+      "pinnedHostVerified": true
+    },
+    {
+      "environment": "Production",
+      "documentedHostMatchesPinnedHost": true,
+      "authenticated": false,
+      "errorCategory": "ERR_GENERIC_CLIENT",
+      "authenticationRejected": true,
+      "pinnedHostVerified": true
+    }
+  ],
+  "additionalFindings": {
+    "qaCardIdentifiers": "Both QA CARD rows have placeholder-marked certificate, CIT, MIT and merchant-profile identifiers.",
+    "productionContainerKeyPathExists": false,
+    "cpsKeysDistinct": true,
+    "cpsFilenameAssignment": "Both onboarding documents explicitly mark file naming as PLACEHOLDER - NOT CONFIRMED.",
+    "cpsArchivesPersistent": false,
+    "checkoutDns": "A, AAAA and CNAME queries returned ENOTFOUND for production and sandbox checkout domains from this host."
+  }
+}

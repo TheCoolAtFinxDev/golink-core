@@ -1,0 +1,52 @@
+[
+  {
+    "at": "2026-10-13T12:58:58.228Z",
+    "provider": "MPESA",
+    "scenario": "c2b",
+    "status": "FAILED",
+    "pspReference": null,
+    "failureReason": "Request failed with status code 401",
+    "providerCode": null,
+    "providerDescription": null
+  },
+  {
+    "at": "2026-10-13T12:58:58.285Z",
+    "provider": "MPESA",
+    "scenario": "c2b-invalid-msisdn",
+    "status": "FAILED",
+    "pspReference": null,
+    "failureReason": "Request failed with status code 401",
+    "providerCode": null,
+    "providerDescription": null
+  },
+  {
+    "at": "2026-10-13T12:58:58.332Z",
+    "provider": "MPESA",
+    "scenario": "b2c",
+    "status": "FAILED",
+    "pspReference": null,
+    "failureReason": "Request failed with status code 401",
+    "providerCode": null,
+    "providerDescription": null
+  },
+  {
+    "at": "2026-10-13T12:58:58.384Z",
+    "provider": "MPESA",
+    "scenario": "query-status-unknown",
+    "status": "PENDING",
+    "pspReference": "NOSUCHTX0001",
+    "failureReason": null,
+    "providerCode": null,
+    "providerDescription": null
+  },
+  {
+    "at": "2026-10-13T12:58:58.467Z",
+    "provider": "ECOCASH",
+    "scenario": "check-unknown",
+    "status": "PENDING",
+    "pspReference": "GLNK-NOSUCH38385",
+    "failureReason": null,
+    "providerCode": null,
+    "providerDescription": null
+  }
+]

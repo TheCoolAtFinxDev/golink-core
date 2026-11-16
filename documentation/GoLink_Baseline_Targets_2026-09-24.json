@@ -1,0 +1,154 @@
+{
+  "commit": "afbe9e89d11b83d3d82f062fca8f80c06ff0ec6d",
+  "environment": "isolated source snapshot with shared installed third-party packages; no application env files; Node 24.12.0/npm 11.7.0",
+  "checks": [
+    {
+      "task": "domain-events:build",
+      "baseline": "passed"
+    },
+    {
+      "task": "vetx-client:build",
+      "baseline": "passed"
+    },
+    {
+      "task": "domain-events:typecheck",
+      "baseline": "passed"
+    },
+    {
+      "task": "vetx-client:typecheck",
+      "baseline": "passed"
+    },
+    {
+      "task": "transact-client:build",
+      "baseline": "passed"
+    },
+    {
+      "task": "domain-events:lint",
+      "baseline": "passed"
+    },
+    {
+      "task": "vetx-client:lint",
+      "baseline": "passed"
+    },
+    {
+      "task": "collect-api:lint",
+      "baseline": "failed"
+    },
+    {
+      "task": "transact-api:lint",
+      "baseline": "failed"
+    },
+    {
+      "task": "collect-portal:typecheck",
+      "baseline": "failed"
+    },
+    {
+      "task": "collect-portal:build:production",
+      "baseline": "failed"
+    },
+    {
+      "task": "collect-portal:lint",
+      "baseline": "passed"
+    },
+    {
+      "task": "collect-portal:test",
+      "baseline": "failed"
+    },
+    {
+      "task": "transact-portal:typecheck",
+      "baseline": "passed"
+    },
+    {
+      "task": "transact-portal:build:development",
+      "baseline": "passed"
+    },
+    {
+      "task": "transact-portal:lint",
+      "baseline": "failed"
+    },
+    {
+      "task": "transact-api:build",
+      "baseline": "passed"
+    },
+    {
+      "task": "transact-api:test",
+      "baseline": "failed"
+    },
+    {
+      "task": "collect-api:build",
+      "baseline": "passed"
+    },
+    {
+      "task": "collect-api:test",
+      "baseline": "failed"
+    },
+    {
+      "task": "transact-portal:test",
+      "baseline": "failed"
+    },
+    {
+      "task": "collect-api:typecheck",
+      "baseline": "failed"
+    },
+    {
+      "task": "transact-api:typecheck",
+      "baseline": "failed"
+    },
+    {
+      "task": "vetx-portal:build:production",
+      "baseline": "passed"
+    },
+    {
+      "task": "vetx-api:lint",
+      "baseline": "failed"
+    },
+    {
+      "task": "vetx-portal:typecheck",
+      "baseline": "failed"
+    },
+    {
+      "task": "vetx-portal:test",
+      "baseline": "failed"
+    },
+    {
+      "task": "identity-api:build",
+      "baseline": "failed"
+    },
+    {
+      "task": "identity-api:typecheck",
+      "baseline": "failed"
+    },
+    {
+      "task": "vetx-portal:lint",
+      "baseline": "failed"
+    },
+    {
+      "task": "identity-api:test",
+      "baseline": "failed"
+    },
+    {
+      "task": "identity-api:lint",
+      "baseline": "passed"
+    },
+    {
+      "task": "transact-client:lint",
+      "baseline": "passed"
+    },
+    {
+      "task": "vetx-api:test",
+      "baseline": "passed"
+    },
+    {
+      "task": "vetx-api:build",
+      "baseline": "passed"
+    },
+    {
+      "task": "transact-client:typecheck",
+      "baseline": "passed"
+    },
+    {
+      "task": "vetx-api:typecheck",
+      "baseline": "passed"
+    }
+  ]
+}

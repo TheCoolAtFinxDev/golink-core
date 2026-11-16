@@ -179,6 +179,8 @@ SubscriptionsService.runDue()
 
 Sandbox PSP credentials are configured per merchant in `MerchantPspConfig` — set `mode: TEST` for iVeri, point to UAT endpoints for EcoCash and M-PESA. No production data is accessible from sandbox.
 
+The sandbox process must run with `NODE_ENV=sandbox` so it loads `apps/transact-api/.env.sandbox`. Both hosted environments deliver CPS files over SFTP: sandbox sends through the QA account and production through the live account. Transact fails at startup if either hosted environment is configured with `CPS_SFTP_MODE=mock`. Sandbox must also use an isolated Redis database or service, for example `redis://golink-redis:6379/1`, while production uses database `0`. This prevents sandbox payment events from reaching production consumers. Container-injected variables take precedence over the file, so deployment configuration must preserve those values.
+
 ---
 
 ## Who Connects to It
