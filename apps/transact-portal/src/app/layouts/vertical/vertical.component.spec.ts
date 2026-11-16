@@ -14,6 +14,12 @@ describe('VerticalComponent', () => {
   });
 
   beforeEach(() => {
+    // The component drives the #preloader element that index.html provides.
+    if (!document.getElementById('preloader')) {
+      const preloader = document.createElement('div');
+      preloader.id = 'preloader';
+      document.body.appendChild(preloader);
+    }
     fixture = TestBed.createComponent(VerticalComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

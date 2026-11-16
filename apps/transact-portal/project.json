@@ -107,7 +107,8 @@
     "test": {
       "executor": "@angular/build:unit-test",
       "options": {
-        "watch": false
+        "watch": false,
+        "setupFiles": ["apps/transact-portal/src/test-setup.ts"]
       }
     },
     "serve-static": {
@@ -118,6 +119,23 @@
         "port": 4200,
         "staticFilePath": "dist/apps/transact-portal/browser",
         "spa": true
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{workspaceRoot}/tsconfig.base.json",
+        "{projectRoot}/tsconfig*.json",
+        "{projectRoot}/src/**/*.ts"
+      ],
+      "options": {
+        "cwd": "apps/transact-portal",
+        "commands": [
+          "tsc --noEmit -p tsconfig.app.json",
+          "tsc --noEmit -p tsconfig.spec.json"
+        ],
+        "parallel": false
       }
     }
   }
