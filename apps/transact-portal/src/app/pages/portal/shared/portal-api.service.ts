@@ -23,15 +23,76 @@ export interface ApiClient {
   createdAt: string;
 }
 
+export type MerchantKybStatus = 'NOT_STARTED' | 'PENDING' | 'IN_REVIEW' | 'APPROVED' | 'REJECTED';
+
 export interface Merchant {
   id: string;
   name: string;
   slug: string;
   status: 'ACTIVE' | 'SUSPENDED';
+  kybStatus?: MerchantKybStatus;
+  kybReason?: string | null;
+  kybDecidedAt?: string | null;
+  vetxCaseId?: string | null;
   createdAt: string;
   updatedAt: string;
   pspConfigs?: MerchantPspConfig[];
   apiClients?: ApiClient[];
+}
+
+export type KybEntityType = 'SOLE_TRADER' | 'COMPANY' | 'TRUST' | 'PARTNERSHIP';
+export type KybRequirementLevel = 'NOT_REQUIRED' | 'OPTIONAL' | 'MANDATORY_NON_BLOCKING' | 'MANDATORY_BLOCKING';
+
+export interface KybCaseDocument {
+  id: string;
+  documentType: string;
+  label: string | null;
+  level: KybRequirementLevel;
+  status: 'REQUIRED' | 'SUBMITTED' | 'VERIFIED' | 'REJECTED';
+  fileRef: string | null;
+  notes: string | null;
+  submittedAt: string | null;
+  reviewedAt: string | null;
+}
+
+export interface KybCaseDecision {
+  id: string;
+  decision: 'APPROVE' | 'REJECT' | 'MANUAL_REVIEW';
+  reason: string | null;
+  actorType: string;
+  outstanding: { documentType: string; label: string | null }[] | null;
+  createdAt: string;
+}
+
+export interface MerchantKyb {
+  id: string;
+  name: string;
+  kybStatus: MerchantKybStatus;
+  vetxCaseId: string | null;
+  kybReason: string | null;
+  kybDecidedAt: string | null;
+  vetxCase: {
+    id: string;
+    status: string;
+    kybEntityType: KybEntityType | null;
+    tier?: { code: string; name: string } | null;
+    documents?: KybCaseDocument[];
+    decisions?: KybCaseDecision[];
+    createdAt: string;
+  } | null;
+  vetxError?: string;
+}
+
+export interface StartKybRequest {
+  entityType: KybEntityType;
+  tierCode?: string;
+  registeredName: string;
+  tradingName?: string;
+  registrationNumber?: string;
+  taxNumber?: string;
+  address?: string;
+  contactEmail?: string;
+  contactPhone?: string;
 }
 
 export interface PagedResponse<T> {
@@ -1560,6 +1621,24 @@ export class PortalApiService {
 
   updateMerchant(id: string, dto: { name?: string }): Observable<Merchant> {
     return this.http.patch<Merchant>(`/api/merchants/${id}`, dto);
+  }
+
+  // ─── Merchant KYB (Golink VetX) ─────────────────────────────────────────────
+
+  getMerchantKyb(merchantId: string): Observable<MerchantKyb> {
+    return this.http.get<MerchantKyb>(`/api/merchants/${merchantId}/kyb`);
+  }
+
+  startMerchantKyb(merchantId: string, dto: StartKybRequest): Observable<MerchantKyb> {
+    return this.http.post<MerchantKyb>(`/api/merchants/${merchantId}/kyb`, dto);
+  }
+
+  submitMerchantKybDocument(merchantId: string, documentType: string, dto: { fileRef: string; notes?: string }): Observable<KybCaseDocument> {
+    return this.http.post<KybCaseDocument>(`/api/merchants/${merchantId}/kyb/documents/${documentType}`, dto);
+  }
+
+  syncMerchantKyb(merchantId: string): Observable<MerchantKyb> {
+    return this.http.post<MerchantKyb>(`/api/merchants/${merchantId}/kyb/sync`, {});
   }
 
   generateMerchantApiKey(merchantId: string, dto: { name: string; sourceSystem: string }): Observable<{ client: ApiClient; rawKey: string }> {

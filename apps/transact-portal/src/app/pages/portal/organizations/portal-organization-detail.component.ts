@@ -8,6 +8,7 @@ import {
   MerchantPspConfig,
   PortalApiService,
 } from '../shared/portal-api.service';
+import { kybBadgeClass } from './portal-merchant-kyb.component';
 
 @Component({
   selector: 'app-portal-organization-detail',
@@ -22,6 +23,7 @@ export class PortalOrganizationDetailComponent implements OnInit {
     { id: 'psp-rails', label: 'PSP Rails' },
     { id: 'api-keys', label: 'API Keys' },
     { id: 'payment-links', label: 'Payment Links' },
+    { id: 'kyb', label: 'KYB' },
   ] as const;
 
   loading = true;
@@ -331,6 +333,8 @@ export class PortalOrganizationDetailComponent implements OnInit {
       .map((p) => p[0]?.toUpperCase() ?? '')
       .join('');
   }
+
+  readonly kybBadgeClass = kybBadgeClass;
 
   statusBadgeClass(status: string): string {
     return status === 'ACTIVE' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger';

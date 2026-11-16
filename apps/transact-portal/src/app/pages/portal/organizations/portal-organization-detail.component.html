@@ -19,6 +19,7 @@
             </div>
             <div class="d-flex gap-2 mt-2">
               <span class="badge rounded-pill" [ngClass]="statusBadgeClass(merchant!.status)">{{ merchant!.status }}</span>
+              <span class="badge rounded-pill" [ngClass]="kybBadgeClass(merchant!.kybStatus)" title="KYB status (Golink VetX)">KYB: {{ merchant!.kybStatus ?? 'NOT_STARTED' }}</span>
             </div>
           </div>
           <div class="ms-auto d-flex gap-2 align-items-start flex-wrap">
@@ -99,6 +100,11 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Tab: KYB -->
+  <div *ngIf="activeTab === 'kyb'" class="mt-4">
+    <app-portal-merchant-kyb [merchantId]="merchantId" [merchantName]="merchant!.name" (changed)="loadMerchant()"></app-portal-merchant-kyb>
   </div>
 
   <!-- Tab: PSP Rails -->

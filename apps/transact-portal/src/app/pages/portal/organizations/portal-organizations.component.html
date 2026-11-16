@@ -67,6 +67,7 @@
               <th>Merchant</th>
               <th>Slug</th>
               <th>Status</th>
+              <th>KYB</th>
               <th>Created</th>
               <th class="text-end">Actions</th>
             </tr>
@@ -81,6 +82,9 @@
               <td>
                 <span class="badge" [ngClass]="statusBadgeClass(merchant.status)">{{ merchant.status }}</span>
               </td>
+              <td>
+                <span class="badge" [ngClass]="kybBadgeClass(merchant.kybStatus)">{{ merchant.kybStatus ?? 'NOT_STARTED' }}</span>
+              </td>
               <td class="text-muted small">{{ merchant.createdAt | date:'mediumDate' }}</td>
               <td class="text-end">
                 <button type="button" class="btn btn-sm btn-outline-secondary" (click)="$event.stopPropagation(); openMerchant(merchant)">
@@ -89,7 +93,7 @@
               </td>
             </tr>
             <tr *ngIf="!filteredMerchants.length">
-              <td colspan="5" class="text-center text-muted py-4">
+              <td colspan="6" class="text-center text-muted py-4">
                 No merchants found.
               </td>
             </tr>

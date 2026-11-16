@@ -1,0 +1,174 @@
+<div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+
+<div *ngIf="loading && !kyb" class="text-muted py-4 text-center">Loading KYB…</div>
+
+<ng-container *ngIf="kyb as k">
+  <div class="card">
+    <div class="card-header d-flex align-items-center gap-2 flex-wrap">
+      <h6 class="mb-0">KYB status</h6>
+      <span class="badge rounded-pill" [ngClass]="statusBadgeClass(k.kybStatus)">{{ k.kybStatus }}</span>
+      <div class="ms-auto d-flex gap-2">
+        <button *ngIf="k.vetxCaseId" type="button" class="btn btn-sm btn-soft-secondary" [disabled]="saving" (click)="sync()">
+          <i class="ri-refresh-line align-bottom me-1"></i> Re-sync from VetX
+        </button>
+        <button *ngIf="canStart && !showStartForm" type="button" class="btn btn-sm btn-primary" (click)="openStartForm()">
+          {{ k.kybStatus === 'REJECTED' ? 'Re-apply (new case)' : 'Open KYB case' }}
+        </button>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="mb-2" *ngIf="k.kybStatus !== 'APPROVED'">
+        <i class="ri-error-warning-line text-warning me-1"></i>
+        This merchant can't take live payments until KYB is approved in VetX.
+      </p>
+      <table class="table table-borderless table-sm mb-0">
+        <tbody>
+          <tr *ngIf="k.vetxCaseId">
+            <th class="w-25 text-muted fw-normal">VetX case</th>
+            <td><code class="small">{{ k.vetxCaseId }}</code></td>
+          </tr>
+          <tr *ngIf="k.vetxCase?.kybEntityType">
+            <th class="text-muted fw-normal">Entity type</th>
+            <td>{{ k.vetxCase?.kybEntityType }}</td>
+          </tr>
+          <tr *ngIf="k.vetxCase?.tier">
+            <th class="text-muted fw-normal">Tier</th>
+            <td>{{ k.vetxCase?.tier?.name }} ({{ k.vetxCase?.tier?.code }})</td>
+          </tr>
+          <tr *ngIf="k.kybDecidedAt">
+            <th class="text-muted fw-normal">Decided</th>
+            <td>{{ k.kybDecidedAt | date:'medium' }}</td>
+          </tr>
+          <tr *ngIf="k.kybReason">
+            <th class="text-muted fw-normal">Reason</th>
+            <td>{{ k.kybReason }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="alert alert-warning mt-3 mb-0" *ngIf="k.vetxError">
+        VetX is unreachable right now ({{ k.vetxError }}). Status shown is Transact's last known state.
+      </div>
+    </div>
+  </div>
+
+  <!-- Open / re-apply -->
+  <div class="card mt-3" *ngIf="showStartForm">
+    <div class="card-header"><h6 class="mb-0">Open KYB case</h6></div>
+    <div class="card-body">
+      <form [formGroup]="startForm" (ngSubmit)="start()">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label">Entity type</label>
+            <select class="form-select" formControlName="entityType">
+              <option *ngFor="let t of entityTypes" [value]="t.id">{{ t.label }}</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Tier code <span class="text-muted">(optional)</span></label>
+            <input class="form-control" formControlName="tierCode" placeholder="e.g. TIER_1" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Registered name</label>
+            <input class="form-control" formControlName="registeredName"
+              [class.is-invalid]="startForm.controls.registeredName.touched && startForm.controls.registeredName.invalid" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Trading name</label>
+            <input class="form-control" formControlName="tradingName" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Registration number</label>
+            <input class="form-control" formControlName="registrationNumber" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Tax number</label>
+            <input class="form-control" formControlName="taxNumber" />
+          </div>
+          <div class="col-md-12">
+            <label class="form-label">Address</label>
+            <input class="form-control" formControlName="address" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Contact email</label>
+            <input class="form-control" type="email" formControlName="contactEmail"
+              [class.is-invalid]="startForm.controls.contactEmail.touched && startForm.controls.contactEmail.invalid" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Contact phone</label>
+            <input class="form-control" formControlName="contactPhone" />
+          </div>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+          <button type="submit" class="btn btn-primary" [disabled]="saving">{{ saving ? 'Opening…' : 'Open case in VetX' }}</button>
+          <button type="button" class="btn btn-light" (click)="showStartForm = false">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Checklist -->
+  <div class="card mt-3" *ngIf="k.vetxCase">
+    <div class="card-header d-flex align-items-center">
+      <h6 class="mb-0">Document checklist</h6>
+      <span class="ms-auto small text-muted" *ngIf="blockingOutstanding.length">
+        {{ blockingOutstanding.length }} blocking document(s) still to verify
+      </span>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-nowrap align-middle mb-0">
+          <thead class="table-light">
+            <tr><th>Document</th><th>Level</th><th>Status</th><th>Reference</th><th class="text-end"></th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let d of k.vetxCase.documents ?? []">
+              <td>{{ d.label || d.documentType }}</td>
+              <td class="text-muted small">{{ levelLabel(d.level) }}</td>
+              <td><span class="badge" [ngClass]="docBadgeClass(d.status)">{{ d.status }}</span></td>
+              <td class="small text-truncate" style="max-width: 16rem">{{ d.fileRef || '—' }}</td>
+              <td class="text-end">
+                <ng-container *ngIf="(d.status === 'REQUIRED' || d.status === 'REJECTED') && k.kybStatus !== 'APPROVED' && k.kybStatus !== 'REJECTED'">
+                  <div *ngIf="submittingFor === d.documentType" class="d-flex gap-2 justify-content-end">
+                    <input class="form-control form-control-sm" style="width: 14rem" [(ngModel)]="fileRef" placeholder="File URL / storage reference" />
+                    <input class="form-control form-control-sm" style="width: 10rem" [(ngModel)]="fileNotes" placeholder="Notes" />
+                    <button type="button" class="btn btn-sm btn-primary" [disabled]="saving || !fileRef.trim()" (click)="submitDocument(d.documentType)">Submit</button>
+                    <button type="button" class="btn btn-sm btn-light" (click)="submittingFor = null">Cancel</button>
+                  </div>
+                  <button *ngIf="submittingFor !== d.documentType" type="button" class="btn btn-sm btn-soft-primary" (click)="beginSubmit(d.documentType)">Submit document</button>
+                </ng-container>
+              </td>
+            </tr>
+            <tr *ngIf="!(k.vetxCase.documents ?? []).length">
+              <td colspan="5" class="text-muted text-center py-3">No checklist on this case. Configure document requirements for this entity type in VetX.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card-footer small text-muted">
+      Documents are reviewed and the case is decided in VetX. Once VetX decides, this merchant's KYB status updates automatically.
+    </div>
+  </div>
+
+  <!-- Decision history -->
+  <div class="card mt-3" *ngIf="k.vetxCase?.decisions?.length">
+    <div class="card-header"><h6 class="mb-0">Decision history</h6></div>
+    <div class="card-body p-0">
+      <table class="table align-middle mb-0">
+        <thead class="table-light"><tr><th>When</th><th>Decision</th><th>By</th><th>Reason</th><th>Outstanding</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let dec of k.vetxCase!.decisions">
+            <td class="text-muted small">{{ dec.createdAt | date:'short' }}</td>
+            <td>{{ dec.decision }}</td>
+            <td class="small">{{ dec.actorType }}</td>
+            <td>{{ dec.reason || '—' }}</td>
+            <td class="small text-muted">
+              <span *ngFor="let o of dec.outstanding ?? []; let last = last">{{ o.label || o.documentType }}{{ last ? '' : ', ' }}</span>
+              <span *ngIf="!dec.outstanding?.length">—</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ng-container>

@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Merchant, PortalApiService } from '../shared/portal-api.service';
 import { PortalOrganizationCreateWizardComponent } from './portal-organization-create-wizard.component';
+import { kybBadgeClass } from './portal-merchant-kyb.component';
 
 @Component({
   selector: 'app-portal-organizations',
@@ -71,6 +72,8 @@ export class PortalOrganizationsComponent implements OnInit {
   get activeCount(): number {
     return this.merchants.filter((m) => m.status === 'ACTIVE').length;
   }
+
+  readonly kybBadgeClass = kybBadgeClass;
 
   statusBadgeClass(status: string): string {
     return status === 'ACTIVE' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger';

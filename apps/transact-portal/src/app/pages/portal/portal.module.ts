@@ -9,6 +9,7 @@ import { PortalRoutingModule } from './portal-routing.module';
 import { PortalDashboardComponent } from './dashboard/portal-dashboard.component';
 import { PortalOrganizationsComponent } from './organizations/portal-organizations.component';
 import { PortalOrganizationDetailComponent } from './organizations/portal-organization-detail.component';
+import { PortalMerchantKybComponent } from './organizations/portal-merchant-kyb.component';
 import { PortalOrganizationCreateWizardComponent } from './organizations/portal-organization-create-wizard.component';
 import { PortalOrganizationWorkspaceModalComponent } from './organizations/portal-organization-workspace-modal.component';
 import { PortalPaymentsComponent } from './payments/portal-payments.component';
@@ -27,6 +28,7 @@ import { PortalApprovalsComponent } from './approvals/portal-approvals.component
     PortalDashboardComponent,
     PortalOrganizationsComponent,
     PortalOrganizationDetailComponent,
+    PortalMerchantKybComponent,
     PortalOrganizationCreateWizardComponent,
     PortalOrganizationWorkspaceModalComponent,
     PortalPaymentsComponent,
