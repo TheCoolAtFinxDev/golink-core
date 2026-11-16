@@ -15,6 +15,7 @@ export const MERCHANT_NAV: MerchantNavItem[] = [
   { path: '/merchant', label: 'Dashboard', icon: 'ri-dashboard-line' },
   { path: '/merchant/payments', label: 'Payments', icon: 'ri-exchange-dollar-line' },
   { path: '/merchant/developers', label: 'Developers', icon: 'ri-code-s-slash-line' },
+  { path: '/merchant/team', label: 'Team', icon: 'ri-team-line' },
 ];
 
 @Component({

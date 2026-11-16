@@ -22,6 +22,6 @@ import { requiredSecret } from '../common/required-secret';
   ],
   controllers: [MerchantAuthController],
   providers: [MerchantAuthService, MerchantJwtStrategy, MerchantJwtGuard],
-  exports: [MerchantJwtGuard, MerchantJwtStrategy],
+  exports: [MerchantJwtGuard, MerchantJwtStrategy, MerchantAuthService],
 })
 export class MerchantAuthModule {}

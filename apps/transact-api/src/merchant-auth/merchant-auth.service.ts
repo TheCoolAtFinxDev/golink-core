@@ -42,7 +42,7 @@ export class MerchantAuthService {
     return this.jwks;
   }
 
-  async invite(dto: InviteMerchantUserDto) {
+  async invite(dto: InviteMerchantUserDto, invitedByUserId?: string) {
     const email = dto.email.toLowerCase().trim();
     const merchant = await this.prisma.merchant.findUnique({ where: { id: dto.merchantId }, select: { id: true } });
     if (!merchant) throw new NotFoundException(`Merchant ${dto.merchantId} not found`);
@@ -50,6 +50,12 @@ export class MerchantAuthService {
     const existing = await this.prisma.merchantUser.findUnique({ where: { email } });
     if (existing && existing.status !== 'PENDING') {
       throw new ConflictException(`Merchant portal user ${email} already exists`);
+    }
+    // A pending invite belongs to the merchant that sent it. Re-inviting the
+    // same email from another merchant used to move the invitee across
+    // silently; refuse instead.
+    if (existing && existing.merchantId !== dto.merchantId) {
+      throw new ConflictException(`${email} has a pending invite from another merchant`);
     }
 
     const { raw, hash } = generateToken();
@@ -63,6 +69,7 @@ export class MerchantAuthService {
         role: dto.role ?? MerchantUserRole.VIEWER,
         inviteTokenHash: hash,
         inviteExpiresAt,
+        invitedByUserId,
       },
       create: {
         merchantId: dto.merchantId,
@@ -71,6 +78,7 @@ export class MerchantAuthService {
         role: dto.role ?? MerchantUserRole.VIEWER,
         inviteTokenHash: hash,
         inviteExpiresAt,
+        invitedByUserId,
       },
     });
 
