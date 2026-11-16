@@ -11,7 +11,10 @@ export interface MerchantNavItem {
 }
 
 // Screens are added here as the merchant work packages land.
-export const MERCHANT_NAV: MerchantNavItem[] = [{ path: '/merchant', label: 'Dashboard', icon: 'ri-dashboard-line' }];
+export const MERCHANT_NAV: MerchantNavItem[] = [
+  { path: '/merchant', label: 'Dashboard', icon: 'ri-dashboard-line' },
+  { path: '/merchant/payments', label: 'Payments', icon: 'ri-exchange-dollar-line' },
+];
 
 @Component({
   standalone: true,

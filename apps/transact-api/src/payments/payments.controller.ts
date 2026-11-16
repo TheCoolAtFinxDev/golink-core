@@ -56,6 +56,7 @@ class RefundPaymentDto {
   reason?: string;
 }
 import { ApiKeyGuard } from '../auth/api-key.guard';
+import { toCsv } from '../common/csv';
 import { ApiClient } from '../auth/api-key-context.decorator';
 import type { ApiClientContext } from '../auth/api-key.guard';
 import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
@@ -220,21 +221,20 @@ Once the customer reads back the OTP they received, submit it here to complete t
     });
 
     if (query.format === 'csv') {
-      const header = 'id,direction,rail,status,amountMinor,currency,sourceReference,description,createdAt';
-      const rows = payments.map(p =>
-        [
+      const csv = toCsv(
+        ['id', 'direction', 'rail', 'status', 'amountMinor', 'currency', 'sourceReference', 'description', 'createdAt'],
+        payments.map(p => [
           p.id,
           p.direction,
           p.rail,
           p.status,
           Math.round(Number(p.amount) * 100),
           p.currency,
-          p.sourceReference ?? '',
-          (p.description ?? '').replace(/,/g, ';'),
-          p.createdAt.toISOString(),
-        ].join(','),
+          p.sourceReference,
+          p.description,
+          p.createdAt,
+        ]),
       );
-      const csv = [header, ...rows].join('\n');
       res.setHeader('Content-Type', 'text/csv');
       res.setHeader('Content-Disposition', `attachment; filename="payments-${Date.now()}.csv"`);
       return csv;
