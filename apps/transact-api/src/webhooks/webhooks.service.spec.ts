@@ -64,6 +64,15 @@ describe('WebhooksService', () => {
       },
     );
 
+    it('accepts the documented "*" subscription', async () => {
+      prisma.webhookEndpoint.create.mockImplementation(({ data }) => ({ id: 'ep1', ...data }));
+      await expect(service.register('m1', 'https://8.8.8.8/hook', ['*'])).resolves.toMatchObject({ events: ['*'] });
+    });
+
+    it('still rejects unknown event types', async () => {
+      await expect(service.register('m1', 'https://8.8.8.8/hook', ['payment.exploded'])).rejects.toThrow(/Unknown event/);
+    });
+
     it('accepts a public https URL and returns the secret once', async () => {
       prisma.webhookEndpoint.create.mockImplementation(({ data }) => ({ id: 'ep1', ...data }));
       const res = await service.register('m1', 'https://8.8.8.8/hook', ['payment.succeeded']);

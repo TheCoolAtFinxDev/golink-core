@@ -49,10 +49,12 @@ export class WebhooksService {
   // ---------------------------------------------------------------------------
 
   async register(merchantId: string, url: string, events: string[]) {
-    const unknown = events.filter(e => !(WEBHOOK_EVENTS as readonly string[]).includes(e));
+    // '*' subscribes to every event (dispatch matches it); it was documented but
+    // used to be rejected here.
+    const unknown = events.filter(e => e !== '*' && !(WEBHOOK_EVENTS as readonly string[]).includes(e));
     if (unknown.length) {
       throw new UnprocessableEntityException(
-        `Unknown event type(s): ${unknown.join(', ')}. Valid: ${WEBHOOK_EVENTS.join(', ')}`,
+        `Unknown event type(s): ${unknown.join(', ')}. Valid: *, ${WEBHOOK_EVENTS.join(', ')}`,
       );
     }
 
