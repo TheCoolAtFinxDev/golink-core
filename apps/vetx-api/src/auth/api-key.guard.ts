@@ -32,7 +32,8 @@ export class ApiKeyGuard implements CanActivate {
     if (!apiKey.startsWith('vtx_live_') && !apiKey.startsWith('vtx_test_')) {
       throw new UnauthorizedException('Invalid API key format');
     }
-    if (!apiKey.startsWith(apiKeyPrefix()) || apiKey.length < 17) {
+    if (apiKey.length < 17) throw new UnauthorizedException('Invalid API key');
+    if (!apiKey.startsWith(apiKeyPrefix())) {
       throw new UnauthorizedException(`This VetX environment only accepts ${apiKeyPrefix()} keys`);
     }
 

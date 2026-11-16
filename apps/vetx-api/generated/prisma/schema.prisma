@@ -135,6 +135,7 @@ model VetxClient {
   updatedAt  DateTime       @updatedAt
 
   kycCases             KycCase[]
+  idempotencyKeys      IdempotencyKey[]
   webhookEndpoints     WebhookEndpoint[]
   documentRequirements DocumentRequirement[]
   users                VetxUser[]
@@ -148,14 +149,18 @@ model VetxClient {
 // VetxUser (a client's own team member) and from every other app's own
 // staff auth (each NestJS app here owns its auth independently).
 model VetxSystemUser {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  name         String
-  passwordHash String
-  isActive     Boolean  @default(true)
-  isSuperAdmin Boolean  @default(false)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id               String    @id @default(cuid())
+  email            String    @unique
+  name             String
+  passwordHash     String
+  isActive         Boolean   @default(true)
+  isSuperAdmin     Boolean   @default(false)
+  // Lockout after repeated failed logins (see StaffAuthService).
+  failedLoginCount Int       @default(0)
+  lockedUntil      DateTime?
+  lastLoginAt      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
 }
 
 // A human user belonging to one VetxClient — logs into the client
@@ -380,4 +385,49 @@ model KycCaseDecision {
   createdAt   DateTime          @default(now())
 
   @@index([kycCaseId])
+}
+
+// Idempotency-Key on case creation: replaying the same key with the same body
+// returns the original case; the same key with a different body is a 409.
+model IdempotencyKey {
+  id          String     @id @default(cuid())
+  client      VetxClient @relation(fields: [clientId], references: [id])
+  clientId    String
+  key         String
+  requestHash String
+  kycCaseId   String
+  createdAt   DateTime   @default(now())
+
+  @@unique([clientId, key])
+  @@index([createdAt])
+}
+
+enum AuditActorType {
+  CLIENT_API
+  CLIENT_USER
+  STAFF
+  APPLICANT
+  SYSTEM
+}
+
+// Who read or changed what. Append-only; never holds request bodies or
+// subject PII, only identifiers.
+model AuditEvent {
+  id           String         @id @default(cuid())
+  actorType    AuditActorType
+  actorId      String?
+  clientId     String?
+  action       String
+  resourceType String
+  resourceId   String?
+  method       String?
+  path         String?
+  statusCode   Int?
+  ip           String?
+  requestId    String?
+  createdAt    DateTime       @default(now())
+
+  @@index([clientId, createdAt])
+  @@index([resourceType, resourceId])
+  @@index([actorType, actorId])
 }

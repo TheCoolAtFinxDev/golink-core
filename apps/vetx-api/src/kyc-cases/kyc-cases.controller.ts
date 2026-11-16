@@ -1,5 +1,19 @@
-import { Body, Controller, Get, Param, ParseEnumPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
-import { ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  Headers,
+  Param,
+  ParseEnumPipe,
+  Patch,
+  Post,
+  Query,
+  Res,
+  UseGuards,
+} from '@nestjs/common';
+import type { Response } from 'express';
+import { ApiHeader, ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
 import { KycCaseStatus, KycDocumentType } from '../../generated/prisma';
 import { ApiKeyGuard } from '../auth/api-key.guard';
 import { CallingClient } from '../auth/vetx-client-context.decorator';
@@ -10,6 +24,7 @@ import { ChangeTierDto, DecideKycCaseDto } from './dto/decide-kyc-case.dto';
 import { ReviewDocumentDto } from './dto/review-document.dto';
 import { SubmitDocumentDto } from './dto/submit-document.dto';
 import { KycCasesService } from './kyc-cases.service';
+import { Audit } from '../audit/audit';
 
 @ApiTags('kyc-cases')
 @ApiSecurity('api-key')
@@ -19,17 +34,39 @@ export class KycCasesController {
   constructor(private readonly kycCases: KycCasesService) {}
 
   @Post()
+  @Audit('kyc_case.create', 'kyc_case')
   @ApiOperation({ summary: 'Open a new KYC/KYB verification case' })
-  create(@CallingClient() client: VetxClientContext, @Body() dto: CreateKycCaseDto) {
-    return this.kycCases.create(client.clientId, dto);
+  @ApiHeader({
+    name: 'Idempotency-Key',
+    required: false,
+    description:
+      'Up to 255 visible ASCII characters. Retrying with the same key and body returns the original case (with `Idempotent-Replayed: true`); a different body is a 409.',
+  })
+  async create(
+    @CallingClient() client: VetxClientContext,
+    @Body() dto: CreateKycCaseDto,
+    @Headers('idempotency-key') idempotencyKey: string | undefined,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    if (idempotencyKey === undefined) return this.kycCases.create(client.clientId, dto);
+    if (!/^[\x21-\x7e]{1,255}$/.test(idempotencyKey)) {
+      throw new BadRequestException('Idempotency-Key must be 1-255 visible ASCII characters');
+    }
+    const { kycCase, replayed } = await this.kycCases.createIdempotent(client.clientId, dto, idempotencyKey);
+    if (replayed) {
+      res.status(200);
+      res.setHeader('Idempotent-Replayed', 'true');
+    }
+    return kycCase;
   }
 
   @Get()
+  @Audit('kyc_case.list', 'kyc_case')
   @ApiOperation({ summary: 'List KYC cases opened by the calling client' })
   findAll(
     @CallingClient() client: VetxClientContext,
     @Query('externalRef') externalRef?: string,
-    @Query('status') status?: KycCaseStatus,
+    @Query('status', new ParseEnumPipe(KycCaseStatus, { optional: true })) status?: KycCaseStatus,
     @Query('page') page?: string,
     @Query('pageSize') pageSize?: string,
   ) {
@@ -42,6 +79,7 @@ export class KycCasesController {
   }
 
   @Get(':id')
+  @Audit('kyc_case.read', 'kyc_case')
   @ApiOperation({
     summary: 'Get a KYC case, including its document checklist and decision history',
   })
@@ -50,6 +88,7 @@ export class KycCasesController {
   }
 
   @Post(':id/documents/:documentType')
+  @Audit('kyc_case.document_submit', 'kyc_case')
   @ApiOperation({
     summary: 'Submit a document against a required checklist item',
   })
@@ -64,6 +103,7 @@ export class KycCasesController {
   }
 
   @Patch(':id/documents/:documentType')
+  @Audit('kyc_case.document_review', 'kyc_case')
   @ApiOperation({ summary: 'Verify or reject a submitted document' })
   reviewDocument(
     @CallingClient() client: VetxClientContext,
@@ -76,6 +116,7 @@ export class KycCasesController {
   }
 
   @Patch(':id/tier')
+  @Audit('kyc_case.tier_change', 'kyc_case')
   @ApiOperation({
     summary: 'Move an open case to another tier and rebuild its checklist for that tier',
   })
@@ -84,6 +125,7 @@ export class KycCasesController {
   }
 
   @Post(':id/decision')
+  @Audit('kyc_case.decide', 'kyc_case')
   @ApiOperation({
     summary: 'Record a decision (APPROVE / REJECT / MANUAL_REVIEW)',
     description:

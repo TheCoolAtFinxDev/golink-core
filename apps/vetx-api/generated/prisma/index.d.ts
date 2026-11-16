@@ -73,6 +73,16 @@ export type KycCaseDocument = $Result.DefaultSelection<Prisma.$KycCaseDocumentPa
  * 
  */
 export type KycCaseDecision = $Result.DefaultSelection<Prisma.$KycCaseDecisionPayload>
+/**
+ * Model IdempotencyKey
+ * 
+ */
+export type IdempotencyKey = $Result.DefaultSelection<Prisma.$IdempotencyKeyPayload>
+/**
+ * Model AuditEvent
+ * 
+ */
+export type AuditEvent = $Result.DefaultSelection<Prisma.$AuditEventPayload>
 
 /**
  * Enums
@@ -214,6 +224,17 @@ export const DecisionActorType: {
 
 export type DecisionActorType = (typeof DecisionActorType)[keyof typeof DecisionActorType]
 
+
+export const AuditActorType: {
+  CLIENT_API: 'CLIENT_API',
+  CLIENT_USER: 'CLIENT_USER',
+  STAFF: 'STAFF',
+  APPLICANT: 'APPLICANT',
+  SYSTEM: 'SYSTEM'
+};
+
+export type AuditActorType = (typeof AuditActorType)[keyof typeof AuditActorType]
+
 }
 
 export type VetxClientType = $Enums.VetxClientType
@@ -267,6 +288,10 @@ export const DocumentStatus: typeof $Enums.DocumentStatus
 export type DecisionActorType = $Enums.DecisionActorType
 
 export const DecisionActorType: typeof $Enums.DecisionActorType
+
+export type AuditActorType = $Enums.AuditActorType
+
+export const AuditActorType: typeof $Enums.AuditActorType
 
 /**
  * ##  Prisma Client ʲˢ
@@ -510,6 +535,26 @@ export class PrismaClient<
     * ```
     */
   get kycCaseDecision(): Prisma.KycCaseDecisionDelegate<ExtArgs>;
+
+  /**
+   * `prisma.idempotencyKey`: Exposes CRUD operations for the **IdempotencyKey** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more IdempotencyKeys
+    * const idempotencyKeys = await prisma.idempotencyKey.findMany()
+    * ```
+    */
+  get idempotencyKey(): Prisma.IdempotencyKeyDelegate<ExtArgs>;
+
+  /**
+   * `prisma.auditEvent`: Exposes CRUD operations for the **AuditEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AuditEvents
+    * const auditEvents = await prisma.auditEvent.findMany()
+    * ```
+    */
+  get auditEvent(): Prisma.AuditEventDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -962,7 +1007,9 @@ export namespace Prisma {
     KycCase: 'KycCase',
     KycWebhookEvent: 'KycWebhookEvent',
     KycCaseDocument: 'KycCaseDocument',
-    KycCaseDecision: 'KycCaseDecision'
+    KycCaseDecision: 'KycCaseDecision',
+    IdempotencyKey: 'IdempotencyKey',
+    AuditEvent: 'AuditEvent'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -978,7 +1025,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "vetxClient" | "vetxSystemUser" | "vetxUser" | "documentRequirement" | "verificationTier" | "documentRequirementTierLevel" | "webhookEndpoint" | "webhookDelivery" | "kycCase" | "kycWebhookEvent" | "kycCaseDocument" | "kycCaseDecision"
+      modelProps: "vetxClient" | "vetxSystemUser" | "vetxUser" | "documentRequirement" | "verificationTier" | "documentRequirementTierLevel" | "webhookEndpoint" | "webhookDelivery" | "kycCase" | "kycWebhookEvent" | "kycCaseDocument" | "kycCaseDecision" | "idempotencyKey" | "auditEvent"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1822,6 +1869,146 @@ export namespace Prisma {
           }
         }
       }
+      IdempotencyKey: {
+        payload: Prisma.$IdempotencyKeyPayload<ExtArgs>
+        fields: Prisma.IdempotencyKeyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.IdempotencyKeyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IdempotencyKeyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.IdempotencyKeyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IdempotencyKeyPayload>
+          }
+          findFirst: {
+            args: Prisma.IdempotencyKeyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IdempotencyKeyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.IdempotencyKeyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IdempotencyKeyPayload>
+          }
+          findMany: {
+            args: Prisma.IdempotencyKeyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IdempotencyKeyPayload>[]
+          }
+          create: {
+            args: Prisma.IdempotencyKeyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IdempotencyKeyPayload>
+          }
+          createMany: {
+            args: Prisma.IdempotencyKeyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.IdempotencyKeyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IdempotencyKeyPayload>[]
+          }
+          delete: {
+            args: Prisma.IdempotencyKeyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IdempotencyKeyPayload>
+          }
+          update: {
+            args: Prisma.IdempotencyKeyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IdempotencyKeyPayload>
+          }
+          deleteMany: {
+            args: Prisma.IdempotencyKeyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.IdempotencyKeyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.IdempotencyKeyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IdempotencyKeyPayload>
+          }
+          aggregate: {
+            args: Prisma.IdempotencyKeyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateIdempotencyKey>
+          }
+          groupBy: {
+            args: Prisma.IdempotencyKeyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<IdempotencyKeyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.IdempotencyKeyCountArgs<ExtArgs>
+            result: $Utils.Optional<IdempotencyKeyCountAggregateOutputType> | number
+          }
+        }
+      }
+      AuditEvent: {
+        payload: Prisma.$AuditEventPayload<ExtArgs>
+        fields: Prisma.AuditEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AuditEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AuditEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditEventPayload>
+          }
+          findFirst: {
+            args: Prisma.AuditEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AuditEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditEventPayload>
+          }
+          findMany: {
+            args: Prisma.AuditEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditEventPayload>[]
+          }
+          create: {
+            args: Prisma.AuditEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditEventPayload>
+          }
+          createMany: {
+            args: Prisma.AuditEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AuditEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditEventPayload>[]
+          }
+          delete: {
+            args: Prisma.AuditEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditEventPayload>
+          }
+          update: {
+            args: Prisma.AuditEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.AuditEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AuditEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.AuditEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditEventPayload>
+          }
+          aggregate: {
+            args: Prisma.AuditEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAuditEvent>
+          }
+          groupBy: {
+            args: Prisma.AuditEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AuditEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AuditEventCountArgs<ExtArgs>
+            result: $Utils.Optional<AuditEventCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1984,6 +2171,7 @@ export namespace Prisma {
 
   export type VetxClientCountOutputType = {
     kycCases: number
+    idempotencyKeys: number
     webhookEndpoints: number
     documentRequirements: number
     users: number
@@ -1992,6 +2180,7 @@ export namespace Prisma {
 
   export type VetxClientCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     kycCases?: boolean | VetxClientCountOutputTypeCountKycCasesArgs
+    idempotencyKeys?: boolean | VetxClientCountOutputTypeCountIdempotencyKeysArgs
     webhookEndpoints?: boolean | VetxClientCountOutputTypeCountWebhookEndpointsArgs
     documentRequirements?: boolean | VetxClientCountOutputTypeCountDocumentRequirementsArgs
     users?: boolean | VetxClientCountOutputTypeCountUsersArgs
@@ -2014,6 +2203,13 @@ export namespace Prisma {
    */
   export type VetxClientCountOutputTypeCountKycCasesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: KycCaseWhereInput
+  }
+
+  /**
+   * VetxClientCountOutputType without action
+   */
+  export type VetxClientCountOutputTypeCountIdempotencyKeysArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IdempotencyKeyWhereInput
   }
 
   /**
@@ -2397,6 +2593,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     kycCases?: boolean | VetxClient$kycCasesArgs<ExtArgs>
+    idempotencyKeys?: boolean | VetxClient$idempotencyKeysArgs<ExtArgs>
     webhookEndpoints?: boolean | VetxClient$webhookEndpointsArgs<ExtArgs>
     documentRequirements?: boolean | VetxClient$documentRequirementsArgs<ExtArgs>
     users?: boolean | VetxClient$usersArgs<ExtArgs>
@@ -2430,6 +2627,7 @@ export namespace Prisma {
 
   export type VetxClientInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     kycCases?: boolean | VetxClient$kycCasesArgs<ExtArgs>
+    idempotencyKeys?: boolean | VetxClient$idempotencyKeysArgs<ExtArgs>
     webhookEndpoints?: boolean | VetxClient$webhookEndpointsArgs<ExtArgs>
     documentRequirements?: boolean | VetxClient$documentRequirementsArgs<ExtArgs>
     users?: boolean | VetxClient$usersArgs<ExtArgs>
@@ -2442,6 +2640,7 @@ export namespace Prisma {
     name: "VetxClient"
     objects: {
       kycCases: Prisma.$KycCasePayload<ExtArgs>[]
+      idempotencyKeys: Prisma.$IdempotencyKeyPayload<ExtArgs>[]
       webhookEndpoints: Prisma.$WebhookEndpointPayload<ExtArgs>[]
       documentRequirements: Prisma.$DocumentRequirementPayload<ExtArgs>[]
       users: Prisma.$VetxUserPayload<ExtArgs>[]
@@ -2822,6 +3021,7 @@ export namespace Prisma {
   export interface Prisma__VetxClientClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     kycCases<T extends VetxClient$kycCasesArgs<ExtArgs> = {}>(args?: Subset<T, VetxClient$kycCasesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "findMany"> | Null>
+    idempotencyKeys<T extends VetxClient$idempotencyKeysArgs<ExtArgs> = {}>(args?: Subset<T, VetxClient$idempotencyKeysArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IdempotencyKeyPayload<ExtArgs>, T, "findMany"> | Null>
     webhookEndpoints<T extends VetxClient$webhookEndpointsArgs<ExtArgs> = {}>(args?: Subset<T, VetxClient$webhookEndpointsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WebhookEndpointPayload<ExtArgs>, T, "findMany"> | Null>
     documentRequirements<T extends VetxClient$documentRequirementsArgs<ExtArgs> = {}>(args?: Subset<T, VetxClient$documentRequirementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentRequirementPayload<ExtArgs>, T, "findMany"> | Null>
     users<T extends VetxClient$usersArgs<ExtArgs> = {}>(args?: Subset<T, VetxClient$usersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VetxUserPayload<ExtArgs>, T, "findMany"> | Null>
@@ -3198,6 +3398,26 @@ export namespace Prisma {
   }
 
   /**
+   * VetxClient.idempotencyKeys
+   */
+  export type VetxClient$idempotencyKeysArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IdempotencyKey
+     */
+    select?: IdempotencyKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdempotencyKeyInclude<ExtArgs> | null
+    where?: IdempotencyKeyWhereInput
+    orderBy?: IdempotencyKeyOrderByWithRelationInput | IdempotencyKeyOrderByWithRelationInput[]
+    cursor?: IdempotencyKeyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: IdempotencyKeyScalarFieldEnum | IdempotencyKeyScalarFieldEnum[]
+  }
+
+  /**
    * VetxClient.webhookEndpoints
    */
   export type VetxClient$webhookEndpointsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3298,8 +3518,18 @@ export namespace Prisma {
 
   export type AggregateVetxSystemUser = {
     _count: VetxSystemUserCountAggregateOutputType | null
+    _avg: VetxSystemUserAvgAggregateOutputType | null
+    _sum: VetxSystemUserSumAggregateOutputType | null
     _min: VetxSystemUserMinAggregateOutputType | null
     _max: VetxSystemUserMaxAggregateOutputType | null
+  }
+
+  export type VetxSystemUserAvgAggregateOutputType = {
+    failedLoginCount: number | null
+  }
+
+  export type VetxSystemUserSumAggregateOutputType = {
+    failedLoginCount: number | null
   }
 
   export type VetxSystemUserMinAggregateOutputType = {
@@ -3309,6 +3539,9 @@ export namespace Prisma {
     passwordHash: string | null
     isActive: boolean | null
     isSuperAdmin: boolean | null
+    failedLoginCount: number | null
+    lockedUntil: Date | null
+    lastLoginAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3320,6 +3553,9 @@ export namespace Prisma {
     passwordHash: string | null
     isActive: boolean | null
     isSuperAdmin: boolean | null
+    failedLoginCount: number | null
+    lockedUntil: Date | null
+    lastLoginAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3331,11 +3567,22 @@ export namespace Prisma {
     passwordHash: number
     isActive: number
     isSuperAdmin: number
+    failedLoginCount: number
+    lockedUntil: number
+    lastLoginAt: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
+
+  export type VetxSystemUserAvgAggregateInputType = {
+    failedLoginCount?: true
+  }
+
+  export type VetxSystemUserSumAggregateInputType = {
+    failedLoginCount?: true
+  }
 
   export type VetxSystemUserMinAggregateInputType = {
     id?: true
@@ -3344,6 +3591,9 @@ export namespace Prisma {
     passwordHash?: true
     isActive?: true
     isSuperAdmin?: true
+    failedLoginCount?: true
+    lockedUntil?: true
+    lastLoginAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3355,6 +3605,9 @@ export namespace Prisma {
     passwordHash?: true
     isActive?: true
     isSuperAdmin?: true
+    failedLoginCount?: true
+    lockedUntil?: true
+    lastLoginAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3366,6 +3619,9 @@ export namespace Prisma {
     passwordHash?: true
     isActive?: true
     isSuperAdmin?: true
+    failedLoginCount?: true
+    lockedUntil?: true
+    lastLoginAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -3409,6 +3665,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: VetxSystemUserAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: VetxSystemUserSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: VetxSystemUserMinAggregateInputType
@@ -3439,6 +3707,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: VetxSystemUserCountAggregateInputType | true
+    _avg?: VetxSystemUserAvgAggregateInputType
+    _sum?: VetxSystemUserSumAggregateInputType
     _min?: VetxSystemUserMinAggregateInputType
     _max?: VetxSystemUserMaxAggregateInputType
   }
@@ -3450,9 +3720,14 @@ export namespace Prisma {
     passwordHash: string
     isActive: boolean
     isSuperAdmin: boolean
+    failedLoginCount: number
+    lockedUntil: Date | null
+    lastLoginAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: VetxSystemUserCountAggregateOutputType | null
+    _avg: VetxSystemUserAvgAggregateOutputType | null
+    _sum: VetxSystemUserSumAggregateOutputType | null
     _min: VetxSystemUserMinAggregateOutputType | null
     _max: VetxSystemUserMaxAggregateOutputType | null
   }
@@ -3478,6 +3753,9 @@ export namespace Prisma {
     passwordHash?: boolean
     isActive?: boolean
     isSuperAdmin?: boolean
+    failedLoginCount?: boolean
+    lockedUntil?: boolean
+    lastLoginAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["vetxSystemUser"]>
@@ -3489,6 +3767,9 @@ export namespace Prisma {
     passwordHash?: boolean
     isActive?: boolean
     isSuperAdmin?: boolean
+    failedLoginCount?: boolean
+    lockedUntil?: boolean
+    lastLoginAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["vetxSystemUser"]>
@@ -3500,6 +3781,9 @@ export namespace Prisma {
     passwordHash?: boolean
     isActive?: boolean
     isSuperAdmin?: boolean
+    failedLoginCount?: boolean
+    lockedUntil?: boolean
+    lastLoginAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -3515,6 +3799,9 @@ export namespace Prisma {
       passwordHash: string
       isActive: boolean
       isSuperAdmin: boolean
+      failedLoginCount: number
+      lockedUntil: Date | null
+      lastLoginAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["vetxSystemUser"]>
@@ -3916,6 +4203,9 @@ export namespace Prisma {
     readonly passwordHash: FieldRef<"VetxSystemUser", 'String'>
     readonly isActive: FieldRef<"VetxSystemUser", 'Boolean'>
     readonly isSuperAdmin: FieldRef<"VetxSystemUser", 'Boolean'>
+    readonly failedLoginCount: FieldRef<"VetxSystemUser", 'Int'>
+    readonly lockedUntil: FieldRef<"VetxSystemUser", 'DateTime'>
+    readonly lastLoginAt: FieldRef<"VetxSystemUser", 'DateTime'>
     readonly createdAt: FieldRef<"VetxSystemUser", 'DateTime'>
     readonly updatedAt: FieldRef<"VetxSystemUser", 'DateTime'>
   }
@@ -14472,6 +14762,1959 @@ export namespace Prisma {
 
 
   /**
+   * Model IdempotencyKey
+   */
+
+  export type AggregateIdempotencyKey = {
+    _count: IdempotencyKeyCountAggregateOutputType | null
+    _min: IdempotencyKeyMinAggregateOutputType | null
+    _max: IdempotencyKeyMaxAggregateOutputType | null
+  }
+
+  export type IdempotencyKeyMinAggregateOutputType = {
+    id: string | null
+    clientId: string | null
+    key: string | null
+    requestHash: string | null
+    kycCaseId: string | null
+    createdAt: Date | null
+  }
+
+  export type IdempotencyKeyMaxAggregateOutputType = {
+    id: string | null
+    clientId: string | null
+    key: string | null
+    requestHash: string | null
+    kycCaseId: string | null
+    createdAt: Date | null
+  }
+
+  export type IdempotencyKeyCountAggregateOutputType = {
+    id: number
+    clientId: number
+    key: number
+    requestHash: number
+    kycCaseId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type IdempotencyKeyMinAggregateInputType = {
+    id?: true
+    clientId?: true
+    key?: true
+    requestHash?: true
+    kycCaseId?: true
+    createdAt?: true
+  }
+
+  export type IdempotencyKeyMaxAggregateInputType = {
+    id?: true
+    clientId?: true
+    key?: true
+    requestHash?: true
+    kycCaseId?: true
+    createdAt?: true
+  }
+
+  export type IdempotencyKeyCountAggregateInputType = {
+    id?: true
+    clientId?: true
+    key?: true
+    requestHash?: true
+    kycCaseId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type IdempotencyKeyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IdempotencyKey to aggregate.
+     */
+    where?: IdempotencyKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IdempotencyKeys to fetch.
+     */
+    orderBy?: IdempotencyKeyOrderByWithRelationInput | IdempotencyKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: IdempotencyKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IdempotencyKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IdempotencyKeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned IdempotencyKeys
+    **/
+    _count?: true | IdempotencyKeyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: IdempotencyKeyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: IdempotencyKeyMaxAggregateInputType
+  }
+
+  export type GetIdempotencyKeyAggregateType<T extends IdempotencyKeyAggregateArgs> = {
+        [P in keyof T & keyof AggregateIdempotencyKey]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateIdempotencyKey[P]>
+      : GetScalarType<T[P], AggregateIdempotencyKey[P]>
+  }
+
+
+
+
+  export type IdempotencyKeyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IdempotencyKeyWhereInput
+    orderBy?: IdempotencyKeyOrderByWithAggregationInput | IdempotencyKeyOrderByWithAggregationInput[]
+    by: IdempotencyKeyScalarFieldEnum[] | IdempotencyKeyScalarFieldEnum
+    having?: IdempotencyKeyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: IdempotencyKeyCountAggregateInputType | true
+    _min?: IdempotencyKeyMinAggregateInputType
+    _max?: IdempotencyKeyMaxAggregateInputType
+  }
+
+  export type IdempotencyKeyGroupByOutputType = {
+    id: string
+    clientId: string
+    key: string
+    requestHash: string
+    kycCaseId: string
+    createdAt: Date
+    _count: IdempotencyKeyCountAggregateOutputType | null
+    _min: IdempotencyKeyMinAggregateOutputType | null
+    _max: IdempotencyKeyMaxAggregateOutputType | null
+  }
+
+  type GetIdempotencyKeyGroupByPayload<T extends IdempotencyKeyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<IdempotencyKeyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof IdempotencyKeyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], IdempotencyKeyGroupByOutputType[P]>
+            : GetScalarType<T[P], IdempotencyKeyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type IdempotencyKeySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientId?: boolean
+    key?: boolean
+    requestHash?: boolean
+    kycCaseId?: boolean
+    createdAt?: boolean
+    client?: boolean | VetxClientDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["idempotencyKey"]>
+
+  export type IdempotencyKeySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientId?: boolean
+    key?: boolean
+    requestHash?: boolean
+    kycCaseId?: boolean
+    createdAt?: boolean
+    client?: boolean | VetxClientDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["idempotencyKey"]>
+
+  export type IdempotencyKeySelectScalar = {
+    id?: boolean
+    clientId?: boolean
+    key?: boolean
+    requestHash?: boolean
+    kycCaseId?: boolean
+    createdAt?: boolean
+  }
+
+  export type IdempotencyKeyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | VetxClientDefaultArgs<ExtArgs>
+  }
+  export type IdempotencyKeyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | VetxClientDefaultArgs<ExtArgs>
+  }
+
+  export type $IdempotencyKeyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "IdempotencyKey"
+    objects: {
+      client: Prisma.$VetxClientPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clientId: string
+      key: string
+      requestHash: string
+      kycCaseId: string
+      createdAt: Date
+    }, ExtArgs["result"]["idempotencyKey"]>
+    composites: {}
+  }
+
+  type IdempotencyKeyGetPayload<S extends boolean | null | undefined | IdempotencyKeyDefaultArgs> = $Result.GetResult<Prisma.$IdempotencyKeyPayload, S>
+
+  type IdempotencyKeyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<IdempotencyKeyFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: IdempotencyKeyCountAggregateInputType | true
+    }
+
+  export interface IdempotencyKeyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['IdempotencyKey'], meta: { name: 'IdempotencyKey' } }
+    /**
+     * Find zero or one IdempotencyKey that matches the filter.
+     * @param {IdempotencyKeyFindUniqueArgs} args - Arguments to find a IdempotencyKey
+     * @example
+     * // Get one IdempotencyKey
+     * const idempotencyKey = await prisma.idempotencyKey.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends IdempotencyKeyFindUniqueArgs>(args: SelectSubset<T, IdempotencyKeyFindUniqueArgs<ExtArgs>>): Prisma__IdempotencyKeyClient<$Result.GetResult<Prisma.$IdempotencyKeyPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one IdempotencyKey that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {IdempotencyKeyFindUniqueOrThrowArgs} args - Arguments to find a IdempotencyKey
+     * @example
+     * // Get one IdempotencyKey
+     * const idempotencyKey = await prisma.idempotencyKey.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends IdempotencyKeyFindUniqueOrThrowArgs>(args: SelectSubset<T, IdempotencyKeyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__IdempotencyKeyClient<$Result.GetResult<Prisma.$IdempotencyKeyPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first IdempotencyKey that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IdempotencyKeyFindFirstArgs} args - Arguments to find a IdempotencyKey
+     * @example
+     * // Get one IdempotencyKey
+     * const idempotencyKey = await prisma.idempotencyKey.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends IdempotencyKeyFindFirstArgs>(args?: SelectSubset<T, IdempotencyKeyFindFirstArgs<ExtArgs>>): Prisma__IdempotencyKeyClient<$Result.GetResult<Prisma.$IdempotencyKeyPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first IdempotencyKey that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IdempotencyKeyFindFirstOrThrowArgs} args - Arguments to find a IdempotencyKey
+     * @example
+     * // Get one IdempotencyKey
+     * const idempotencyKey = await prisma.idempotencyKey.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends IdempotencyKeyFindFirstOrThrowArgs>(args?: SelectSubset<T, IdempotencyKeyFindFirstOrThrowArgs<ExtArgs>>): Prisma__IdempotencyKeyClient<$Result.GetResult<Prisma.$IdempotencyKeyPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more IdempotencyKeys that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IdempotencyKeyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all IdempotencyKeys
+     * const idempotencyKeys = await prisma.idempotencyKey.findMany()
+     * 
+     * // Get first 10 IdempotencyKeys
+     * const idempotencyKeys = await prisma.idempotencyKey.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const idempotencyKeyWithIdOnly = await prisma.idempotencyKey.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends IdempotencyKeyFindManyArgs>(args?: SelectSubset<T, IdempotencyKeyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IdempotencyKeyPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a IdempotencyKey.
+     * @param {IdempotencyKeyCreateArgs} args - Arguments to create a IdempotencyKey.
+     * @example
+     * // Create one IdempotencyKey
+     * const IdempotencyKey = await prisma.idempotencyKey.create({
+     *   data: {
+     *     // ... data to create a IdempotencyKey
+     *   }
+     * })
+     * 
+     */
+    create<T extends IdempotencyKeyCreateArgs>(args: SelectSubset<T, IdempotencyKeyCreateArgs<ExtArgs>>): Prisma__IdempotencyKeyClient<$Result.GetResult<Prisma.$IdempotencyKeyPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many IdempotencyKeys.
+     * @param {IdempotencyKeyCreateManyArgs} args - Arguments to create many IdempotencyKeys.
+     * @example
+     * // Create many IdempotencyKeys
+     * const idempotencyKey = await prisma.idempotencyKey.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends IdempotencyKeyCreateManyArgs>(args?: SelectSubset<T, IdempotencyKeyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many IdempotencyKeys and returns the data saved in the database.
+     * @param {IdempotencyKeyCreateManyAndReturnArgs} args - Arguments to create many IdempotencyKeys.
+     * @example
+     * // Create many IdempotencyKeys
+     * const idempotencyKey = await prisma.idempotencyKey.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many IdempotencyKeys and only return the `id`
+     * const idempotencyKeyWithIdOnly = await prisma.idempotencyKey.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends IdempotencyKeyCreateManyAndReturnArgs>(args?: SelectSubset<T, IdempotencyKeyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IdempotencyKeyPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a IdempotencyKey.
+     * @param {IdempotencyKeyDeleteArgs} args - Arguments to delete one IdempotencyKey.
+     * @example
+     * // Delete one IdempotencyKey
+     * const IdempotencyKey = await prisma.idempotencyKey.delete({
+     *   where: {
+     *     // ... filter to delete one IdempotencyKey
+     *   }
+     * })
+     * 
+     */
+    delete<T extends IdempotencyKeyDeleteArgs>(args: SelectSubset<T, IdempotencyKeyDeleteArgs<ExtArgs>>): Prisma__IdempotencyKeyClient<$Result.GetResult<Prisma.$IdempotencyKeyPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one IdempotencyKey.
+     * @param {IdempotencyKeyUpdateArgs} args - Arguments to update one IdempotencyKey.
+     * @example
+     * // Update one IdempotencyKey
+     * const idempotencyKey = await prisma.idempotencyKey.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends IdempotencyKeyUpdateArgs>(args: SelectSubset<T, IdempotencyKeyUpdateArgs<ExtArgs>>): Prisma__IdempotencyKeyClient<$Result.GetResult<Prisma.$IdempotencyKeyPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more IdempotencyKeys.
+     * @param {IdempotencyKeyDeleteManyArgs} args - Arguments to filter IdempotencyKeys to delete.
+     * @example
+     * // Delete a few IdempotencyKeys
+     * const { count } = await prisma.idempotencyKey.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends IdempotencyKeyDeleteManyArgs>(args?: SelectSubset<T, IdempotencyKeyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more IdempotencyKeys.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IdempotencyKeyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many IdempotencyKeys
+     * const idempotencyKey = await prisma.idempotencyKey.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends IdempotencyKeyUpdateManyArgs>(args: SelectSubset<T, IdempotencyKeyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one IdempotencyKey.
+     * @param {IdempotencyKeyUpsertArgs} args - Arguments to update or create a IdempotencyKey.
+     * @example
+     * // Update or create a IdempotencyKey
+     * const idempotencyKey = await prisma.idempotencyKey.upsert({
+     *   create: {
+     *     // ... data to create a IdempotencyKey
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the IdempotencyKey we want to update
+     *   }
+     * })
+     */
+    upsert<T extends IdempotencyKeyUpsertArgs>(args: SelectSubset<T, IdempotencyKeyUpsertArgs<ExtArgs>>): Prisma__IdempotencyKeyClient<$Result.GetResult<Prisma.$IdempotencyKeyPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of IdempotencyKeys.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IdempotencyKeyCountArgs} args - Arguments to filter IdempotencyKeys to count.
+     * @example
+     * // Count the number of IdempotencyKeys
+     * const count = await prisma.idempotencyKey.count({
+     *   where: {
+     *     // ... the filter for the IdempotencyKeys we want to count
+     *   }
+     * })
+    **/
+    count<T extends IdempotencyKeyCountArgs>(
+      args?: Subset<T, IdempotencyKeyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], IdempotencyKeyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a IdempotencyKey.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IdempotencyKeyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends IdempotencyKeyAggregateArgs>(args: Subset<T, IdempotencyKeyAggregateArgs>): Prisma.PrismaPromise<GetIdempotencyKeyAggregateType<T>>
+
+    /**
+     * Group by IdempotencyKey.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IdempotencyKeyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends IdempotencyKeyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: IdempotencyKeyGroupByArgs['orderBy'] }
+        : { orderBy?: IdempotencyKeyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, IdempotencyKeyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetIdempotencyKeyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the IdempotencyKey model
+   */
+  readonly fields: IdempotencyKeyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for IdempotencyKey.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__IdempotencyKeyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    client<T extends VetxClientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VetxClientDefaultArgs<ExtArgs>>): Prisma__VetxClientClient<$Result.GetResult<Prisma.$VetxClientPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the IdempotencyKey model
+   */ 
+  interface IdempotencyKeyFieldRefs {
+    readonly id: FieldRef<"IdempotencyKey", 'String'>
+    readonly clientId: FieldRef<"IdempotencyKey", 'String'>
+    readonly key: FieldRef<"IdempotencyKey", 'String'>
+    readonly requestHash: FieldRef<"IdempotencyKey", 'String'>
+    readonly kycCaseId: FieldRef<"IdempotencyKey", 'String'>
+    readonly createdAt: FieldRef<"IdempotencyKey", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * IdempotencyKey findUnique
+   */
+  export type IdempotencyKeyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IdempotencyKey
+     */
+    select?: IdempotencyKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdempotencyKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which IdempotencyKey to fetch.
+     */
+    where: IdempotencyKeyWhereUniqueInput
+  }
+
+  /**
+   * IdempotencyKey findUniqueOrThrow
+   */
+  export type IdempotencyKeyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IdempotencyKey
+     */
+    select?: IdempotencyKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdempotencyKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which IdempotencyKey to fetch.
+     */
+    where: IdempotencyKeyWhereUniqueInput
+  }
+
+  /**
+   * IdempotencyKey findFirst
+   */
+  export type IdempotencyKeyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IdempotencyKey
+     */
+    select?: IdempotencyKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdempotencyKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which IdempotencyKey to fetch.
+     */
+    where?: IdempotencyKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IdempotencyKeys to fetch.
+     */
+    orderBy?: IdempotencyKeyOrderByWithRelationInput | IdempotencyKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for IdempotencyKeys.
+     */
+    cursor?: IdempotencyKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IdempotencyKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IdempotencyKeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of IdempotencyKeys.
+     */
+    distinct?: IdempotencyKeyScalarFieldEnum | IdempotencyKeyScalarFieldEnum[]
+  }
+
+  /**
+   * IdempotencyKey findFirstOrThrow
+   */
+  export type IdempotencyKeyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IdempotencyKey
+     */
+    select?: IdempotencyKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdempotencyKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which IdempotencyKey to fetch.
+     */
+    where?: IdempotencyKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IdempotencyKeys to fetch.
+     */
+    orderBy?: IdempotencyKeyOrderByWithRelationInput | IdempotencyKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for IdempotencyKeys.
+     */
+    cursor?: IdempotencyKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IdempotencyKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IdempotencyKeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of IdempotencyKeys.
+     */
+    distinct?: IdempotencyKeyScalarFieldEnum | IdempotencyKeyScalarFieldEnum[]
+  }
+
+  /**
+   * IdempotencyKey findMany
+   */
+  export type IdempotencyKeyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IdempotencyKey
+     */
+    select?: IdempotencyKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdempotencyKeyInclude<ExtArgs> | null
+    /**
+     * Filter, which IdempotencyKeys to fetch.
+     */
+    where?: IdempotencyKeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IdempotencyKeys to fetch.
+     */
+    orderBy?: IdempotencyKeyOrderByWithRelationInput | IdempotencyKeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing IdempotencyKeys.
+     */
+    cursor?: IdempotencyKeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IdempotencyKeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IdempotencyKeys.
+     */
+    skip?: number
+    distinct?: IdempotencyKeyScalarFieldEnum | IdempotencyKeyScalarFieldEnum[]
+  }
+
+  /**
+   * IdempotencyKey create
+   */
+  export type IdempotencyKeyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IdempotencyKey
+     */
+    select?: IdempotencyKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdempotencyKeyInclude<ExtArgs> | null
+    /**
+     * The data needed to create a IdempotencyKey.
+     */
+    data: XOR<IdempotencyKeyCreateInput, IdempotencyKeyUncheckedCreateInput>
+  }
+
+  /**
+   * IdempotencyKey createMany
+   */
+  export type IdempotencyKeyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many IdempotencyKeys.
+     */
+    data: IdempotencyKeyCreateManyInput | IdempotencyKeyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * IdempotencyKey createManyAndReturn
+   */
+  export type IdempotencyKeyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IdempotencyKey
+     */
+    select?: IdempotencyKeySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many IdempotencyKeys.
+     */
+    data: IdempotencyKeyCreateManyInput | IdempotencyKeyCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdempotencyKeyIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * IdempotencyKey update
+   */
+  export type IdempotencyKeyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IdempotencyKey
+     */
+    select?: IdempotencyKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdempotencyKeyInclude<ExtArgs> | null
+    /**
+     * The data needed to update a IdempotencyKey.
+     */
+    data: XOR<IdempotencyKeyUpdateInput, IdempotencyKeyUncheckedUpdateInput>
+    /**
+     * Choose, which IdempotencyKey to update.
+     */
+    where: IdempotencyKeyWhereUniqueInput
+  }
+
+  /**
+   * IdempotencyKey updateMany
+   */
+  export type IdempotencyKeyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update IdempotencyKeys.
+     */
+    data: XOR<IdempotencyKeyUpdateManyMutationInput, IdempotencyKeyUncheckedUpdateManyInput>
+    /**
+     * Filter which IdempotencyKeys to update
+     */
+    where?: IdempotencyKeyWhereInput
+  }
+
+  /**
+   * IdempotencyKey upsert
+   */
+  export type IdempotencyKeyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IdempotencyKey
+     */
+    select?: IdempotencyKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdempotencyKeyInclude<ExtArgs> | null
+    /**
+     * The filter to search for the IdempotencyKey to update in case it exists.
+     */
+    where: IdempotencyKeyWhereUniqueInput
+    /**
+     * In case the IdempotencyKey found by the `where` argument doesn't exist, create a new IdempotencyKey with this data.
+     */
+    create: XOR<IdempotencyKeyCreateInput, IdempotencyKeyUncheckedCreateInput>
+    /**
+     * In case the IdempotencyKey was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<IdempotencyKeyUpdateInput, IdempotencyKeyUncheckedUpdateInput>
+  }
+
+  /**
+   * IdempotencyKey delete
+   */
+  export type IdempotencyKeyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IdempotencyKey
+     */
+    select?: IdempotencyKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdempotencyKeyInclude<ExtArgs> | null
+    /**
+     * Filter which IdempotencyKey to delete.
+     */
+    where: IdempotencyKeyWhereUniqueInput
+  }
+
+  /**
+   * IdempotencyKey deleteMany
+   */
+  export type IdempotencyKeyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IdempotencyKeys to delete
+     */
+    where?: IdempotencyKeyWhereInput
+  }
+
+  /**
+   * IdempotencyKey without action
+   */
+  export type IdempotencyKeyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IdempotencyKey
+     */
+    select?: IdempotencyKeySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IdempotencyKeyInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AuditEvent
+   */
+
+  export type AggregateAuditEvent = {
+    _count: AuditEventCountAggregateOutputType | null
+    _avg: AuditEventAvgAggregateOutputType | null
+    _sum: AuditEventSumAggregateOutputType | null
+    _min: AuditEventMinAggregateOutputType | null
+    _max: AuditEventMaxAggregateOutputType | null
+  }
+
+  export type AuditEventAvgAggregateOutputType = {
+    statusCode: number | null
+  }
+
+  export type AuditEventSumAggregateOutputType = {
+    statusCode: number | null
+  }
+
+  export type AuditEventMinAggregateOutputType = {
+    id: string | null
+    actorType: $Enums.AuditActorType | null
+    actorId: string | null
+    clientId: string | null
+    action: string | null
+    resourceType: string | null
+    resourceId: string | null
+    method: string | null
+    path: string | null
+    statusCode: number | null
+    ip: string | null
+    requestId: string | null
+    createdAt: Date | null
+  }
+
+  export type AuditEventMaxAggregateOutputType = {
+    id: string | null
+    actorType: $Enums.AuditActorType | null
+    actorId: string | null
+    clientId: string | null
+    action: string | null
+    resourceType: string | null
+    resourceId: string | null
+    method: string | null
+    path: string | null
+    statusCode: number | null
+    ip: string | null
+    requestId: string | null
+    createdAt: Date | null
+  }
+
+  export type AuditEventCountAggregateOutputType = {
+    id: number
+    actorType: number
+    actorId: number
+    clientId: number
+    action: number
+    resourceType: number
+    resourceId: number
+    method: number
+    path: number
+    statusCode: number
+    ip: number
+    requestId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AuditEventAvgAggregateInputType = {
+    statusCode?: true
+  }
+
+  export type AuditEventSumAggregateInputType = {
+    statusCode?: true
+  }
+
+  export type AuditEventMinAggregateInputType = {
+    id?: true
+    actorType?: true
+    actorId?: true
+    clientId?: true
+    action?: true
+    resourceType?: true
+    resourceId?: true
+    method?: true
+    path?: true
+    statusCode?: true
+    ip?: true
+    requestId?: true
+    createdAt?: true
+  }
+
+  export type AuditEventMaxAggregateInputType = {
+    id?: true
+    actorType?: true
+    actorId?: true
+    clientId?: true
+    action?: true
+    resourceType?: true
+    resourceId?: true
+    method?: true
+    path?: true
+    statusCode?: true
+    ip?: true
+    requestId?: true
+    createdAt?: true
+  }
+
+  export type AuditEventCountAggregateInputType = {
+    id?: true
+    actorType?: true
+    actorId?: true
+    clientId?: true
+    action?: true
+    resourceType?: true
+    resourceId?: true
+    method?: true
+    path?: true
+    statusCode?: true
+    ip?: true
+    requestId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AuditEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AuditEvent to aggregate.
+     */
+    where?: AuditEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditEvents to fetch.
+     */
+    orderBy?: AuditEventOrderByWithRelationInput | AuditEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AuditEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AuditEvents
+    **/
+    _count?: true | AuditEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AuditEventAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AuditEventSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AuditEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AuditEventMaxAggregateInputType
+  }
+
+  export type GetAuditEventAggregateType<T extends AuditEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateAuditEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAuditEvent[P]>
+      : GetScalarType<T[P], AggregateAuditEvent[P]>
+  }
+
+
+
+
+  export type AuditEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AuditEventWhereInput
+    orderBy?: AuditEventOrderByWithAggregationInput | AuditEventOrderByWithAggregationInput[]
+    by: AuditEventScalarFieldEnum[] | AuditEventScalarFieldEnum
+    having?: AuditEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AuditEventCountAggregateInputType | true
+    _avg?: AuditEventAvgAggregateInputType
+    _sum?: AuditEventSumAggregateInputType
+    _min?: AuditEventMinAggregateInputType
+    _max?: AuditEventMaxAggregateInputType
+  }
+
+  export type AuditEventGroupByOutputType = {
+    id: string
+    actorType: $Enums.AuditActorType
+    actorId: string | null
+    clientId: string | null
+    action: string
+    resourceType: string
+    resourceId: string | null
+    method: string | null
+    path: string | null
+    statusCode: number | null
+    ip: string | null
+    requestId: string | null
+    createdAt: Date
+    _count: AuditEventCountAggregateOutputType | null
+    _avg: AuditEventAvgAggregateOutputType | null
+    _sum: AuditEventSumAggregateOutputType | null
+    _min: AuditEventMinAggregateOutputType | null
+    _max: AuditEventMaxAggregateOutputType | null
+  }
+
+  type GetAuditEventGroupByPayload<T extends AuditEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AuditEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AuditEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AuditEventGroupByOutputType[P]>
+            : GetScalarType<T[P], AuditEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AuditEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    actorType?: boolean
+    actorId?: boolean
+    clientId?: boolean
+    action?: boolean
+    resourceType?: boolean
+    resourceId?: boolean
+    method?: boolean
+    path?: boolean
+    statusCode?: boolean
+    ip?: boolean
+    requestId?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["auditEvent"]>
+
+  export type AuditEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    actorType?: boolean
+    actorId?: boolean
+    clientId?: boolean
+    action?: boolean
+    resourceType?: boolean
+    resourceId?: boolean
+    method?: boolean
+    path?: boolean
+    statusCode?: boolean
+    ip?: boolean
+    requestId?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["auditEvent"]>
+
+  export type AuditEventSelectScalar = {
+    id?: boolean
+    actorType?: boolean
+    actorId?: boolean
+    clientId?: boolean
+    action?: boolean
+    resourceType?: boolean
+    resourceId?: boolean
+    method?: boolean
+    path?: boolean
+    statusCode?: boolean
+    ip?: boolean
+    requestId?: boolean
+    createdAt?: boolean
+  }
+
+
+  export type $AuditEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AuditEvent"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      actorType: $Enums.AuditActorType
+      actorId: string | null
+      clientId: string | null
+      action: string
+      resourceType: string
+      resourceId: string | null
+      method: string | null
+      path: string | null
+      statusCode: number | null
+      ip: string | null
+      requestId: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["auditEvent"]>
+    composites: {}
+  }
+
+  type AuditEventGetPayload<S extends boolean | null | undefined | AuditEventDefaultArgs> = $Result.GetResult<Prisma.$AuditEventPayload, S>
+
+  type AuditEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<AuditEventFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: AuditEventCountAggregateInputType | true
+    }
+
+  export interface AuditEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AuditEvent'], meta: { name: 'AuditEvent' } }
+    /**
+     * Find zero or one AuditEvent that matches the filter.
+     * @param {AuditEventFindUniqueArgs} args - Arguments to find a AuditEvent
+     * @example
+     * // Get one AuditEvent
+     * const auditEvent = await prisma.auditEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AuditEventFindUniqueArgs>(args: SelectSubset<T, AuditEventFindUniqueArgs<ExtArgs>>): Prisma__AuditEventClient<$Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one AuditEvent that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {AuditEventFindUniqueOrThrowArgs} args - Arguments to find a AuditEvent
+     * @example
+     * // Get one AuditEvent
+     * const auditEvent = await prisma.auditEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AuditEventFindUniqueOrThrowArgs>(args: SelectSubset<T, AuditEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AuditEventClient<$Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first AuditEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditEventFindFirstArgs} args - Arguments to find a AuditEvent
+     * @example
+     * // Get one AuditEvent
+     * const auditEvent = await prisma.auditEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AuditEventFindFirstArgs>(args?: SelectSubset<T, AuditEventFindFirstArgs<ExtArgs>>): Prisma__AuditEventClient<$Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first AuditEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditEventFindFirstOrThrowArgs} args - Arguments to find a AuditEvent
+     * @example
+     * // Get one AuditEvent
+     * const auditEvent = await prisma.auditEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AuditEventFindFirstOrThrowArgs>(args?: SelectSubset<T, AuditEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__AuditEventClient<$Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more AuditEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AuditEvents
+     * const auditEvents = await prisma.auditEvent.findMany()
+     * 
+     * // Get first 10 AuditEvents
+     * const auditEvents = await prisma.auditEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const auditEventWithIdOnly = await prisma.auditEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AuditEventFindManyArgs>(args?: SelectSubset<T, AuditEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a AuditEvent.
+     * @param {AuditEventCreateArgs} args - Arguments to create a AuditEvent.
+     * @example
+     * // Create one AuditEvent
+     * const AuditEvent = await prisma.auditEvent.create({
+     *   data: {
+     *     // ... data to create a AuditEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends AuditEventCreateArgs>(args: SelectSubset<T, AuditEventCreateArgs<ExtArgs>>): Prisma__AuditEventClient<$Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many AuditEvents.
+     * @param {AuditEventCreateManyArgs} args - Arguments to create many AuditEvents.
+     * @example
+     * // Create many AuditEvents
+     * const auditEvent = await prisma.auditEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AuditEventCreateManyArgs>(args?: SelectSubset<T, AuditEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AuditEvents and returns the data saved in the database.
+     * @param {AuditEventCreateManyAndReturnArgs} args - Arguments to create many AuditEvents.
+     * @example
+     * // Create many AuditEvents
+     * const auditEvent = await prisma.auditEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AuditEvents and only return the `id`
+     * const auditEventWithIdOnly = await prisma.auditEvent.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AuditEventCreateManyAndReturnArgs>(args?: SelectSubset<T, AuditEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a AuditEvent.
+     * @param {AuditEventDeleteArgs} args - Arguments to delete one AuditEvent.
+     * @example
+     * // Delete one AuditEvent
+     * const AuditEvent = await prisma.auditEvent.delete({
+     *   where: {
+     *     // ... filter to delete one AuditEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AuditEventDeleteArgs>(args: SelectSubset<T, AuditEventDeleteArgs<ExtArgs>>): Prisma__AuditEventClient<$Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one AuditEvent.
+     * @param {AuditEventUpdateArgs} args - Arguments to update one AuditEvent.
+     * @example
+     * // Update one AuditEvent
+     * const auditEvent = await prisma.auditEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AuditEventUpdateArgs>(args: SelectSubset<T, AuditEventUpdateArgs<ExtArgs>>): Prisma__AuditEventClient<$Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more AuditEvents.
+     * @param {AuditEventDeleteManyArgs} args - Arguments to filter AuditEvents to delete.
+     * @example
+     * // Delete a few AuditEvents
+     * const { count } = await prisma.auditEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AuditEventDeleteManyArgs>(args?: SelectSubset<T, AuditEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AuditEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AuditEvents
+     * const auditEvent = await prisma.auditEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AuditEventUpdateManyArgs>(args: SelectSubset<T, AuditEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one AuditEvent.
+     * @param {AuditEventUpsertArgs} args - Arguments to update or create a AuditEvent.
+     * @example
+     * // Update or create a AuditEvent
+     * const auditEvent = await prisma.auditEvent.upsert({
+     *   create: {
+     *     // ... data to create a AuditEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AuditEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AuditEventUpsertArgs>(args: SelectSubset<T, AuditEventUpsertArgs<ExtArgs>>): Prisma__AuditEventClient<$Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of AuditEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditEventCountArgs} args - Arguments to filter AuditEvents to count.
+     * @example
+     * // Count the number of AuditEvents
+     * const count = await prisma.auditEvent.count({
+     *   where: {
+     *     // ... the filter for the AuditEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends AuditEventCountArgs>(
+      args?: Subset<T, AuditEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AuditEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AuditEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AuditEventAggregateArgs>(args: Subset<T, AuditEventAggregateArgs>): Prisma.PrismaPromise<GetAuditEventAggregateType<T>>
+
+    /**
+     * Group by AuditEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AuditEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AuditEventGroupByArgs['orderBy'] }
+        : { orderBy?: AuditEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AuditEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAuditEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AuditEvent model
+   */
+  readonly fields: AuditEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AuditEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AuditEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AuditEvent model
+   */ 
+  interface AuditEventFieldRefs {
+    readonly id: FieldRef<"AuditEvent", 'String'>
+    readonly actorType: FieldRef<"AuditEvent", 'AuditActorType'>
+    readonly actorId: FieldRef<"AuditEvent", 'String'>
+    readonly clientId: FieldRef<"AuditEvent", 'String'>
+    readonly action: FieldRef<"AuditEvent", 'String'>
+    readonly resourceType: FieldRef<"AuditEvent", 'String'>
+    readonly resourceId: FieldRef<"AuditEvent", 'String'>
+    readonly method: FieldRef<"AuditEvent", 'String'>
+    readonly path: FieldRef<"AuditEvent", 'String'>
+    readonly statusCode: FieldRef<"AuditEvent", 'Int'>
+    readonly ip: FieldRef<"AuditEvent", 'String'>
+    readonly requestId: FieldRef<"AuditEvent", 'String'>
+    readonly createdAt: FieldRef<"AuditEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AuditEvent findUnique
+   */
+  export type AuditEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditEvent
+     */
+    select?: AuditEventSelect<ExtArgs> | null
+    /**
+     * Filter, which AuditEvent to fetch.
+     */
+    where: AuditEventWhereUniqueInput
+  }
+
+  /**
+   * AuditEvent findUniqueOrThrow
+   */
+  export type AuditEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditEvent
+     */
+    select?: AuditEventSelect<ExtArgs> | null
+    /**
+     * Filter, which AuditEvent to fetch.
+     */
+    where: AuditEventWhereUniqueInput
+  }
+
+  /**
+   * AuditEvent findFirst
+   */
+  export type AuditEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditEvent
+     */
+    select?: AuditEventSelect<ExtArgs> | null
+    /**
+     * Filter, which AuditEvent to fetch.
+     */
+    where?: AuditEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditEvents to fetch.
+     */
+    orderBy?: AuditEventOrderByWithRelationInput | AuditEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AuditEvents.
+     */
+    cursor?: AuditEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AuditEvents.
+     */
+    distinct?: AuditEventScalarFieldEnum | AuditEventScalarFieldEnum[]
+  }
+
+  /**
+   * AuditEvent findFirstOrThrow
+   */
+  export type AuditEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditEvent
+     */
+    select?: AuditEventSelect<ExtArgs> | null
+    /**
+     * Filter, which AuditEvent to fetch.
+     */
+    where?: AuditEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditEvents to fetch.
+     */
+    orderBy?: AuditEventOrderByWithRelationInput | AuditEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AuditEvents.
+     */
+    cursor?: AuditEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AuditEvents.
+     */
+    distinct?: AuditEventScalarFieldEnum | AuditEventScalarFieldEnum[]
+  }
+
+  /**
+   * AuditEvent findMany
+   */
+  export type AuditEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditEvent
+     */
+    select?: AuditEventSelect<ExtArgs> | null
+    /**
+     * Filter, which AuditEvents to fetch.
+     */
+    where?: AuditEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditEvents to fetch.
+     */
+    orderBy?: AuditEventOrderByWithRelationInput | AuditEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AuditEvents.
+     */
+    cursor?: AuditEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditEvents.
+     */
+    skip?: number
+    distinct?: AuditEventScalarFieldEnum | AuditEventScalarFieldEnum[]
+  }
+
+  /**
+   * AuditEvent create
+   */
+  export type AuditEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditEvent
+     */
+    select?: AuditEventSelect<ExtArgs> | null
+    /**
+     * The data needed to create a AuditEvent.
+     */
+    data: XOR<AuditEventCreateInput, AuditEventUncheckedCreateInput>
+  }
+
+  /**
+   * AuditEvent createMany
+   */
+  export type AuditEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AuditEvents.
+     */
+    data: AuditEventCreateManyInput | AuditEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AuditEvent createManyAndReturn
+   */
+  export type AuditEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditEvent
+     */
+    select?: AuditEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many AuditEvents.
+     */
+    data: AuditEventCreateManyInput | AuditEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AuditEvent update
+   */
+  export type AuditEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditEvent
+     */
+    select?: AuditEventSelect<ExtArgs> | null
+    /**
+     * The data needed to update a AuditEvent.
+     */
+    data: XOR<AuditEventUpdateInput, AuditEventUncheckedUpdateInput>
+    /**
+     * Choose, which AuditEvent to update.
+     */
+    where: AuditEventWhereUniqueInput
+  }
+
+  /**
+   * AuditEvent updateMany
+   */
+  export type AuditEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AuditEvents.
+     */
+    data: XOR<AuditEventUpdateManyMutationInput, AuditEventUncheckedUpdateManyInput>
+    /**
+     * Filter which AuditEvents to update
+     */
+    where?: AuditEventWhereInput
+  }
+
+  /**
+   * AuditEvent upsert
+   */
+  export type AuditEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditEvent
+     */
+    select?: AuditEventSelect<ExtArgs> | null
+    /**
+     * The filter to search for the AuditEvent to update in case it exists.
+     */
+    where: AuditEventWhereUniqueInput
+    /**
+     * In case the AuditEvent found by the `where` argument doesn't exist, create a new AuditEvent with this data.
+     */
+    create: XOR<AuditEventCreateInput, AuditEventUncheckedCreateInput>
+    /**
+     * In case the AuditEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AuditEventUpdateInput, AuditEventUncheckedUpdateInput>
+  }
+
+  /**
+   * AuditEvent delete
+   */
+  export type AuditEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditEvent
+     */
+    select?: AuditEventSelect<ExtArgs> | null
+    /**
+     * Filter which AuditEvent to delete.
+     */
+    where: AuditEventWhereUniqueInput
+  }
+
+  /**
+   * AuditEvent deleteMany
+   */
+  export type AuditEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AuditEvents to delete
+     */
+    where?: AuditEventWhereInput
+  }
+
+  /**
+   * AuditEvent without action
+   */
+  export type AuditEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditEvent
+     */
+    select?: AuditEventSelect<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -14507,6 +16750,9 @@ export namespace Prisma {
     passwordHash: 'passwordHash',
     isActive: 'isActive',
     isSuperAdmin: 'isSuperAdmin',
+    failedLoginCount: 'failedLoginCount',
+    lockedUntil: 'lockedUntil',
+    lastLoginAt: 'lastLoginAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -14676,6 +16922,37 @@ export namespace Prisma {
   export type KycCaseDecisionScalarFieldEnum = (typeof KycCaseDecisionScalarFieldEnum)[keyof typeof KycCaseDecisionScalarFieldEnum]
 
 
+  export const IdempotencyKeyScalarFieldEnum: {
+    id: 'id',
+    clientId: 'clientId',
+    key: 'key',
+    requestHash: 'requestHash',
+    kycCaseId: 'kycCaseId',
+    createdAt: 'createdAt'
+  };
+
+  export type IdempotencyKeyScalarFieldEnum = (typeof IdempotencyKeyScalarFieldEnum)[keyof typeof IdempotencyKeyScalarFieldEnum]
+
+
+  export const AuditEventScalarFieldEnum: {
+    id: 'id',
+    actorType: 'actorType',
+    actorId: 'actorId',
+    clientId: 'clientId',
+    action: 'action',
+    resourceType: 'resourceType',
+    resourceId: 'resourceId',
+    method: 'method',
+    path: 'path',
+    statusCode: 'statusCode',
+    ip: 'ip',
+    requestId: 'requestId',
+    createdAt: 'createdAt'
+  };
+
+  export type AuditEventScalarFieldEnum = (typeof AuditEventScalarFieldEnum)[keyof typeof AuditEventScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -14779,6 +17056,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Int'
+   */
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
    * Reference to a field of type 'VetxUserRole'
    */
   export type EnumVetxUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VetxUserRole'>
@@ -14845,20 +17136,6 @@ export namespace Prisma {
    * Reference to a field of type 'RequirementLevel[]'
    */
   export type ListEnumRequirementLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RequirementLevel[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int'
-   */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int[]'
-   */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -14979,6 +17256,20 @@ export namespace Prisma {
    */
   export type ListEnumDecisionActorTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DecisionActorType[]'>
     
+
+
+  /**
+   * Reference to a field of type 'AuditActorType'
+   */
+  export type EnumAuditActorTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuditActorType'>
+    
+
+
+  /**
+   * Reference to a field of type 'AuditActorType[]'
+   */
+  export type ListEnumAuditActorTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuditActorType[]'>
+    
   /**
    * Deep Input Types
    */
@@ -14998,6 +17289,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"VetxClient"> | Date | string
     updatedAt?: DateTimeFilter<"VetxClient"> | Date | string
     kycCases?: KycCaseListRelationFilter
+    idempotencyKeys?: IdempotencyKeyListRelationFilter
     webhookEndpoints?: WebhookEndpointListRelationFilter
     documentRequirements?: DocumentRequirementListRelationFilter
     users?: VetxUserListRelationFilter
@@ -15015,6 +17307,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     kycCases?: KycCaseOrderByRelationAggregateInput
+    idempotencyKeys?: IdempotencyKeyOrderByRelationAggregateInput
     webhookEndpoints?: WebhookEndpointOrderByRelationAggregateInput
     documentRequirements?: DocumentRequirementOrderByRelationAggregateInput
     users?: VetxUserOrderByRelationAggregateInput
@@ -15035,6 +17328,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"VetxClient"> | Date | string
     updatedAt?: DateTimeFilter<"VetxClient"> | Date | string
     kycCases?: KycCaseListRelationFilter
+    idempotencyKeys?: IdempotencyKeyListRelationFilter
     webhookEndpoints?: WebhookEndpointListRelationFilter
     documentRequirements?: DocumentRequirementListRelationFilter
     users?: VetxUserListRelationFilter
@@ -15081,6 +17375,9 @@ export namespace Prisma {
     passwordHash?: StringFilter<"VetxSystemUser"> | string
     isActive?: BoolFilter<"VetxSystemUser"> | boolean
     isSuperAdmin?: BoolFilter<"VetxSystemUser"> | boolean
+    failedLoginCount?: IntFilter<"VetxSystemUser"> | number
+    lockedUntil?: DateTimeNullableFilter<"VetxSystemUser"> | Date | string | null
+    lastLoginAt?: DateTimeNullableFilter<"VetxSystemUser"> | Date | string | null
     createdAt?: DateTimeFilter<"VetxSystemUser"> | Date | string
     updatedAt?: DateTimeFilter<"VetxSystemUser"> | Date | string
   }
@@ -15092,6 +17389,9 @@ export namespace Prisma {
     passwordHash?: SortOrder
     isActive?: SortOrder
     isSuperAdmin?: SortOrder
+    failedLoginCount?: SortOrder
+    lockedUntil?: SortOrderInput | SortOrder
+    lastLoginAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -15106,6 +17406,9 @@ export namespace Prisma {
     passwordHash?: StringFilter<"VetxSystemUser"> | string
     isActive?: BoolFilter<"VetxSystemUser"> | boolean
     isSuperAdmin?: BoolFilter<"VetxSystemUser"> | boolean
+    failedLoginCount?: IntFilter<"VetxSystemUser"> | number
+    lockedUntil?: DateTimeNullableFilter<"VetxSystemUser"> | Date | string | null
+    lastLoginAt?: DateTimeNullableFilter<"VetxSystemUser"> | Date | string | null
     createdAt?: DateTimeFilter<"VetxSystemUser"> | Date | string
     updatedAt?: DateTimeFilter<"VetxSystemUser"> | Date | string
   }, "id" | "email">
@@ -15117,11 +17420,16 @@ export namespace Prisma {
     passwordHash?: SortOrder
     isActive?: SortOrder
     isSuperAdmin?: SortOrder
+    failedLoginCount?: SortOrder
+    lockedUntil?: SortOrderInput | SortOrder
+    lastLoginAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: VetxSystemUserCountOrderByAggregateInput
+    _avg?: VetxSystemUserAvgOrderByAggregateInput
     _max?: VetxSystemUserMaxOrderByAggregateInput
     _min?: VetxSystemUserMinOrderByAggregateInput
+    _sum?: VetxSystemUserSumOrderByAggregateInput
   }
 
   export type VetxSystemUserScalarWhereWithAggregatesInput = {
@@ -15134,6 +17442,9 @@ export namespace Prisma {
     passwordHash?: StringWithAggregatesFilter<"VetxSystemUser"> | string
     isActive?: BoolWithAggregatesFilter<"VetxSystemUser"> | boolean
     isSuperAdmin?: BoolWithAggregatesFilter<"VetxSystemUser"> | boolean
+    failedLoginCount?: IntWithAggregatesFilter<"VetxSystemUser"> | number
+    lockedUntil?: DateTimeNullableWithAggregatesFilter<"VetxSystemUser"> | Date | string | null
+    lastLoginAt?: DateTimeNullableWithAggregatesFilter<"VetxSystemUser"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"VetxSystemUser"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"VetxSystemUser"> | Date | string
   }
@@ -15988,6 +18299,161 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"KycCaseDecision"> | Date | string
   }
 
+  export type IdempotencyKeyWhereInput = {
+    AND?: IdempotencyKeyWhereInput | IdempotencyKeyWhereInput[]
+    OR?: IdempotencyKeyWhereInput[]
+    NOT?: IdempotencyKeyWhereInput | IdempotencyKeyWhereInput[]
+    id?: StringFilter<"IdempotencyKey"> | string
+    clientId?: StringFilter<"IdempotencyKey"> | string
+    key?: StringFilter<"IdempotencyKey"> | string
+    requestHash?: StringFilter<"IdempotencyKey"> | string
+    kycCaseId?: StringFilter<"IdempotencyKey"> | string
+    createdAt?: DateTimeFilter<"IdempotencyKey"> | Date | string
+    client?: XOR<VetxClientRelationFilter, VetxClientWhereInput>
+  }
+
+  export type IdempotencyKeyOrderByWithRelationInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    key?: SortOrder
+    requestHash?: SortOrder
+    kycCaseId?: SortOrder
+    createdAt?: SortOrder
+    client?: VetxClientOrderByWithRelationInput
+  }
+
+  export type IdempotencyKeyWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    clientId_key?: IdempotencyKeyClientIdKeyCompoundUniqueInput
+    AND?: IdempotencyKeyWhereInput | IdempotencyKeyWhereInput[]
+    OR?: IdempotencyKeyWhereInput[]
+    NOT?: IdempotencyKeyWhereInput | IdempotencyKeyWhereInput[]
+    clientId?: StringFilter<"IdempotencyKey"> | string
+    key?: StringFilter<"IdempotencyKey"> | string
+    requestHash?: StringFilter<"IdempotencyKey"> | string
+    kycCaseId?: StringFilter<"IdempotencyKey"> | string
+    createdAt?: DateTimeFilter<"IdempotencyKey"> | Date | string
+    client?: XOR<VetxClientRelationFilter, VetxClientWhereInput>
+  }, "id" | "clientId_key">
+
+  export type IdempotencyKeyOrderByWithAggregationInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    key?: SortOrder
+    requestHash?: SortOrder
+    kycCaseId?: SortOrder
+    createdAt?: SortOrder
+    _count?: IdempotencyKeyCountOrderByAggregateInput
+    _max?: IdempotencyKeyMaxOrderByAggregateInput
+    _min?: IdempotencyKeyMinOrderByAggregateInput
+  }
+
+  export type IdempotencyKeyScalarWhereWithAggregatesInput = {
+    AND?: IdempotencyKeyScalarWhereWithAggregatesInput | IdempotencyKeyScalarWhereWithAggregatesInput[]
+    OR?: IdempotencyKeyScalarWhereWithAggregatesInput[]
+    NOT?: IdempotencyKeyScalarWhereWithAggregatesInput | IdempotencyKeyScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"IdempotencyKey"> | string
+    clientId?: StringWithAggregatesFilter<"IdempotencyKey"> | string
+    key?: StringWithAggregatesFilter<"IdempotencyKey"> | string
+    requestHash?: StringWithAggregatesFilter<"IdempotencyKey"> | string
+    kycCaseId?: StringWithAggregatesFilter<"IdempotencyKey"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"IdempotencyKey"> | Date | string
+  }
+
+  export type AuditEventWhereInput = {
+    AND?: AuditEventWhereInput | AuditEventWhereInput[]
+    OR?: AuditEventWhereInput[]
+    NOT?: AuditEventWhereInput | AuditEventWhereInput[]
+    id?: StringFilter<"AuditEvent"> | string
+    actorType?: EnumAuditActorTypeFilter<"AuditEvent"> | $Enums.AuditActorType
+    actorId?: StringNullableFilter<"AuditEvent"> | string | null
+    clientId?: StringNullableFilter<"AuditEvent"> | string | null
+    action?: StringFilter<"AuditEvent"> | string
+    resourceType?: StringFilter<"AuditEvent"> | string
+    resourceId?: StringNullableFilter<"AuditEvent"> | string | null
+    method?: StringNullableFilter<"AuditEvent"> | string | null
+    path?: StringNullableFilter<"AuditEvent"> | string | null
+    statusCode?: IntNullableFilter<"AuditEvent"> | number | null
+    ip?: StringNullableFilter<"AuditEvent"> | string | null
+    requestId?: StringNullableFilter<"AuditEvent"> | string | null
+    createdAt?: DateTimeFilter<"AuditEvent"> | Date | string
+  }
+
+  export type AuditEventOrderByWithRelationInput = {
+    id?: SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    clientId?: SortOrderInput | SortOrder
+    action?: SortOrder
+    resourceType?: SortOrder
+    resourceId?: SortOrderInput | SortOrder
+    method?: SortOrderInput | SortOrder
+    path?: SortOrderInput | SortOrder
+    statusCode?: SortOrderInput | SortOrder
+    ip?: SortOrderInput | SortOrder
+    requestId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AuditEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AuditEventWhereInput | AuditEventWhereInput[]
+    OR?: AuditEventWhereInput[]
+    NOT?: AuditEventWhereInput | AuditEventWhereInput[]
+    actorType?: EnumAuditActorTypeFilter<"AuditEvent"> | $Enums.AuditActorType
+    actorId?: StringNullableFilter<"AuditEvent"> | string | null
+    clientId?: StringNullableFilter<"AuditEvent"> | string | null
+    action?: StringFilter<"AuditEvent"> | string
+    resourceType?: StringFilter<"AuditEvent"> | string
+    resourceId?: StringNullableFilter<"AuditEvent"> | string | null
+    method?: StringNullableFilter<"AuditEvent"> | string | null
+    path?: StringNullableFilter<"AuditEvent"> | string | null
+    statusCode?: IntNullableFilter<"AuditEvent"> | number | null
+    ip?: StringNullableFilter<"AuditEvent"> | string | null
+    requestId?: StringNullableFilter<"AuditEvent"> | string | null
+    createdAt?: DateTimeFilter<"AuditEvent"> | Date | string
+  }, "id">
+
+  export type AuditEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    clientId?: SortOrderInput | SortOrder
+    action?: SortOrder
+    resourceType?: SortOrder
+    resourceId?: SortOrderInput | SortOrder
+    method?: SortOrderInput | SortOrder
+    path?: SortOrderInput | SortOrder
+    statusCode?: SortOrderInput | SortOrder
+    ip?: SortOrderInput | SortOrder
+    requestId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: AuditEventCountOrderByAggregateInput
+    _avg?: AuditEventAvgOrderByAggregateInput
+    _max?: AuditEventMaxOrderByAggregateInput
+    _min?: AuditEventMinOrderByAggregateInput
+    _sum?: AuditEventSumOrderByAggregateInput
+  }
+
+  export type AuditEventScalarWhereWithAggregatesInput = {
+    AND?: AuditEventScalarWhereWithAggregatesInput | AuditEventScalarWhereWithAggregatesInput[]
+    OR?: AuditEventScalarWhereWithAggregatesInput[]
+    NOT?: AuditEventScalarWhereWithAggregatesInput | AuditEventScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AuditEvent"> | string
+    actorType?: EnumAuditActorTypeWithAggregatesFilter<"AuditEvent"> | $Enums.AuditActorType
+    actorId?: StringNullableWithAggregatesFilter<"AuditEvent"> | string | null
+    clientId?: StringNullableWithAggregatesFilter<"AuditEvent"> | string | null
+    action?: StringWithAggregatesFilter<"AuditEvent"> | string
+    resourceType?: StringWithAggregatesFilter<"AuditEvent"> | string
+    resourceId?: StringNullableWithAggregatesFilter<"AuditEvent"> | string | null
+    method?: StringNullableWithAggregatesFilter<"AuditEvent"> | string | null
+    path?: StringNullableWithAggregatesFilter<"AuditEvent"> | string | null
+    statusCode?: IntNullableWithAggregatesFilter<"AuditEvent"> | number | null
+    ip?: StringNullableWithAggregatesFilter<"AuditEvent"> | string | null
+    requestId?: StringNullableWithAggregatesFilter<"AuditEvent"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"AuditEvent"> | Date | string
+  }
+
   export type VetxClientCreateInput = {
     id?: string
     name: string
@@ -15999,6 +18465,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     kycCases?: KycCaseCreateNestedManyWithoutClientInput
+    idempotencyKeys?: IdempotencyKeyCreateNestedManyWithoutClientInput
     webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementCreateNestedManyWithoutClientInput
     users?: VetxUserCreateNestedManyWithoutClientInput
@@ -16016,6 +18483,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     kycCases?: KycCaseUncheckedCreateNestedManyWithoutClientInput
+    idempotencyKeys?: IdempotencyKeyUncheckedCreateNestedManyWithoutClientInput
     webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementUncheckedCreateNestedManyWithoutClientInput
     users?: VetxUserUncheckedCreateNestedManyWithoutClientInput
@@ -16033,6 +18501,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     kycCases?: KycCaseUpdateManyWithoutClientNestedInput
+    idempotencyKeys?: IdempotencyKeyUpdateManyWithoutClientNestedInput
     webhookEndpoints?: WebhookEndpointUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUpdateManyWithoutClientNestedInput
     users?: VetxUserUpdateManyWithoutClientNestedInput
@@ -16050,6 +18519,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     kycCases?: KycCaseUncheckedUpdateManyWithoutClientNestedInput
+    idempotencyKeys?: IdempotencyKeyUncheckedUpdateManyWithoutClientNestedInput
     webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUncheckedUpdateManyWithoutClientNestedInput
     users?: VetxUserUncheckedUpdateManyWithoutClientNestedInput
@@ -16099,6 +18569,9 @@ export namespace Prisma {
     passwordHash: string
     isActive?: boolean
     isSuperAdmin?: boolean
+    failedLoginCount?: number
+    lockedUntil?: Date | string | null
+    lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -16110,6 +18583,9 @@ export namespace Prisma {
     passwordHash: string
     isActive?: boolean
     isSuperAdmin?: boolean
+    failedLoginCount?: number
+    lockedUntil?: Date | string | null
+    lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -16121,6 +18597,9 @@ export namespace Prisma {
     passwordHash?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isSuperAdmin?: BoolFieldUpdateOperationsInput | boolean
+    failedLoginCount?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16132,6 +18611,9 @@ export namespace Prisma {
     passwordHash?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isSuperAdmin?: BoolFieldUpdateOperationsInput | boolean
+    failedLoginCount?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16143,6 +18625,9 @@ export namespace Prisma {
     passwordHash: string
     isActive?: boolean
     isSuperAdmin?: boolean
+    failedLoginCount?: number
+    lockedUntil?: Date | string | null
+    lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -16154,6 +18639,9 @@ export namespace Prisma {
     passwordHash?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isSuperAdmin?: BoolFieldUpdateOperationsInput | boolean
+    failedLoginCount?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16165,6 +18653,9 @@ export namespace Prisma {
     passwordHash?: StringFieldUpdateOperationsInput | string
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isSuperAdmin?: BoolFieldUpdateOperationsInput | boolean
+    failedLoginCount?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -17109,6 +19600,180 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type IdempotencyKeyCreateInput = {
+    id?: string
+    key: string
+    requestHash: string
+    kycCaseId: string
+    createdAt?: Date | string
+    client: VetxClientCreateNestedOneWithoutIdempotencyKeysInput
+  }
+
+  export type IdempotencyKeyUncheckedCreateInput = {
+    id?: string
+    clientId: string
+    key: string
+    requestHash: string
+    kycCaseId: string
+    createdAt?: Date | string
+  }
+
+  export type IdempotencyKeyUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    kycCaseId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: VetxClientUpdateOneRequiredWithoutIdempotencyKeysNestedInput
+  }
+
+  export type IdempotencyKeyUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    kycCaseId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IdempotencyKeyCreateManyInput = {
+    id?: string
+    clientId: string
+    key: string
+    requestHash: string
+    kycCaseId: string
+    createdAt?: Date | string
+  }
+
+  export type IdempotencyKeyUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    kycCaseId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IdempotencyKeyUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    kycCaseId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditEventCreateInput = {
+    id?: string
+    actorType: $Enums.AuditActorType
+    actorId?: string | null
+    clientId?: string | null
+    action: string
+    resourceType: string
+    resourceId?: string | null
+    method?: string | null
+    path?: string | null
+    statusCode?: number | null
+    ip?: string | null
+    requestId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AuditEventUncheckedCreateInput = {
+    id?: string
+    actorType: $Enums.AuditActorType
+    actorId?: string | null
+    clientId?: string | null
+    action: string
+    resourceType: string
+    resourceId?: string | null
+    method?: string | null
+    path?: string | null
+    statusCode?: number | null
+    ip?: string | null
+    requestId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AuditEventUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorType?: EnumAuditActorTypeFieldUpdateOperationsInput | $Enums.AuditActorType
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
+    resourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    ip?: NullableStringFieldUpdateOperationsInput | string | null
+    requestId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditEventUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorType?: EnumAuditActorTypeFieldUpdateOperationsInput | $Enums.AuditActorType
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
+    resourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    ip?: NullableStringFieldUpdateOperationsInput | string | null
+    requestId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditEventCreateManyInput = {
+    id?: string
+    actorType: $Enums.AuditActorType
+    actorId?: string | null
+    clientId?: string | null
+    action: string
+    resourceType: string
+    resourceId?: string | null
+    method?: string | null
+    path?: string | null
+    statusCode?: number | null
+    ip?: string | null
+    requestId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AuditEventUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorType?: EnumAuditActorTypeFieldUpdateOperationsInput | $Enums.AuditActorType
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
+    resourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    ip?: NullableStringFieldUpdateOperationsInput | string | null
+    requestId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditEventUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorType?: EnumAuditActorTypeFieldUpdateOperationsInput | $Enums.AuditActorType
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    clientId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
+    resourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    ip?: NullableStringFieldUpdateOperationsInput | string | null
+    requestId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -17164,6 +19829,12 @@ export namespace Prisma {
     none?: KycCaseWhereInput
   }
 
+  export type IdempotencyKeyListRelationFilter = {
+    every?: IdempotencyKeyWhereInput
+    some?: IdempotencyKeyWhereInput
+    none?: IdempotencyKeyWhereInput
+  }
+
   export type WebhookEndpointListRelationFilter = {
     every?: WebhookEndpointWhereInput
     some?: WebhookEndpointWhereInput
@@ -17194,6 +19865,10 @@ export namespace Prisma {
   }
 
   export type KycCaseOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type IdempotencyKeyOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -17313,6 +19988,17 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
   export type VetxSystemUserCountOrderByAggregateInput = {
     id?: SortOrder
     email?: SortOrder
@@ -17320,8 +20006,15 @@ export namespace Prisma {
     passwordHash?: SortOrder
     isActive?: SortOrder
     isSuperAdmin?: SortOrder
+    failedLoginCount?: SortOrder
+    lockedUntil?: SortOrder
+    lastLoginAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type VetxSystemUserAvgOrderByAggregateInput = {
+    failedLoginCount?: SortOrder
   }
 
   export type VetxSystemUserMaxOrderByAggregateInput = {
@@ -17331,6 +20024,9 @@ export namespace Prisma {
     passwordHash?: SortOrder
     isActive?: SortOrder
     isSuperAdmin?: SortOrder
+    failedLoginCount?: SortOrder
+    lockedUntil?: SortOrder
+    lastLoginAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -17342,8 +20038,31 @@ export namespace Prisma {
     passwordHash?: SortOrder
     isActive?: SortOrder
     isSuperAdmin?: SortOrder
+    failedLoginCount?: SortOrder
+    lockedUntil?: SortOrder
+    lastLoginAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type VetxSystemUserSumOrderByAggregateInput = {
+    failedLoginCount?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type EnumVetxUserRoleFilter<$PrismaModel = never> = {
@@ -17557,17 +20276,6 @@ export namespace Prisma {
     _max?: NestedEnumRequirementLevelFilter<$PrismaModel>
   }
 
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
-  }
-
   export type VerificationTierClientIdCodeCompoundUniqueInput = {
     clientId: string
     code: string
@@ -17617,22 +20325,6 @@ export namespace Prisma {
 
   export type VerificationTierSumOrderByAggregateInput = {
     rank?: SortOrder
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type DocumentRequirementRelationFilter = {
@@ -18303,11 +20995,123 @@ export namespace Prisma {
     _max?: NestedEnumDecisionActorTypeFilter<$PrismaModel>
   }
 
+  export type IdempotencyKeyClientIdKeyCompoundUniqueInput = {
+    clientId: string
+    key: string
+  }
+
+  export type IdempotencyKeyCountOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    key?: SortOrder
+    requestHash?: SortOrder
+    kycCaseId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type IdempotencyKeyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    key?: SortOrder
+    requestHash?: SortOrder
+    kycCaseId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type IdempotencyKeyMinOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    key?: SortOrder
+    requestHash?: SortOrder
+    kycCaseId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EnumAuditActorTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.AuditActorType | EnumAuditActorTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AuditActorType[] | ListEnumAuditActorTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AuditActorType[] | ListEnumAuditActorTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAuditActorTypeFilter<$PrismaModel> | $Enums.AuditActorType
+  }
+
+  export type AuditEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrder
+    clientId?: SortOrder
+    action?: SortOrder
+    resourceType?: SortOrder
+    resourceId?: SortOrder
+    method?: SortOrder
+    path?: SortOrder
+    statusCode?: SortOrder
+    ip?: SortOrder
+    requestId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AuditEventAvgOrderByAggregateInput = {
+    statusCode?: SortOrder
+  }
+
+  export type AuditEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrder
+    clientId?: SortOrder
+    action?: SortOrder
+    resourceType?: SortOrder
+    resourceId?: SortOrder
+    method?: SortOrder
+    path?: SortOrder
+    statusCode?: SortOrder
+    ip?: SortOrder
+    requestId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AuditEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrder
+    clientId?: SortOrder
+    action?: SortOrder
+    resourceType?: SortOrder
+    resourceId?: SortOrder
+    method?: SortOrder
+    path?: SortOrder
+    statusCode?: SortOrder
+    ip?: SortOrder
+    requestId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AuditEventSumOrderByAggregateInput = {
+    statusCode?: SortOrder
+  }
+
+  export type EnumAuditActorTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AuditActorType | EnumAuditActorTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AuditActorType[] | ListEnumAuditActorTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AuditActorType[] | ListEnumAuditActorTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAuditActorTypeWithAggregatesFilter<$PrismaModel> | $Enums.AuditActorType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAuditActorTypeFilter<$PrismaModel>
+    _max?: NestedEnumAuditActorTypeFilter<$PrismaModel>
+  }
+
   export type KycCaseCreateNestedManyWithoutClientInput = {
     create?: XOR<KycCaseCreateWithoutClientInput, KycCaseUncheckedCreateWithoutClientInput> | KycCaseCreateWithoutClientInput[] | KycCaseUncheckedCreateWithoutClientInput[]
     connectOrCreate?: KycCaseCreateOrConnectWithoutClientInput | KycCaseCreateOrConnectWithoutClientInput[]
     createMany?: KycCaseCreateManyClientInputEnvelope
     connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
+  }
+
+  export type IdempotencyKeyCreateNestedManyWithoutClientInput = {
+    create?: XOR<IdempotencyKeyCreateWithoutClientInput, IdempotencyKeyUncheckedCreateWithoutClientInput> | IdempotencyKeyCreateWithoutClientInput[] | IdempotencyKeyUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: IdempotencyKeyCreateOrConnectWithoutClientInput | IdempotencyKeyCreateOrConnectWithoutClientInput[]
+    createMany?: IdempotencyKeyCreateManyClientInputEnvelope
+    connect?: IdempotencyKeyWhereUniqueInput | IdempotencyKeyWhereUniqueInput[]
   }
 
   export type WebhookEndpointCreateNestedManyWithoutClientInput = {
@@ -18343,6 +21147,13 @@ export namespace Prisma {
     connectOrCreate?: KycCaseCreateOrConnectWithoutClientInput | KycCaseCreateOrConnectWithoutClientInput[]
     createMany?: KycCaseCreateManyClientInputEnvelope
     connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
+  }
+
+  export type IdempotencyKeyUncheckedCreateNestedManyWithoutClientInput = {
+    create?: XOR<IdempotencyKeyCreateWithoutClientInput, IdempotencyKeyUncheckedCreateWithoutClientInput> | IdempotencyKeyCreateWithoutClientInput[] | IdempotencyKeyUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: IdempotencyKeyCreateOrConnectWithoutClientInput | IdempotencyKeyCreateOrConnectWithoutClientInput[]
+    createMany?: IdempotencyKeyCreateManyClientInputEnvelope
+    connect?: IdempotencyKeyWhereUniqueInput | IdempotencyKeyWhereUniqueInput[]
   }
 
   export type WebhookEndpointUncheckedCreateNestedManyWithoutClientInput = {
@@ -18405,6 +21216,20 @@ export namespace Prisma {
     update?: KycCaseUpdateWithWhereUniqueWithoutClientInput | KycCaseUpdateWithWhereUniqueWithoutClientInput[]
     updateMany?: KycCaseUpdateManyWithWhereWithoutClientInput | KycCaseUpdateManyWithWhereWithoutClientInput[]
     deleteMany?: KycCaseScalarWhereInput | KycCaseScalarWhereInput[]
+  }
+
+  export type IdempotencyKeyUpdateManyWithoutClientNestedInput = {
+    create?: XOR<IdempotencyKeyCreateWithoutClientInput, IdempotencyKeyUncheckedCreateWithoutClientInput> | IdempotencyKeyCreateWithoutClientInput[] | IdempotencyKeyUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: IdempotencyKeyCreateOrConnectWithoutClientInput | IdempotencyKeyCreateOrConnectWithoutClientInput[]
+    upsert?: IdempotencyKeyUpsertWithWhereUniqueWithoutClientInput | IdempotencyKeyUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: IdempotencyKeyCreateManyClientInputEnvelope
+    set?: IdempotencyKeyWhereUniqueInput | IdempotencyKeyWhereUniqueInput[]
+    disconnect?: IdempotencyKeyWhereUniqueInput | IdempotencyKeyWhereUniqueInput[]
+    delete?: IdempotencyKeyWhereUniqueInput | IdempotencyKeyWhereUniqueInput[]
+    connect?: IdempotencyKeyWhereUniqueInput | IdempotencyKeyWhereUniqueInput[]
+    update?: IdempotencyKeyUpdateWithWhereUniqueWithoutClientInput | IdempotencyKeyUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: IdempotencyKeyUpdateManyWithWhereWithoutClientInput | IdempotencyKeyUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: IdempotencyKeyScalarWhereInput | IdempotencyKeyScalarWhereInput[]
   }
 
   export type WebhookEndpointUpdateManyWithoutClientNestedInput = {
@@ -18477,6 +21302,20 @@ export namespace Prisma {
     deleteMany?: KycCaseScalarWhereInput | KycCaseScalarWhereInput[]
   }
 
+  export type IdempotencyKeyUncheckedUpdateManyWithoutClientNestedInput = {
+    create?: XOR<IdempotencyKeyCreateWithoutClientInput, IdempotencyKeyUncheckedCreateWithoutClientInput> | IdempotencyKeyCreateWithoutClientInput[] | IdempotencyKeyUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: IdempotencyKeyCreateOrConnectWithoutClientInput | IdempotencyKeyCreateOrConnectWithoutClientInput[]
+    upsert?: IdempotencyKeyUpsertWithWhereUniqueWithoutClientInput | IdempotencyKeyUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: IdempotencyKeyCreateManyClientInputEnvelope
+    set?: IdempotencyKeyWhereUniqueInput | IdempotencyKeyWhereUniqueInput[]
+    disconnect?: IdempotencyKeyWhereUniqueInput | IdempotencyKeyWhereUniqueInput[]
+    delete?: IdempotencyKeyWhereUniqueInput | IdempotencyKeyWhereUniqueInput[]
+    connect?: IdempotencyKeyWhereUniqueInput | IdempotencyKeyWhereUniqueInput[]
+    update?: IdempotencyKeyUpdateWithWhereUniqueWithoutClientInput | IdempotencyKeyUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: IdempotencyKeyUpdateManyWithWhereWithoutClientInput | IdempotencyKeyUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: IdempotencyKeyScalarWhereInput | IdempotencyKeyScalarWhereInput[]
+  }
+
   export type WebhookEndpointUncheckedUpdateManyWithoutClientNestedInput = {
     create?: XOR<WebhookEndpointCreateWithoutClientInput, WebhookEndpointUncheckedCreateWithoutClientInput> | WebhookEndpointCreateWithoutClientInput[] | WebhookEndpointUncheckedCreateWithoutClientInput[]
     connectOrCreate?: WebhookEndpointCreateOrConnectWithoutClientInput | WebhookEndpointCreateOrConnectWithoutClientInput[]
@@ -18531,6 +21370,14 @@ export namespace Prisma {
     update?: VerificationTierUpdateWithWhereUniqueWithoutClientInput | VerificationTierUpdateWithWhereUniqueWithoutClientInput[]
     updateMany?: VerificationTierUpdateManyWithWhereWithoutClientInput | VerificationTierUpdateManyWithWhereWithoutClientInput[]
     deleteMany?: VerificationTierScalarWhereInput | VerificationTierScalarWhereInput[]
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type VetxClientCreateNestedOneWithoutUsersInput = {
@@ -18659,14 +21506,6 @@ export namespace Prisma {
     connectOrCreate?: KycCaseCreateOrConnectWithoutTierInput | KycCaseCreateOrConnectWithoutTierInput[]
     createMany?: KycCaseCreateManyTierInputEnvelope
     connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-  }
-
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type VetxClientUpdateOneRequiredWithoutVerificationTiersNestedInput = {
@@ -19086,6 +21925,24 @@ export namespace Prisma {
     update?: XOR<XOR<KycCaseUpdateToOneWithWhereWithoutDecisionsInput, KycCaseUpdateWithoutDecisionsInput>, KycCaseUncheckedUpdateWithoutDecisionsInput>
   }
 
+  export type VetxClientCreateNestedOneWithoutIdempotencyKeysInput = {
+    create?: XOR<VetxClientCreateWithoutIdempotencyKeysInput, VetxClientUncheckedCreateWithoutIdempotencyKeysInput>
+    connectOrCreate?: VetxClientCreateOrConnectWithoutIdempotencyKeysInput
+    connect?: VetxClientWhereUniqueInput
+  }
+
+  export type VetxClientUpdateOneRequiredWithoutIdempotencyKeysNestedInput = {
+    create?: XOR<VetxClientCreateWithoutIdempotencyKeysInput, VetxClientUncheckedCreateWithoutIdempotencyKeysInput>
+    connectOrCreate?: VetxClientCreateOrConnectWithoutIdempotencyKeysInput
+    upsert?: VetxClientUpsertWithoutIdempotencyKeysInput
+    connect?: VetxClientWhereUniqueInput
+    update?: XOR<XOR<VetxClientUpdateToOneWithWhereWithoutIdempotencyKeysInput, VetxClientUpdateWithoutIdempotencyKeysInput>, VetxClientUncheckedUpdateWithoutIdempotencyKeysInput>
+  }
+
+  export type EnumAuditActorTypeFieldUpdateOperationsInput = {
+    set?: $Enums.AuditActorType
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -19219,6 +22076,33 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
   export type NestedEnumVetxUserRoleFilter<$PrismaModel = never> = {
     equals?: $Enums.VetxUserRole | EnumVetxUserRoleFieldRefInput<$PrismaModel>
     in?: $Enums.VetxUserRole[] | ListEnumVetxUserRoleFieldRefInput<$PrismaModel>
@@ -19333,33 +22217,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumRequirementLevelFilter<$PrismaModel>
     _max?: NestedEnumRequirementLevelFilter<$PrismaModel>
-  }
-
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
-  }
-
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type NestedEnumWebhookDeliveryStatusFilter<$PrismaModel = never> = {
@@ -19585,6 +22442,23 @@ export namespace Prisma {
     _max?: NestedEnumDecisionActorTypeFilter<$PrismaModel>
   }
 
+  export type NestedEnumAuditActorTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.AuditActorType | EnumAuditActorTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AuditActorType[] | ListEnumAuditActorTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AuditActorType[] | ListEnumAuditActorTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAuditActorTypeFilter<$PrismaModel> | $Enums.AuditActorType
+  }
+
+  export type NestedEnumAuditActorTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AuditActorType | EnumAuditActorTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AuditActorType[] | ListEnumAuditActorTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AuditActorType[] | ListEnumAuditActorTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAuditActorTypeWithAggregatesFilter<$PrismaModel> | $Enums.AuditActorType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAuditActorTypeFilter<$PrismaModel>
+    _max?: NestedEnumAuditActorTypeFilter<$PrismaModel>
+  }
+
   export type KycCaseCreateWithoutClientInput = {
     id?: string
     externalRef?: string | null
@@ -19648,6 +22522,32 @@ export namespace Prisma {
 
   export type KycCaseCreateManyClientInputEnvelope = {
     data: KycCaseCreateManyClientInput | KycCaseCreateManyClientInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type IdempotencyKeyCreateWithoutClientInput = {
+    id?: string
+    key: string
+    requestHash: string
+    kycCaseId: string
+    createdAt?: Date | string
+  }
+
+  export type IdempotencyKeyUncheckedCreateWithoutClientInput = {
+    id?: string
+    key: string
+    requestHash: string
+    kycCaseId: string
+    createdAt?: Date | string
+  }
+
+  export type IdempotencyKeyCreateOrConnectWithoutClientInput = {
+    where: IdempotencyKeyWhereUniqueInput
+    create: XOR<IdempotencyKeyCreateWithoutClientInput, IdempotencyKeyUncheckedCreateWithoutClientInput>
+  }
+
+  export type IdempotencyKeyCreateManyClientInputEnvelope = {
+    data: IdempotencyKeyCreateManyClientInput | IdempotencyKeyCreateManyClientInput[]
     skipDuplicates?: boolean
   }
 
@@ -19830,6 +22730,34 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"KycCase"> | Date | string
   }
 
+  export type IdempotencyKeyUpsertWithWhereUniqueWithoutClientInput = {
+    where: IdempotencyKeyWhereUniqueInput
+    update: XOR<IdempotencyKeyUpdateWithoutClientInput, IdempotencyKeyUncheckedUpdateWithoutClientInput>
+    create: XOR<IdempotencyKeyCreateWithoutClientInput, IdempotencyKeyUncheckedCreateWithoutClientInput>
+  }
+
+  export type IdempotencyKeyUpdateWithWhereUniqueWithoutClientInput = {
+    where: IdempotencyKeyWhereUniqueInput
+    data: XOR<IdempotencyKeyUpdateWithoutClientInput, IdempotencyKeyUncheckedUpdateWithoutClientInput>
+  }
+
+  export type IdempotencyKeyUpdateManyWithWhereWithoutClientInput = {
+    where: IdempotencyKeyScalarWhereInput
+    data: XOR<IdempotencyKeyUpdateManyMutationInput, IdempotencyKeyUncheckedUpdateManyWithoutClientInput>
+  }
+
+  export type IdempotencyKeyScalarWhereInput = {
+    AND?: IdempotencyKeyScalarWhereInput | IdempotencyKeyScalarWhereInput[]
+    OR?: IdempotencyKeyScalarWhereInput[]
+    NOT?: IdempotencyKeyScalarWhereInput | IdempotencyKeyScalarWhereInput[]
+    id?: StringFilter<"IdempotencyKey"> | string
+    clientId?: StringFilter<"IdempotencyKey"> | string
+    key?: StringFilter<"IdempotencyKey"> | string
+    requestHash?: StringFilter<"IdempotencyKey"> | string
+    kycCaseId?: StringFilter<"IdempotencyKey"> | string
+    createdAt?: DateTimeFilter<"IdempotencyKey"> | Date | string
+  }
+
   export type WebhookEndpointUpsertWithWhereUniqueWithoutClientInput = {
     where: WebhookEndpointWhereUniqueInput
     update: XOR<WebhookEndpointUpdateWithoutClientInput, WebhookEndpointUncheckedUpdateWithoutClientInput>
@@ -19964,6 +22892,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     kycCases?: KycCaseCreateNestedManyWithoutClientInput
+    idempotencyKeys?: IdempotencyKeyCreateNestedManyWithoutClientInput
     webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementCreateNestedManyWithoutClientInput
     verificationTiers?: VerificationTierCreateNestedManyWithoutClientInput
@@ -19980,6 +22909,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     kycCases?: KycCaseUncheckedCreateNestedManyWithoutClientInput
+    idempotencyKeys?: IdempotencyKeyUncheckedCreateNestedManyWithoutClientInput
     webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementUncheckedCreateNestedManyWithoutClientInput
     verificationTiers?: VerificationTierUncheckedCreateNestedManyWithoutClientInput
@@ -20012,6 +22942,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     kycCases?: KycCaseUpdateManyWithoutClientNestedInput
+    idempotencyKeys?: IdempotencyKeyUpdateManyWithoutClientNestedInput
     webhookEndpoints?: WebhookEndpointUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUpdateManyWithoutClientNestedInput
     verificationTiers?: VerificationTierUpdateManyWithoutClientNestedInput
@@ -20028,6 +22959,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     kycCases?: KycCaseUncheckedUpdateManyWithoutClientNestedInput
+    idempotencyKeys?: IdempotencyKeyUncheckedUpdateManyWithoutClientNestedInput
     webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUncheckedUpdateManyWithoutClientNestedInput
     verificationTiers?: VerificationTierUncheckedUpdateManyWithoutClientNestedInput
@@ -20044,6 +22976,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     kycCases?: KycCaseCreateNestedManyWithoutClientInput
+    idempotencyKeys?: IdempotencyKeyCreateNestedManyWithoutClientInput
     webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutClientInput
     users?: VetxUserCreateNestedManyWithoutClientInput
     verificationTiers?: VerificationTierCreateNestedManyWithoutClientInput
@@ -20060,6 +22993,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     kycCases?: KycCaseUncheckedCreateNestedManyWithoutClientInput
+    idempotencyKeys?: IdempotencyKeyUncheckedCreateNestedManyWithoutClientInput
     webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutClientInput
     users?: VetxUserUncheckedCreateNestedManyWithoutClientInput
     verificationTiers?: VerificationTierUncheckedCreateNestedManyWithoutClientInput
@@ -20114,6 +23048,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     kycCases?: KycCaseUpdateManyWithoutClientNestedInput
+    idempotencyKeys?: IdempotencyKeyUpdateManyWithoutClientNestedInput
     webhookEndpoints?: WebhookEndpointUpdateManyWithoutClientNestedInput
     users?: VetxUserUpdateManyWithoutClientNestedInput
     verificationTiers?: VerificationTierUpdateManyWithoutClientNestedInput
@@ -20130,6 +23065,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     kycCases?: KycCaseUncheckedUpdateManyWithoutClientNestedInput
+    idempotencyKeys?: IdempotencyKeyUncheckedUpdateManyWithoutClientNestedInput
     webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutClientNestedInput
     users?: VetxUserUncheckedUpdateManyWithoutClientNestedInput
     verificationTiers?: VerificationTierUncheckedUpdateManyWithoutClientNestedInput
@@ -20172,6 +23108,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     kycCases?: KycCaseCreateNestedManyWithoutClientInput
+    idempotencyKeys?: IdempotencyKeyCreateNestedManyWithoutClientInput
     webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementCreateNestedManyWithoutClientInput
     users?: VetxUserCreateNestedManyWithoutClientInput
@@ -20188,6 +23125,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     kycCases?: KycCaseUncheckedCreateNestedManyWithoutClientInput
+    idempotencyKeys?: IdempotencyKeyUncheckedCreateNestedManyWithoutClientInput
     webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementUncheckedCreateNestedManyWithoutClientInput
     users?: VetxUserUncheckedCreateNestedManyWithoutClientInput
@@ -20308,6 +23246,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     kycCases?: KycCaseUpdateManyWithoutClientNestedInput
+    idempotencyKeys?: IdempotencyKeyUpdateManyWithoutClientNestedInput
     webhookEndpoints?: WebhookEndpointUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUpdateManyWithoutClientNestedInput
     users?: VetxUserUpdateManyWithoutClientNestedInput
@@ -20324,6 +23263,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     kycCases?: KycCaseUncheckedUpdateManyWithoutClientNestedInput
+    idempotencyKeys?: IdempotencyKeyUncheckedUpdateManyWithoutClientNestedInput
     webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUncheckedUpdateManyWithoutClientNestedInput
     users?: VetxUserUncheckedUpdateManyWithoutClientNestedInput
@@ -20496,6 +23436,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     kycCases?: KycCaseCreateNestedManyWithoutClientInput
+    idempotencyKeys?: IdempotencyKeyCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementCreateNestedManyWithoutClientInput
     users?: VetxUserCreateNestedManyWithoutClientInput
     verificationTiers?: VerificationTierCreateNestedManyWithoutClientInput
@@ -20512,6 +23453,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     kycCases?: KycCaseUncheckedCreateNestedManyWithoutClientInput
+    idempotencyKeys?: IdempotencyKeyUncheckedCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementUncheckedCreateNestedManyWithoutClientInput
     users?: VetxUserUncheckedCreateNestedManyWithoutClientInput
     verificationTiers?: VerificationTierUncheckedCreateNestedManyWithoutClientInput
@@ -20584,6 +23526,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     kycCases?: KycCaseUpdateManyWithoutClientNestedInput
+    idempotencyKeys?: IdempotencyKeyUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUpdateManyWithoutClientNestedInput
     users?: VetxUserUpdateManyWithoutClientNestedInput
     verificationTiers?: VerificationTierUpdateManyWithoutClientNestedInput
@@ -20600,6 +23543,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     kycCases?: KycCaseUncheckedUpdateManyWithoutClientNestedInput
+    idempotencyKeys?: IdempotencyKeyUncheckedUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUncheckedUpdateManyWithoutClientNestedInput
     users?: VetxUserUncheckedUpdateManyWithoutClientNestedInput
     verificationTiers?: VerificationTierUncheckedUpdateManyWithoutClientNestedInput
@@ -20714,6 +23658,7 @@ export namespace Prisma {
     lastUsedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    idempotencyKeys?: IdempotencyKeyCreateNestedManyWithoutClientInput
     webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementCreateNestedManyWithoutClientInput
     users?: VetxUserCreateNestedManyWithoutClientInput
@@ -20730,6 +23675,7 @@ export namespace Prisma {
     lastUsedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    idempotencyKeys?: IdempotencyKeyUncheckedCreateNestedManyWithoutClientInput
     webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutClientInput
     documentRequirements?: DocumentRequirementUncheckedCreateNestedManyWithoutClientInput
     users?: VetxUserUncheckedCreateNestedManyWithoutClientInput
@@ -20887,6 +23833,7 @@ export namespace Prisma {
     lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    idempotencyKeys?: IdempotencyKeyUpdateManyWithoutClientNestedInput
     webhookEndpoints?: WebhookEndpointUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUpdateManyWithoutClientNestedInput
     users?: VetxUserUpdateManyWithoutClientNestedInput
@@ -20903,6 +23850,7 @@ export namespace Prisma {
     lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    idempotencyKeys?: IdempotencyKeyUncheckedUpdateManyWithoutClientNestedInput
     webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutClientNestedInput
     documentRequirements?: DocumentRequirementUncheckedUpdateManyWithoutClientNestedInput
     users?: VetxUserUncheckedUpdateManyWithoutClientNestedInput
@@ -21421,6 +24369,90 @@ export namespace Prisma {
     documents?: KycCaseDocumentUncheckedUpdateManyWithoutKycCaseNestedInput
   }
 
+  export type VetxClientCreateWithoutIdempotencyKeysInput = {
+    id?: string
+    name: string
+    type?: $Enums.VetxClientType
+    keyHash: string
+    keyPrefix: string
+    isActive?: boolean
+    lastUsedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    kycCases?: KycCaseCreateNestedManyWithoutClientInput
+    webhookEndpoints?: WebhookEndpointCreateNestedManyWithoutClientInput
+    documentRequirements?: DocumentRequirementCreateNestedManyWithoutClientInput
+    users?: VetxUserCreateNestedManyWithoutClientInput
+    verificationTiers?: VerificationTierCreateNestedManyWithoutClientInput
+  }
+
+  export type VetxClientUncheckedCreateWithoutIdempotencyKeysInput = {
+    id?: string
+    name: string
+    type?: $Enums.VetxClientType
+    keyHash: string
+    keyPrefix: string
+    isActive?: boolean
+    lastUsedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    kycCases?: KycCaseUncheckedCreateNestedManyWithoutClientInput
+    webhookEndpoints?: WebhookEndpointUncheckedCreateNestedManyWithoutClientInput
+    documentRequirements?: DocumentRequirementUncheckedCreateNestedManyWithoutClientInput
+    users?: VetxUserUncheckedCreateNestedManyWithoutClientInput
+    verificationTiers?: VerificationTierUncheckedCreateNestedManyWithoutClientInput
+  }
+
+  export type VetxClientCreateOrConnectWithoutIdempotencyKeysInput = {
+    where: VetxClientWhereUniqueInput
+    create: XOR<VetxClientCreateWithoutIdempotencyKeysInput, VetxClientUncheckedCreateWithoutIdempotencyKeysInput>
+  }
+
+  export type VetxClientUpsertWithoutIdempotencyKeysInput = {
+    update: XOR<VetxClientUpdateWithoutIdempotencyKeysInput, VetxClientUncheckedUpdateWithoutIdempotencyKeysInput>
+    create: XOR<VetxClientCreateWithoutIdempotencyKeysInput, VetxClientUncheckedCreateWithoutIdempotencyKeysInput>
+    where?: VetxClientWhereInput
+  }
+
+  export type VetxClientUpdateToOneWithWhereWithoutIdempotencyKeysInput = {
+    where?: VetxClientWhereInput
+    data: XOR<VetxClientUpdateWithoutIdempotencyKeysInput, VetxClientUncheckedUpdateWithoutIdempotencyKeysInput>
+  }
+
+  export type VetxClientUpdateWithoutIdempotencyKeysInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: EnumVetxClientTypeFieldUpdateOperationsInput | $Enums.VetxClientType
+    keyHash?: StringFieldUpdateOperationsInput | string
+    keyPrefix?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kycCases?: KycCaseUpdateManyWithoutClientNestedInput
+    webhookEndpoints?: WebhookEndpointUpdateManyWithoutClientNestedInput
+    documentRequirements?: DocumentRequirementUpdateManyWithoutClientNestedInput
+    users?: VetxUserUpdateManyWithoutClientNestedInput
+    verificationTiers?: VerificationTierUpdateManyWithoutClientNestedInput
+  }
+
+  export type VetxClientUncheckedUpdateWithoutIdempotencyKeysInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: EnumVetxClientTypeFieldUpdateOperationsInput | $Enums.VetxClientType
+    keyHash?: StringFieldUpdateOperationsInput | string
+    keyPrefix?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    kycCases?: KycCaseUncheckedUpdateManyWithoutClientNestedInput
+    webhookEndpoints?: WebhookEndpointUncheckedUpdateManyWithoutClientNestedInput
+    documentRequirements?: DocumentRequirementUncheckedUpdateManyWithoutClientNestedInput
+    users?: VetxUserUncheckedUpdateManyWithoutClientNestedInput
+    verificationTiers?: VerificationTierUncheckedUpdateManyWithoutClientNestedInput
+  }
+
   export type KycCaseCreateManyClientInput = {
     id?: string
     externalRef?: string | null
@@ -21444,6 +24476,14 @@ export namespace Prisma {
     completedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type IdempotencyKeyCreateManyClientInput = {
+    id?: string
+    key: string
+    requestHash: string
+    kycCaseId: string
+    createdAt?: Date | string
   }
 
   export type WebhookEndpointCreateManyClientInput = {
@@ -21568,6 +24608,30 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IdempotencyKeyUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    kycCaseId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IdempotencyKeyUncheckedUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    kycCaseId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IdempotencyKeyUncheckedUpdateManyWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    requestHash?: StringFieldUpdateOperationsInput | string
+    kycCaseId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type WebhookEndpointUpdateWithoutClientInput = {
@@ -22126,6 +25190,14 @@ export namespace Prisma {
      * @deprecated Use KycCaseDecisionDefaultArgs instead
      */
     export type KycCaseDecisionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = KycCaseDecisionDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use IdempotencyKeyDefaultArgs instead
+     */
+    export type IdempotencyKeyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = IdempotencyKeyDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use AuditEventDefaultArgs instead
+     */
+    export type AuditEventArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AuditEventDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

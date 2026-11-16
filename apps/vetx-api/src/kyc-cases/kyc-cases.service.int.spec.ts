@@ -171,4 +171,52 @@ describeDb('KycCasesService (real Postgres)', () => {
     await tiers.upsert(other.id, { code: 'GOLD', name: 'Gold', rank: 1 } as never);
     await expect(newIndividual(acme.id, { tierCode: 'GOLD' })).rejects.toBeInstanceOf(NotFoundException);
   });
+  describe('Idempotency-Key', () => {
+    const body = () =>
+      ({
+        subjectType: 'INDIVIDUAL',
+        verificationType: 'IDENTITY',
+        subject: { lastName: 'Applicant', firstName: 'Test' },
+        externalRef: 'cust-9',
+      }) as never;
+
+    it('replays the original case for the same key and body (key order ignored)', async () => {
+      const first = await cases.createIdempotent(acme.id, body(), 'key-1');
+      const reordered = {
+        externalRef: 'cust-9',
+        subject: { firstName: 'Test', lastName: 'Applicant' },
+        verificationType: 'IDENTITY',
+        subjectType: 'INDIVIDUAL',
+      } as never;
+      const second = await cases.createIdempotent(acme.id, reordered, 'key-1');
+      expect(first.replayed).toBe(false);
+      expect(second.replayed).toBe(true);
+      expect(second.kycCase.id).toBe(first.kycCase.id);
+      expect(await prisma.kycCase.count()).toBe(1);
+      expect(await prisma.webhookDelivery.count({ where: { eventType: 'kyc_case.created' } })).toBe(1);
+    });
+
+    it('409s when the key is reused with a different body', async () => {
+      await cases.createIdempotent(acme.id, body(), 'key-2');
+      await expect(
+        cases.createIdempotent(acme.id, { ...(body() as object), externalRef: 'other' } as never, 'key-2'),
+      ).rejects.toBeInstanceOf(ConflictException);
+    });
+
+    it('scopes keys per client', async () => {
+      const a = await cases.createIdempotent(acme.id, body(), 'shared');
+      const b = await cases.createIdempotent(other.id, body(), 'shared');
+      expect(b.replayed).toBe(false);
+      expect(b.kycCase.id).not.toBe(a.kycCase.id);
+    });
+
+    it('creates exactly one case under concurrent first requests', async () => {
+      const results = await Promise.all(
+        Array.from({ length: 5 }, () => cases.createIdempotent(acme.id, body(), 'race')),
+      );
+      expect(new Set(results.map((r) => r.kycCase.id)).size).toBe(1);
+      expect(results.filter((r) => !r.replayed)).toHaveLength(1);
+      expect(await prisma.kycCase.count()).toBe(1);
+    });
+  });
 });

@@ -8,6 +8,7 @@ import {
   Post,
   Query,
   UseGuards,
+  ParseEnumPipe,
 } from '@nestjs/common';
 import { ApiOperation, ApiSecurity, ApiTags } from '@nestjs/swagger';
 import { WebhookDeliveryStatus } from '../../generated/prisma';
@@ -19,6 +20,7 @@ import {
   UpdateWebhookEndpointDto,
 } from './dto/webhook-endpoint.dto';
 import { WebhooksService } from './webhooks.service';
+import { Audit } from '../audit/audit';
 
 // Each client registers its own endpoints. Every POST carries
 // X-Vetx-Signature: t=<unix>,v1=<HMAC-SHA256(secret, "<t>.<body>")>.
@@ -30,6 +32,7 @@ export class WebhooksController {
   constructor(private readonly webhooks: WebhooksService) {}
 
   @Post()
+  @Audit('webhook_endpoint.create', 'webhook_endpoint')
   @ApiOperation({
     summary: 'Register a webhook endpoint (signing secret is returned once)',
   })
@@ -47,6 +50,7 @@ export class WebhooksController {
   }
 
   @Patch(':id')
+  @Audit('webhook_endpoint.update', 'webhook_endpoint')
   @ApiOperation({
     summary: 'Update URL, subscribed events, or enable/disable an endpoint',
   })
@@ -59,12 +63,14 @@ export class WebhooksController {
   }
 
   @Delete(':id')
+  @Audit('webhook_endpoint.delete', 'webhook_endpoint')
   @ApiOperation({ summary: 'Delete an endpoint and its delivery history' })
   remove(@CallingClient() client: VetxClientContext, @Param('id') id: string) {
     return this.webhooks.removeEndpoint(client.clientId, id);
   }
 
   @Post(':id/rotate-secret')
+  @Audit('webhook_endpoint.rotate_secret', 'webhook_endpoint')
   @ApiOperation({
     summary: 'Issue a new signing secret (old one stops working immediately)',
   })
@@ -89,7 +95,7 @@ export class WebhooksController {
   listDeliveries(
     @CallingClient() client: VetxClientContext,
     @Param('id') id: string,
-    @Query('status') status?: WebhookDeliveryStatus,
+    @Query('status', new ParseEnumPipe(WebhookDeliveryStatus, { optional: true })) status?: WebhookDeliveryStatus,
     @Query('page') page?: string,
     @Query('pageSize') pageSize?: string,
   ) {

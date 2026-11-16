@@ -17,7 +17,7 @@ Every package is done when it is committed on `dev`, VetX build + typecheck + te
 | WP | Title | Why | Status |
 |---|---|---|---|
 | V1 | Quality gates and health | vetx-portal typecheck broken since its first commit; only 5 API specs; no health/readiness endpoint | Done |
-| V2 | Public-edge hardening | No rate limiting, security headers, CORS policy, pagination or idempotency; staff account on dev default password | Planned |
+| V2 | Public-edge hardening | No rate limiting, security headers, CORS policy, pagination or idempotency; staff account on dev default password | Done — staff password rotation is a user action (see Sandbox Runtime) |
 | V3 | Document storage | VetX only records a caller's `fileRef`; testers need real uploads | Planned |
 | V4 | Check framework and document quality | Nothing automated touches a case; uploads are never inspected | Planned |
 | V5 | Sanctions/PEP screening | No AML screening exists | Planned |

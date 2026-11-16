@@ -40,6 +40,23 @@ The VetX test instance only accepts `vtx_test_` keys. Rotate a key with:
 NODE_ENV=sandbox node apps/vetx-api/prisma/rotate-client-key.js "<client name>" /home/octoadmin/golink-secrets/vetx/<name>-api-key.txt
 ```
 
+### VetX edge settings
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `TRUST_PROXY` | `loopback, linklocal, uniquelocal` | Proxy hops trusted for `X-Forwarded-For`; the client IP is the first public address |
+| `CORS_ORIGINS` | empty (CORS off) | Comma-separated origins; the portal is same-origin and doesn't need it |
+| `JSON_BODY_LIMIT` | `1mb` | JSON request body cap (413 above it) |
+| `RATE_LIMIT_IP_PER_MIN` / `RATE_LIMIT_KEY_PER_MIN` | `600` / `1200` | Default ceilings; sign-in, OIDC callback and invite acceptance are 10/min per IP |
+
+Staff sign-in locks an account for 15 minutes after 5 failures. Create or reset a staff user (also clears a lockout); a random password is written to the file, never printed:
+
+```bash
+node apps/vetx-api/prisma/seed-staff-user.js admin@golink.co.ls /home/octoadmin/golink-secrets/vetx/staff-admin-password.txt
+```
+
+The sandbox `admin@golink.co.ls` was still on the old development default when V2 was deployed; run the command above before `vetx.golink.co.ls` is opened to testers.
+
 ## Deploying a change
 
 1. Commit, then build: `npm exec nx -- run-many -t build -p transact-api transact-portal vetx-api vetx-portal`.

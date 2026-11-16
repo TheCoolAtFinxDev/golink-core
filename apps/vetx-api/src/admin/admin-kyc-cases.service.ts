@@ -13,7 +13,7 @@ export class AdminKycCasesService {
 
   async findAll(opts: { clientId?: string; status?: KycCaseStatus; page?: number; pageSize?: number }) {
     const page = opts.page && opts.page > 0 ? opts.page : 1;
-    const pageSize = opts.pageSize && opts.pageSize > 0 ? opts.pageSize : 20;
+    const pageSize = opts.pageSize && opts.pageSize > 0 ? Math.min(opts.pageSize, 100) : 20;
     const where = { clientId: opts.clientId, status: opts.status };
     const [items, total] = await Promise.all([
       this.prisma.kycCase.findMany({

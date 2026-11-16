@@ -1,12 +1,40 @@
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app/app.module';
+import { AllExceptionsFilter } from './common/all-exceptions.filter';
+import { requestIdMiddleware, securityHeadersMiddleware } from './common/request-context';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { bodyParser: false });
+
+  // Callers reach VetX through NPM → vetx-portal's proxy (both on private
+  // addresses), or directly over the container network. Trusting only
+  // private/loopback hops makes req.ip the first public address, so a
+  // client-supplied X-Forwarded-For entry can't pick its own rate-limit bucket.
+  app.set('trust proxy', process.env['TRUST_PROXY'] ?? 'loopback, linklocal, uniquelocal');
+  app.disable('x-powered-by');
+
+  app.use(requestIdMiddleware, securityHeadersMiddleware);
+  // Webhooks from VetX are outbound only, so no route needs the raw body.
+  app.useBodyParser('json', { limit: process.env['JSON_BODY_LIMIT'] ?? '1mb' });
+  app.useBodyParser('urlencoded', { limit: '100kb', extended: false });
+
+  // The portal is served same-origin (its server proxies /api), and machine
+  // callers don't need CORS — so it's off unless origins are listed.
+  const origins = (process.env['CORS_ORIGINS'] ?? '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+  if (origins.length) {
+    app.enableCors({ origin: origins, credentials: false, exposedHeaders: ['X-Request-Id', 'Retry-After'] });
+  }
+
   app.setGlobalPrefix('api');
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
+  app.useGlobalFilters(new AllExceptionsFilter());
+  app.enableShutdownHooks();
 
   const config = new DocumentBuilder()
     .setTitle('Golink VetX')

@@ -1,9 +1,11 @@
 import { Body, Controller, Get, HttpCode, Post, Req, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { AUTH_RULE, RateLimit } from '../common/rate-limit';
 import { ClientAuthUser } from './client-auth.types';
 import { ClientAuthService } from './client-auth.service';
 import { ClientJwtGuard } from './client-jwt.guard';
 import { AcceptInviteDto, InviteClientUserDto, OidcCallbackDto } from './dto/client-auth.dto';
+import { Audit } from '../audit/audit';
 
 @ApiTags('Client Portal Auth')
 @Controller('client-auth')
@@ -11,6 +13,7 @@ export class ClientAuthController {
   constructor(private readonly clientAuth: ClientAuthService) {}
 
   @Post('invite')
+  @Audit('client.invite_user', 'client_user')
   @UseGuards(ClientJwtGuard)
   @ApiBearerAuth()
   @ApiOperation({
@@ -22,6 +25,7 @@ export class ClientAuthController {
   }
 
   @Post('accept-invite')
+  @RateLimit(AUTH_RULE)
   @HttpCode(200)
   @ApiOperation({ summary: 'Accept a VetX client dashboard invite', description: 'Activates the account. Sign in afterwards via GET /client-auth/oidc/authorize-url.' })
   acceptInvite(@Body() dto: AcceptInviteDto) {
@@ -35,6 +39,7 @@ export class ClientAuthController {
   }
 
   @Post('oidc/callback')
+  @RateLimit(AUTH_RULE)
   @HttpCode(200)
   @ApiOperation({
     summary: 'Complete Golink Identity sign-in',

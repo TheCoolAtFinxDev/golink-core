@@ -1,5 +1,5 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import {
   DocumentStatus,
   KybEntityType,
@@ -36,7 +36,46 @@ export class KycCasesService {
     private readonly tiers: VerificationTiersService,
   ) {}
 
-  async create(clientId: string, dto: CreateKycCaseDto) {
+  /**
+   * Create with an Idempotency-Key: the first request with a key creates the
+   * case; a retry with the same key and the same body gets that case back
+   * (`replayed: true`); the same key with a different body is a 409. Two
+   * concurrent first requests race on the unique (clientId, key) index — the
+   * loser's transaction rolls back (no duplicate case) and it replays.
+   */
+  async createIdempotent(clientId: string, dto: CreateKycCaseDto, key: string) {
+    const requestHash = hashRequest(dto);
+    const replay = await this.findReplay(clientId, key, requestHash);
+    if (replay) return { kycCase: replay, replayed: true };
+    try {
+      return { kycCase: await this.create(clientId, dto, { key, requestHash }), replayed: false };
+    } catch (err) {
+      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
+        const raced = await this.findReplay(clientId, key, requestHash);
+        if (raced) return { kycCase: raced, replayed: true };
+      }
+      throw err;
+    }
+  }
+
+  private async findReplay(clientId: string, key: string, requestHash: string) {
+    const existing = await this.prisma.idempotencyKey.findUnique({
+      where: { clientId_key: { clientId, key } },
+    });
+    if (!existing) return null;
+    if (existing.requestHash !== requestHash) {
+      throw new ConflictException({
+        message: 'Idempotency-Key was already used with a different request body',
+        code: 'idempotency_key_reused',
+      });
+    }
+    return this.prisma.kycCase.findUniqueOrThrow({
+      where: { id: existing.kycCaseId },
+      include: { documents: true, tier: tierSelect },
+    });
+  }
+
+  async create(clientId: string, dto: CreateKycCaseDto, idempotency?: { key: string; requestHash: string }) {
     const entityType = resolveEntityType(dto.subjectType, dto.kybEntityType);
     const tier = dto.tierCode ? await this.tiers.findByCode(clientId, dto.tierCode) : null;
     // Seed the case's document checklist from the calling client's own
@@ -68,6 +107,11 @@ export class KycCasesService {
         },
         include: { documents: true, tier: tierSelect },
       });
+      if (idempotency) {
+        await tx.idempotencyKey.create({
+          data: { clientId, key: idempotency.key, requestHash: idempotency.requestHash, kycCaseId: kycCase.id },
+        });
+      }
       await this.webhooks.enqueue(tx, clientId, 'kyc_case.created', {
         kycCase,
       });
@@ -85,7 +129,7 @@ export class KycCasesService {
     },
   ) {
     const page = opts.page && opts.page > 0 ? opts.page : 1;
-    const pageSize = opts.pageSize && opts.pageSize > 0 ? opts.pageSize : 20;
+    const pageSize = opts.pageSize && opts.pageSize > 0 ? Math.min(opts.pageSize, 100) : 20;
     const where = {
       clientId,
       externalRef: opts.externalRef,
@@ -352,4 +396,20 @@ export function resolveEntityType(subjectType: KycSubjectType, entityType?: KybE
     throw new BadRequestException('kybEntityType INDIVIDUAL is only valid for an INDIVIDUAL subject');
   }
   return entityType;
+}
+
+// Key order in the body shouldn't make a retry look like a different request.
+export function hashRequest(value: unknown): string {
+  return createHash('sha256').update(stableStringify(value)).digest('hex');
+}
+
+function stableStringify(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
+  if (value && typeof value === 'object') {
+    const entries = Object.entries(value as Record<string, unknown>)
+      .filter(([, v]) => v !== undefined)
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${stableStringify(v)}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
 }

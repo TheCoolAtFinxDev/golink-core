@@ -141,6 +141,9 @@ exports.Prisma.VetxSystemUserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   isActive: 'isActive',
   isSuperAdmin: 'isSuperAdmin',
+  failedLoginCount: 'failedLoginCount',
+  lockedUntil: 'lockedUntil',
+  lastLoginAt: 'lastLoginAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -277,6 +280,31 @@ exports.Prisma.KycCaseDecisionScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.IdempotencyKeyScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  key: 'key',
+  requestHash: 'requestHash',
+  kycCaseId: 'kycCaseId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.AuditEventScalarFieldEnum = {
+  id: 'id',
+  actorType: 'actorType',
+  actorId: 'actorId',
+  clientId: 'clientId',
+  action: 'action',
+  resourceType: 'resourceType',
+  resourceId: 'resourceId',
+  method: 'method',
+  path: 'path',
+  statusCode: 'statusCode',
+  ip: 'ip',
+  requestId: 'requestId',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -404,6 +432,14 @@ exports.DecisionActorType = exports.$Enums.DecisionActorType = {
   SYSTEM: 'SYSTEM'
 };
 
+exports.AuditActorType = exports.$Enums.AuditActorType = {
+  CLIENT_API: 'CLIENT_API',
+  CLIENT_USER: 'CLIENT_USER',
+  STAFF: 'STAFF',
+  APPLICANT: 'APPLICANT',
+  SYSTEM: 'SYSTEM'
+};
+
 exports.Prisma.ModelName = {
   VetxClient: 'VetxClient',
   VetxSystemUser: 'VetxSystemUser',
@@ -416,7 +452,9 @@ exports.Prisma.ModelName = {
   KycCase: 'KycCase',
   KycWebhookEvent: 'KycWebhookEvent',
   KycCaseDocument: 'KycCaseDocument',
-  KycCaseDecision: 'KycCaseDecision'
+  KycCaseDecision: 'KycCaseDecision',
+  IdempotencyKey: 'IdempotencyKey',
+  AuditEvent: 'AuditEvent'
 };
 
 /**
