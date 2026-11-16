@@ -6,6 +6,7 @@ import { MerchantAuthController } from './merchant-auth.controller';
 import { MerchantAuthService } from './merchant-auth.service';
 import { MerchantJwtGuard } from './merchant-jwt.guard';
 import { MerchantJwtStrategy } from './merchant-jwt.strategy';
+import { requiredSecret } from '../common/required-secret';
 
 @Module({
   imports: [
@@ -14,7 +15,7 @@ import { MerchantJwtStrategy } from './merchant-jwt.strategy';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        secret: config.get<string>('MERCHANT_JWT_SECRET', 'glk-merchant-jwt-secret-change-in-prod'),
+        secret: requiredSecret(config, 'MERCHANT_JWT_SECRET'),
         signOptions: { expiresIn: '8h' },
       }),
     }),

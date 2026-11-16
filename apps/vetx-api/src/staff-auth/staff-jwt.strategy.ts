@@ -4,6 +4,7 @@ import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PrismaService } from '../prisma/prisma.service';
 import { StaffAuthUser } from './staff-auth.types';
+import { requiredSecret } from '../common/required-secret';
 
 @Injectable()
 export class StaffJwtStrategy extends PassportStrategy(Strategy, 'staff-jwt') {
@@ -14,7 +15,7 @@ export class StaffJwtStrategy extends PassportStrategy(Strategy, 'staff-jwt') {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: config.get<string>('STAFF_JWT_SECRET', 'glk-vetx-staff-jwt-secret-change-in-prod'),
+      secretOrKey: requiredSecret(config, 'STAFF_JWT_SECRET'),
     });
   }
 

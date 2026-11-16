@@ -12,7 +12,7 @@ Every package is done when: committed on `dev`, Transact build + typecheck + tes
 | T2 | Merchant webhook delivery hardening | Immediate send and the 30 s retry job can both deliver a new event; signature has no timestamp (replayable); no SSRF guard; no delivery log or redeliver | Done |
 | T3 | Subscription scheduler robustness | A duplicate-cycle unique-key error aborts the rest of a run; a crash between creating a cycle and advancing `nextRunAt` leaves the subscription stuck | Done |
 | T4 | Staff portal: merchant KYB | KYB exists only as API; staff need to see status, open a case, submit documents and re-sync from the merchant screen | Done |
-| T5 | Merchant portal shell (merchant WP2) | No merchant-facing UI exists; WSO2 OIDC backend (WP1) is done | Planned |
+| T5 | Merchant portal shell (merchant WP2) | No merchant-facing UI exists; WSO2 OIDC backend (WP1) is done | Done — live WSO2 login needs the sandbox redirect URI registered on the WSO2 app |
 | T6 | Merchant portal: transactions and reporting (merchant WP3) | Merchants can't see their own payments without the API | Planned |
 | T7 | Merchant portal: webhooks and API keys (merchant WP4 + WP5) | Self-service for keys and endpoints; backend needs merchant-JWT-scoped routes | Planned |
 | T8 | Merchant portal: team management (merchant WP6) | Merchant admins can't invite or manage their own users | Planned |

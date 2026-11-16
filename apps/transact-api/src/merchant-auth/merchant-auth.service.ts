@@ -10,6 +10,11 @@ import { InviteMerchantUserDto } from './dto/merchant-auth.dto';
 const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const STATE_TTL = '10m';
 
+/** RFC 7636 S256: base64url(SHA-256(code_verifier)). */
+export function pkceChallenge(codeVerifier: string): string {
+  return createHash('sha256').update(codeVerifier).digest('base64url');
+}
+
 function generateToken(): { raw: string; hash: string } {
   const raw = randomBytes(32).toString('hex');
   const hash = createHash('sha256').update(raw).digest('hex');
@@ -94,8 +99,10 @@ export class MerchantAuthService {
     return { ok: true, email: user.email };
   }
 
-  getAuthorizeUrl(): { url: string } {
-    const state = this.jwt.sign({ purpose: 'oidc-state' }, { expiresIn: STATE_TTL });
+  getAuthorizeUrl(codeChallenge: string, nonce: string): { url: string } {
+    // The PKCE challenge and nonce live inside the signed state, so callback
+    // can check both without server-side session storage.
+    const state = this.jwt.sign({ purpose: 'oidc-state', cc: codeChallenge, nonce }, { expiresIn: STATE_TTL });
 
     const params = new URLSearchParams({
       response_type: 'code',
@@ -103,16 +110,25 @@ export class MerchantAuthService {
       redirect_uri: this.config.getOrThrow<string>('WSO2_REDIRECT_URI'),
       scope: 'openid profile email',
       state,
+      nonce,
+      code_challenge: codeChallenge,
+      code_challenge_method: 'S256',
     });
 
     return { url: `${this.config.getOrThrow<string>('WSO2_AUTHORIZE_URL')}?${params.toString()}` };
   }
 
-  async handleOidcCallback(code: string, state: string) {
+  async handleOidcCallback(code: string, state: string, codeVerifier: string) {
+    let bound: { purpose?: string; cc?: string; nonce?: string };
     try {
-      this.jwt.verify(state);
+      bound = this.jwt.verify(state);
     } catch {
       throw new UnauthorizedException('Invalid or expired login attempt — please try signing in again');
+    }
+    // Checked here as well as by WSO2, so the binding holds even if the IdP
+    // application isn't configured to enforce PKCE.
+    if (bound.purpose !== 'oidc-state' || !bound.cc || !bound.nonce || pkceChallenge(codeVerifier) !== bound.cc) {
+      throw new UnauthorizedException('This sign-in was not started from this browser — please try signing in again');
     }
 
     const clientId = this.config.getOrThrow<string>('WSO2_CLIENT_ID');
@@ -124,6 +140,7 @@ export class MerchantAuthService {
       grant_type: 'authorization_code',
       code,
       redirect_uri: redirectUri,
+      code_verifier: codeVerifier,
     });
 
     const basicAuth = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
@@ -148,6 +165,8 @@ export class MerchantAuthService {
       audience: clientId,
     });
 
+    if (payload['nonce'] !== bound.nonce) throw new UnauthorizedException('Identity token does not belong to this sign-in');
+
     const email = typeof payload.email === 'string' ? payload.email.toLowerCase().trim() : undefined;
     if (!email) throw new UnauthorizedException('Identity provider did not return an email claim');
 
@@ -162,7 +181,10 @@ export class MerchantAuthService {
   }
 
   async getMe(userId: string) {
-    const user = await this.prisma.merchantUser.findUnique({ where: { id: userId } });
+    const user = await this.prisma.merchantUser.findUnique({
+      where: { id: userId },
+      include: { merchant: { select: { name: true, slug: true, status: true, kybStatus: true } } },
+    });
     if (!user) throw new NotFoundException('User not found');
     return {
       id: user.id,
@@ -170,6 +192,7 @@ export class MerchantAuthService {
       email: user.email,
       name: user.name,
       role: user.role,
+      merchant: user.merchant,
     };
   }
 

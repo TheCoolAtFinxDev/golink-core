@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post, Req, UseGuards, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
 import { PermissionGuard } from '../auth/guards/permission.guard';
@@ -7,7 +7,7 @@ import { PermissionCodes } from '../auth/permissions.constants';
 import { MerchantAuthUser } from '../auth/auth.types';
 import { MerchantAuthService } from './merchant-auth.service';
 import { MerchantJwtGuard } from './merchant-jwt.guard';
-import { AcceptInviteDto, InviteMerchantUserDto, OidcCallbackDto } from './dto/merchant-auth.dto';
+import { AcceptInviteDto, InviteMerchantUserDto, OidcCallbackDto, AuthorizeUrlQueryDto } from './dto/merchant-auth.dto';
 
 @ApiTags('Merchant Portal Auth')
 @Controller('merchant-auth')
@@ -34,9 +34,15 @@ export class MerchantAuthController {
   }
 
   @Get('oidc/authorize-url')
-  @ApiOperation({ summary: 'Get the Golink Identity sign-in URL', description: 'Frontend redirects the browser to the returned URL to start the WSO2 OIDC login.' })
-  getAuthorizeUrl() {
-    return this.merchantAuth.getAuthorizeUrl();
+  @ApiOperation({
+    summary: 'Get the Golink Identity sign-in URL',
+    description:
+      'The browser first generates a PKCE code_verifier and a nonce and keeps both (e.g. sessionStorage), then passes ' +
+      'codeChallenge = base64url(SHA-256(code_verifier)) and the nonce here and redirects to the returned URL. ' +
+      'Both are bound into the signed state, so a sign-in can only be completed by the browser that started it.',
+  })
+  getAuthorizeUrl(@Query() query: AuthorizeUrlQueryDto) {
+    return this.merchantAuth.getAuthorizeUrl(query.codeChallenge, query.nonce);
   }
 
   @Post('oidc/callback')
@@ -47,7 +53,7 @@ export class MerchantAuthController {
   })
   @ApiResponse({ status: 401, description: 'No matching active account, or code/state exchange failed' })
   oidcCallback(@Body() dto: OidcCallbackDto) {
-    return this.merchantAuth.handleOidcCallback(dto.code, dto.state);
+    return this.merchantAuth.handleOidcCallback(dto.code, dto.state, dto.codeVerifier);
   }
 
   @Get('me')

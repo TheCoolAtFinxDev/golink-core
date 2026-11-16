@@ -6,6 +6,7 @@ import { StaffAuthController } from './staff-auth.controller';
 import { StaffAuthService } from './staff-auth.service';
 import { StaffJwtGuard } from './staff-jwt.guard';
 import { StaffJwtStrategy } from './staff-jwt.strategy';
+import { requiredSecret } from '../common/required-secret';
 
 @Module({
   imports: [
@@ -14,7 +15,7 @@ import { StaffJwtStrategy } from './staff-jwt.strategy';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        secret: config.get<string>('STAFF_JWT_SECRET', 'glk-vetx-staff-jwt-secret-change-in-prod'),
+        secret: requiredSecret(config, 'STAFF_JWT_SECRET'),
         signOptions: { expiresIn: '8h' },
       }),
     }),

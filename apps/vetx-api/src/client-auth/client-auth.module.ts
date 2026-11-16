@@ -6,6 +6,7 @@ import { ClientAuthController } from './client-auth.controller';
 import { ClientAuthService } from './client-auth.service';
 import { ClientJwtGuard } from './client-jwt.guard';
 import { ClientJwtStrategy } from './client-jwt.strategy';
+import { requiredSecret } from '../common/required-secret';
 
 @Module({
   imports: [
@@ -14,7 +15,7 @@ import { ClientJwtStrategy } from './client-jwt.strategy';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        secret: config.get<string>('CLIENT_JWT_SECRET', 'glk-vetx-client-jwt-secret-change-in-prod'),
+        secret: requiredSecret(config, 'CLIENT_JWT_SECRET'),
         signOptions: { expiresIn: '8h' },
       }),
     }),

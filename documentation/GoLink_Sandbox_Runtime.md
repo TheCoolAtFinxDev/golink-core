@@ -30,6 +30,10 @@ VetX ports are published on loopback only. Containers can't reach host ports (th
 
 Transact ↔ VetX: `VETX_API_URL=http://vetx-api-sandbox:4003`, `VETX_API_KEY` (Golink Transact's `vtx_test_` key) and `VETX_WEBHOOK_SECRET` (from the webhook endpoint registered on Transact's VetX client for `http://transact-api-sandbox:4011/api/vetx/webhooks`, event `kyc_case.decided`).
 
+Merchant portal (`/merchant`): `MERCHANT_JWT_SECRET`, `MERCHANT_PORTAL_URL` and the `WSO2_*` client settings, with `WSO2_REDIRECT_URI=https://sandbox.transact.golink.co.ls/merchant/callback`. That redirect must be registered on the "Golink Transact Merchant Portal" WSO2 application before a real browser login works on the sandbox.
+
+Every JWT signing secret (`ADMIN_JWT_SECRET`, `MERCHANT_JWT_SECRET`, VetX `STAFF_JWT_SECRET` / `CLIENT_JWT_SECRET`) is required: the services refuse to start if one is missing, shorter than 32 characters, or still a `change-in-prod` placeholder.
+
 The VetX test instance only accepts `vtx_test_` keys. Rotate a key with:
 
 ```bash

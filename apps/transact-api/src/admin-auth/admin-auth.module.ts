@@ -7,6 +7,7 @@ import { AdminAuthService } from './admin-auth.service';
 import { AdminJwtGuard } from './admin-jwt.guard';
 import { AdminJwtStrategy } from './admin-jwt.strategy';
 import { RbacBootstrapService } from './rbac-bootstrap.service';
+import { requiredSecret } from '../common/required-secret';
 
 @Module({
   imports: [
@@ -15,7 +16,7 @@ import { RbacBootstrapService } from './rbac-bootstrap.service';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        secret: config.get<string>('ADMIN_JWT_SECRET', 'glk-admin-jwt-secret-change-in-prod'),
+        secret: requiredSecret(config, 'ADMIN_JWT_SECRET'),
         signOptions: { expiresIn: '8h' },
       }),
     }),

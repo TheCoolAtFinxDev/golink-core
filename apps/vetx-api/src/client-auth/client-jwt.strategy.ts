@@ -4,6 +4,7 @@ import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PrismaService } from '../prisma/prisma.service';
 import { ClientAuthUser } from './client-auth.types';
+import { requiredSecret } from '../common/required-secret';
 
 @Injectable()
 export class ClientJwtStrategy extends PassportStrategy(Strategy, 'client-jwt') {
@@ -14,7 +15,7 @@ export class ClientJwtStrategy extends PassportStrategy(Strategy, 'client-jwt') 
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: config.get<string>('CLIENT_JWT_SECRET', 'glk-vetx-client-jwt-secret-change-in-prod'),
+      secretOrKey: requiredSecret(config, 'CLIENT_JWT_SECRET'),
     });
   }
 
