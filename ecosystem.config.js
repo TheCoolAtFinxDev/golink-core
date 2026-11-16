@@ -49,7 +49,9 @@ module.exports = {
       autorestart: true,
       watch: false,
       env: {
-        NODE_ENV: 'production',
+        // VetX is in its first dev cycle and runs as a test environment; it is
+        // promoted to production together with the Transact sandbox.
+        NODE_ENV: 'sandbox',
         PORT: 4003,
         DATABASE_URL: 'postgresql://DB_USER:DB_PASS@localhost:5432/golink_vetx?schema=public',
       },
@@ -61,7 +63,7 @@ module.exports = {
       autorestart: true,
       watch: false,
       env: {
-        NODE_ENV: 'production',
+        NODE_ENV: 'sandbox',
         PORTAL_PORT: 4203,
         API_TARGET: 'http://localhost:4003',
       },

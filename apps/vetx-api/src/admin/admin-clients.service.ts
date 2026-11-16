@@ -1,22 +1,18 @@
 import { randomBytes } from 'node:crypto';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
 import { VetxClientType } from '../../generated/prisma';
 import { CreateVetxClientDto } from './dto/admin.dto';
+import { apiKeyPrefix } from '../auth/key-environment';
 
 @Injectable()
 export class AdminClientsService {
-  constructor(
-    private readonly prisma: PrismaService,
-    private readonly config: ConfigService,
-  ) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   private generateKey() {
-    const env = this.config.get<string>('NODE_ENV') === 'production' ? 'live' : 'test';
     const randomPart = randomBytes(20).toString('base64url').slice(0, 32);
-    return { rawKey: `vtx_${env}_${randomPart}`, keyPrefix: randomPart.slice(0, 8) };
+    return { rawKey: `${apiKeyPrefix()}${randomPart}`, keyPrefix: randomPart.slice(0, 8) };
   }
 
   async create(dto: CreateVetxClientDto) {

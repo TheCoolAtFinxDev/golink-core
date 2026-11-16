@@ -1,12 +1,8 @@
-import {
-  CanActivate,
-  ExecutionContext,
-  Injectable,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
 import type { Request } from 'express';
 import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
+import { apiKeyPrefix } from './key-environment';
 
 export interface VetxClientContext {
   clientId: string;
@@ -33,8 +29,11 @@ export class ApiKeyGuard implements CanActivate {
 
     // Key format: vtx_live_PPPPPPPP<random> (production) or vtx_test_PPPPPPPP<random> (sandbox)
     //                       ^---8 char prefix starts at index 9 — same length for both prefixes
-    if ((!apiKey.startsWith('vtx_live_') && !apiKey.startsWith('vtx_test_')) || apiKey.length < 17) {
+    if (!apiKey.startsWith('vtx_live_') && !apiKey.startsWith('vtx_test_')) {
       throw new UnauthorizedException('Invalid API key format');
+    }
+    if (!apiKey.startsWith(apiKeyPrefix()) || apiKey.length < 17) {
+      throw new UnauthorizedException(`This VetX environment only accepts ${apiKeyPrefix()} keys`);
     }
 
     const keyPrefix = apiKey.slice(9, 17);
