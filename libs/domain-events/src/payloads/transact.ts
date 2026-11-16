@@ -12,6 +12,9 @@ export interface TransactPaymentCreatedPayload {
 }
 
 export interface TransactPaymentStatusChangedPayload {
+  /** Full snapshot fields provided by durable outbox events. */
+  amount?: number;
+  currency?: string;
   paymentId: string;
   billId: string | null;
   merchantId: string;

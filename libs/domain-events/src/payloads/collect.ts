@@ -36,4 +36,6 @@ export interface CollectBillerRailConfiguredPayload {
   billerCode: string;
   rail: string;
   isActive: boolean;
+  /** Rail-specific contract settings owned by Collect, e.g. Nedbank CPS for BANK. */
+  config?: Record<string, unknown>;
 }

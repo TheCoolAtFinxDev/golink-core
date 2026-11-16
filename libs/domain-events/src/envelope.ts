@@ -13,6 +13,8 @@ import type {
 
 export interface GolinkDomainEvent<T = unknown> {
   id: string;
+  /** Monotonic source-row revision; absent on pre-outbox events. */
+  version?: number;
   type: GolinkEventType;
   source: GolinkEventSource;
   occurredAt: string;
