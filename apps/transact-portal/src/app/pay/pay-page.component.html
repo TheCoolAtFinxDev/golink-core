@@ -16,21 +16,44 @@
       <p class="text-muted">{{ error }}</p>
     </div>
 
-    <!-- Success -->
+    <!-- Result -->
     <div *ngIf="result" class="pay-card text-center py-5">
-      <div class="pay-icon pay-icon-success">
-        <i class="ri-checkbox-circle-line"></i>
-      </div>
-      <h4 class="mt-3">Payment Submitted</h4>
-      <p class="text-muted">Your payment has been submitted for processing.</p>
+      <img src="assets/images/logo-dark.png" alt="Golink" height="24" class="mb-3" />
+      <ng-container *ngIf="result.status === 'SUCCEEDED'">
+        <div class="pay-icon pay-icon-success"><i class="ri-checkbox-circle-line"></i></div>
+        <h4 class="mt-3">Payment successful</h4>
+        <p class="text-muted">Thank you — your payment has been received.</p>
+      </ng-container>
+      <ng-container *ngIf="result.status === 'FAILED' || result.status === 'CANCELLED'">
+        <div class="pay-icon pay-icon-error"><i class="ri-close-circle-line"></i></div>
+        <h4 class="mt-3">Payment {{ result.status === 'CANCELLED' ? 'cancelled' : 'not completed' }}</h4>
+        <p class="text-muted">No money was taken. You can try again.</p>
+        <button type="button" class="btn btn-primary mb-3" (click)="result = null">Try again</button>
+      </ng-container>
+      <ng-container *ngIf="!isFinal">
+        <ng-container *ngIf="result.rail === 'EFT'; else waitingMobile">
+          <div class="pay-icon pay-icon-success"><i class="ri-bank-line"></i></div>
+          <h4 class="mt-3">Debit authorised</h4>
+          <p class="text-muted">
+            {{ result.amountMinor / 100 | number:'1.2-2' }} {{ result.currency }} will be collected from your bank account in the next
+            debit run. Keep the reference below — your bank statement will show it.
+          </p>
+        </ng-container>
+        <ng-template #waitingMobile>
+          <div class="pay-icon"><div class="spinner-border text-primary" *ngIf="polling" role="status"></div><i class="ri-time-line" *ngIf="!polling"></i></div>
+          <h4 class="mt-3">{{ pollTimedOut ? 'Still waiting for approval' : 'Approve the payment on your phone' }}</h4>
+          <p class="text-muted" *ngIf="!pollTimedOut">A payment prompt has been sent to your phone. Enter your PIN to approve it — this page updates automatically.</p>
+          <p class="text-muted" *ngIf="pollTimedOut">We haven't had a response yet. If you approved it, the payment will still complete; you can safely close this page.</p>
+        </ng-template>
+      </ng-container>
       <div class="pay-result-panel">
         <div class="result-row">
           <span class="result-label">Status</span>
-          <span class="result-value badge" [ngClass]="result.status === 'SUCCEEDED' ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning'">{{ result.status }}</span>
+          <span class="result-value badge" [ngClass]="result.status === 'SUCCEEDED' ? 'bg-success-subtle text-success' : (result.status === 'FAILED' || result.status === 'CANCELLED') ? 'bg-danger-subtle text-danger' : 'bg-warning-subtle text-warning'">{{ result.status }}</span>
         </div>
         <div class="result-row">
           <span class="result-label">Reference</span>
-          <span class="result-value font-monospace small">{{ result.paymentId | slice:0:20 }}...</span>
+          <span class="result-value font-monospace small text-break user-select-all">{{ result.paymentId }}</span>
         </div>
         <div class="result-row">
           <span class="result-label">Amount</span>
@@ -43,16 +66,14 @@
     <div *ngIf="!loading && linkInfo && !result">
       <!-- Header -->
       <div class="pay-card pay-header">
-        <div class="pay-brand">
-          <i class="ri-secure-payment-line"></i>
-        </div>
+        <img src="assets/images/logo-dark.png" alt="Golink" height="26" class="mb-3" />
         <h3 class="pay-title">{{ linkInfo.title }}</h3>
         <p class="pay-description text-muted" *ngIf="linkInfo.description">{{ linkInfo.description }}</p>
         <div class="pay-amount" *ngIf="hasFixedAmount">
           {{ linkInfo.amountMinor! / 100 | number:'1.2-2' }} {{ linkInfo.currency }}
         </div>
         <div *ngIf="linkInfo.recipientName" class="text-muted small mt-1">
-          To: {{ linkInfo.recipientName }}
+          Paying {{ linkInfo.recipientName }}
         </div>
       </div>
 
@@ -104,6 +125,39 @@
               <input type="email" class="form-control" formControlName="payerEmail" placeholder="you@example.com" />
             </div>
 
+            <!-- EFT: a debit from the payer's bank account -->
+            <ng-container *ngIf="isEftRail">
+              <div class="col-12 mt-1">
+                <div class="border-top pt-3 mb-1">
+                  <small class="text-muted fw-semibold text-uppercase" style="letter-spacing:.05em">
+                    <i class="ri-bank-line me-1"></i>Bank account to debit
+                  </small>
+                </div>
+                <div class="form-text mt-0">Use the full name above as it appears on the account.</div>
+              </div>
+              <div class="col-5">
+                <label class="form-label">Branch code <span class="text-danger">*</span></label>
+                <input type="text" class="form-control font-monospace" formControlName="bankCode" inputmode="numeric" maxlength="7" placeholder="000000"
+                  [class.is-invalid]="form.get('bankCode')?.invalid && form.get('bankCode')?.touched" />
+                <div class="invalid-feedback">6-digit branch code</div>
+              </div>
+              <div class="col-7">
+                <label class="form-label">Account number <span class="text-danger">*</span></label>
+                <input type="text" class="form-control font-monospace" formControlName="accountNumber" inputmode="numeric" maxlength="20"
+                  [class.is-invalid]="form.get('accountNumber')?.invalid && form.get('accountNumber')?.touched" />
+                <div class="invalid-feedback">6–16 digit account number</div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="debitAuthorised" formControlName="debitAuthorised"
+                    [class.is-invalid]="form.get('debitAuthorised')?.invalid && form.get('debitAuthorised')?.touched" />
+                  <label class="form-check-label small" for="debitAuthorised">
+                    I authorise {{ linkInfo?.recipientName || 'the merchant' }}, through Golink, to debit {{ displayAmount }} once from this account.
+                  </label>
+                </div>
+              </div>
+            </ng-container>
+
             <!-- Card fields -->
             <ng-container *ngIf="isCardRail">
               <div class="col-12 mt-1">
@@ -142,8 +196,9 @@
 
             <div class="col-12" *ngIf="!hasFixedAmount">
               <label class="form-label">Amount ({{ linkInfo?.currency }}) <span class="text-danger">*</span></label>
-              <input type="number" class="form-control" formControlName="amountMinor" placeholder="Enter amount in cents" min="1" />
-              <div class="form-text">Enter in minor units: 1000 = 10.00 {{ linkInfo?.currency }}</div>
+              <input type="text" class="form-control" formControlName="amount" inputmode="decimal" placeholder="0.00"
+                [class.is-invalid]="form.get('amount')?.invalid && form.get('amount')?.touched" />
+              <div class="invalid-feedback">Enter an amount like 150 or 150.50</div>
             </div>
           </div>
         </div>

@@ -16,7 +16,7 @@ Every package is done when: committed on `dev`, Transact build + typecheck + tes
 | T6 | Merchant portal: transactions and reporting (merchant WP3) | Merchants can't see their own payments without the API | Done |
 | T7 | Merchant portal: webhooks and API keys (merchant WP4 + WP5) | Self-service for keys and endpoints; backend needs merchant-JWT-scoped routes | Done |
 | T8 | Merchant portal: team management (merchant WP6) | Merchant admins can't invite or manage their own users | Done |
-| T9 | Payer page gaps | EFT shows no bank instructions; mobile-money result doesn't poll; open-amount links take cents; pay form lacks branding | Planned |
+| T9 | Payer page gaps | EFT shows no bank instructions; mobile-money result doesn't poll; open-amount links take cents; pay form lacks branding | Done — EFT is a CPS debit, so the page now collects the payer's account + authorisation (it previously always failed) |
 | T10 | Operational readiness | Swagger 200 is the only health signal; no readiness check for DB/Redis/SFTP or backlog metrics | Planned |
 
 ## T1 — Quality gates
@@ -61,7 +61,7 @@ As scoped in the merchant-portal work packages: a separate `/merchant/*` namespa
 
 ## T9 — Payer page gaps
 
-- EFT: show the bank account and payment reference the payer must use.
+- EFT: on a payment link EFT is a Nedbank CPS *debit* from the payer's account, and CPS rejects it without the payer's branch code and account number, which the form never asked for. So the form collects them with an explicit one-off debit authorisation, and the result explains the next debit run.
 - M-PESA/EcoCash: the result page polls payment status until final, with a timeout message.
 - Open-amount links: amount entered in major units (LSL), converted to minor units.
 - Golink branding on the pay form itself.

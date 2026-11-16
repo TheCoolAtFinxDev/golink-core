@@ -2,6 +2,9 @@ import {
   Body,
   Controller,
   Get,
+  BadRequestException,
+  NotFoundException,
+  ParseUUIDPipe,
   HttpCode,
   HttpStatus,
   Param,
@@ -11,6 +14,7 @@ import {
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { IsEnum, IsInt, IsObject, IsOptional, IsString, Length, Matches, Min } from 'class-validator';
+import { Type } from 'class-transformer';
 import type { Response } from 'express';
 import { PaymentLinksService } from '../payment-links/payment-links.service';
 import { PaymentsService } from '../payments/payments.service';
@@ -22,10 +26,29 @@ import type { IveriConfig } from '../psp/iveri/iveri.types';
 class SubmitPaymentDto {
   @IsEnum(['CARD', 'MPESA', 'ECOCASH', 'EFT']) rail!: 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT';
   @IsObject() payer!: Record<string, unknown>;
+  // Accepted for backwards compatibility but ignored: on a collection the payee
+  // is always the link's merchant, never something the payer chooses.
   @IsOptional() @IsObject() payee?: Record<string, unknown>;
   @IsOptional() @IsInt() @Min(1) amountMinor?: number;
   @IsOptional() @IsString() payerName?: string;
   @IsOptional() @IsString() payerEmail?: string;
+}
+
+/**
+ * EFT on a payment link is a Nedbank CPS debit: Golink collects from the
+ * payer's account in the next collection run, so CPS needs the account and
+ * the payer must authorise the debit. Returns the normalised payer, or the
+ * reason it can't be used. Exported for tests.
+ */
+export function eftPayer(payer: Record<string, unknown>): { payer: Record<string, unknown> } | { error: string } {
+  const name = typeof payer['name'] === 'string' ? payer['name'].trim() : '';
+  const bankCode = String(payer['bankCode'] ?? '').replace(/\s/g, '');
+  const accountNumber = String(payer['accountNumber'] ?? '').replace(/\s/g, '');
+  if (name.length < 2) return { error: 'Account holder name is required for EFT' };
+  if (!/^\d{6}$/.test(bankCode)) return { error: 'EFT needs your bank branch code (6 digits)' };
+  if (!/^\d{6,16}$/.test(accountNumber)) return { error: 'EFT needs your bank account number (6–16 digits)' };
+  if (payer['debitAuthorised'] !== true) return { error: 'You must authorise the debit from your account to pay by EFT' };
+  return { payer: { ...payer, name, bankCode, accountNumber, debitAuthorisedAt: new Date().toISOString() } };
 }
 
 class InitCardDto {
@@ -35,7 +58,8 @@ class InitCardDto {
   @IsOptional() @IsString() payerName?: string;
   @IsOptional() @IsString() payerEmail?: string;
   @IsOptional() @IsString() payerPhone?: string;
-  @IsOptional() @IsInt() @Min(1) amountMinor?: number;
+  // Card init is a native form POST (urlencoded), so the amount arrives as a string.
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) amountMinor?: number;
 }
 
 @ApiTags('Public Pay')
@@ -205,14 +229,21 @@ export class PublicPayController {
       throw new UnprocessableEntityException('Amount is required for open payment links');
     }
 
+    let payer = dto.payer;
+    if (dto.rail === 'EFT') {
+      const checked = eftPayer(dto.payer);
+      if ('error' in checked) throw new BadRequestException(checked.error);
+      payer = checked.payer;
+    }
+
     const result = await this.payments.adminCreate({
       merchantId: link.merchantId,
       direction: 'DEBIT',
       rail: dto.rail,
       amountMinor,
       currency: link.currency,
-      payer: dto.payer,
-      payee: dto.payee ?? { name: link.recipientName ?? 'Merchant' },
+      payer,
+      payee: { name: link.recipientName ?? 'Merchant' },
       description: link.title,
       paymentLinkId: link.id,
     });
@@ -225,6 +256,34 @@ export class PublicPayController {
       rail: dto.rail,
       amountMinor,
       currency: link.currency,
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // GET /pay/:shortCode/payments/:paymentId  —  status for the payer's result page
+  // ---------------------------------------------------------------------------
+
+  @Get(':shortCode/payments/:paymentId')
+  @ApiOperation({ summary: 'Status of a payment made through this link (for result-page polling)' })
+  async paymentStatus(
+    @Param('shortCode') shortCode: string,
+    @Param('paymentId', new ParseUUIDPipe()) paymentId: string,
+  ) {
+    // Deliberately not validateLink(): a payer must still see the outcome
+    // after the link expires or reaches its use limit.
+    const link = await this.paymentLinks.findByShortCode(shortCode);
+    const payment = await this.prisma.paymentInstruction.findFirst({
+      where: { id: paymentId, merchantId: link.merchantId, metadata: { path: ['paymentLinkId'], equals: link.id } },
+      select: { id: true, status: true, rail: true, amount: true, currency: true, updatedAt: true },
+    });
+    if (!payment) throw new NotFoundException('Payment not found');
+    return {
+      paymentId: payment.id,
+      status: payment.status,
+      rail: payment.rail,
+      amountMinor: Math.round(Number(payment.amount) * 100),
+      currency: payment.currency,
+      updatedAt: payment.updatedAt,
     };
   }
 }
