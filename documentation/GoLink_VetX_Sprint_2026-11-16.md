@@ -15,7 +15,8 @@ In `documentation/vetx-2.0/` (both AI-drafted, reviewed here and adopted with th
 
 - **Hosted applicant journey is in scope** (signed, expiring per-case link; consent; guided capture; applicant corrections kept alongside extracted values).
 - **Synthetic data only** during testing. Files encrypted at rest, purged after 30 days.
-- **Extraction:** local OCR (Tesseract) + MRZ parsing and validation, all on VetX's host. A VLM sits behind a provider interface; the sandbox may use open models through **Hugging Face** inference (documents treated as untrusted input, schema-constrained output, never fills an unreadable field). Off by default and not enabled for production until a provider with acceptable residency/retention terms or a GPU host is approved.
+- **Extraction is VLM-first.** A vision-language model (open models via **Hugging Face** inference, behind a provider interface so the model/host can change) is the primary extractor, in the sandbox and in production. Local OCR (Tesseract) and MRZ parsing run alongside as automated cross-checks: MRZ check digits and OCR-vs-VLM agreement raise confidence or flag a field for review, they don't gate the VLM. Prompts are schema-constrained and document text is treated as untrusted input.
+- **Lesotho first.** VetX (and Golink Remit, the Lesotho counterpart of MyZaca, as a future VetX client) runs in Lesotho. Initial document set: Lesotho national ID and passport, then South African ID and other SADC documents. Regulatory questions are worked through with the Central Bank of Lesotho as the product matures rather than gating development.
 - **Screening: sanctions only for now** (OFAC, UN, UK, EU from the official files, converted by VetX — no OpenSanctions data licence needed). **PEP is reported as "not covered"** on every screening result until a source is licensed.
 - **Screening runs on a bigger host**, and **VetX as a whole may move to another host.** VetX is therefore packaged as one self-contained Compose stack (API, portal, vision sidecar, yente, OpenSearch, its own Postgres option) with storage paths, URLs and peers configured, not assumed.
 - **Rules:** GoRules ZEN (`@gorules/zen-engine`, MIT) evaluates versioned JDM decisions into a route + reason codes; VetX's orchestrator owns state transitions. No automated decline.
@@ -52,11 +53,11 @@ Every package is done when it is committed on `dev`, VetX build + typecheck + te
 ## V4 — Document intelligence
 
 - vetx-vision sidecar (Python, OpenCV, Tesseract): preprocessing (edge detection, crop, de-skew), quality scoring (blur, glare, resolution, cropping) → RECAPTURE with an applicant-safe reason.
-- Classification (document family, issuing country, side; `unknown` rather than a guess) from MRZ presence and layout, initial set: passports (TD3), Lesotho national ID, South African smart ID; others are `unknown` and go to review.
-- OCR with word boxes; MRZ parsing (TD1/TD3) with check digits; normalisation (ISO dates, country codes, names preserved with diacritics plus a transliteration).
+- VLM extraction (primary): classification (document family, issuing country, side) and field extraction to the Appendix A schema in one constrained call; Lesotho national ID and Lesotho passport first, then South African ID and other SADC documents.
+- OCR with word boxes and MRZ parsing (TD1/TD3) with check digits as cross-checks; agreement raises confidence, disagreement flags the field; normalisation (ISO dates, country codes, names preserved with diacritics plus a transliteration).
 - Validation (spec 5.5): chronology, expiry, MRZ checksums, visual-zone vs MRZ, extracted vs declared values.
 - Output exactly per spec Appendix A (value, raw text, confidence, evidence region, validation, `null_reason`), stored as an immutable, versioned `ExtractionResult`; reprocessing creates a new one.
-- VLM provider interface; Hugging Face provider for the sandbox (label/value association and classification help only; its output is validated like OCR output and can never fill a critical field the OCR/MRZ path found unreadable).
+- VLM provider interface with a Hugging Face provider (model configurable); per-field model confidence recorded with model version.
 - Events: `document.quality_failed`, `extraction.completed`.
 
 ## V5 — Checks, ZEN policy and case states
@@ -113,7 +114,7 @@ Every package is done when it is committed on `dev`, VetX build + typecheck + te
 | Question | Affects |
 |---|---|
 | Target host for VetX and for the screening stack (same box or two?) | V3, V6, V12 |
-| Hugging Face access token and which open VLM to use for the sandbox | V4 |
+| Hugging Face access token and which open VLM to use | V4 |
 | PEP dataset (deferred; results say "not covered") | V6 |
 | Mailer for invites and verification links | V8, V11 |
 
