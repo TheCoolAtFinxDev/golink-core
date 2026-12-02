@@ -769,26 +769,36 @@ enum ApprovalStatus {
 }
 
 model ApprovalRequest {
-  id             String         @id @default(cuid())
-  requesterId    String
-  reviewerId     String?
-  action         String
-  resourceType   String
-  resourceId     String?
-  payload        Json
-  requesterNotes String?
-  reviewerNotes  String?
-  status         ApprovalStatus @default(PENDING)
-  expiresAt      DateTime?
-  resolvedAt     DateTime?
-  createdAt      DateTime       @default(now())
-  updatedAt      DateTime       @updatedAt
+  id               String         @id @default(cuid())
+  requesterId      String
+  reviewerId       String?
+  action           String
+  resourceType     String
+  resourceId       String?
+  payload          Json
+  requesterNotes   String?
+  reviewerNotes    String?
+  status           ApprovalStatus @default(PENDING)
+  expiresAt        DateTime?
+  resolvedAt       DateTime?
+  /// Executed by the requester alone (emergency). Stays flagged until a different administrator
+  /// acknowledges it (acknowledgedById/At).
+  breakGlass       Boolean        @default(false)
+  breakGlassReason String?
+  acknowledgedById String?
+  acknowledgedAt   DateTime?
+  executedAt       DateTime?
+  executionResult  Json?
+  executionError   String?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
 
   requester SystemUser  @relation("Requester", fields: [requesterId], references: [id])
   reviewer  SystemUser? @relation("Reviewer", fields: [reviewerId], references: [id])
 
   @@index([status, createdAt])
   @@index([requesterId])
+  @@index([breakGlass, acknowledgedAt])
 }
 
 // Durable transport state. Database triggers own outbox insertion.

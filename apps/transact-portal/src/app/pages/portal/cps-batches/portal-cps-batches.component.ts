@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { CpsBatch, CpsQueuedItem, Merchant, PortalApiService } from '../shared/portal-api.service';
+import { apiError, isQueued, queuedMessage } from '../shared/four-eyes';
 
 /** Today's date in Lesotho (Africa/Maseru) as YYYY-MM-DD — Nedbank only processes a file on its action date. */
 function maseruToday(): string {
@@ -27,6 +28,8 @@ export class PortalCpsBatchesComponent implements OnInit {
   merchantId = '';
   actionDate = maseruToday();
   upload = true;
+  /** Admin override for items the duplicate check flags — its own approval action. */
+  allowDuplicates = false;
   readonly today = maseruToday();
 
   constructor(private readonly api: PortalApiService) {}
@@ -50,7 +53,7 @@ export class PortalCpsBatchesComponent implements OnInit {
         setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
       },
       error: (err) => {
-        this.error = err?.error?.message || 'Failed to load CPS data.';
+        this.error = apiError(err, 'Failed to load CPS data.');
         this.loading = false;
       },
     });
@@ -73,14 +76,16 @@ export class PortalCpsBatchesComponent implements OnInit {
     if (!this.merchantId) { this.error = 'Choose a merchant first.'; return; }
     const upload = this.upload && this.isToday;
     const what = `${this.dueItems.length} item(s), LSL ${this.dueTotal.toFixed(2)}, action date ${this.actionDate}`;
-    if (!confirm(`Generate one CPS file now (${what})${upload ? ' and upload it to Nedbank SPEG' : ' — file only, no upload'}?`)) return;
+    const dup = this.allowDuplicates ? '\n\nOVERRIDE: items flagged as duplicates of recent payments will be released.' : '';
+    if (!confirm(`Request a CPS file (${what})${upload ? ' with upload to Nedbank SPEG' : ' — file only, no upload'}?\n\nA second administrator must approve it before anything is generated.${dup}`)) return;
 
     this.generating = true;
     this.error = '';
     this.successMessage = '';
-    this.api.generateCpsBatch({ merchantId: this.merchantId, actionDate: this.actionDate, upload }).subscribe({
+    this.api.generateCpsBatch({ merchantId: this.merchantId, actionDate: this.actionDate, upload, allowDuplicates: this.allowDuplicates || undefined }).subscribe({
       next: (res) => {
         this.generating = false;
+        if (isQueued(res)) { this.successMessage = queuedMessage(res); this.allowDuplicates = false; return; }
         const amount = `LSL ${Number(res.totalAmount).toFixed(2)}`;
         if (res.uploadError) {
           this.error = `${res.fileName} generated (${res.totalTransactions} items, ${amount}) but the upload failed: ${res.uploadError}. Use Upload to retry.`;
@@ -91,7 +96,7 @@ export class PortalCpsBatchesComponent implements OnInit {
       },
       error: (err) => {
         this.generating = false;
-        this.error = err?.error?.message || 'Generate failed.';
+        this.error = apiError(err, 'Generate failed.');
       },
     });
   }
@@ -117,11 +122,15 @@ export class PortalCpsBatchesComponent implements OnInit {
   }
 
   submit(batch: CpsBatch): void {
-    if (!confirm(`Upload ${batch.fileName} (${batch.totalTransactions} items) to Nedbank SPEG?`)) return;
+    if (!confirm(`Request upload of ${batch.fileName} (${batch.totalTransactions} items) to Nedbank SPEG? A second administrator must approve it.`)) return;
     this.busyBatchId = batch.id;
     this.api.submitCpsBatch(batch.id).subscribe({
-      next: (res) => { this.busyBatchId = ''; this.successMessage = `${batch.fileName} uploaded to ${res.remotePath}.`; this.load(); },
-      error: (err) => { this.busyBatchId = ''; this.error = err?.error?.message || 'Upload failed.'; },
+      next: (res) => {
+        this.busyBatchId = '';
+        this.successMessage = isQueued(res) ? queuedMessage(res) : `${batch.fileName} uploaded to ${res.remotePath}.`;
+        this.load();
+      },
+      error: (err) => { this.busyBatchId = ''; this.error = apiError(err, 'Upload failed.'); },
     });
   }
 
@@ -131,7 +140,7 @@ export class PortalCpsBatchesComponent implements OnInit {
     this.busyBatchId = batch.id;
     this.api.discardCpsBatch(batch.id, reason).subscribe({
       next: (res) => { this.busyBatchId = ''; this.successMessage = `${res.fileName} discarded — ${res.requeued} item(s) re-queued.`; this.load(); },
-      error: (err) => { this.busyBatchId = ''; this.error = err?.error?.message || 'Discard failed.'; },
+      error: (err) => { this.busyBatchId = ''; this.error = apiError(err, 'Discard failed.'); },
     });
   }
 

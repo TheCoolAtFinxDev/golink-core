@@ -5,6 +5,7 @@ import {
   HttpCode,
   Headers,
   HttpStatus,
+  OnModuleInit,
   Param,
   Post,
   Query,
@@ -67,6 +68,7 @@ import { PlatformOnly, assertMerchantAccess, merchantScope } from '../auth/merch
 import { PermissionCodes } from '../auth/permissions.constants';
 import type { AuthUser } from '../auth/auth.types';
 import { ApprovalsService } from '../approvals/approvals.service';
+import { FourEyesActions } from '../approvals/four-eyes';
 import { PaymentsService } from './payments.service';
 import { CreatePaymentDto, RailDto } from './dto/create-payment.dto';
 import { CollectInternalKeyGuard } from './collect-internal-key.guard';
@@ -305,11 +307,21 @@ On success a \`payment.refunded\` webhook event is dispatched to all registered 
 @ApiBearerAuth()
 @UseGuards(AdminJwtGuard, PermissionGuard)
 @Controller('admin/payments')
-export class AdminPaymentsController {
+export class AdminPaymentsController implements OnModuleInit {
   constructor(
     private readonly paymentsService: PaymentsService,
     private readonly approvals: ApprovalsService,
   ) {}
+
+  onModuleInit() {
+    this.approvals.registerExecutor(FourEyesActions.PAYMENTS_CANCEL, (p) => this.paymentsService.cancel(p['paymentId'] as string));
+    this.approvals.registerExecutor(FourEyesActions.PAYMENTS_RETRY, (p) => this.paymentsService.retry(p['paymentId'] as string));
+    // Refunds are submitted to the PSP by an operator after approval; the approval is the audit record.
+    this.approvals.registerExecutor(FourEyesActions.PAYMENTS_REFUND, async (p) => ({
+      approvedRefundFor: p['paymentId'],
+      next: 'Submit the refund to the PSP and reconcile the payment.',
+    }));
+  }
 
   @Get()
   @RequirePermission(PermissionCodes.PAYMENTS_READ)
@@ -376,53 +388,50 @@ export class AdminPaymentsController {
   @Post(':id/cancel')
   @RequirePermission(PermissionCodes.PAYMENTS_CANCEL)
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Cancel a payment (may require 4-eyes approval)' })
-  async cancel(
-    @Param('id') id: string,
-    @Body() dto: AdminPaymentActionDto,
-    @Req() req: { user: AuthUser },
-  ) {
+  @ApiOperation({ summary: 'Cancel a payment (second approver when the role requires it)' })
+  async cancel(@Param('id') id: string, @Body() dto: AdminPaymentActionDto, @Req() req: { user: AuthUser }) {
     await this.inScope(req.user, id);
-    if (req.user.permissionsRequiring4Eyes.includes(PermissionCodes.PAYMENTS_CANCEL)) {
-      const approval = await this.approvals.create(req.user, {
-        action: 'payments.cancel',
+    return this.approvals.gate(
+      req.user,
+      {
+        action: FourEyesActions.PAYMENTS_CANCEL,
         resourceType: 'PaymentInstruction',
         resourceId: id,
         payload: { paymentId: id, reason: dto.reason },
         requesterNotes: dto.reason,
-      });
-      return { queued: true, approvalRequest: approval };
-    }
-    return this.paymentsService.cancel(id);
+      },
+      { rolePermission: PermissionCodes.PAYMENTS_CANCEL },
+    );
   }
 
   @Post(':id/refund')
   @RequirePermission(PermissionCodes.PAYMENTS_REFUND)
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Initiate a refund — always requires 4-eyes approval' })
-  async refund(
-    @Param('id') id: string,
-    @Body() dto: AdminPaymentActionDto,
-    @Req() req: { user: AuthUser },
-  ) {
+  @ApiOperation({ summary: 'Request a refund — always needs a second approver' })
+  async refund(@Param('id') id: string, @Body() dto: AdminPaymentActionDto, @Req() req: { user: AuthUser }) {
     await this.inScope(req.user, id);
-    const approval = await this.approvals.create(req.user, {
-      action: 'payments.refund',
+    return this.approvals.gate(req.user, {
+      action: FourEyesActions.PAYMENTS_REFUND,
       resourceType: 'PaymentInstruction',
       resourceId: id,
       payload: { paymentId: id, reason: dto.reason },
       requesterNotes: dto.reason,
     });
-    return { queued: true, approvalRequest: approval };
   }
 
   @Post(':id/retry')
   @RequirePermission(PermissionCodes.PAYMENTS_RETRY)
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Re-execution blocked until provider reconciliation is established' })
-  async retry(@Param('id') id: string, @Req() req: { user: AuthUser }) {
+  @ApiOperation({ summary: 'Retry a payment — always needs a second approver' })
+  async retry(@Param('id') id: string, @Body() dto: AdminPaymentActionDto, @Req() req: { user: AuthUser }) {
     await this.inScope(req.user, id);
-    return this.paymentsService.retry(id);
+    return this.approvals.gate(req.user, {
+      action: FourEyesActions.PAYMENTS_RETRY,
+      resourceType: 'PaymentInstruction',
+      resourceId: id,
+      payload: { paymentId: id, reason: dto?.reason },
+      requesterNotes: dto?.reason,
+    });
   }
 
   @Post()

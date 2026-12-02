@@ -28,7 +28,7 @@ describe('Payment HTTP boundaries', () => {
     process.env['PSP_CALLBACK_CREDENTIALS'] = JSON.stringify(['MPESA', 'CPAY', 'ECOCASH'].map(rail => ({ rail, merchantId: 'merchant', key })));
     const module = await Test.createTestingModule({
       controllers: [AdminPaymentsController, PspCallbackController],
-      providers: [{ provide: PaymentsService, useValue: payments }, { provide: ApprovalsService, useValue: {} }, PermissionGuard],
+      providers: [{ provide: PaymentsService, useValue: payments }, { provide: ApprovalsService, useValue: { registerExecutor: jest.fn() } }, PermissionGuard],
     }).overrideGuard(AdminJwtGuard).useValue({
       // JWT verification is outside this test; exercise real permission metadata/guard.
       canActivate(context: ExecutionContext) {

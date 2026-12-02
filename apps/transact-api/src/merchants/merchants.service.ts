@@ -1,5 +1,6 @@
 import { Prisma } from '../../generated/prisma';
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
@@ -46,14 +47,16 @@ export class MerchantsService {
     const existing = await this.prisma.merchantPspConfig.findUnique({
       where: { merchantId_rail: { merchantId, rail: dto.rail } },
     });
+    // A masked value ('••••••••', as shown to scoped users) means "keep what is stored" — never save the mask.
+    const config = keepMaskedSecrets(dto.config as Record<string, unknown>, existing?.config as Record<string, unknown> | undefined);
     if (existing) {
       return this.prisma.merchantPspConfig.update({
         where: { merchantId_rail: { merchantId, rail: dto.rail } },
-        data: { config: dto.config as Prisma.InputJsonObject, isActive: dto.isActive ?? true },
+        data: { config: config as Prisma.InputJsonObject, isActive: dto.isActive ?? true },
       });
     }
     return this.prisma.merchantPspConfig.create({
-      data: { merchantId, rail: dto.rail, config: dto.config as Prisma.InputJsonObject, isActive: dto.isActive ?? true },
+      data: { merchantId, rail: dto.rail, config: config as Prisma.InputJsonObject, isActive: dto.isActive ?? true },
     });
   }
 
@@ -94,4 +97,29 @@ export class MerchantsService {
     await this.findOne(id);
     return this.prisma.merchant.update({ where: { id }, data: { status: 'ACTIVE' } });
   }
+}
+
+const MASK = '••••••••';
+
+/** Replaces masked values with the stored ones; rejects a mask with nothing stored behind it. */
+export function keepMaskedSecrets(
+  incoming: Record<string, unknown>,
+  stored: Record<string, unknown> | undefined,
+  path = 'config',
+): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(incoming ?? {}).map(([k, v]) => {
+      const prev = stored?.[k];
+      if (v === MASK) {
+        if (prev === undefined || prev === null || prev === MASK) {
+          throw new BadRequestException(`${path}.${k} is masked but no stored value exists — enter the real value`);
+        }
+        return [k, prev];
+      }
+      if (v && typeof v === 'object' && !Array.isArray(v)) {
+        return [k, keepMaskedSecrets(v as Record<string, unknown>, prev as Record<string, unknown> | undefined, `${path}.${k}`)];
+      }
+      return [k, v];
+    }),
+  );
 }

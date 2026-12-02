@@ -9,6 +9,7 @@ import {
   PortalApiService,
 } from '../shared/portal-api.service';
 import { kybBadgeClass } from './portal-merchant-kyb.component';
+import { apiError, isQueued, queuedMessage } from '../shared/four-eyes';
 
 @Component({
   selector: 'app-portal-organization-detail',
@@ -108,7 +109,7 @@ export class PortalOrganizationDetailComponent implements OnInit {
         setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
       },
       error: (err) => {
-        this.error = err?.error?.message || 'Failed to load merchant.';
+        this.error = apiError(err, 'Failed to load merchant.');
         this.loading = false;
       },
     });
@@ -186,14 +187,14 @@ export class PortalOrganizationDetailComponent implements OnInit {
       baseUrl: v.baseUrl!,
       callbackBaseUrl: v.callbackBaseUrl!,
     }, v.isActive!).subscribe({
-      next: () => {
-        this.pspConfigsSuccess = 'M-PESA configuration saved.';
+      next: (res) => {
+        this.pspConfigsSuccess = isQueued(res) ? queuedMessage(res) : 'M-PESA configuration saved.';
         this.pspConfigsSaving = false;
         this.pspEditingRail = null;
         this.loadMerchant();
       },
       error: (err) => {
-        this.pspConfigsError = err?.error?.message || 'Failed to save M-PESA config.';
+        this.pspConfigsError = apiError(err, 'Failed to save M-PESA config.');
         this.pspConfigsSaving = false;
       },
     });
@@ -211,14 +212,14 @@ export class PortalOrganizationDetailComponent implements OnInit {
       merchantCode: v.merchantCode!,
       baseUrl: v.baseUrl!,
     }, v.isActive!).subscribe({
-      next: () => {
-        this.pspConfigsSuccess = 'EcoCash configuration saved.';
+      next: (res) => {
+        this.pspConfigsSuccess = isQueued(res) ? queuedMessage(res) : 'EcoCash configuration saved.';
         this.pspConfigsSaving = false;
         this.pspEditingRail = null;
         this.loadMerchant();
       },
       error: (err) => {
-        this.pspConfigsError = err?.error?.message || 'Failed to save EcoCash config.';
+        this.pspConfigsError = apiError(err, 'Failed to save EcoCash config.');
         this.pspConfigsSaving = false;
       },
     });
@@ -238,14 +239,14 @@ export class PortalOrganizationDetailComponent implements OnInit {
       merchantProfileId: v.merchantProfileId!,
       mode: v.mode!,
     }, v.isActive!).subscribe({
-      next: () => {
-        this.pspConfigsSuccess = 'Card (iVeri) configuration saved.';
+      next: (res) => {
+        this.pspConfigsSuccess = isQueued(res) ? queuedMessage(res) : 'Card (iVeri) configuration saved.';
         this.pspConfigsSaving = false;
         this.pspEditingRail = null;
         this.loadMerchant();
       },
       error: (err) => {
-        this.pspConfigsError = err?.error?.message || 'Failed to save Card config.';
+        this.pspConfigsError = apiError(err, 'Failed to save Card config.');
         this.pspConfigsSaving = false;
       },
     });
@@ -266,7 +267,7 @@ export class PortalOrganizationDetailComponent implements OnInit {
       },
       error: (err) => {
         this.generatingKey = false;
-        this.apiKeysError = err?.error?.message || 'Failed to generate API key.';
+        this.apiKeysError = apiError(err, 'Failed to generate API key.');
       },
     });
   }
@@ -291,7 +292,7 @@ export class PortalOrganizationDetailComponent implements OnInit {
       },
       error: (err) => {
         this.revokingId = '';
-        this.apiKeysError = err?.error?.message || 'Failed to revoke API key.';
+        this.apiKeysError = apiError(err, 'Failed to revoke API key.');
       },
     });
   }
@@ -308,15 +309,15 @@ export class PortalOrganizationDetailComponent implements OnInit {
     if (!result.isConfirmed) return;
 
     this.api.suspendMerchant(this.merchantId).subscribe({
-      next: () => { this.loadMerchant(); },
-      error: (err) => { this.error = err?.error?.message || 'Failed to suspend merchant.'; },
+      next: (res) => { if (isQueued(res)) this.successMessage = queuedMessage(res); this.loadMerchant(); },
+      error: (err) => { this.error = apiError(err, 'Failed to suspend merchant.'); },
     });
   }
 
   unsuspendMerchant(): void {
     this.api.unsuspendMerchant(this.merchantId).subscribe({
-      next: () => { this.loadMerchant(); },
-      error: (err) => { this.error = err?.error?.message || 'Failed to reactivate merchant.'; },
+      next: (res) => { if (isQueued(res)) this.successMessage = queuedMessage(res); this.loadMerchant(); },
+      error: (err) => { this.error = apiError(err, 'Failed to reactivate merchant.'); },
     });
   }
 

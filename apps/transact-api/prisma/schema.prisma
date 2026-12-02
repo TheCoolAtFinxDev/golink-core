@@ -781,6 +781,15 @@ model ApprovalRequest {
   status         ApprovalStatus @default(PENDING)
   expiresAt      DateTime?
   resolvedAt     DateTime?
+  /// Executed by the requester alone (emergency). Stays flagged until a different administrator
+  /// acknowledges it (acknowledgedById/At).
+  breakGlass       Boolean   @default(false)
+  breakGlassReason String?
+  acknowledgedById String?
+  acknowledgedAt   DateTime?
+  executedAt       DateTime?
+  executionResult  Json?
+  executionError   String?
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
 
@@ -789,6 +798,7 @@ model ApprovalRequest {
 
   @@index([status, createdAt])
   @@index([requesterId])
+  @@index([breakGlass, acknowledgedAt])
 }
 
 // Durable transport state. Database triggers own outbox insertion.

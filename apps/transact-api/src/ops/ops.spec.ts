@@ -90,6 +90,12 @@ describe('OpsSummaryService', () => {
           .mockResolvedValueOnce(counts['cpsParse'] ?? 0),
       },
       cpsBatch: { count: count('cpsAck') },
+      approvalRequest: {
+        count: jest
+          .fn()
+          .mockResolvedValueOnce(counts['approvalsPending'] ?? 0)
+          .mockResolvedValueOnce(counts['breakGlass'] ?? 0),
+      },
     };
   }
 
@@ -97,6 +103,13 @@ describe('OpsSummaryService', () => {
     const res = await new OpsSummaryService(prismaWith({ unresolved: 2 }) as never).summary();
     expect(res.attention).toEqual([]);
     expect(res.payments.unresolved).toBe(2);
+  });
+
+  it('puts unacknowledged break-glass actions first, and counts pending approvals', async () => {
+    const res = await new OpsSummaryService(prismaWith({ approvalsPending: 2, breakGlass: 1 }) as never).summary();
+    expect(res.attention[0]).toMatch(/1 break-glass action/);
+    expect(res.attention[1]).toMatch(/2 request\(s\) waiting for a second approver/);
+    expect(res.approvals).toEqual({ pending: 2, breakGlassUnacknowledged: 1 });
   });
 
   it('leads with what needs attention', async () => {

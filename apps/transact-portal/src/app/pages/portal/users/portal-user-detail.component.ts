@@ -7,6 +7,7 @@ import {
   SystemUserMembership,
   SystemUserRecord,
 } from '../shared/portal-api.service';
+import { apiError, isQueued, queuedMessage } from '../shared/four-eyes';
 
 @Component({
   selector: 'app-portal-user-detail',
@@ -115,7 +116,7 @@ export class PortalUserDetailComponent implements OnInit {
         setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
       },
       error: (error) => {
-        this.error = error?.error?.message || 'Failed to load user.';
+        this.error = apiError(error, 'Failed to load user.');
         this.loading = false;
       },
     });
@@ -146,6 +147,11 @@ export class PortalUserDetailComponent implements OnInit {
     request$.subscribe({
       next: (user) => {
         this.saving = false;
+        if (isQueued(user)) {
+          this.userForm.patchValue({ password: '' });
+          this.successMessage = queuedMessage(user);
+          return;
+        }
         this.user = user;
         this.userForm.patchValue({ password: '' });
         this.successMessage = this.isCreateMode
@@ -161,7 +167,7 @@ export class PortalUserDetailComponent implements OnInit {
       },
       error: (error) => {
         this.saving = false;
-        this.error = error?.error?.message || 'Failed to save user.';
+        this.error = apiError(error, 'Failed to save user.');
       },
     });
   }
@@ -214,8 +220,13 @@ export class PortalUserDetailComponent implements OnInit {
 
     request$.subscribe({
       next: (user) => {
-        this.user = user;
         this.membershipSaving = false;
+        if (isQueued(user)) {
+          this.successMessage = queuedMessage(user);
+          this.resetMembershipForm();
+          return;
+        }
+        this.user = user;
         this.successMessage = this.editingMembershipId
           ? 'Membership updated successfully.'
           : 'Membership added successfully.';
@@ -223,7 +234,7 @@ export class PortalUserDetailComponent implements OnInit {
       },
       error: (error) => {
         this.membershipSaving = false;
-        this.error = error?.error?.message || 'Failed to save membership.';
+        this.error = apiError(error, 'Failed to save membership.');
       },
     });
   }
@@ -246,14 +257,18 @@ export class PortalUserDetailComponent implements OnInit {
 
     this.api.deactivateUserMembership(this.user.id, membership.id).subscribe({
       next: (user) => {
-        this.user = user;
         this.membershipSaving = false;
+        if (isQueued(user)) {
+          this.successMessage = queuedMessage(user);
+          return;
+        }
+        this.user = user;
         this.successMessage = 'Membership deactivated successfully.';
         this.resetMembershipForm();
       },
       error: (error) => {
         this.membershipSaving = false;
-        this.error = error?.error?.message || 'Failed to deactivate membership.';
+        this.error = apiError(error, 'Failed to deactivate membership.');
       },
     });
   }
@@ -276,8 +291,12 @@ export class PortalUserDetailComponent implements OnInit {
 
     this.api.deactivateUser(this.user.id).subscribe({
       next: (user) => {
-        this.user = user;
         this.saving = false;
+        if (isQueued(user)) {
+          this.successMessage = queuedMessage(user);
+          return;
+        }
+        this.user = user;
         this.successMessage = 'User deactivated successfully.';
         this.userForm.patchValue({
           isActive: user.isActive,
@@ -286,7 +305,7 @@ export class PortalUserDetailComponent implements OnInit {
       },
       error: (error) => {
         this.saving = false;
-        this.error = error?.error?.message || 'Failed to deactivate user.';
+        this.error = apiError(error, 'Failed to deactivate user.');
       },
     });
   }

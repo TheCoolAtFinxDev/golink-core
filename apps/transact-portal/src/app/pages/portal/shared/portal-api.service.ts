@@ -1,3 +1,4 @@
+import type { QueuedResponse } from './four-eyes';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -1048,6 +1049,13 @@ export interface ApprovalRequest {
   updatedAt: string;
   requester: { id: string; name: string; email: string };
   reviewer?: { id: string; name: string; email: string } | null;
+  breakGlass?: boolean;
+  breakGlassReason?: string | null;
+  acknowledgedById?: string | null;
+  acknowledgedAt?: string | null;
+  executedAt?: string | null;
+  executionResult?: unknown;
+  executionError?: string | null;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -1393,8 +1401,8 @@ export class PortalApiService {
     return this.http.get<AdminPaymentRecord>(`/api/admin/payments/${id}`);
   }
 
-  retryPayment(id: string): Observable<AdminPaymentRecord> {
-    return this.http.post<AdminPaymentRecord>(`/api/admin/payments/${id}/retry`, {});
+  retryPayment(id: string): Observable<AdminPaymentRecord | QueuedResponse> {
+    return this.http.post<AdminPaymentRecord | QueuedResponse>(`/api/admin/payments/${id}/retry`, {});
   }
 
   adminCreatePayment(dto: AdminCreatePaymentInput): Observable<AdminPaymentRecord> {
@@ -1517,31 +1525,31 @@ export class PortalApiService {
     return this.http.get<SystemUserRecord>(`/api/users/${id}`);
   }
 
-  createUser(payload: CreateSystemUserInput): Observable<SystemUserRecord> {
-    return this.http.post<SystemUserRecord>('/api/users', payload);
+  createUser(payload: CreateSystemUserInput): Observable<SystemUserRecord | QueuedResponse> {
+    return this.http.post<SystemUserRecord | QueuedResponse>('/api/users', payload);
   }
 
-  updateUser(id: string, payload: UpdateSystemUserInput): Observable<SystemUserRecord> {
-    return this.http.patch<SystemUserRecord>(`/api/users/${id}`, payload);
+  updateUser(id: string, payload: UpdateSystemUserInput): Observable<SystemUserRecord | QueuedResponse> {
+    return this.http.patch<SystemUserRecord | QueuedResponse>(`/api/users/${id}`, payload);
   }
 
-  deactivateUser(id: string): Observable<SystemUserRecord> {
-    return this.http.delete<SystemUserRecord>(`/api/users/${id}`);
+  deactivateUser(id: string): Observable<SystemUserRecord | QueuedResponse> {
+    return this.http.delete<SystemUserRecord | QueuedResponse>(`/api/users/${id}`);
   }
 
   addUserMembership(
     userId: string,
     payload: UpsertSystemUserMembershipInput,
-  ): Observable<SystemUserRecord> {
-    return this.http.post<SystemUserRecord>(`/api/users/${userId}/memberships`, payload);
+  ): Observable<SystemUserRecord | QueuedResponse> {
+    return this.http.post<SystemUserRecord | QueuedResponse>(`/api/users/${userId}/memberships`, payload);
   }
 
   updateUserMembership(
     userId: string,
     membershipId: string,
     payload: UpsertSystemUserMembershipInput,
-  ): Observable<SystemUserRecord> {
-    return this.http.patch<SystemUserRecord>(
+  ): Observable<SystemUserRecord | QueuedResponse> {
+    return this.http.patch<SystemUserRecord | QueuedResponse>(
       `/api/users/${userId}/memberships/${membershipId}`,
       payload,
     );
@@ -1550,8 +1558,8 @@ export class PortalApiService {
   deactivateUserMembership(
     userId: string,
     membershipId: string,
-  ): Observable<SystemUserRecord> {
-    return this.http.delete<SystemUserRecord>(`/api/users/${userId}/memberships/${membershipId}`);
+  ): Observable<SystemUserRecord | QueuedResponse> {
+    return this.http.delete<SystemUserRecord | QueuedResponse>(`/api/users/${userId}/memberships/${membershipId}`);
   }
 
   // ─── Roles ─────────────────────────────────────────────────────────────────
@@ -1568,20 +1576,20 @@ export class PortalApiService {
     return this.http.get<PermissionDef[]>('/api/roles/permissions');
   }
 
-  createRole(payload: { name: string; description?: string }): Observable<SystemRole> {
-    return this.http.post<SystemRole>('/api/roles', payload);
+  createRole(payload: { name: string; description?: string }): Observable<SystemRole | QueuedResponse> {
+    return this.http.post<SystemRole | QueuedResponse>('/api/roles', payload);
   }
 
-  updateRole(id: string, payload: { name?: string; description?: string; isActive?: boolean }): Observable<SystemRole> {
-    return this.http.patch<SystemRole>(`/api/roles/${id}`, payload);
+  updateRole(id: string, payload: { name?: string; description?: string; isActive?: boolean }): Observable<SystemRole | QueuedResponse> {
+    return this.http.patch<SystemRole | QueuedResponse>(`/api/roles/${id}`, payload);
   }
 
-  setRolePermission(roleId: string, permissionId: string, requires4Eyes: boolean): Observable<SystemRole> {
-    return this.http.post<SystemRole>(`/api/roles/${roleId}/permissions/${permissionId}`, { requires4Eyes });
+  setRolePermission(roleId: string, permissionId: string, requires4Eyes: boolean): Observable<SystemRole | QueuedResponse> {
+    return this.http.post<SystemRole | QueuedResponse>(`/api/roles/${roleId}/permissions/${permissionId}`, { requires4Eyes });
   }
 
-  removeRolePermission(roleId: string, permissionId: string): Observable<SystemRole> {
-    return this.http.delete<SystemRole>(`/api/roles/${roleId}/permissions/${permissionId}`);
+  removeRolePermission(roleId: string, permissionId: string): Observable<SystemRole | QueuedResponse> {
+    return this.http.delete<SystemRole | QueuedResponse>(`/api/roles/${roleId}/permissions/${permissionId}`);
   }
 
   // ─── Approvals ─────────────────────────────────────────────────────────────
@@ -1601,6 +1609,14 @@ export class PortalApiService {
 
   rejectRequest(id: string, notes?: string): Observable<ApprovalRequest> {
     return this.http.post<ApprovalRequest>(`/api/approvals/${id}/reject`, { notes });
+  }
+
+  breakGlassRequest(id: string, reason: string): Observable<ApprovalRequest> {
+    return this.http.post<ApprovalRequest>(`/api/approvals/${id}/break-glass`, { reason });
+  }
+
+  acknowledgeRequest(id: string, notes?: string): Observable<ApprovalRequest> {
+    return this.http.post<ApprovalRequest>(`/api/approvals/${id}/acknowledge`, { notes });
   }
 
   cancelRequest(id: string): Observable<ApprovalRequest> {
@@ -1662,8 +1678,8 @@ export class PortalApiService {
     rail: 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT',
     config: Record<string, unknown>,
     isActive = true,
-  ): Observable<MerchantPspConfig> {
-    return this.http.post<MerchantPspConfig>(`/api/merchants/${merchantId}/psp-configs`, { rail, config, isActive });
+  ): Observable<MerchantPspConfig | QueuedResponse> {
+    return this.http.post<MerchantPspConfig | QueuedResponse>(`/api/merchants/${merchantId}/psp-configs`, { rail, config, isActive });
   }
 
   suspendMerchant(id: string, reason?: string): Observable<unknown> {
@@ -1674,8 +1690,8 @@ export class PortalApiService {
     return this.http.post(`/api/merchants/${id}/unsuspend`, { reason });
   }
 
-  cancelPayment(id: string, reason?: string): Observable<AdminPaymentRecord> {
-    return this.http.post<AdminPaymentRecord>(`/api/admin/payments/${id}/cancel`, { reason });
+  cancelPayment(id: string, reason?: string): Observable<AdminPaymentRecord | QueuedResponse> {
+    return this.http.post<AdminPaymentRecord | QueuedResponse>(`/api/admin/payments/${id}/cancel`, { reason });
   }
 
   refundPayment(id: string, reason?: string): Observable<{ queued: boolean; approvalRequest: ApprovalRequest }> {
@@ -1694,12 +1710,12 @@ export class PortalApiService {
     return this.http.get<CpsQueuedItem[]>(url);
   }
 
-  generateCpsBatch(body: { merchantId: string; actionDate?: string; upload: boolean }): Observable<CpsGenerateResult> {
-    return this.http.post<CpsGenerateResult>('/api/admin/cps-batches/generate', body);
+  generateCpsBatch(body: { merchantId: string; actionDate?: string; upload: boolean; allowDuplicates?: boolean }): Observable<CpsGenerateResult | QueuedResponse> {
+    return this.http.post<CpsGenerateResult | QueuedResponse>('/api/admin/cps-batches/generate', body);
   }
 
-  submitCpsBatch(id: string): Observable<{ status: CpsBatchStatus; remotePath?: string }> {
-    return this.http.post<{ status: CpsBatchStatus; remotePath?: string }>(`/api/admin/cps-batches/${id}/submit`, {});
+  submitCpsBatch(id: string): Observable<{ status: CpsBatchStatus; remotePath?: string } | QueuedResponse> {
+    return this.http.post<{ status: CpsBatchStatus; remotePath?: string } | QueuedResponse>(`/api/admin/cps-batches/${id}/submit`, {});
   }
 
   discardCpsBatch(id: string, reason?: string): Observable<{ batchId: string; fileName: string; requeued: number }> {

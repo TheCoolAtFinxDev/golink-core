@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Header, HttpCode, HttpStatus, Param, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Header, HttpCode, HttpStatus, OnModuleInit, Param, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
 import type { Response } from 'express';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { DiscardCpsBatchDto, GenerateCpsBatchDto } from './dto/generate-cps-batch.dto';
@@ -7,6 +7,8 @@ import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
 import { PermissionCodes } from '../auth/permissions.constants';
 import { CpsBatchesService } from './cps-batches.service';
+import { ApprovalsService } from '../approvals/approvals.service';
+import { FourEyesActions } from '../approvals/four-eyes';
 import { AuthUser } from '../auth/auth.types';
 import { PlatformOnly, assertMerchantAccess, merchantScope } from '../auth/merchant-scope';
 
@@ -14,8 +16,25 @@ import { PlatformOnly, assertMerchantAccess, merchantScope } from '../auth/merch
 @ApiBearerAuth()
 @UseGuards(AdminJwtGuard, PermissionGuard)
 @Controller('admin/cps-batches')
-export class CpsBatchesController {
-  constructor(private readonly service: CpsBatchesService) {}
+export class CpsBatchesController implements OnModuleInit {
+  constructor(
+    private readonly service: CpsBatchesService,
+    private readonly approvals: ApprovalsService,
+  ) {}
+
+  onModuleInit() {
+    const generate = (p: Record<string, unknown>, ctx: { requesterId: string; approverId?: string }) =>
+      this.service.generate({
+        merchantId: p['merchantId'] as string,
+        actionDate: p['actionDate'] as string | undefined,
+        upload: p['upload'] as boolean | undefined,
+        allowDuplicates: p['allowDuplicates'] === true,
+        triggeredBy: `requester=${ctx.requesterId} approver=${ctx.approverId ?? '-'}`,
+      });
+    this.approvals.registerExecutor(FourEyesActions.CPS_GENERATE, generate);
+    this.approvals.registerExecutor(FourEyesActions.CPS_GENERATE_ALLOW_DUPLICATES, generate);
+    this.approvals.registerExecutor(FourEyesActions.CPS_SUBMIT, (p) => this.service.submit(p['batchId'] as string));
+  }
 
   @Get()
   @RequirePermission(PermissionCodes.CPS_BATCHES_READ)
@@ -42,22 +61,37 @@ export class CpsBatchesController {
   @Post('generate')
   @PlatformOnly()
   @RequirePermission(PermissionCodes.CPS_BATCHES_MANAGE)
-  @HttpCode(HttpStatus.CREATED)
+  @HttpCode(HttpStatus.ACCEPTED)
   @ApiOperation({
-    summary: 'Generate now — build one CPS file from the merchant\'s queued items and (optionally) upload it to SPEG',
-    description: 'Takes every QUEUED item for the merchant scheduled on or before actionDate (default today). Upload is only allowed when actionDate is today — Nedbank rejects any other action date.',
+    summary: 'Generate now — queued for a second approver, then builds the CPS file and (optionally) uploads it to SPEG',
+    description:
+      'Always needs a second approver; allowDuplicates is its own action so the approver sees the override. ' +
+      'On approval it takes every QUEUED item for the merchant scheduled on or before actionDate (default: the day it is approved). ' +
+      'Upload is only allowed when actionDate is today — Nedbank rejects any other action date.',
   })
-  generate(@Body() dto: GenerateCpsBatchDto, @Req() req: { user?: { email?: string; sub?: string } }) {
-    return this.service.generate({ ...dto, triggeredBy: req.user?.email ?? req.user?.sub ?? 'admin' });
+  generate(@Body() dto: GenerateCpsBatchDto, @Req() req: { user: AuthUser }) {
+    return this.approvals.gate(req.user, {
+      action: dto.allowDuplicates ? FourEyesActions.CPS_GENERATE_ALLOW_DUPLICATES : FourEyesActions.CPS_GENERATE,
+      resourceType: 'CpsBatch',
+      resourceId: dto.merchantId,
+      payload: { ...dto },
+      requesterNotes: dto.allowDuplicates ? 'Override: release items flagged as duplicates' : undefined,
+    });
   }
 
   @Post(':id/submit')
   @PlatformOnly()
   @RequirePermission(PermissionCodes.CPS_BATCHES_MANAGE)
-  @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Upload an already-generated (FILE_GENERATED) batch to SPEG — e.g. after a failed upload' })
-  submit(@Param('id') id: string) {
-    return this.service.submit(id);
+  @HttpCode(HttpStatus.ACCEPTED)
+  @ApiOperation({ summary: 'Upload an already-generated (FILE_GENERATED) batch to SPEG — needs a second approver' })
+  async submit(@Param('id') id: string, @Req() req: { user: AuthUser }) {
+    const batch = await this.service.findOne(id);
+    return this.approvals.gate(req.user, {
+      action: FourEyesActions.CPS_SUBMIT,
+      resourceType: 'CpsBatch',
+      resourceId: id,
+      payload: { batchId: id, fileName: batch.fileName, merchantId: batch.merchantId, totalAmount: batch.totalAmount?.toString() },
+    });
   }
 
   @Post(':id/discard')

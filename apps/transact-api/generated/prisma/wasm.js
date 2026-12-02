@@ -521,6 +521,13 @@ exports.Prisma.ApprovalRequestScalarFieldEnum = {
   status: 'status',
   expiresAt: 'expiresAt',
   resolvedAt: 'resolvedAt',
+  breakGlass: 'breakGlass',
+  breakGlassReason: 'breakGlassReason',
+  acknowledgedById: 'acknowledgedById',
+  acknowledgedAt: 'acknowledgedAt',
+  executedAt: 'executedAt',
+  executionResult: 'executionResult',
+  executionError: 'executionError',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

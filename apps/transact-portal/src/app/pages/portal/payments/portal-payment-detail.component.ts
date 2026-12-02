@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AdminPaymentRecord, PortalApiService } from '../shared/portal-api.service';
+import { apiError, isQueued, queuedMessage } from '../shared/four-eyes';
 
 @Component({
   selector: 'app-portal-payment-detail',
@@ -37,7 +38,7 @@ export class PortalPaymentDetailComponent implements OnInit {
     this.error = '';
     this.api.getPayment(this.paymentId).subscribe({
       next: (payment) => { this.payment = payment; this.loading = false; setTimeout(() => window.dispatchEvent(new Event('resize')), 50); },
-      error: (err) => { this.error = err?.error?.message || 'Failed to load payment.'; this.loading = false; },
+      error: (err) => { this.error = apiError(err, 'Failed to load payment.'); this.loading = false; },
     });
   }
 
@@ -46,8 +47,12 @@ export class PortalPaymentDetailComponent implements OnInit {
     this.actionLoading = true;
     this.error = '';
     this.api.retryPayment(this.payment.id).subscribe({
-      next: (updated) => { this.payment = updated; this.successMessage = 'Payment retry submitted.'; this.actionLoading = false; },
-      error: (err) => { this.error = err?.error?.message || 'Failed to retry payment.'; this.actionLoading = false; },
+      next: (res) => {
+        if (isQueued(res)) this.successMessage = queuedMessage(res);
+        else { this.payment = res; this.successMessage = 'Payment retry submitted.'; }
+        this.actionLoading = false;
+      },
+      error: (err) => { this.error = apiError(err, 'Failed to retry payment.'); this.actionLoading = false; },
     });
   }
 
@@ -56,8 +61,12 @@ export class PortalPaymentDetailComponent implements OnInit {
     this.actionLoading = true;
     this.error = '';
     this.api.cancelPayment(this.payment.id).subscribe({
-      next: (updated) => { this.payment = updated; this.successMessage = 'Payment cancelled.'; this.actionLoading = false; },
-      error: (err) => { this.error = err?.error?.message || 'Failed to cancel payment.'; this.actionLoading = false; },
+      next: (res) => {
+        if (isQueued(res)) this.successMessage = queuedMessage(res);
+        else { this.payment = res; this.successMessage = 'Payment cancelled.'; }
+        this.actionLoading = false;
+      },
+      error: (err) => { this.error = apiError(err, 'Failed to cancel payment.'); this.actionLoading = false; },
     });
   }
 
@@ -67,7 +76,7 @@ export class PortalPaymentDetailComponent implements OnInit {
     this.error = '';
     this.api.refundPayment(this.payment.id).subscribe({
       next: () => { this.successMessage = 'Refund request queued for approval.'; this.actionLoading = false; },
-      error: (err) => { this.error = err?.error?.message || 'Failed to initiate refund.'; this.actionLoading = false; },
+      error: (err) => { this.error = apiError(err, 'Failed to initiate refund.'); this.actionLoading = false; },
     });
   }
 

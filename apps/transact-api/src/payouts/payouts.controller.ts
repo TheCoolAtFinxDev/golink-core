@@ -1,10 +1,13 @@
-import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, UseGuards, OnModuleInit, Req } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiPropertyOptional, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { IsBoolean, IsOptional } from 'class-validator';
 import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
 import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
 import { PlatformOnly } from '../auth/merchant-scope';
+import { AuthUser } from '../auth/auth.types';
+import { ApprovalsService } from '../approvals/approvals.service';
+import { FourEyesActions } from '../approvals/four-eyes';
 import { PermissionCodes } from '../auth/permissions.constants';
 import { PayoutsService } from './payouts.service';
 
@@ -23,8 +26,15 @@ class TriggerPayoutRunDto {
 @UseGuards(AdminJwtGuard, PermissionGuard)
 @PlatformOnly()
 @Controller('admin/payouts')
-export class PayoutsController {
-  constructor(private readonly payoutsService: PayoutsService) {}
+export class PayoutsController implements OnModuleInit {
+  constructor(
+    private readonly payoutsService: PayoutsService,
+    private readonly approvals: ApprovalsService,
+  ) {}
+
+  onModuleInit() {
+    this.approvals.registerExecutor(FourEyesActions.PAYOUTS_RUN, () => this.payoutsService.run(false));
+  }
 
   @Get('summary')
   @RequirePermission(PermissionCodes.PAYMENTS_READ)
@@ -58,7 +68,14 @@ export class PayoutsController {
     description: 'Payout run result',
     schema: { example: { processed: 12, succeeded: 11, failed: 1, dryRun: false, details: [{ splitId: 'uuid', status: 'SUCCEEDED', amountMinor: 40000 }] } },
   })
-  run(@Body() dto: TriggerPayoutRunDto) {
-    return this.payoutsService.run(dto.dryRun ?? false);
+  async run(@Body() dto: TriggerPayoutRunDto, @Req() req: { user: AuthUser }) {
+    if (dto.dryRun) return this.payoutsService.run(true);
+    // A real run moves money: always a second approver. Attach the dry-run preview for the approver.
+    const preview = await this.payoutsService.summary();
+    return this.approvals.gate(req.user, {
+      action: FourEyesActions.PAYOUTS_RUN,
+      resourceType: 'PayoutRun',
+      payload: { preview: JSON.parse(JSON.stringify(preview)) },
+    });
   }
 }

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PortalApiService, SystemRole, PermissionDef } from '../shared/portal-api.service';
+import { apiError, isQueued, queuedMessage } from '../shared/four-eyes';
 
 @Component({
   selector: 'app-portal-role-detail',
@@ -62,7 +63,7 @@ export class PortalRoleDetailComponent implements OnInit {
         setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
       },
       error: (err) => {
-        this.error = err?.error?.message || 'Failed to load role.';
+        this.error = apiError(err, 'Failed to load role.');
         this.loading = false;
       },
     });
@@ -87,8 +88,12 @@ export class PortalRoleDetailComponent implements OnInit {
 
     req.subscribe({
       next: (role) => {
-        this.successMessage = this.isCreateMode ? 'Role created.' : 'Role updated.';
         this.saving = false;
+        if (isQueued(role)) {
+          this.successMessage = queuedMessage(role);
+          return;
+        }
+        this.successMessage = this.isCreateMode ? 'Role created.' : 'Role updated.';
         if (this.isCreateMode) {
           this.router.navigate(['/portal/roles', role.id]);
         } else {
@@ -96,7 +101,7 @@ export class PortalRoleDetailComponent implements OnInit {
         }
       },
       error: (err) => {
-        this.error = err?.error?.message || 'Failed to save role.';
+        this.error = apiError(err, 'Failed to save role.');
         this.saving = false;
       },
     });
@@ -133,8 +138,11 @@ export class PortalRoleDetailComponent implements OnInit {
       : this.api.setRolePermission(snapshot.id, permissionId, false);
 
     req$.subscribe({
-      next: (updated) => { this.role = updated; },
-      error: (err) => { this.role = snapshot; this.error = err?.error?.message || 'Failed to update permission.'; },
+      next: (updated) => {
+        if (isQueued(updated)) { this.role = snapshot; this.successMessage = queuedMessage(updated); return; }
+        this.role = updated;
+      },
+      error: (err) => { this.role = snapshot; this.error = apiError(err, 'Failed to update permission.'); },
     });
   }
 
@@ -152,8 +160,11 @@ export class PortalRoleDetailComponent implements OnInit {
     };
 
     this.api.setRolePermission(snapshot.id, permissionId, !current).subscribe({
-      next: (updated) => { this.role = updated; },
-      error: (err) => { this.role = snapshot; this.error = err?.error?.message || 'Failed to update 4-eyes flag.'; },
+      next: (updated) => {
+        if (isQueued(updated)) { this.role = snapshot; this.successMessage = queuedMessage(updated); return; }
+        this.role = updated;
+      },
+      error: (err) => { this.role = snapshot; this.error = apiError(err, 'Failed to update 4-eyes flag.'); },
     });
   }
 

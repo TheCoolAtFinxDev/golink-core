@@ -2,7 +2,7 @@ import {
   Body, Controller, Delete, Get, Param, Post, Query, Req, UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { IsOptional, IsString } from 'class-validator';
+import { IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
 import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
 import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
@@ -12,7 +12,11 @@ import { AuthUser } from '../auth/auth.types';
 import { ApprovalsService } from './approvals.service';
 
 class ReviewDto {
-  @IsOptional() @IsString() notes?: string;
+  @IsOptional() @IsString() @MaxLength(1000) notes?: string;
+}
+
+class BreakGlassDto {
+  @IsString() @MinLength(10) @MaxLength(1000) reason!: string;
 }
 
 @ApiTags('Approvals')
@@ -50,6 +54,24 @@ export class ApprovalsController {
   @ApiOperation({ summary: 'Reject a pending request' })
   reject(@Req() req: { user: AuthUser }, @Param('id') id: string, @Body() dto: ReviewDto) {
     return this.approvals.reject(req.user, id, dto.notes);
+  }
+
+  @Post(':id/break-glass')
+  @PlatformOnly()
+  @ApiOperation({
+    summary: 'Execute your own pending request without a second approver (emergency only)',
+    description: 'Requires a reason. The action is recorded as break-glass and stays flagged until a different administrator acknowledges it.',
+  })
+  breakGlass(@Req() req: { user: AuthUser }, @Param('id') id: string, @Body() dto: BreakGlassDto) {
+    return this.approvals.breakGlass(req.user, id, dto.reason);
+  }
+
+  @Post(':id/acknowledge')
+  @PlatformOnly()
+  @RequirePermission(PermissionCodes.APPROVALS_REVIEW)
+  @ApiOperation({ summary: 'Acknowledge a break-glass action taken by another administrator' })
+  acknowledge(@Req() req: { user: AuthUser }, @Param('id') id: string, @Body() dto: ReviewDto) {
+    return this.approvals.acknowledge(req.user, id, dto.notes);
   }
 
   @Delete(':id')

@@ -71,12 +71,16 @@ export const PermissionDefinitions: Array<{
 ];
 
 // Default 4-eyes flags per built-in role
+// Role-level 4-eyes flags shown on the Roles page. Money-moving and access-changing actions are
+// gated regardless of these flags — see approvals/four-eyes.ts ALWAYS_FOUR_EYES.
 export const FourEyesDefaults: Partial<Record<PermissionCode, boolean>> = {
   [PermissionCodes.MERCHANTS_SUSPEND]: true,
   [PermissionCodes.MERCHANTS_PSP_MANAGE]: true,
-  [PermissionCodes.MERCHANTS_API_CLIENT_MANAGE]: true,
   [PermissionCodes.PAYMENTS_REFUND]: true,
   [PermissionCodes.PAYMENTS_CANCEL]: true,
+  [PermissionCodes.PAYMENTS_RETRY]: true,
+  [PermissionCodes.CPS_BATCHES_MANAGE]: true,
+  [PermissionCodes.USERS_MANAGE]: true,
   [PermissionCodes.ROLES_MANAGE]: true,
 };
 

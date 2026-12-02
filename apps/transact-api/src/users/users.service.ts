@@ -107,7 +107,10 @@ export class UsersService {
     const existing = await this.prisma.systemUser.findUnique({ where: { email }, select: { id: true } });
     if (existing) throw new ConflictException(`User ${email} already exists`);
 
-    const passwordHash = dto.password?.trim() ? hashPassword(dto.password.trim()) : null;
+    // passwordHash arrives from an approved request (hashed when requested); never via the DTO,
+    // whose whitelist validation strips it.
+    const preHashed = (dto as { passwordHash?: string }).passwordHash;
+    const passwordHash = preHashed ?? (dto.password?.trim() ? hashPassword(dto.password.trim()) : null);
 
     const user = await this.prisma.systemUser.create({
       data: {
@@ -141,7 +144,7 @@ export class UsersService {
         email: email || undefined,
         name: dto.name?.trim() || undefined,
         isActive: dto.isActive,
-        passwordHash: dto.password?.trim() ? hashPassword(dto.password.trim()) : undefined,
+        passwordHash: (dto as { passwordHash?: string }).passwordHash ?? (dto.password?.trim() ? hashPassword(dto.password.trim()) : undefined),
       },
     });
 

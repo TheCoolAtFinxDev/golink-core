@@ -34,17 +34,21 @@
             <input class="form-check-input" type="checkbox" id="cpsUpload" [(ngModel)]="upload" [disabled]="!isToday" />
             <label class="form-check-label" for="cpsUpload">Upload to Nedbank SPEG</label>
           </div>
+          <div class="form-check form-switch mb-0" title="Only for genuine repeat payments — the approver sees this override">
+            <input class="form-check-input" type="checkbox" id="cpsAllowDup" [(ngModel)]="allowDuplicates" />
+            <label class="form-check-label small" for="cpsAllowDup">Release items flagged as duplicates</label>
+          </div>
         </div>
         <div class="col-lg-3 col-md-6">
           <button class="btn btn-primary w-100" [disabled]="generating || !merchantId || !dueItems.length" (click)="generateNow()">
             <span *ngIf="generating" class="spinner-border spinner-border-sm me-1"></span>
             <i class="ri-file-add-line align-bottom me-1" *ngIf="!generating"></i>
-            Generate now ({{ dueItems.length }})
+            Request file ({{ dueItems.length }})
           </button>
         </div>
       </div>
       <div class="form-text mt-2">
-        Takes every queued item scheduled on or before the action date — {{ dueItems.length }} item(s), LSL {{ dueTotal | number:'1.2-2' }}.
+        Needs a second administrator's approval. On approval it takes every queued item scheduled on or before the action date — {{ dueItems.length }} item(s), LSL {{ dueTotal | number:'1.2-2' }}.
         <span *ngIf="!isToday" class="text-warning">Nedbank only processes a file on its action date, so a future-dated file can be generated for review (download/email) but not uploaded until that day.</span>
       </div>
     </div>

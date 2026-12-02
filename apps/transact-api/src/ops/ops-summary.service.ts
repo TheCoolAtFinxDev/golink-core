@@ -30,6 +30,8 @@ export class OpsSummaryService {
       cpsInboundUnprocessed,
       cpsParseFailures,
       cpsAwaitingAck,
+      approvalsPending,
+      breakGlassUnacknowledged,
     ] = await Promise.all([
       this.prisma.paymentInstruction.count({ where: unresolved }),
       this.prisma.paymentInstruction.count({ where: { ...unresolved, createdAt: { lt: staleBefore } } }),
@@ -52,6 +54,8 @@ export class OpsSummaryService {
         where: { parseStatus: { in: ['FAILED', 'QUARANTINED'] }, createdAt: { gte: dayAgo } },
       }),
       this.prisma.cpsBatch.count({ where: { status: 'SENT', updatedAt: { lt: ackOverdueBefore } } }),
+      this.prisma.approvalRequest.count({ where: { status: 'PENDING', expiresAt: { gt: new Date(now) } } }),
+      this.prisma.approvalRequest.count({ where: { breakGlass: true, acknowledgedAt: null } }),
     ]);
 
     const payments = {
@@ -68,7 +72,10 @@ export class OpsSummaryService {
     };
 
     // Each entry names something that needs a person, so the screen can lead with it.
+    const approvals = { pending: approvalsPending, breakGlassUnacknowledged };
     const attention = [
+      breakGlassUnacknowledged &&
+        `${breakGlassUnacknowledged} break-glass action(s) taken without a second approver — another administrator must acknowledge them`,
       staleCount && `${staleCount} payment(s) unresolved for over ${STALE_PAYMENT_MINUTES} minutes — reconcile them`,
       deadLetters && `${deadLetters} event(s) in the dead-letter store`,
       (events.oldestUnpublishedAgeSeconds ?? 0) > 300 &&
@@ -76,8 +83,9 @@ export class OpsSummaryService {
       webhookFailed24h && `${webhookFailed24h} merchant webhook(s) failed permanently in the last 24h`,
       cpsParseFailures && `${cpsParseFailures} CPS file(s) failed to parse in the last 24h`,
       cpsAwaitingAck && `${cpsAwaitingAck} CPS batch(es) sent over ${CPS_ACK_OVERDUE_HOURS}h ago with no bank response`,
+      approvalsPending && `${approvalsPending} request(s) waiting for a second approver`,
     ].filter((x): x is string => typeof x === 'string');
 
-    return { generatedAt: new Date(now).toISOString(), attention, payments, events, webhooks, cps };
+    return { generatedAt: new Date(now).toISOString(), attention, payments, events, webhooks, cps, approvals };
   }
 }

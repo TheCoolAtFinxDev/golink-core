@@ -1,3 +1,4 @@
+import { ApprovalsModule } from '../approvals/approvals.module';
 import { Module } from '@nestjs/common';
 import { PrismaModule } from '../prisma/prisma.module';
 import { PspModule } from '../psp/psp.module';
@@ -8,7 +9,7 @@ import { PayoutsService } from './payouts.service';
 import { PayoutsController } from './payouts.controller';
 
 @Module({
-  imports: [PrismaModule, PspModule, WebhooksModule, EventsModule, AuthModule],
+  imports: [ApprovalsModule, PrismaModule, PspModule, WebhooksModule, EventsModule, AuthModule],
   providers: [PayoutsService],
   controllers: [PayoutsController],
   exports: [PayoutsService],

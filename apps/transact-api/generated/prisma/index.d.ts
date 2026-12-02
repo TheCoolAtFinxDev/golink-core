@@ -32249,6 +32249,12 @@ export namespace Prisma {
     status: $Enums.ApprovalStatus | null
     expiresAt: Date | null
     resolvedAt: Date | null
+    breakGlass: boolean | null
+    breakGlassReason: string | null
+    acknowledgedById: string | null
+    acknowledgedAt: Date | null
+    executedAt: Date | null
+    executionError: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -32265,6 +32271,12 @@ export namespace Prisma {
     status: $Enums.ApprovalStatus | null
     expiresAt: Date | null
     resolvedAt: Date | null
+    breakGlass: boolean | null
+    breakGlassReason: string | null
+    acknowledgedById: string | null
+    acknowledgedAt: Date | null
+    executedAt: Date | null
+    executionError: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -32282,6 +32294,13 @@ export namespace Prisma {
     status: number
     expiresAt: number
     resolvedAt: number
+    breakGlass: number
+    breakGlassReason: number
+    acknowledgedById: number
+    acknowledgedAt: number
+    executedAt: number
+    executionResult: number
+    executionError: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -32300,6 +32319,12 @@ export namespace Prisma {
     status?: true
     expiresAt?: true
     resolvedAt?: true
+    breakGlass?: true
+    breakGlassReason?: true
+    acknowledgedById?: true
+    acknowledgedAt?: true
+    executedAt?: true
+    executionError?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -32316,6 +32341,12 @@ export namespace Prisma {
     status?: true
     expiresAt?: true
     resolvedAt?: true
+    breakGlass?: true
+    breakGlassReason?: true
+    acknowledgedById?: true
+    acknowledgedAt?: true
+    executedAt?: true
+    executionError?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -32333,6 +32364,13 @@ export namespace Prisma {
     status?: true
     expiresAt?: true
     resolvedAt?: true
+    breakGlass?: true
+    breakGlassReason?: true
+    acknowledgedById?: true
+    acknowledgedAt?: true
+    executedAt?: true
+    executionResult?: true
+    executionError?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -32423,6 +32461,13 @@ export namespace Prisma {
     status: $Enums.ApprovalStatus
     expiresAt: Date | null
     resolvedAt: Date | null
+    breakGlass: boolean
+    breakGlassReason: string | null
+    acknowledgedById: string | null
+    acknowledgedAt: Date | null
+    executedAt: Date | null
+    executionResult: JsonValue | null
+    executionError: string | null
     createdAt: Date
     updatedAt: Date
     _count: ApprovalRequestCountAggregateOutputType | null
@@ -32457,6 +32502,13 @@ export namespace Prisma {
     status?: boolean
     expiresAt?: boolean
     resolvedAt?: boolean
+    breakGlass?: boolean
+    breakGlassReason?: boolean
+    acknowledgedById?: boolean
+    acknowledgedAt?: boolean
+    executedAt?: boolean
+    executionResult?: boolean
+    executionError?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     requester?: boolean | SystemUserDefaultArgs<ExtArgs>
@@ -32476,6 +32528,13 @@ export namespace Prisma {
     status?: boolean
     expiresAt?: boolean
     resolvedAt?: boolean
+    breakGlass?: boolean
+    breakGlassReason?: boolean
+    acknowledgedById?: boolean
+    acknowledgedAt?: boolean
+    executedAt?: boolean
+    executionResult?: boolean
+    executionError?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     requester?: boolean | SystemUserDefaultArgs<ExtArgs>
@@ -32495,6 +32554,13 @@ export namespace Prisma {
     status?: boolean
     expiresAt?: boolean
     resolvedAt?: boolean
+    breakGlass?: boolean
+    breakGlassReason?: boolean
+    acknowledgedById?: boolean
+    acknowledgedAt?: boolean
+    executedAt?: boolean
+    executionResult?: boolean
+    executionError?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -32527,6 +32593,17 @@ export namespace Prisma {
       status: $Enums.ApprovalStatus
       expiresAt: Date | null
       resolvedAt: Date | null
+      /**
+       * Executed by the requester alone (emergency). Stays flagged until a different administrator
+       * acknowledges it (acknowledgedById/At).
+       */
+      breakGlass: boolean
+      breakGlassReason: string | null
+      acknowledgedById: string | null
+      acknowledgedAt: Date | null
+      executedAt: Date | null
+      executionResult: Prisma.JsonValue | null
+      executionError: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["approvalRequest"]>
@@ -32936,6 +33013,13 @@ export namespace Prisma {
     readonly status: FieldRef<"ApprovalRequest", 'ApprovalStatus'>
     readonly expiresAt: FieldRef<"ApprovalRequest", 'DateTime'>
     readonly resolvedAt: FieldRef<"ApprovalRequest", 'DateTime'>
+    readonly breakGlass: FieldRef<"ApprovalRequest", 'Boolean'>
+    readonly breakGlassReason: FieldRef<"ApprovalRequest", 'String'>
+    readonly acknowledgedById: FieldRef<"ApprovalRequest", 'String'>
+    readonly acknowledgedAt: FieldRef<"ApprovalRequest", 'DateTime'>
+    readonly executedAt: FieldRef<"ApprovalRequest", 'DateTime'>
+    readonly executionResult: FieldRef<"ApprovalRequest", 'Json'>
+    readonly executionError: FieldRef<"ApprovalRequest", 'String'>
     readonly createdAt: FieldRef<"ApprovalRequest", 'DateTime'>
     readonly updatedAt: FieldRef<"ApprovalRequest", 'DateTime'>
   }
@@ -37394,6 +37478,13 @@ export namespace Prisma {
     status: 'status',
     expiresAt: 'expiresAt',
     resolvedAt: 'resolvedAt',
+    breakGlass: 'breakGlass',
+    breakGlassReason: 'breakGlassReason',
+    acknowledgedById: 'acknowledgedById',
+    acknowledgedAt: 'acknowledgedAt',
+    executedAt: 'executedAt',
+    executionResult: 'executionResult',
+    executionError: 'executionError',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -40488,6 +40579,13 @@ export namespace Prisma {
     status?: EnumApprovalStatusFilter<"ApprovalRequest"> | $Enums.ApprovalStatus
     expiresAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
     resolvedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    breakGlass?: BoolFilter<"ApprovalRequest"> | boolean
+    breakGlassReason?: StringNullableFilter<"ApprovalRequest"> | string | null
+    acknowledgedById?: StringNullableFilter<"ApprovalRequest"> | string | null
+    acknowledgedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    executedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    executionResult?: JsonNullableFilter<"ApprovalRequest">
+    executionError?: StringNullableFilter<"ApprovalRequest"> | string | null
     createdAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
     updatedAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
     requester?: XOR<SystemUserRelationFilter, SystemUserWhereInput>
@@ -40507,6 +40605,13 @@ export namespace Prisma {
     status?: SortOrder
     expiresAt?: SortOrderInput | SortOrder
     resolvedAt?: SortOrderInput | SortOrder
+    breakGlass?: SortOrder
+    breakGlassReason?: SortOrderInput | SortOrder
+    acknowledgedById?: SortOrderInput | SortOrder
+    acknowledgedAt?: SortOrderInput | SortOrder
+    executedAt?: SortOrderInput | SortOrder
+    executionResult?: SortOrderInput | SortOrder
+    executionError?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     requester?: SystemUserOrderByWithRelationInput
@@ -40529,6 +40634,13 @@ export namespace Prisma {
     status?: EnumApprovalStatusFilter<"ApprovalRequest"> | $Enums.ApprovalStatus
     expiresAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
     resolvedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    breakGlass?: BoolFilter<"ApprovalRequest"> | boolean
+    breakGlassReason?: StringNullableFilter<"ApprovalRequest"> | string | null
+    acknowledgedById?: StringNullableFilter<"ApprovalRequest"> | string | null
+    acknowledgedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    executedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    executionResult?: JsonNullableFilter<"ApprovalRequest">
+    executionError?: StringNullableFilter<"ApprovalRequest"> | string | null
     createdAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
     updatedAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
     requester?: XOR<SystemUserRelationFilter, SystemUserWhereInput>
@@ -40548,6 +40660,13 @@ export namespace Prisma {
     status?: SortOrder
     expiresAt?: SortOrderInput | SortOrder
     resolvedAt?: SortOrderInput | SortOrder
+    breakGlass?: SortOrder
+    breakGlassReason?: SortOrderInput | SortOrder
+    acknowledgedById?: SortOrderInput | SortOrder
+    acknowledgedAt?: SortOrderInput | SortOrder
+    executedAt?: SortOrderInput | SortOrder
+    executionResult?: SortOrderInput | SortOrder
+    executionError?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ApprovalRequestCountOrderByAggregateInput
@@ -40571,6 +40690,13 @@ export namespace Prisma {
     status?: EnumApprovalStatusWithAggregatesFilter<"ApprovalRequest"> | $Enums.ApprovalStatus
     expiresAt?: DateTimeNullableWithAggregatesFilter<"ApprovalRequest"> | Date | string | null
     resolvedAt?: DateTimeNullableWithAggregatesFilter<"ApprovalRequest"> | Date | string | null
+    breakGlass?: BoolWithAggregatesFilter<"ApprovalRequest"> | boolean
+    breakGlassReason?: StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
+    acknowledgedById?: StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
+    acknowledgedAt?: DateTimeNullableWithAggregatesFilter<"ApprovalRequest"> | Date | string | null
+    executedAt?: DateTimeNullableWithAggregatesFilter<"ApprovalRequest"> | Date | string | null
+    executionResult?: JsonNullableWithAggregatesFilter<"ApprovalRequest">
+    executionError?: StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"ApprovalRequest"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ApprovalRequest"> | Date | string
   }
@@ -43624,6 +43750,13 @@ export namespace Prisma {
     status?: $Enums.ApprovalStatus
     expiresAt?: Date | string | null
     resolvedAt?: Date | string | null
+    breakGlass?: boolean
+    breakGlassReason?: string | null
+    acknowledgedById?: string | null
+    acknowledgedAt?: Date | string | null
+    executedAt?: Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     requester: SystemUserCreateNestedOneWithoutInitiatedApprovalsInput
@@ -43643,6 +43776,13 @@ export namespace Prisma {
     status?: $Enums.ApprovalStatus
     expiresAt?: Date | string | null
     resolvedAt?: Date | string | null
+    breakGlass?: boolean
+    breakGlassReason?: string | null
+    acknowledgedById?: string | null
+    acknowledgedAt?: Date | string | null
+    executedAt?: Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -43658,6 +43798,13 @@ export namespace Prisma {
     status?: EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    breakGlass?: BoolFieldUpdateOperationsInput | boolean
+    breakGlassReason?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     requester?: SystemUserUpdateOneRequiredWithoutInitiatedApprovalsNestedInput
@@ -43677,6 +43824,13 @@ export namespace Prisma {
     status?: EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    breakGlass?: BoolFieldUpdateOperationsInput | boolean
+    breakGlassReason?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -43694,6 +43848,13 @@ export namespace Prisma {
     status?: $Enums.ApprovalStatus
     expiresAt?: Date | string | null
     resolvedAt?: Date | string | null
+    breakGlass?: boolean
+    breakGlassReason?: string | null
+    acknowledgedById?: string | null
+    acknowledgedAt?: Date | string | null
+    executedAt?: Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -43709,6 +43870,13 @@ export namespace Prisma {
     status?: EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    breakGlass?: BoolFieldUpdateOperationsInput | boolean
+    breakGlassReason?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -43726,6 +43894,13 @@ export namespace Prisma {
     status?: EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    breakGlass?: BoolFieldUpdateOperationsInput | boolean
+    breakGlassReason?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -46401,6 +46576,13 @@ export namespace Prisma {
     status?: SortOrder
     expiresAt?: SortOrder
     resolvedAt?: SortOrder
+    breakGlass?: SortOrder
+    breakGlassReason?: SortOrder
+    acknowledgedById?: SortOrder
+    acknowledgedAt?: SortOrder
+    executedAt?: SortOrder
+    executionResult?: SortOrder
+    executionError?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -46417,6 +46599,12 @@ export namespace Prisma {
     status?: SortOrder
     expiresAt?: SortOrder
     resolvedAt?: SortOrder
+    breakGlass?: SortOrder
+    breakGlassReason?: SortOrder
+    acknowledgedById?: SortOrder
+    acknowledgedAt?: SortOrder
+    executedAt?: SortOrder
+    executionError?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -46433,6 +46621,12 @@ export namespace Prisma {
     status?: SortOrder
     expiresAt?: SortOrder
     resolvedAt?: SortOrder
+    breakGlass?: SortOrder
+    breakGlassReason?: SortOrder
+    acknowledgedById?: SortOrder
+    acknowledgedAt?: SortOrder
+    executedAt?: SortOrder
+    executionError?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -55617,6 +55811,13 @@ export namespace Prisma {
     status?: $Enums.ApprovalStatus
     expiresAt?: Date | string | null
     resolvedAt?: Date | string | null
+    breakGlass?: boolean
+    breakGlassReason?: string | null
+    acknowledgedById?: string | null
+    acknowledgedAt?: Date | string | null
+    executedAt?: Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     reviewer?: SystemUserCreateNestedOneWithoutReviewedApprovalsInput
@@ -55634,6 +55835,13 @@ export namespace Prisma {
     status?: $Enums.ApprovalStatus
     expiresAt?: Date | string | null
     resolvedAt?: Date | string | null
+    breakGlass?: boolean
+    breakGlassReason?: string | null
+    acknowledgedById?: string | null
+    acknowledgedAt?: Date | string | null
+    executedAt?: Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -55659,6 +55867,13 @@ export namespace Prisma {
     status?: $Enums.ApprovalStatus
     expiresAt?: Date | string | null
     resolvedAt?: Date | string | null
+    breakGlass?: boolean
+    breakGlassReason?: string | null
+    acknowledgedById?: string | null
+    acknowledgedAt?: Date | string | null
+    executedAt?: Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     requester: SystemUserCreateNestedOneWithoutInitiatedApprovalsInput
@@ -55676,6 +55891,13 @@ export namespace Prisma {
     status?: $Enums.ApprovalStatus
     expiresAt?: Date | string | null
     resolvedAt?: Date | string | null
+    breakGlass?: boolean
+    breakGlassReason?: string | null
+    acknowledgedById?: string | null
+    acknowledgedAt?: Date | string | null
+    executedAt?: Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -55738,6 +55960,13 @@ export namespace Prisma {
     status?: EnumApprovalStatusFilter<"ApprovalRequest"> | $Enums.ApprovalStatus
     expiresAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
     resolvedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    breakGlass?: BoolFilter<"ApprovalRequest"> | boolean
+    breakGlassReason?: StringNullableFilter<"ApprovalRequest"> | string | null
+    acknowledgedById?: StringNullableFilter<"ApprovalRequest"> | string | null
+    acknowledgedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    executedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
+    executionResult?: JsonNullableFilter<"ApprovalRequest">
+    executionError?: StringNullableFilter<"ApprovalRequest"> | string | null
     createdAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
     updatedAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
   }
@@ -58490,6 +58719,13 @@ export namespace Prisma {
     status?: $Enums.ApprovalStatus
     expiresAt?: Date | string | null
     resolvedAt?: Date | string | null
+    breakGlass?: boolean
+    breakGlassReason?: string | null
+    acknowledgedById?: string | null
+    acknowledgedAt?: Date | string | null
+    executedAt?: Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -58506,6 +58742,13 @@ export namespace Prisma {
     status?: $Enums.ApprovalStatus
     expiresAt?: Date | string | null
     resolvedAt?: Date | string | null
+    breakGlass?: boolean
+    breakGlassReason?: string | null
+    acknowledgedById?: string | null
+    acknowledgedAt?: Date | string | null
+    executedAt?: Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -58551,6 +58794,13 @@ export namespace Prisma {
     status?: EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    breakGlass?: BoolFieldUpdateOperationsInput | boolean
+    breakGlassReason?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     reviewer?: SystemUserUpdateOneWithoutReviewedApprovalsNestedInput
@@ -58568,6 +58818,13 @@ export namespace Prisma {
     status?: EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    breakGlass?: BoolFieldUpdateOperationsInput | boolean
+    breakGlassReason?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58584,6 +58841,13 @@ export namespace Prisma {
     status?: EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    breakGlass?: BoolFieldUpdateOperationsInput | boolean
+    breakGlassReason?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58599,6 +58863,13 @@ export namespace Prisma {
     status?: EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    breakGlass?: BoolFieldUpdateOperationsInput | boolean
+    breakGlassReason?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     requester?: SystemUserUpdateOneRequiredWithoutInitiatedApprovalsNestedInput
@@ -58616,6 +58887,13 @@ export namespace Prisma {
     status?: EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    breakGlass?: BoolFieldUpdateOperationsInput | boolean
+    breakGlassReason?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58632,6 +58910,13 @@ export namespace Prisma {
     status?: EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    breakGlass?: BoolFieldUpdateOperationsInput | boolean
+    breakGlassReason?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedById?: NullableStringFieldUpdateOperationsInput | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    executionResult?: NullableJsonNullValueInput | InputJsonValue
+    executionError?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
