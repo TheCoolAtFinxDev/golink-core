@@ -12,7 +12,7 @@
   <div class="alert alert-danger" *ngIf="error" (click)="error = ''">{{ error }}</div>
   <div class="alert alert-success" *ngIf="successMessage" (click)="successMessage = ''">{{ successMessage }}</div>
 
-  <div class="card list-card mb-4">
+  <div class="card list-card mb-4" *ngIf="'cps_batches.manage' | can:'platform'">
     <div class="card-header border-0">
       <h5 class="card-title mb-0">Generate now</h5>
     </div>
@@ -128,10 +128,10 @@
                   <button class="btn btn-sm btn-soft-secondary" [disabled]="busyBatchId === batch.id" (click)="download(batch)" title="Download file">
                     <i class="ri-download-2-line align-bottom"></i>
                   </button>
-                  <button *ngIf="canUpload(batch)" class="btn btn-sm btn-primary" [disabled]="busyBatchId === batch.id" (click)="submit(batch)">
+                  <button *ngIf="canUpload(batch) && ('cps_batches.manage' | can:'platform')" class="btn btn-sm btn-primary" [disabled]="busyBatchId === batch.id" (click)="submit(batch)">
                     <i class="ri-send-plane-line align-bottom me-1"></i>Upload
                   </button>
-                  <button *ngIf="batch.status === 'FILE_GENERATED'" class="btn btn-sm btn-soft-danger" [disabled]="busyBatchId === batch.id" (click)="discard(batch)">
+                  <button *ngIf="batch.status === 'FILE_GENERATED' && ('cps_batches.manage' | can:'platform')" class="btn btn-sm btn-soft-danger" [disabled]="busyBatchId === batch.id" (click)="discard(batch)">
                     Discard
                   </button>
                 </div>

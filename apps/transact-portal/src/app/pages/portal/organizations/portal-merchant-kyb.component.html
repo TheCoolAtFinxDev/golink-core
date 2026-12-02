@@ -8,10 +8,10 @@
       <h6 class="mb-0">KYB status</h6>
       <span class="badge rounded-pill" [ngClass]="statusBadgeClass(k.kybStatus)">{{ k.kybStatus }}</span>
       <div class="ms-auto d-flex gap-2">
-        <button *ngIf="k.vetxCaseId" type="button" class="btn btn-sm btn-soft-secondary" [disabled]="saving" (click)="sync()">
+        <button *ngIf="k.vetxCaseId && ('merchants.update' | can)" type="button" class="btn btn-sm btn-soft-secondary" [disabled]="saving" (click)="sync()">
           <i class="ri-refresh-line align-bottom me-1"></i> Re-sync from VetX
         </button>
-        <button *ngIf="canStart && !showStartForm" type="button" class="btn btn-sm btn-primary" (click)="openStartForm()">
+        <button *ngIf="canStart && !showStartForm && ('merchants.update' | can)" type="button" class="btn btn-sm btn-primary" (click)="openStartForm()">
           {{ k.kybStatus === 'REJECTED' ? 'Re-apply (new case)' : 'Open KYB case' }}
         </button>
       </div>
@@ -134,7 +134,7 @@
                     <button type="button" class="btn btn-sm btn-primary" [disabled]="saving || !fileRef.trim()" (click)="submitDocument(d.documentType)">Submit</button>
                     <button type="button" class="btn btn-sm btn-light" (click)="submittingFor = null">Cancel</button>
                   </div>
-                  <button *ngIf="submittingFor !== d.documentType" type="button" class="btn btn-sm btn-soft-primary" (click)="beginSubmit(d.documentType)">Submit document</button>
+                  <button *ngIf="submittingFor !== d.documentType && ('merchants.update' | can)" type="button" class="btn btn-sm btn-soft-primary" (click)="beginSubmit(d.documentType)">Submit document</button>
                 </ng-container>
               </td>
             </tr>

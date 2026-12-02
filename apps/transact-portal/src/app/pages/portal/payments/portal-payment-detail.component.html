@@ -16,14 +16,14 @@
     </div>
     <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
       <div class="d-flex justify-content-lg-end gap-2 flex-wrap">
-        <button class="btn btn-sm btn-warning" *ngIf="canRetry" [disabled]="actionLoading" (click)="retry()">
+        <button class="btn btn-sm btn-warning" *ngIf="canRetry && ('payments.retry' | can)" [disabled]="actionLoading" (click)="retry()">
           <span *ngIf="actionLoading" class="spinner-border spinner-border-sm me-1"></span>
           <i class="ri-refresh-line align-bottom me-1" *ngIf="!actionLoading"></i>Retry
         </button>
-        <button class="btn btn-sm btn-danger" *ngIf="canCancel" [disabled]="actionLoading" (click)="cancel()">
+        <button class="btn btn-sm btn-danger" *ngIf="canCancel && ('payments.cancel' | can)" [disabled]="actionLoading" (click)="cancel()">
           <i class="ri-close-circle-line align-bottom me-1"></i>Cancel
         </button>
-        <button class="btn btn-sm btn-soft-secondary" *ngIf="canRefund" [disabled]="actionLoading" (click)="refund()">
+        <button class="btn btn-sm btn-soft-secondary" *ngIf="canRefund && ('payments.refund' | can)" [disabled]="actionLoading" (click)="refund()">
           <i class="ri-corner-up-left-line align-bottom me-1"></i>Refund
         </button>
       </div>
@@ -48,10 +48,18 @@
             <span class="badge rounded-pill bg-secondary-subtle text-secondary">{{ payment.currency }}</span>
           </div>
 
+          <div class="alert alert-danger mb-4" *ngIf="payment.status === 'FAILED' || payment.failureReason">
+            <div class="fw-semibold mb-1"><i class="ri-error-warning-line align-bottom me-1"></i>Why it failed</div>
+            <div>{{ payment.failureReason || 'The provider did not give a reason.' }}</div>
+            <div class="small mt-1" *ngIf="payment.providerCode">Provider code: <span class="font-monospace">{{ payment.providerCode }}</span></div>
+          </div>
+
           <div class="info-grid mb-4">
             <div class="info-item">
               <span class="info-label">Merchant</span>
-              <span class="info-value font-monospace small">{{ payment.merchantId }}</span>
+              <span class="info-value">
+                <a [routerLink]="['/portal/organizations', payment.merchantId]">{{ payment.merchant?.name || payment.merchantId }}</a>
+              </span>
             </div>
             <div class="info-item">
               <span class="info-label">Amount</span>
@@ -79,13 +87,23 @@
             <div class="col-md-6">
               <div class="payload-panel">
                 <div class="payload-title">Payer</div>
-                <pre class="payload-body">{{ payment.payer | json }}</pre>
+                <dl class="row mb-0 small">
+                  <ng-container *ngFor="let r of partyRows(payment.payer)">
+                    <dt class="col-5 text-muted fw-normal">{{ r.label }}</dt><dd class="col-7 mb-1 text-break">{{ r.value }}</dd>
+                  </ng-container>
+                  <dd class="col-12 text-muted mb-0" *ngIf="!partyRows(payment.payer).length">—</dd>
+                </dl>
               </div>
             </div>
             <div class="col-md-6">
               <div class="payload-panel">
                 <div class="payload-title">Payee</div>
-                <pre class="payload-body">{{ payment.payee | json }}</pre>
+                <dl class="row mb-0 small">
+                  <ng-container *ngFor="let r of partyRows(payment.payee)">
+                    <dt class="col-5 text-muted fw-normal">{{ r.label }}</dt><dd class="col-7 mb-1 text-break">{{ r.value }}</dd>
+                  </ng-container>
+                  <dd class="col-12 text-muted mb-0" *ngIf="!partyRows(payment.payee).length">—</dd>
+                </dl>
               </div>
             </div>
           </div>
@@ -108,6 +126,10 @@
             </div>
             <div class="text-muted small">Rail: {{ exec.pspRail }}</div>
             <div class="text-muted small" *ngIf="exec.pspReference">PSP Ref: {{ exec.pspReference }}</div>
+            <div class="small" *ngIf="exec.outcome?.code || exec.outcome?.message" [class.text-danger]="exec.status === 'FAILED'">
+              <span *ngIf="exec.outcome?.code" class="font-monospace">{{ exec.outcome?.code }}</span>
+              <span *ngIf="exec.outcome?.code && exec.outcome?.message"> — </span>{{ exec.outcome?.message }}
+            </div>
             <div class="text-muted small">{{ exec.executedAt | date:'dd MMM HH:mm:ss' }}</div>
           </div>
         </div>

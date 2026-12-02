@@ -5,7 +5,7 @@
       <p class="text-muted mb-0">Generate shareable payment links. Send via SMS, email, or WhatsApp — payer selects method and pays.</p>
     </div>
     <div class="col-md-4 text-md-end mt-2 mt-md-0">
-      <button class="btn btn-primary btn-sm" (click)="showCreateForm = !showCreateForm">
+      <button *ngIf="'payment_links.manage' | can" class="btn btn-primary btn-sm" (click)="showCreateForm = !showCreateForm">
         <i class="ri-add-line align-bottom me-1"></i>{{ showCreateForm ? 'Cancel' : 'New Link' }}
       </button>
     </div>
@@ -55,10 +55,13 @@
     <div class="card-body">
       <form [formGroup]="form" (ngSubmit)="createLink()" class="row g-3">
         <div class="col-md-6">
-          <label class="form-label">Merchant ID <span class="text-danger">*</span></label>
-          <input type="text" class="form-control" formControlName="merchantId" placeholder="Merchant UUID"
-            [class.is-invalid]="form.get('merchantId')?.invalid && form.get('merchantId')?.touched" />
-          <div class="invalid-feedback">Merchant ID is required</div>
+          <label class="form-label">Merchant <span class="text-danger">*</span></label>
+          <select class="form-select" formControlName="merchantId"
+            [class.is-invalid]="form.get('merchantId')?.invalid && form.get('merchantId')?.touched">
+            <option value="" disabled>Select a merchant…</option>
+            <option *ngFor="let m of merchants" [value]="m.id">{{ m.name }}</option>
+          </select>
+          <div class="invalid-feedback">Choose a merchant</div>
         </div>
         <div class="col-md-6">
           <label class="form-label">Link Title <span class="text-danger">*</span></label>
@@ -184,7 +187,7 @@
               </td>
               <td class="text-end">
                 <div class="d-flex justify-content-end gap-1">
-                  <ng-container *ngIf="link.status === 'ACTIVE'">
+                  <ng-container *ngIf="link.status === 'ACTIVE' && ('payment_links.manage' | can)">
                     <button class="btn btn-sm btn-soft-primary" (click)="startNotify(link)" title="Send notification">
                       <i class="ri-notification-3-line align-bottom me-1"></i>Notify
                     </button>

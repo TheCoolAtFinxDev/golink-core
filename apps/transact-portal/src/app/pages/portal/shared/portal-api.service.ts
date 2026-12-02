@@ -7,7 +7,7 @@ import { map } from 'rxjs/operators';
 export interface MerchantPspConfig {
   id: string;
   merchantId: string;
-  rail: 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT';
+  rail: 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT' | 'CPAY' | 'PAYSLIP';
   isActive: boolean;
   config: Record<string, unknown>;
   createdAt: string;
@@ -904,15 +904,16 @@ export interface AdminPaymentExecution {
   status: 'PENDING' | 'SUCCESS' | 'FAILED' | 'TIMEOUT';
   executedAt: string;
   completedAt?: string | null;
-  requestPayload?: Record<string, unknown>;
   responsePayload?: Record<string, unknown>;
+  /** Provider result code/message picked out of the response by the API. */
+  outcome?: { code?: string; message?: string };
 }
 
 export interface AdminPaymentRecord {
   id: string;
   merchantId: string;
   direction: 'DEBIT' | 'CREDIT';
-  rail: 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT';
+  rail: 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT' | 'CPAY' | 'PAYSLIP';
   sourceSystem: string;
   sourceReference?: string | null;
   payer: Record<string, unknown>;
@@ -927,6 +928,10 @@ export interface AdminPaymentRecord {
   createdAt: string;
   updatedAt: string;
   executions?: AdminPaymentExecution[];
+  /** Detail view only. */
+  merchant?: { id: string; name: string; slug: string } | null;
+  failureReason?: string | null;
+  providerCode?: string | null;
 }
 
 export interface AdminCreatePaymentInput {
@@ -1390,11 +1395,12 @@ export class PortalApiService {
     }>(`/api/subscriptions/${id}/run-now`, {});
   }
 
-  getPayments(params?: { merchantId?: string }): Observable<AdminPaymentRecord[]> {
-    const url = params?.merchantId
-      ? `/api/admin/payments?merchantId=${params.merchantId}`
-      : '/api/admin/payments';
-    return this.http.get<AdminPaymentRecord[]>(url);
+  getPayments(params?: { merchantId?: string; limit?: number }): Observable<AdminPaymentRecord[]> {
+    const q = new URLSearchParams();
+    if (params?.merchantId) q.set('merchantId', params.merchantId);
+    if (params?.limit) q.set('limit', String(params.limit));
+    const qs = q.toString();
+    return this.http.get<AdminPaymentRecord[]>(qs ? `/api/admin/payments?${qs}` : '/api/admin/payments');
   }
 
   getPayment(id: string): Observable<AdminPaymentRecord> {
@@ -1675,7 +1681,7 @@ export class PortalApiService {
 
   saveMerchantPspConfig(
     merchantId: string,
-    rail: 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT',
+    rail: 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT' | 'CPAY',
     config: Record<string, unknown>,
     isActive = true,
   ): Observable<MerchantPspConfig | QueuedResponse> {

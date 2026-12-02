@@ -5,7 +5,7 @@
       <p class="text-muted mb-0">Payment instructions processed through the transact gateway.</p>
     </div>
     <div class="col-md-4 text-md-end mt-2 mt-md-0">
-      <button class="btn btn-primary btn-sm" [routerLink]="['/portal/payments/new']">
+      <button *ngIf="'payments.create' | can" class="btn btn-primary btn-sm" [routerLink]="['/portal/payments/new']">
         <i class="ri-add-line align-bottom me-1"></i> Create Payment
       </button>
     </div>
@@ -54,10 +54,12 @@
       <div class="card stat-card">
         <div class="card-body">
           <div class="d-flex align-items-center justify-content-between mb-2">
-            <div class="text-muted text-uppercase fs-12 fw-semibold">Total Loaded</div>
+            <div class="text-muted text-uppercase fs-12 fw-semibold">{{ filtersActive ? 'Matching filters' : 'Payments' }}</div>
           </div>
-          <div class="stat-value">{{ allPayments.length }}</div>
-          <div class="text-muted small">Recent 100 instructions</div>
+          <div class="stat-value">{{ total }}<span *ngIf="filtersActive" class="fs-14 text-muted fw-normal"> of {{ allPayments.length }}</span></div>
+          <div class="text-muted small">
+            {{ allPayments.length >= loadLimit ? 'Latest ' + loadLimit + ' payments' : 'All payments' }}{{ filtersActive ? ' · cards follow the filters' : '' }}
+          </div>
         </div>
       </div>
     </div>

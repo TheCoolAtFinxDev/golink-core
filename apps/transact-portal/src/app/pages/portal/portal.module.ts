@@ -22,6 +22,7 @@ import { PortalUserDetailComponent } from './users/portal-user-detail.component'
 import { PortalRolesComponent } from './roles/portal-roles.component';
 import { PortalRoleDetailComponent } from './roles/portal-role-detail.component';
 import { PortalApprovalsComponent } from './approvals/portal-approvals.component';
+import { CanPipe } from './shared/can.pipe';
 
 @NgModule({
   declarations: [
@@ -51,6 +52,7 @@ import { PortalApprovalsComponent } from './approvals/portal-approvals.component
     NgbPaginationModule,
     RouterModule,
     BaseChartDirective,
+    CanPipe,
     PortalRoutingModule,
   ],
   providers: [

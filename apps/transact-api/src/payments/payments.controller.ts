@@ -64,7 +64,8 @@ import type { ApiClientContext } from '../auth/api-key.guard';
 import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
 import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
-import { PlatformOnly, assertMerchantAccess, merchantScope } from '../auth/merchant-scope';
+import { PlatformOnly, assertMerchantAccess, merchantScope, redactSecrets } from '../auth/merchant-scope';
+import { providerOutcome } from './payment-outcome';
 import { PermissionCodes } from '../auth/permissions.constants';
 import type { AuthUser } from '../auth/auth.types';
 import { ApprovalsService } from '../approvals/approvals.service';
@@ -375,7 +376,23 @@ export class AdminPaymentsController implements OnModuleInit {
   @RequirePermission(PermissionCodes.PAYMENTS_READ)
   @ApiOperation({ summary: 'Get a payment (admin)' })
   async findOne(@Param('id') id: string, @Req() req: { user: AuthUser }) {
-    return this.inScope(req.user, id);
+    const payment = await this.inScope(req.user, id);
+    // Readable detail: merchant name, and each attempt's provider code/message. Raw request
+    // payloads stay server-side; responses are returned with secret-looking fields masked.
+    const merchant = await this.paymentsService.merchantSummary(payment.merchantId);
+    const executions = payment.executions.map(({ requestPayload: _omit, ...e }) => ({
+      ...e,
+      responsePayload: redactSecrets(e.responsePayload),
+      outcome: providerOutcome(e.responsePayload),
+    }));
+    const last = executions[executions.length - 1];
+    return {
+      ...payment,
+      merchant,
+      executions,
+      failureReason: payment.eventFailureReason ?? (payment.status === 'FAILED' ? last?.outcome.message : undefined) ?? null,
+      providerCode: last?.outcome.code ?? null,
+    };
   }
 
   /** Loads the payment and 404s if its merchant is outside the caller's scope. */

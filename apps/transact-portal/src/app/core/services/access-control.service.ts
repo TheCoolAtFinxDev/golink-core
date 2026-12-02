@@ -89,7 +89,23 @@ export class AccessControlService {
   }
 
   can(permission: string): boolean {
-    return this.getCapabilities().includes(permission);
+    const caps = this.getCapabilities();
+    return caps.includes('*') || caps.includes(permission);
+  }
+
+  /** Super admins (scope SYSTEM_OWNER) act platform-wide; everyone else is merchant-scoped. */
+  isPlatformAdmin(): boolean {
+    const user = this.getCurrentUser() as (User & { isSuperAdmin?: boolean }) | null;
+    return !!user && (user.isSuperAdmin === true || user.scope === 'SYSTEM_OWNER' || this.getCapabilities().includes('*'));
+  }
+
+  /**
+   * Whether to show a control. Mirrors the API (permission code + @PlatformOnly). Display only:
+   * the API enforces the same rule on every request.
+   */
+  allows(permission: string, platformOnly = false): boolean {
+    if (platformOnly && !this.isPlatformAdmin()) return false;
+    return this.can(permission);
   }
 
   canAny(permissions: string[]): boolean {

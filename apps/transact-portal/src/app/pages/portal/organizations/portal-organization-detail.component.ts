@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import Swal from 'sweetalert2';
 import {
   ApiClient,
@@ -10,6 +10,37 @@ import {
 } from '../shared/portal-api.service';
 import { kybBadgeClass } from './portal-merchant-kyb.component';
 import { apiError, isQueued, queuedMessage } from '../shared/four-eyes';
+
+type Rail = 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT' | 'CPAY';
+
+/** Rails configured through a simple field list (the others have bespoke forms above). */
+interface RailFieldDef { key: string; label: string; required?: boolean; secret?: boolean; placeholder?: string; hint?: string }
+interface RailDef { rail: 'EFT' | 'CPAY'; title: string; icon: string; fields: RailFieldDef[] }
+
+export const GENERIC_RAILS: RailDef[] = [
+  {
+    rail: 'EFT', title: 'EFT (Nedbank CPS)', icon: 'ri-bank-line',
+    fields: [
+      { key: 'clientProfileNumber', label: 'Client profile number', required: true, placeholder: 'NEDLES0012' },
+      { key: 'clientIndicator', label: 'File indicator', required: true, placeholder: 'OL', hint: '2 characters, allocated by Nedbank' },
+      { key: 'fileNamePrefix', label: 'File name prefix', required: true },
+      { key: 'nominatedAccountNumber', label: 'Nominated (settlement) account', required: true },
+      { key: 'chargesAccountNumber', label: 'Charges account', hint: 'Defaults to the nominated account' },
+      { key: 'defaultClientType', label: 'Default client type', placeholder: '01' },
+    ],
+  },
+  {
+    rail: 'CPAY', title: 'CPay', icon: 'ri-smartphone-line',
+    fields: [
+      { key: 'clientCode', label: 'Client code', required: true },
+      { key: 'merchantCode', label: 'Merchant code', required: true },
+      { key: 'apiKey', label: 'API key', required: true, secret: true },
+      { key: 'clientSecret', label: 'Client secret', required: true, secret: true },
+      { key: 'baseUrl', label: 'Base URL', required: true },
+      { key: 'callbackBaseUrl', label: 'Callback base URL', required: true, placeholder: 'https://transact.golink.co.ls' },
+    ],
+  },
+];
 
 @Component({
   selector: 'app-portal-organization-detail',
@@ -39,7 +70,17 @@ export class PortalOrganizationDetailComponent implements OnInit {
   pspConfigsError = '';
   pspConfigsSaving = false;
   pspConfigsSuccess = '';
-  pspEditingRail: 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT' | null = null;
+  pspEditingRail: Rail | null = null;
+  readonly genericRails = GENERIC_RAILS;
+  readonly genericForms: Record<string, FormGroup> = Object.fromEntries(
+    GENERIC_RAILS.map((d) => [
+      d.rail,
+      this.fb.group({
+        ...Object.fromEntries(d.fields.map((f) => [f.key, ['', f.required ? Validators.required : []]])),
+        isActive: [true],
+      }),
+    ]),
+  );
 
   apiClients: ApiClient[] = [];
   apiKeysError = '';
@@ -145,6 +186,17 @@ export class PortalOrganizationDetailComponent implements OnInit {
         isActive: ecocash.isActive,
       });
     }
+    for (const def of GENERIC_RAILS) {
+      const cfg = configs.find((c) => c.rail === def.rail);
+      const form = this.genericForms[def.rail];
+      form.reset({ isActive: true });
+      if (cfg) {
+        form.patchValue({
+          ...Object.fromEntries(def.fields.map((f) => [f.key, (cfg.config[f.key] as string | undefined) ?? ''])),
+          isActive: cfg.isActive,
+        });
+      }
+    }
     const card = configs.find((c) => c.rail === 'CARD');
     if (card) {
       this.cardForm.patchValue({
@@ -159,11 +211,11 @@ export class PortalOrganizationDetailComponent implements OnInit {
     }
   }
 
-  getPspConfig(rail: 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT'): MerchantPspConfig | undefined {
+  getPspConfig(rail: Rail): MerchantPspConfig | undefined {
     return this.pspConfigs.find((c) => c.rail === rail);
   }
 
-  editPspRail(rail: 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT'): void {
+  editPspRail(rail: Rail): void {
     this.pspEditingRail = rail;
     this.pspConfigsSuccess = '';
     this.pspConfigsError = '';
@@ -172,6 +224,30 @@ export class PortalOrganizationDetailComponent implements OnInit {
   cancelPspEdit(): void {
     this.pspEditingRail = null;
     this.patchPspForms(this.pspConfigs);
+  }
+
+  /** Saves a field-list rail. Keys not shown on the form are kept (merged into the stored config). */
+  saveGenericRail(def: RailDef): void {
+    const form = this.genericForms[def.rail];
+    if (form.invalid) { form.markAllAsTouched(); return; }
+    const { isActive, ...values } = form.getRawValue() as Record<string, unknown>;
+    const entered = Object.fromEntries(Object.entries(values).filter(([, v]) => typeof v === 'string' && v.trim() !== '').map(([k, v]) => [k, (v as string).trim()]));
+    const config = { ...(this.getPspConfig(def.rail)?.config ?? {}), ...entered };
+    this.pspConfigsSaving = true;
+    this.pspConfigsSuccess = '';
+    this.pspConfigsError = '';
+    this.api.saveMerchantPspConfig(this.merchantId, def.rail, config, isActive !== false).subscribe({
+      next: (res) => {
+        this.pspConfigsSuccess = isQueued(res) ? queuedMessage(res) : `${def.title} configuration saved.`;
+        this.pspConfigsSaving = false;
+        this.pspEditingRail = null;
+        if (!isQueued(res)) this.loadMerchant();
+      },
+      error: (err) => {
+        this.pspConfigsError = apiError(err, `Failed to save ${def.title} config.`);
+        this.pspConfigsSaving = false;
+      },
+    });
   }
 
   saveMpesaConfig(): void {

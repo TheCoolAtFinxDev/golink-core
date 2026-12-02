@@ -15,6 +15,8 @@ export class PortalPaymentLinksComponent implements OnInit {
   successMessage = '';
 
   links: PaymentLink[] = [];
+  /** Merchants this user may act for — the API already scopes the list. */
+  merchants: Array<{ id: string; name: string }> = [];
   showCreateForm = false;
   notifyingId: string | null = null;
   notifyChannels: Record<string, boolean> = { sms: false, email: false, whatsapp: false };
@@ -44,6 +46,18 @@ export class PortalPaymentLinksComponent implements OnInit {
 
   ngOnInit(): void {
     this.load();
+    this.api.getMerchants().subscribe({
+      next: (res) => {
+        this.merchants = (Array.isArray(res) ? res : []).map((m) => ({ id: m.id, name: m.name }));
+        // One merchant (the usual case for merchant users): pick it, nothing to choose.
+        if (this.merchants.length === 1) this.form.patchValue({ merchantId: this.merchants[0].id });
+      },
+      error: () => { this.merchants = []; },
+    });
+  }
+
+  merchantName(id: string): string {
+    return this.merchants.find((m) => m.id === id)?.name ?? id;
   }
 
   load(): void {
@@ -97,7 +111,7 @@ export class PortalPaymentLinksComponent implements OnInit {
         this.links = [link, ...this.links];
         this.successMessage = `Payment link created! Share: /pay/${link.shortCode}`;
         this.showCreateForm = false;
-        this.form.reset({ amountType: 'fixed', currency: 'LSL', allowedRails: [] });
+        this.form.reset({ merchantId: this.merchants.length === 1 ? this.merchants[0].id : '', amountType: 'fixed', currency: 'LSL', allowedRails: [] });
         this.saving = false;
       },
       error: (err) => { this.error = err?.error?.message || 'Failed to create link.'; this.saving = false; },

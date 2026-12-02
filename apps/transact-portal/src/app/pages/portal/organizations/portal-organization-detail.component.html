@@ -23,8 +23,8 @@
             </div>
           </div>
           <div class="ms-auto d-flex gap-2 align-items-start flex-wrap">
-            <button *ngIf="merchant!.status === 'ACTIVE'" type="button" class="btn btn-sm btn-soft-danger" (click)="suspendMerchant()">Suspend</button>
-            <button *ngIf="merchant!.status === 'SUSPENDED'" type="button" class="btn btn-sm btn-soft-success" (click)="unsuspendMerchant()">Reactivate</button>
+            <button *ngIf="merchant!.status === 'ACTIVE' && ('merchants.suspend' | can:'platform')" type="button" class="btn btn-sm btn-soft-danger" (click)="suspendMerchant()">Suspend</button>
+            <button *ngIf="merchant!.status === 'SUSPENDED' && ('merchants.suspend' | can:'platform')" type="button" class="btn btn-sm btn-soft-success" (click)="unsuspendMerchant()">Reactivate</button>
           </div>
         </div>
 
@@ -120,7 +120,7 @@
           <span class="badge" [ngClass]="getPspConfig('CARD') ? (getPspConfig('CARD')!.isActive ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning') : 'bg-secondary-subtle text-secondary'">
             {{ getPspConfig('CARD') ? (getPspConfig('CARD')!.isActive ? 'Active' : 'Inactive') : 'Not configured' }}
           </span>
-          <button *ngIf="pspEditingRail !== 'CARD'" type="button" class="btn btn-sm btn-outline-secondary" (click)="editPspRail('CARD')">Configure</button>
+          <button *ngIf="pspEditingRail !== 'CARD' && ('merchants.psp_config.manage' | can:'platform')" type="button" class="btn btn-sm btn-outline-secondary" (click)="editPspRail('CARD')">Configure</button>
         </div>
       </div>
       <div class="card-body" *ngIf="pspEditingRail === 'CARD'" [formGroup]="cardForm">
@@ -176,7 +176,7 @@
           <span class="badge" [ngClass]="getPspConfig('MPESA') ? (getPspConfig('MPESA')!.isActive ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning') : 'bg-secondary-subtle text-secondary'">
             {{ getPspConfig('MPESA') ? (getPspConfig('MPESA')!.isActive ? 'Active' : 'Inactive') : 'Not configured' }}
           </span>
-          <button *ngIf="pspEditingRail !== 'MPESA'" type="button" class="btn btn-sm btn-outline-secondary" (click)="editPspRail('MPESA')">Configure</button>
+          <button *ngIf="pspEditingRail !== 'MPESA' && ('merchants.psp_config.manage' | can:'platform')" type="button" class="btn btn-sm btn-outline-secondary" (click)="editPspRail('MPESA')">Configure</button>
         </div>
       </div>
       <div class="card-body" *ngIf="pspEditingRail === 'MPESA'" [formGroup]="mpesaForm">
@@ -225,7 +225,7 @@
           <span class="badge" [ngClass]="getPspConfig('ECOCASH') ? (getPspConfig('ECOCASH')!.isActive ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning') : 'bg-secondary-subtle text-secondary'">
             {{ getPspConfig('ECOCASH') ? (getPspConfig('ECOCASH')!.isActive ? 'Active' : 'Inactive') : 'Not configured' }}
           </span>
-          <button *ngIf="pspEditingRail !== 'ECOCASH'" type="button" class="btn btn-sm btn-outline-secondary" (click)="editPspRail('ECOCASH')">Configure</button>
+          <button *ngIf="pspEditingRail !== 'ECOCASH' && ('merchants.psp_config.manage' | can:'platform')" type="button" class="btn btn-sm btn-outline-secondary" (click)="editPspRail('ECOCASH')">Configure</button>
         </div>
       </div>
       <div class="card-body" *ngIf="pspEditingRail === 'ECOCASH'" [formGroup]="ecocashForm">
@@ -261,6 +261,42 @@
         </div>
       </div>
     </div>
+
+    <!-- EFT (CPS), CPAY — field-list rails -->
+    <div class="card mb-3" *ngFor="let def of genericRails">
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <h6 class="mb-0"><i class="{{ def.icon }} me-2"></i>{{ def.title }}</h6>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge" [ngClass]="getPspConfig(def.rail) ? (getPspConfig(def.rail)!.isActive ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning') : 'bg-secondary-subtle text-secondary'">
+            {{ getPspConfig(def.rail) ? (getPspConfig(def.rail)!.isActive ? 'Active' : 'Inactive') : 'Not configured' }}
+          </span>
+          <button *ngIf="pspEditingRail !== def.rail && ('merchants.psp_config.manage' | can:'platform')" type="button" class="btn btn-sm btn-outline-secondary" (click)="editPspRail(def.rail)">Configure</button>
+        </div>
+      </div>
+      <div class="card-body" *ngIf="pspEditingRail === def.rail" [formGroup]="genericForms[def.rail]">
+        <div class="row g-3">
+          <div class="col-md-6" *ngFor="let f of def.fields">
+            <label class="form-label">{{ f.label }} <span *ngIf="f.required" class="text-danger">*</span></label>
+            <input [type]="f.secret ? 'password' : 'text'" class="form-control" [formControlName]="f.key" [placeholder]="f.placeholder || ''"
+              [class.is-invalid]="genericForms[def.rail].get(f.key)?.invalid && genericForms[def.rail].get(f.key)?.touched" autocomplete="off" />
+            <div class="form-text" *ngIf="f.hint">{{ f.hint }}</div>
+          </div>
+          <div class="col-md-6 d-flex align-items-end">
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" formControlName="isActive" [id]="'active-' + def.rail" />
+              <label class="form-check-label" [for]="'active-' + def.rail">Active</label>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+          <button type="button" class="btn btn-primary" [disabled]="pspConfigsSaving || genericForms[def.rail].invalid" (click)="saveGenericRail(def)">
+            {{ pspConfigsSaving ? 'Saving...' : 'Request change' }}
+          </button>
+          <button type="button" class="btn btn-light" (click)="cancelPspEdit()">Cancel</button>
+        </div>
+        <div class="form-text mt-2">Rail changes need a second administrator to approve them.</div>
+      </div>
+    </div>
   </div>
 
   <!-- Tab: API Keys -->
@@ -275,7 +311,7 @@
       </div>
     </div>
 
-    <div class="card mb-3">
+    <div class="card mb-3" *ngIf="'merchants.api_client.manage' | can">
       <div class="card-header"><h6 class="mb-0">Generate New API Key</h6></div>
       <div class="card-body" [formGroup]="apiKeyForm">
         <div class="row g-3 align-items-end">
@@ -288,7 +324,7 @@
             <input type="text" class="form-control" formControlName="sourceSystem" placeholder="e.g. portal, web-app" />
           </div>
           <div class="col-md-3">
-            <button type="button" class="btn btn-primary w-100" [disabled]="generatingKey" (click)="generateApiKey()">
+            <button type="button" class="btn btn-primary w-100" [disabled]="generatingKey || apiKeyForm.invalid" (click)="generateApiKey()">
               {{ generatingKey ? 'Generating...' : 'Generate Key' }}
             </button>
           </div>

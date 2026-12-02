@@ -429,6 +429,11 @@ export class PaymentsService {
     return instruction;
   }
 
+  /** Name for display on the admin payment detail. */
+  merchantSummary(merchantId: string) {
+    return this.prisma.merchant.findUnique({ where: { id: merchantId }, select: { id: true, name: true, slug: true } });
+  }
+
   async findAllAdmin(opts: {
     merchantId?: MerchantScope;
     status?: string;

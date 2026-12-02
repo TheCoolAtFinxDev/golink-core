@@ -20,6 +20,9 @@ export class PortalPaymentsComponent implements OnInit {
   pageSize = 20;
   readonly pageSizeOptions = [10, 20, 50, 100];
 
+  /** The API's maximum page; the table and cards cover the latest this many payments. */
+  static readonly LOAD_LIMIT = 500;
+  readonly loadLimit = PortalPaymentsComponent.LOAD_LIMIT;
   allPayments: AdminPaymentRecord[] = [];
   selectedPaymentIds: string[] = [];
   sortColumn = '';
@@ -37,7 +40,7 @@ export class PortalPaymentsComponent implements OnInit {
   loadPayments(): void {
     this.loading = true;
     this.error = '';
-    this.api.getPayments(this.merchantId ? { merchantId: this.merchantId } : undefined).subscribe({
+    this.api.getPayments({ merchantId: this.merchantId || undefined, limit: PortalPaymentsComponent.LOAD_LIMIT }).subscribe({
       next: (payments) => {
         this.allPayments = payments;
         this.loading = false;
@@ -154,12 +157,14 @@ export class PortalPaymentsComponent implements OnInit {
     URL.revokeObjectURL(url);
   }
 
-  get succeededCount(): number { return this.allPayments.filter((p) => p.status === 'SUCCEEDED').length; }
-  get pendingCount(): number { return this.allPayments.filter((p) => p.status === 'PENDING' || p.status === 'PROCESSING').length; }
-  get failedCount(): number { return this.allPayments.filter((p) => p.status === 'FAILED').length; }
+  // Summary cards follow the same filters as the table.
+  get succeededCount(): number { return this.filteredPayments.filter((p) => p.status === 'SUCCEEDED').length; }
+  get pendingCount(): number { return this.filteredPayments.filter((p) => p.status === 'PENDING' || p.status === 'PROCESSING').length; }
+  get failedCount(): number { return this.filteredPayments.filter((p) => p.status === 'FAILED').length; }
+  get filtersActive(): boolean { return !!this.search.trim() || this.localStatusFilter !== 'all' || this.localRailFilter !== 'all'; }
 
   get succeededVolume(): number {
-    return this.allPayments
+    return this.filteredPayments
       .filter((p) => p.status === 'SUCCEEDED')
       .reduce((sum, p) => sum + Number(p.amount), 0);
   }

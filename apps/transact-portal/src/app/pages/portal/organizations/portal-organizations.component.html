@@ -7,7 +7,7 @@
       </p>
     </div>
     <div class="col-md-4 text-md-end mt-3 mt-md-0">
-      <button type="button" class="btn btn-primary" (click)="openCreateWizard()">
+      <button *ngIf="'merchants.create' | can:'platform'" type="button" class="btn btn-primary" (click)="openCreateWizard()">
         <i class="ri-add-line align-bottom me-1"></i>
         New Merchant
       </button>

@@ -28,12 +28,13 @@
         class="form-control"
         formControlName="slug"
         placeholder="e.g. acme-retail"
+        (input)="onSlugInput()"
       />
       <div class="form-text">
         URL-safe identifier — lowercase letters, numbers, and hyphens only. Auto-generated from name.
       </div>
       <div class="text-danger small mt-1" *ngIf="form.get('slug')!.touched && form.get('slug')!.invalid">
-        Slug must contain only lowercase letters, numbers, and hyphens.
+        Use lowercase letters and numbers, separated by single hyphens (e.g. acme-retail).
       </div>
     </div>
   </form>
@@ -41,7 +42,7 @@
 
 <div class="modal-footer">
   <button type="button" class="btn btn-light" (click)="activeModal.dismiss('cancel')">Cancel</button>
-  <button type="button" class="btn btn-primary" [disabled]="saving" (click)="create()">
+  <button type="button" class="btn btn-primary" [disabled]="saving || form.invalid" (click)="create()">
     {{ saving ? 'Creating...' : 'Create Merchant' }}
   </button>
 </div>
