@@ -1,4 +1,4 @@
-import { NgModule, Provider } from '@angular/core';
+import { NgModule, Provider, provideZoneChangeDetection } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { NgPipesModule } from 'ngx-pipes';
@@ -67,6 +67,10 @@ const fakeBackendProviders: Provider[] =
     NgPipesModule,
   ],
   providers: [
+    // Angular 21 defaults to zoneless. Every page here updates plain fields inside HTTP
+    // subscriptions and relies on zone.js to re-render — without this, views only refresh on the
+    // next click (stuck "Loading KYB…", tabs needing two clicks, silent login errors).
+    provideZoneChangeDetection({ eventCoalescing: true }),
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
     ...fakeBackendProviders,

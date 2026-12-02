@@ -172,6 +172,13 @@ const CUSTOMERS = [
     await expect(generation().generate({ merchantId: 'batlokoa' })).rejects.toThrow(/duplicate/);
   });
 
+  it('treats case, spacing and zero-padding differences as the same payment', async () => {
+    await queuePayment(0);
+    await generation().generate({ merchantId: 'batlokoa' });
+    await queuePayment(9, { ...CUSTOMERS[0], ref: '  TESTING ', accountNumber: '0' + CUSTOMERS[0].accountNumber });
+    await expect(generation().generate({ merchantId: 'batlokoa' })).rejects.toThrow(/duplicate/);
+  });
+
   it('allows a flagged duplicate when an administrator overrides it', async () => {
     await queuePayment(0);
     await generation().generate({ merchantId: 'batlokoa' });

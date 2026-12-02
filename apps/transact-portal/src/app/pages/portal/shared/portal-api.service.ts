@@ -939,6 +939,8 @@ export interface AdminCreatePaymentInput {
   description?: string;
   sourceReference?: string;
   cardData?: { pan: string; expiryMMYY: string };
+  /** One per opened form: resubmitting (double click, retry after a timeout) returns the same payment. */
+  idempotencyKey?: string;
 }
 
 // ─── CPS Batch Types ────────────────────────────────────────────────────────

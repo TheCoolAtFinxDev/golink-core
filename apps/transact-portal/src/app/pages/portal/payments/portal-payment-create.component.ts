@@ -14,12 +14,15 @@ export class PortalPaymentCreateComponent implements OnInit {
   error = '';
   merchants: Array<{ id: string; name: string; slug: string }> = [];
   merchantsLoading = true;
+  /** Fixed for the life of this form so a double submit can't create two payments. */
+  private readonly idempotencyKey = crypto.randomUUID();
 
   readonly form = this.fb.group({
     merchantId: ['', Validators.required],
     direction: ['DEBIT', Validators.required],
     rail: ['', Validators.required],
-    amountMinor: [null as number | null, [Validators.required, Validators.min(1)]],
+    // Entered in maloti (major units); converted to minor units only when sent.
+    amount: [null as number | null, [Validators.required, Validators.min(0.01)]],
     currency: ['LSL', Validators.required],
     payerName: ['', Validators.required],
     payerPhone: [''],
@@ -81,20 +84,22 @@ export class PortalPaymentCreateComponent implements OnInit {
       merchantId: v.merchantId!,
       direction: v.direction as 'DEBIT' | 'CREDIT',
       rail: v.rail as 'CARD' | 'MPESA' | 'ECOCASH' | 'EFT',
-      amountMinor: v.amountMinor!,
+      amountMinor: Math.round(v.amount! * 100),
       currency: v.currency!,
       payer,
       payee: v.payeeName ? { name: v.payeeName } : {},
       description: v.description || undefined,
       sourceReference: v.sourceReference || undefined,
       cardData: v.rail === 'CARD' && v.cardPan ? { pan: v.cardPan, expiryMMYY: v.cardExpiry! } : undefined,
+      idempotencyKey: this.idempotencyKey,
     }).subscribe({
       next: (payment) => {
         this.saving = false;
         this.router.navigate(['/portal/payments', payment.id]);
       },
       error: (err) => {
-        this.error = err?.error?.message || 'Failed to create payment.';
+        // ErrorInterceptor rethrows the API's message as a plain string.
+        this.error = (typeof err === 'string' ? err : err?.error?.message) || 'Failed to create payment.';
         this.saving = false;
       },
     });

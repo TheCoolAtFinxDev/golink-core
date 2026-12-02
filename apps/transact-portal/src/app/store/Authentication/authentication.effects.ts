@@ -14,19 +14,20 @@ export class AuthenticationEffects {
       switchMap(({ email, password }) =>
         this.authService.login(email, password).pipe(
           map((response: any) => {
+            // The API answers { token, user }; store the user flat (with its token) — the sidebar,
+            // route guards and access control read scope/capabilities/visibleModules at top level.
             const user = response?.data
-              ? {
-                  ...response.data,
-                  token: response.token,
-                }
-              : response;
+              ? { ...response.data, token: response.token }
+              : response?.user
+                ? { ...response.user, token: response.token }
+                : response;
             if (user?.token) {
               sessionStorage.setItem('currentUser', JSON.stringify(user));
               sessionStorage.setItem('token', user.token);
             }
             return loginSuccess({ user });
           }),
-          catchError((error: any) => of(loginFailure({ error: error?.message ?? 'Login failed' })))
+          catchError((error: any) => of(loginFailure({ error: (typeof error === 'string' ? error : error?.message) || 'Sign-in failed' })))
         )
       )
     )

@@ -78,7 +78,7 @@ export class AuthenticationService {
                 return user;
             }),
             catchError((error: any) => {
-                const errorMessage = error?.error?.message || 'Login failed';
+                const errorMessage = (typeof error === 'string' ? error : error?.error?.message) || 'Sign-in failed';
                 this.store.dispatch(loginFailure({ error: errorMessage }));
                 return throwError(() => new Error(errorMessage));
             })

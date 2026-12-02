@@ -79,13 +79,13 @@
           </select>
         </div>
         <div class="col-md-4" *ngIf="!isOpenAmount">
-          <label class="form-label">Amount (minor units)</label>
-          <input type="number" class="form-control" formControlName="amountMinor" placeholder="e.g. 50000 = 500.00" />
+          <label class="form-label">Amount</label>
+          <input type="number" class="form-control" formControlName="amount" placeholder="e.g. 500.00" step="0.01" min="0.01" />
           <div class="form-text">Leave blank for any amount</div>
         </div>
         <div class="col-md-4">
           <label class="form-label">Currency <span class="text-danger">*</span></label>
-          <input type="text" class="form-control" formControlName="currency" placeholder="ZWG" maxlength="3" />
+          <input type="text" class="form-control" formControlName="currency" placeholder="LSL" maxlength="3" />
         </div>
 
         <div class="col-12">
@@ -117,7 +117,7 @@
         </div>
         <div class="col-md-4">
           <label class="form-label">Phone</label>
-          <input type="text" class="form-control" formControlName="recipientPhone" placeholder="+263..." />
+          <input type="text" class="form-control" formControlName="recipientPhone" placeholder="+266..." />
         </div>
         <div class="col-md-4">
           <label class="form-label">Email</label>

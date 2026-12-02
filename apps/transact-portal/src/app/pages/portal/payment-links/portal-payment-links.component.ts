@@ -26,8 +26,9 @@ export class PortalPaymentLinksComponent implements OnInit {
     title: ['', [Validators.required, Validators.minLength(3)]],
     description: [''],
     amountType: ['fixed'],
-    amountMinor: [null as number | null],
-    currency: ['ZWG', Validators.required],
+    // Entered in maloti (major units); converted to minor units only when sent.
+    amount: [null as number | null, [Validators.min(0.01)]],
+    currency: ['LSL', Validators.required],
     allowedRails: [[] as string[]],
     expiresAt: [''],
     maxUses: [null as number | null],
@@ -87,8 +88,8 @@ export class PortalPaymentLinksComponent implements OnInit {
       recipientPhone: v.recipientPhone || undefined,
       recipientEmail: v.recipientEmail || undefined,
     };
-    if (!this.isOpenAmount && v.amountMinor) {
-      dto.amountMinor = v.amountMinor;
+    if (!this.isOpenAmount && v.amount) {
+      dto.amountMinor = Math.round(v.amount * 100);
     }
 
     this.api.createPaymentLink(dto).subscribe({
@@ -96,7 +97,7 @@ export class PortalPaymentLinksComponent implements OnInit {
         this.links = [link, ...this.links];
         this.successMessage = `Payment link created! Share: /pay/${link.shortCode}`;
         this.showCreateForm = false;
-        this.form.reset({ amountType: 'fixed', currency: 'ZWG', allowedRails: [] });
+        this.form.reset({ amountType: 'fixed', currency: 'LSL', allowedRails: [] });
         this.saving = false;
       },
       error: (err) => { this.error = err?.error?.message || 'Failed to create link.'; this.saving = false; },

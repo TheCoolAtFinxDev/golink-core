@@ -483,7 +483,21 @@ export class PaymentsService {
     description?: string;
     sourceReference?: string;
     paymentLinkId?: string;
+    idempotencyKey?: string;
   }) {
+    const idempotencyKey = dto.idempotencyKey
+      ? `admin:${dto.merchantId}:${dto.idempotencyKey}`
+      : `admin:${dto.merchantId}:${Date.now()}:${Math.random().toString(36).slice(2)}`;
+    const replay = () =>
+      this.prisma.paymentInstruction.findUnique({
+        where: { idempotencyKey },
+        include: { executions: { orderBy: { attempt: 'desc' }, take: 1 } },
+      });
+    if (dto.idempotencyKey) {
+      const existing = await replay();
+      if (existing) return existing; // same form submitted again — never execute twice
+    }
+
     assertMerchantCanTransact(
       await this.prisma.merchant.findUnique({
         where: { id: dto.merchantId },
@@ -497,9 +511,9 @@ export class PaymentsService {
       throw new UnprocessableEntityException(`No active PSP config for rail ${dto.rail} on merchant ${dto.merchantId}`);
     }
 
-    const idempotencyKey = `admin:${dto.merchantId}:${Date.now()}:${Math.random().toString(36).slice(2)}`;
-
-    const instruction = await this.prisma.paymentInstruction.create({
+    let instruction;
+    try {
+      instruction = await this.prisma.paymentInstruction.create({
       data: {
         merchantId: dto.merchantId,
         apiClientId: (await this.prisma.apiClient.findFirst({ where: { merchantId: dto.merchantId } }))?.id ?? '',
@@ -517,6 +531,14 @@ export class PaymentsService {
         status: 'PENDING',
       },
     });
+    } catch (err) {
+      // A concurrent submit of the same form won the race on the unique key — return its payment.
+      if (dto.idempotencyKey && (err as { code?: string }).code === 'P2002') {
+        const existing = await replay();
+        if (existing) return existing;
+      }
+      throw err;
+    }
 
     const execution = await this.prisma.paymentExecution.create({
       data: {

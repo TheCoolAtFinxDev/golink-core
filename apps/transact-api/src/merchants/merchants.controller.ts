@@ -19,7 +19,7 @@ import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
 import { PermissionCodes } from '../auth/permissions.constants';
 import { AuthUser } from '../auth/auth.types';
-import { MerchantParam, PlatformOnly, isPlatformUser, merchantScope } from '../auth/merchant-scope';
+import { MerchantParam, PlatformOnly, isPlatformUser, merchantScope, redactSecrets } from '../auth/merchant-scope';
 import { ApprovalsService } from '../approvals/approvals.service';
 import { MerchantsService } from './merchants.service';
 import { CreateMerchantDto, UpdateMerchantDto } from './dto/create-merchant.dto';
@@ -59,8 +59,11 @@ export class MerchantsController {
   @Get(':id')
   @RequirePermission(PermissionCodes.MERCHANTS_READ)
   @ApiOperation({ summary: 'Get a merchant' })
-  findOne(@Param('id') id: string) {
-    return this.merchantsService.findOne(id);
+  async findOne(@Param('id') id: string, @Req() req: { user: AuthUser }) {
+    const merchant = await this.merchantsService.findOne(id);
+    if (isPlatformUser(req.user)) return merchant;
+    // Provider credentials are platform-held; merchant users see that a rail exists, never its secrets.
+    return { ...merchant, pspConfigs: merchant.pspConfigs.map((c) => ({ ...c, config: redactSecrets(c.config) })) };
   }
 
   @Patch(':id')

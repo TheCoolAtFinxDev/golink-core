@@ -1,8 +1,11 @@
-// $localize polyfill — required by ng-bootstrap pagination aria labels
+// $localize polyfill — required by ng-bootstrap pagination labels. Like the real runtime, strip the
+// `:meaning|description@@id:` metadata block that may prefix each part (else ":@@ngb.pagination.first:««" shows).
+const stripMeta = (part: string): string => (part.charAt(0) === ':' ? part.replace(/^:[^:]*:/, '') : part);
 (globalThis as unknown as Record<string, unknown>)['$localize'] = (
-  messageParts: TemplateStringsArray,
+  rawParts: TemplateStringsArray,
   ...expressions: unknown[]
 ): string => {
+  const messageParts = rawParts.map(stripMeta);
   let result = messageParts[0];
   expressions.forEach((expr, i) => { result += String(expr) + messageParts[i + 1]; });
   return result;

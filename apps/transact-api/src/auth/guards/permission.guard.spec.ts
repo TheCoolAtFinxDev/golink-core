@@ -2,7 +2,7 @@ import { ExecutionContext, ForbiddenException, NotFoundException } from '@nestjs
 import { Reflector } from '@nestjs/core';
 import { PermissionGuard } from './permission.guard';
 import { REQUIRED_PERMISSION_KEY } from '../decorators/require-permission.decorator';
-import { MERCHANT_PARAM_KEY, PLATFORM_ONLY_KEY, assertMerchantAccess, merchantScope, merchantWhere } from '../merchant-scope';
+import { MERCHANT_PARAM_KEY, PLATFORM_ONLY_KEY, assertMerchantAccess, merchantScope, merchantWhere, redactSecrets } from '../merchant-scope';
 import { AuthUser } from '../auth.types';
 
 const OWN = 'merchant-own';
@@ -88,5 +88,13 @@ describe('merchant scope helpers', () => {
     expect(() => assertMerchantAccess(scopedOperator, OTHER)).toThrow(NotFoundException);
     expect(() => assertMerchantAccess(scopedOperator, null)).toThrow(NotFoundException);
     expect(() => assertMerchantAccess(scopedOperator, OWN)).not.toThrow();
+  });
+});
+
+describe('redactSecrets', () => {
+  it('masks provider credentials but keeps non-secret settings', () => {
+    expect(
+      redactSecrets({ apiKey: 'live-123', consumerSecret: 's', shortCode: '174379', environment: 'sandbox', nested: { password: 'p', url: 'https://x' }, empty: '' }),
+    ).toEqual({ apiKey: '••••••••', consumerSecret: '••••••••', shortCode: '174379', environment: 'sandbox', nested: { password: '••••••••', url: 'https://x' }, empty: '' });
   });
 });

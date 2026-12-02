@@ -9,7 +9,10 @@ import { AuthfakeauthenticationService } from '../../core/services/authfake.serv
 import { first } from 'rxjs/operators';
 import { ToastService } from './toast-service';
 import { Store } from '@ngrx/store';
-import { login } from 'src/app/store/Authentication/authentication.actions';
+import { login, loginFailure } from 'src/app/store/Authentication/authentication.actions';
+import { Actions, ofType } from '@ngrx/effects';
+import { DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
     selector: 'app-login',
@@ -34,6 +37,9 @@ export class LoginComponent implements OnInit {
 
   // set the current year
   year: number = new Date().getFullYear();
+  signingIn = false;
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly actions$ = inject(Actions);
 
   constructor(private formBuilder: UntypedFormBuilder,private authenticationService: AuthenticationService,private router: Router,
     private authFackservice: AuthfakeauthenticationService, private route: ActivatedRoute, public toastService: ToastService,
@@ -51,6 +57,13 @@ export class LoginComponent implements OnInit {
     /**
      * Form Validatyion
      */
+    this.actions$.pipe(ofType(loginFailure), takeUntilDestroyed(this.destroyRef)).subscribe(({ error }) => {
+      this.signingIn = false;
+      this.error = /invalid credentials|unauthori[sz]ed/i.test(error)
+        ? 'Email or password is incorrect.'
+        : error || 'Sign-in failed. Please try again.';
+    });
+
      this.loginForm = this.formBuilder.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required]],
@@ -67,6 +80,9 @@ export class LoginComponent implements OnInit {
    */
    onSubmit() {
     this.submitted = true;
+    this.error = '';
+    if (this.loginForm.invalid) return;
+    this.signingIn = true;
 
      // Login Api
      this.store.dispatch(login({ email: this.f['email'].value, password: this.f['password'].value }));

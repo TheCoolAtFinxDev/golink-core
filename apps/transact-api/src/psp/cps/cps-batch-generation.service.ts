@@ -99,15 +99,19 @@ export class CpsBatchGenerationService {
     merchantId: string,
     queued: Array<{ id: string; transactionType: CpsTransactionType; destinationBranchCode: string; destinationAccount: string; amount: Prisma.Decimal; narrative: string | null; batchId?: string | null }>,
   ): Promise<Array<{ cpsTransactionId: string; duplicateOf: string; inBatch: string | null }>> {
+    // Normalised so cosmetic differences don't hide a duplicate: leading zeros on branch/account
+    // (Nedbank zero-pads them in the file), case and runs of whitespace in the reference.
+    const digits = (v: string) => v.trim().replace(/^0+(?=\d)/, '');
+    const ref = (v: string | null) => (v ?? '').trim().replace(/\s+/g, ' ').toUpperCase();
     const key = (t: (typeof queued)[number]) =>
-      [t.transactionType, t.destinationBranchCode, t.destinationAccount, t.amount.toFixed(2), (t.narrative ?? '').trim().toUpperCase()].join('|');
+      [t.transactionType, digits(t.destinationBranchCode), digits(t.destinationAccount), t.amount.toFixed(2), ref(t.narrative)].join('|');
 
     const since = new Date(Date.now() - DUPLICATE_LOOKBACK_DAYS * 86_400_000);
     const filed = await tx.cpsTransaction.findMany({
       where: {
         merchantId,
         batchId: { not: null },
-        destinationAccount: { in: [...new Set(queued.map((t) => t.destinationAccount))] },
+        // Not narrowed by account: zero-padded variants of the same account must still compare.
         status: { notIn: [CpsTransactionStatus.REJECTED, CpsTransactionStatus.FAILED, CpsTransactionStatus.UNPAID] },
         batch: { createdAt: { gte: since } },
       },

@@ -23,6 +23,7 @@ import {
   IsString,
   Min,
   IsNumberString,
+  MaxLength,
 } from 'class-validator';
 
 class ListPaymentsQueryDto {
@@ -88,6 +89,8 @@ class AdminCreatePaymentDto {
   @IsObject() payee!: Record<string, unknown>;
   @IsOptional() @IsString() description?: string;
   @IsOptional() @IsString() sourceReference?: string;
+  /** Generated once per form by the portal; a resubmit/double click returns the first payment. */
+  @IsOptional() @IsString() @MaxLength(100) idempotencyKey?: string;
 }
 
 class InternalCollectCreatePaymentDto {

@@ -44,6 +44,22 @@ export function merchantScope(user: AuthUser, requested?: string): MerchantScope
   return isPlatformUser(user) ? undefined : user.merchantIds;
 }
 
+const SECRET_KEY = /key|secret|password|passphrase|token|pin|credential|private|cert/i;
+
+/** Replaces secret-looking values in a PSP config with a mask, recursively. */
+export function redactSecrets<T>(value: T): T {
+  if (Array.isArray(value)) return value.map((v) => redactSecrets(v)) as T;
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value as Record<string, unknown>).map(([k, v]) => [
+        k,
+        SECRET_KEY.test(k) && v !== null && v !== '' && typeof v !== 'object' ? '••••••••' : redactSecrets(v),
+      ]),
+    ) as T;
+  }
+  return value;
+}
+
 /** Prisma `where` fragment for a MerchantScope on a model with a `merchantId` column. */
 export function merchantWhere(scope: MerchantScope): { merchantId?: string | { in: string[] } } {
   if (scope === undefined) return {};

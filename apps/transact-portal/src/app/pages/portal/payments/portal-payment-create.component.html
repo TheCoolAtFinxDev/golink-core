@@ -53,16 +53,16 @@
             </div>
 
             <div class="col-md-6">
-              <label class="form-label">Amount (minor units) <span class="text-danger">*</span></label>
-              <input type="number" class="form-control" formControlName="amountMinor" placeholder="e.g. 50000 = 500.00"
-                [class.is-invalid]="form.get('amountMinor')?.invalid && form.get('amountMinor')?.touched" />
-              <div class="form-text">Enter in minor currency units (cents). 1000 = 10.00</div>
-              <div class="invalid-feedback">Amount must be at least 1</div>
+              <label class="form-label">Amount <span class="text-danger">*</span></label>
+              <input type="number" class="form-control" formControlName="amount" placeholder="e.g. 500.00" step="0.01" min="0.01"
+                [class.is-invalid]="form.get('amount')?.invalid && form.get('amount')?.touched" />
+              <div class="form-text">In the payment currency, e.g. 500.00 for M500.</div>
+              <div class="invalid-feedback">Enter an amount of at least 0.01</div>
             </div>
 
             <div class="col-md-6">
               <label class="form-label">Currency <span class="text-danger">*</span></label>
-              <input type="text" class="form-control" formControlName="currency" placeholder="ZWG" maxlength="3" />
+              <input type="text" class="form-control" formControlName="currency" placeholder="LSL" maxlength="3" />
             </div>
 
             <div class="col-12"><div class="border-top pt-3"><strong>Payer Details</strong></div></div>

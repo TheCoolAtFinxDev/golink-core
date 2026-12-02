@@ -12,7 +12,9 @@ export class AccessControlService {
     }
 
     try {
-      return JSON.parse(rawUser) as User;
+      const parsed = JSON.parse(rawUser) as User & { user?: User };
+      // Sessions stored before the login fix kept the raw { token, user } response.
+      return parsed.user && !parsed.email ? { ...parsed.user, token: parsed.token } : parsed;
     } catch {
       return null;
     }
