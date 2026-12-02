@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { BREAK_GLASS_REVIEW_HOURS, MIN_SUPER_ADMINS } from '../approvals/four-eyes';
 
 const STALE_PAYMENT_MINUTES = 30;
 const CPS_ACK_OVERDUE_HOURS = 48;
@@ -32,6 +33,9 @@ export class OpsSummaryService {
       cpsAwaitingAck,
       approvalsPending,
       breakGlassUnacknowledged,
+      breakGlassOverdue,
+      breakGlassLast30d,
+      activeSuperAdmins,
     ] = await Promise.all([
       this.prisma.paymentInstruction.count({ where: unresolved }),
       this.prisma.paymentInstruction.count({ where: { ...unresolved, createdAt: { lt: staleBefore } } }),
@@ -56,6 +60,11 @@ export class OpsSummaryService {
       this.prisma.cpsBatch.count({ where: { status: 'SENT', updatedAt: { lt: ackOverdueBefore } } }),
       this.prisma.approvalRequest.count({ where: { status: 'PENDING', expiresAt: { gt: new Date(now) } } }),
       this.prisma.approvalRequest.count({ where: { breakGlass: true, acknowledgedAt: null } }),
+      this.prisma.approvalRequest.count({
+        where: { breakGlass: true, acknowledgedAt: null, resolvedAt: { lt: new Date(now - BREAK_GLASS_REVIEW_HOURS * 3600_000) } },
+      }),
+      this.prisma.approvalRequest.count({ where: { breakGlass: true, resolvedAt: { gte: new Date(now - 30 * 86400_000) } } }),
+      this.prisma.systemUser.count({ where: { isSuperAdmin: true, isActive: true, passwordHash: { not: null } } }),
     ]);
 
     const payments = {
@@ -72,10 +81,21 @@ export class OpsSummaryService {
     };
 
     // Each entry names something that needs a person, so the screen can lead with it.
-    const approvals = { pending: approvalsPending, breakGlassUnacknowledged };
+    const approvals = {
+      pending: approvalsPending,
+      breakGlassUnacknowledged,
+      breakGlassOverdue,
+      breakGlassLast30d,
+      activeSuperAdmins,
+      minimumSuperAdmins: MIN_SUPER_ADMINS,
+    };
     const attention = [
-      breakGlassUnacknowledged &&
-        `${breakGlassUnacknowledged} break-glass action(s) taken without a second approver — another administrator must acknowledge them`,
+      breakGlassOverdue &&
+        `ESCALATE: ${breakGlassOverdue} break-glass action(s) not reviewed within ${BREAK_GLASS_REVIEW_HOURS}h`,
+      activeSuperAdmins < MIN_SUPER_ADMINS &&
+        `Only ${activeSuperAdmins} active super admin(s) can sign in — approvals need at least ${MIN_SUPER_ADMINS} different people`,
+      breakGlassUnacknowledged > breakGlassOverdue &&
+        `${breakGlassUnacknowledged - breakGlassOverdue} break-glass action(s) taken without a second approver — another administrator must review them within ${BREAK_GLASS_REVIEW_HOURS}h`,
       staleCount && `${staleCount} payment(s) unresolved for over ${STALE_PAYMENT_MINUTES} minutes — reconcile them`,
       deadLetters && `${deadLetters} event(s) in the dead-letter store`,
       (events.oldestUnpublishedAgeSeconds ?? 0) > 300 &&

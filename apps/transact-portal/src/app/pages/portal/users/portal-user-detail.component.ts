@@ -6,6 +6,8 @@ import {
   PortalApiService,
   SystemUserMembership,
   SystemUserRecord,
+  CreateSystemUserInput,
+  UpdateSystemUserInput,
 } from '../shared/portal-api.service';
 import { apiError, isQueued, queuedMessage } from '../shared/four-eyes';
 
@@ -38,6 +40,8 @@ export class PortalUserDetailComponent implements OnInit {
     name: ['', [Validators.required]],
     email: ['', [Validators.required, Validators.email]],
     isActive: [true],
+    isSuperAdmin: [false],
+    removePassword: [false],
     password: ['', [Validators.minLength(8)]],
   });
 
@@ -109,6 +113,8 @@ export class PortalUserDetailComponent implements OnInit {
           name: user.name,
           email: user.email,
           isActive: user.isActive,
+          isSuperAdmin: !!user.isSuperAdmin,
+          removePassword: false,
           password: '',
         });
         this.resetMembershipForm();
@@ -129,20 +135,27 @@ export class PortalUserDetailComponent implements OnInit {
     }
 
     const value = this.userForm.getRawValue();
-    const payload = {
+    const payload: Record<string, unknown> = {
       name: (value.name ?? '').trim(),
       email: (value.email ?? '').trim().toLowerCase(),
       isActive: !!value.isActive,
       password: (value.password ?? '').trim() || undefined,
     };
+    // Super-admin rights are sent only when they change: that request can never use break-glass.
+    const wantsSuperAdmin = !!value.isSuperAdmin;
+    if (wantsSuperAdmin !== !!this.user?.isSuperAdmin && (wantsSuperAdmin || !this.isCreateMode)) payload['isSuperAdmin'] = wantsSuperAdmin;
+    if (!this.isCreateMode && value.removePassword) {
+      payload['removePassword'] = true;
+      delete payload['password'];
+    }
 
     this.saving = true;
     this.error = '';
     this.successMessage = '';
 
     const request$ = this.isCreateMode
-      ? this.api.createUser(payload)
-      : this.api.updateUser(this.userId, payload);
+      ? this.api.createUser(payload as unknown as CreateSystemUserInput)
+      : this.api.updateUser(this.userId, payload as UpdateSystemUserInput);
 
     request$.subscribe({
       next: (user) => {

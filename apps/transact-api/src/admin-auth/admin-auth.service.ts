@@ -1,4 +1,4 @@
-import { ConflictException, ForbiddenException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '../prisma/prisma.service';
 import { hashPassword, verifyPassword } from '../auth/password.util';
@@ -116,8 +116,17 @@ export class AdminAuthService {
     return { id: user.id, email: user.email, name: user.name };
   }
 
+  /**
+   * Adds permissions and built-in roles defined in code. It never overwrites what is in the
+   * database: existing grants and their 4-eyes flags are changed only through the roles API (which
+   * needs a second approver). A default grant is added only when its role or its permission is new,
+   * so a removal approved through 4-eyes is not undone by a restart.
+   */
   async bootstrapRbac() {
+    const newPermissionCodes = new Set<string>();
     for (const def of PermissionDefinitions) {
+      const existing = await this.prisma.permission.findUnique({ where: { code: def.code }, select: { id: true } });
+      if (!existing) newPermissionCodes.add(def.code);
       await this.prisma.permission.upsert({
         where: { code: def.code },
         update: { name: def.name, description: def.description, category: def.category },
@@ -126,6 +135,7 @@ export class AdminAuthService {
     }
 
     for (const roleDef of BuiltInRoles) {
+      const before = await this.prisma.systemRole.findUnique({ where: { name: roleDef.name }, select: { id: true } });
       const role = await this.prisma.systemRole.upsert({
         where: { name: roleDef.name },
         update: { description: roleDef.description, isBuiltIn: true },
@@ -133,20 +143,25 @@ export class AdminAuthService {
       });
 
       for (const code of roleDef.permissions) {
+        if (before && !newPermissionCodes.has(code)) continue;
         const permission = await this.prisma.permission.findUnique({ where: { code } });
         if (!permission) continue;
-
         await this.prisma.rolePermission.upsert({
           where: { roleId_permissionId: { roleId: role.id, permissionId: permission.id } },
-          update: { requires4Eyes: FourEyesDefaults[code] ?? false },
-          create: {
-            roleId: role.id,
-            permissionId: permission.id,
-            requires4Eyes: FourEyesDefaults[code] ?? false,
-          },
+          update: {},
+          create: { roleId: role.id, permissionId: permission.id, requires4Eyes: FourEyesDefaults[code] ?? false },
         });
       }
     }
+  }
+
+  async changeOwnPassword(userId: string, currentPassword: string, newPassword: string): Promise<void> {
+    const user = await this.prisma.systemUser.findUnique({ where: { id: userId }, select: { passwordHash: true, isActive: true } });
+    if (!user?.isActive || !verifyPassword(currentPassword, user.passwordHash)) {
+      throw new BadRequestException('Current password is incorrect');
+    }
+    if (currentPassword === newPassword) throw new ConflictException('Choose a password different from the current one');
+    await this.prisma.systemUser.update({ where: { id: userId }, data: { passwordHash: hashPassword(newPassword) } });
   }
 
   async getMe(userId: string) {

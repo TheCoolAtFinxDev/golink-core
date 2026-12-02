@@ -833,6 +833,7 @@ export interface SystemUserRecord {
   email: string;
   name: string;
   isActive: boolean;
+  isSuperAdmin?: boolean;
   hasPassword: boolean;
   createdAt?: string;
   updatedAt?: string;
@@ -843,6 +844,7 @@ export interface CreateSystemUserInput {
   email: string;
   name: string;
   isActive?: boolean;
+  isSuperAdmin?: boolean;
   password?: string | null;
   memberships?: Array<{
     organizationId: string;
@@ -856,6 +858,8 @@ export interface UpdateSystemUserInput {
   email?: string | null;
   name?: string | null;
   isActive?: boolean;
+  isSuperAdmin?: boolean;
+  removePassword?: boolean;
   password?: string | null;
 }
 

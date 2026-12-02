@@ -13,6 +13,9 @@ import { PortalUserDetailComponent } from './users/portal-user-detail.component'
 import { PortalRolesComponent } from './roles/portal-roles.component';
 import { PortalRoleDetailComponent } from './roles/portal-role-detail.component';
 import { PortalApprovalsComponent } from './approvals/portal-approvals.component';
+import { PermissionGuard } from 'src/app/core/guards/permission.guard';
+
+const platformOnly = { canActivate: [PermissionGuard], data: { platformOnly: true } };
 
 const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
@@ -24,7 +27,7 @@ const routes: Routes = [
 
   // Payments
   { path: 'payments', component: PortalPaymentsComponent },
-  { path: 'payments/new', component: PortalPaymentCreateComponent },
+  { path: 'payments/new', component: PortalPaymentCreateComponent, canActivate: [PermissionGuard], data: { permissions: ['payments.create'], fallbackUrl: '/portal/payments' } },
   { path: 'payments/:id', component: PortalPaymentDetailComponent },
 
   // CPS Batches
@@ -37,14 +40,14 @@ const routes: Routes = [
   { path: 'approvals', component: PortalApprovalsComponent },
 
   // Admin users
-  { path: 'users', component: PortalUsersComponent },
-  { path: 'users/new', component: PortalUserDetailComponent },
-  { path: 'users/:id', component: PortalUserDetailComponent },
+  { path: 'users', component: PortalUsersComponent, ...platformOnly },
+  { path: 'users/new', component: PortalUserDetailComponent, ...platformOnly },
+  { path: 'users/:id', component: PortalUserDetailComponent, ...platformOnly },
 
   // Roles & Permissions
-  { path: 'roles', component: PortalRolesComponent },
-  { path: 'roles/new', component: PortalRoleDetailComponent },
-  { path: 'roles/:id', component: PortalRoleDetailComponent },
+  { path: 'roles', component: PortalRolesComponent, ...platformOnly },
+  { path: 'roles/new', component: PortalRoleDetailComponent, ...platformOnly },
+  { path: 'roles/:id', component: PortalRoleDetailComponent, ...platformOnly },
 
   // Legacy redirects
   { path: 'partners', redirectTo: 'merchants' },

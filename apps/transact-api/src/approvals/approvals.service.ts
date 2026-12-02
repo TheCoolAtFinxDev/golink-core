@@ -1,9 +1,10 @@
 import { BadRequestException, ForbiddenException, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { createHash } from 'node:crypto';
 import { ApprovalStatus, Prisma } from '../../generated/prisma';
 import { PrismaService } from '../prisma/prisma.service';
 import { AuthUser } from '../auth/auth.types';
 import { isPlatformUser } from '../auth/merchant-scope';
-import { ALWAYS_FOUR_EYES, ApprovalExecutor, ExecutionContext } from './four-eyes';
+import { ALWAYS_FOUR_EYES, ApprovalExecutor, ExecutionContext, breakGlassBlockedReason } from './four-eyes';
 
 export interface CreateApprovalDto {
   action: string;
@@ -74,6 +75,7 @@ export class ApprovalsService {
         payload: dto.payload as Prisma.InputJsonObject,
         requesterNotes: dto.requesterNotes,
         expiresAt,
+        resourceVersion: await this.resourceVersion(dto.resourceType, dto.resourceId, dto.payload),
       },
       include: this.include(),
     });
@@ -115,9 +117,11 @@ export class ApprovalsService {
     if (req.requesterId === actor.id) {
       throw new ForbiddenException('Requester cannot approve their own request (4-eyes principle)');
     }
-    if (req.resourceType === 'SystemUser' && req.resourceId === actor.id) {
+    if (this.touchesAccount(req, actor.id)) {
       throw new ForbiddenException('You cannot approve a change to your own account');
     }
+    const stale = await this.withdrawIfStale(req, actor.id);
+    if (stale) return stale;
     // Claim first so two approvers can't both execute it.
     const claimed = await this.prisma.approvalRequest.updateMany({
       where: { id, status: ApprovalStatus.PENDING },
@@ -135,7 +139,12 @@ export class ApprovalsService {
     }
     const req = await this.findOne(id);
     if (req.requesterId !== actor.id) throw new ForbiddenException('Only the requester can break glass on a request');
+    if (req.status !== ApprovalStatus.PENDING) throw new ForbiddenException('Request is not pending');
     this.assertNotExpired(req);
+    const blocked = await breakGlassBlockedReason(req.action, req.payload as Record<string, unknown>, (r) => this.isOwnerRole(r));
+    if (blocked) throw new ForbiddenException(blocked);
+    const stale = await this.withdrawIfStale(req, actor.id);
+    if (stale) return stale;
     const claimed = await this.prisma.approvalRequest.updateMany({
       where: { id, status: ApprovalStatus.PENDING },
       data: {
@@ -156,6 +165,9 @@ export class ApprovalsService {
     const req = await this.findOne(id);
     if (!req.breakGlass) throw new BadRequestException('Only break-glass actions need acknowledging');
     if (req.requesterId === actor.id) throw new ForbiddenException('A different administrator must acknowledge a break-glass action');
+    if (this.touchesAccount(req, actor.id)) {
+      throw new ForbiddenException('An account cannot acknowledge a break-glass action that created or changed it');
+    }
     const done = await this.prisma.approvalRequest.updateMany({
       where: { id, breakGlass: true, acknowledgedAt: null },
       data: { acknowledgedById: actor.id, acknowledgedAt: new Date(), reviewerId: actor.id, reviewerNotes: notes },
@@ -211,6 +223,91 @@ export class ApprovalsService {
     if (req.expiresAt && req.expiresAt.getTime() < Date.now()) {
       throw new ForbiddenException('Request has expired — raise it again');
     }
+  }
+
+  /**
+   * True when the request created or changed this account. Such an account may neither approve
+   * nor acknowledge it — otherwise one person could create a second login and sign off through it.
+   */
+  private touchesAccount(req: { resourceType: string; resourceId: string | null; executionResult?: Prisma.JsonValue }, accountId: string): boolean {
+    if (req.resourceType !== 'SystemUser') return false;
+    const created = (req.executionResult as { id?: unknown } | null | undefined)?.id;
+    return req.resourceId === accountId || created === accountId;
+  }
+
+  /**
+   * An approval covers the exact state the request was raised against. If the record changed since
+   * (payment status, rail settings, user, role…), the request is withdrawn instead of run.
+   */
+  private async withdrawIfStale(
+    req: { id: string; resourceType: string; resourceId: string | null; payload: Prisma.JsonValue; resourceVersion: string | null },
+    actorId: string,
+  ) {
+    if (!req.resourceVersion) return null;
+    const now = await this.resourceVersion(req.resourceType, req.resourceId ?? undefined, req.payload as Record<string, unknown>);
+    if (now === req.resourceVersion) return null;
+    const note = `Not run: the ${req.resourceType} changed after this request was raised. Raise it again against the current state.`;
+    const done = await this.prisma.approvalRequest.updateMany({
+      where: { id: req.id, status: ApprovalStatus.PENDING },
+      data: { status: ApprovalStatus.CANCELLED, reviewerId: actorId, reviewerNotes: note, resolvedAt: new Date() },
+    });
+    if (done.count !== 1) throw new ForbiddenException('Request is not pending');
+    this.logger.warn(`Approval ${req.id} withdrawn: ${req.resourceType} ${req.resourceId} changed since request`);
+    return this.present(await this.findOne(req.id));
+  }
+
+  /** Fingerprint of the record a request targets; null when there is nothing to compare. */
+  async resourceVersion(resourceType: string, resourceId: string | undefined, payload: Record<string, unknown>): Promise<string | null> {
+    let state: unknown = null;
+    switch (resourceType) {
+      case 'SystemUser':
+        if (!resourceId) return null;
+        state = await this.prisma.systemUser.findUnique({
+          where: { id: resourceId },
+          select: { updatedAt: true, memberships: { select: { id: true, roleId: true, isActive: true, isPrimary: true, updatedAt: true }, orderBy: { id: 'asc' } } },
+        });
+        break;
+      case 'Merchant':
+        if (!resourceId) return null;
+        state = await this.prisma.merchant.findUnique({ where: { id: resourceId }, select: { status: true, updatedAt: true } });
+        break;
+      case 'MerchantPspConfig': {
+        const rail = (payload['dto'] as { rail?: string } | undefined)?.rail;
+        if (!resourceId || !rail) return null;
+        state = (await this.prisma.merchantPspConfig.findUnique({
+          where: { merchantId_rail: { merchantId: resourceId, rail: rail as never } },
+          select: { updatedAt: true },
+        })) ?? 'not-configured';
+        break;
+      }
+      case 'PaymentInstruction': {
+        const id = resourceId ?? (payload['paymentId'] as string | undefined);
+        if (!id) return null;
+        state = await this.prisma.paymentInstruction.findUnique({ where: { id }, select: { status: true, updatedAt: true } });
+        break;
+      }
+      case 'SystemRole':
+        if (!resourceId) return null;
+        state = await this.prisma.systemRole.findUnique({
+          where: { id: resourceId },
+          select: { updatedAt: true, permissionGrants: { select: { permissionId: true, requires4Eyes: true }, orderBy: { permissionId: 'asc' } } },
+        });
+        break;
+      case 'CpsBatch':
+        // Submit targets a batch; generate targets a merchant and re-reads the due items when run.
+        if (!resourceId || payload['batchId'] === undefined) return null;
+        state = await this.prisma.cpsBatch.findUnique({ where: { id: resourceId }, select: { status: true, updatedAt: true } });
+        break;
+      default:
+        return null;
+    }
+    return createHash('sha256').update(JSON.stringify(state ?? 'missing')).digest('hex').slice(0, 32);
+  }
+
+  private async isOwnerRole(roleNameOrId: string): Promise<boolean> {
+    if (roleNameOrId.toUpperCase() === 'OWNER') return true;
+    const role = await this.prisma.systemRole.findUnique({ where: { id: roleNameOrId }, select: { name: true } });
+    return role?.name.toUpperCase() === 'OWNER';
   }
 
   /** Performs the approved action and records the outcome on the request (never re-run). */

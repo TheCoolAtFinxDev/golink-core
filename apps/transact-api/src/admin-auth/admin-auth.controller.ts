@@ -1,9 +1,13 @@
 import { Body, Controller, Get, HttpCode, Post, Req, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiProperty, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { IsEmail, IsString } from 'class-validator';
+import { IsEmail, IsString, MaxLength, MinLength } from 'class-validator';
 import { AdminAuthService } from './admin-auth.service';
 import { AdminJwtGuard } from './admin-jwt.guard';
 import { AuthUser } from '../auth/auth.types';
+import { PermissionGuard } from '../auth/guards/permission.guard';
+import { RequirePermission } from '../auth/decorators/require-permission.decorator';
+import { PlatformOnly } from '../auth/merchant-scope';
+import { PermissionCodes } from '../auth/permissions.constants';
 
 class LoginDto {
   @ApiProperty({ description: 'Admin user email address', example: 'admin@golink.co.ls' })
@@ -11,6 +15,12 @@ class LoginDto {
 
   @ApiProperty({ description: 'Admin user password', example: 'supersecret' })
   @IsString() password!: string;
+}
+
+class ChangePasswordDto {
+  @ApiProperty() @IsString() currentPassword!: string;
+
+  @ApiProperty({ minLength: 12 }) @IsString() @MinLength(12) @MaxLength(200) newPassword!: string;
 }
 
 class CreateAdminDto {
@@ -63,6 +73,18 @@ Tokens are valid for 24 hours. Re-authenticate when a 401 is received.`,
     return this.adminAuth.getMe(req.user.id);
   }
 
+  @Post('change-password')
+  @HttpCode(204)
+  @UseGuards(AdminJwtGuard)
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'Change your own password',
+    description: 'Needs the current password. Not an access change, so no second approver; changing someone else\'s password goes through PATCH /users/:id and 4-eyes.',
+  })
+  async changePassword(@Req() req: { user: AuthUser }, @Body() dto: ChangePasswordDto) {
+    await this.adminAuth.changeOwnPassword(req.user.id, dto.currentPassword, dto.newPassword);
+  }
+
   @Post('seed')
   @ApiOperation({
     summary: 'Bootstrap super admin',
@@ -82,11 +104,13 @@ Tokens are valid for 24 hours. Re-authenticate when a 401 is received.`,
   }
 
   @Post('bootstrap')
-  @UseGuards(AdminJwtGuard)
+  @UseGuards(AdminJwtGuard, PermissionGuard)
+  @PlatformOnly()
+  @RequirePermission(PermissionCodes.ROLES_MANAGE)
   @ApiBearerAuth()
   @ApiOperation({
     summary: 'Re-run RBAC bootstrap',
-    description: 'Upserts all permissions and built-in roles to the latest definitions. Safe to run after a deployment that adds new permissions.',
+    description: 'Adds permissions and built-in roles that are new in this release. Never changes existing grants or 4-eyes flags (those go through the roles API and a second approver). Platform admins only.',
   })
   @ApiResponse({ status: 201, description: 'Bootstrap complete', schema: { example: { ok: true } } })
   bootstrap() {

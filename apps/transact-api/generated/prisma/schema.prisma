@@ -790,6 +790,8 @@ model ApprovalRequest {
   executedAt       DateTime?
   executionResult  Json?
   executionError   String?
+  /// Fingerprint of the targeted record when requested; approval is withdrawn if it changed.
+  resourceVersion  String?
   createdAt        DateTime       @default(now())
   updatedAt        DateTime       @updatedAt
 

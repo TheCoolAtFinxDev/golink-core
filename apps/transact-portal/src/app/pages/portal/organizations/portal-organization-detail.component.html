@@ -360,7 +360,7 @@
                 <td class="text-muted small">{{ client.createdAt | date:'medium' }}</td>
                 <td class="text-end">
                   <button
-                    *ngIf="client.isActive"
+                    *ngIf="client.isActive && ('merchants.api_client.manage' | can)"
                     type="button"
                     class="btn btn-sm btn-soft-danger"
                     [disabled]="revokingId === client.id"

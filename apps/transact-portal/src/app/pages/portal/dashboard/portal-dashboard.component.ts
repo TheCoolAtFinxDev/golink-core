@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { ChartData, ChartOptions } from 'chart.js';
 import { AdminPaymentRecord, Organization, PortalApiService } from '../shared/portal-api.service';
+import { AccessControlService } from 'src/app/core/services/access-control.service';
 
 @Component({
   selector: 'app-portal-dashboard',
@@ -65,7 +66,29 @@ export class PortalDashboardComponent implements OnInit {
   // Partner status table
   partnerStatusRows: Array<{ label: string; count: number; color: string }> = [];
 
-  constructor(private readonly api: PortalApiService) {}
+  merchantNames = new Map<string, string>();
+  readonly isPlatform: boolean;
+
+  constructor(private readonly api: PortalApiService, access: AccessControlService) {
+    this.isPlatform = access.isPlatformAdmin();
+  }
+
+  /** "Platform-wide" only for platform admins; merchant users see their own merchant(s). */
+  get scopeLabel(): string {
+    if (this.isPlatform) return 'Platform-wide summary — merchants, payments and KYB status.';
+    const names = [...this.merchantNames.values()];
+    return names.length ? `Summary for ${names.join(', ')}.` : 'Summary for your merchant.';
+  }
+
+  merchantName(p: AdminPaymentRecord): string {
+    return this.merchantNames.get(p.merchantId) ?? '—';
+  }
+
+  payerName(p: AdminPaymentRecord): string {
+    const payer = (p.payer ?? {}) as Record<string, unknown>;
+    const v = payer['name'] ?? payer['accountName'] ?? payer['msisdn'] ?? payer['phone'] ?? payer['accountNumber'];
+    return v === undefined || v === null || v === '' ? '—' : String(v);
+  }
 
   ngOnInit(): void {
     forkJoin({
@@ -73,6 +96,7 @@ export class PortalDashboardComponent implements OnInit {
       payments: this.api.getPayments(),
     }).subscribe({
       next: ({ organizations, payments }) => {
+        this.merchantNames = new Map(organizations.items.map((o) => [o.id, o.name] as [string, string]));
         this.buildPartnerStats(organizations.items);
         this.buildPaymentStats(payments);
         this.loading = false;

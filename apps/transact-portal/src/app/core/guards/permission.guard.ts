@@ -32,6 +32,11 @@ export class PermissionGuard implements CanActivate {
     const fallbackUrl =
       (route.data['fallbackUrl'] as string | undefined) ?? '/portal/dashboard';
 
+    // Platform-only pages (users, roles): merchant users are sent away rather than shown an error.
+    if (route.data['platformOnly'] === true && !this.accessControl.isPlatformAdmin()) {
+      return this.router.createUrlTree([fallbackUrl]);
+    }
+
     const allowedAll = this.accessControl.matchesPermissions(permissionsAll, 'all');
     const allowedAny = this.accessControl.matchesPermissions(permissionsAny, 'any');
 

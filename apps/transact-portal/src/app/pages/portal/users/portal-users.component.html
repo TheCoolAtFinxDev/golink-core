@@ -123,7 +123,10 @@
           <tbody>
             <tr *ngFor="let user of users" class="biller-row" (click)="openUser(user.id)">
               <td>
-                <div class="fw-semibold">{{ user.name }}</div>
+                <div class="fw-semibold">
+                  {{ user.name }}
+                  <span *ngIf="user.isSuperAdmin" class="badge bg-danger-subtle text-danger ms-1" title="Platform-wide administrator">SUPER ADMIN</span>
+                </div>
                 <div class="text-muted small">{{ user.email }}</div>
               </td>
               <td>

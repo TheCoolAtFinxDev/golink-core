@@ -22,12 +22,18 @@ export class CreateUserDto {
   @ApiPropertyOptional() @IsOptional() @IsBoolean() isActive?: boolean;
   @ApiPropertyOptional({ minLength: 8 }) @IsOptional() @IsString() @MinLength(8) password?: string;
 
+  /** Platform-wide administrator. Always needs a second person (never break-glass). */
+  @ApiPropertyOptional() @IsOptional() @IsBoolean() isSuperAdmin?: boolean;
+
   @ApiPropertyOptional({ type: () => [MembershipInputDto] })
   @IsOptional() @IsArray() @ValidateNested({ each: true }) @Type(() => MembershipInputDto)
   memberships?: MembershipInputDto[];
 }
 
-export class UpdateUserDto extends PartialType(CreateUserDto) {}
+export class UpdateUserDto extends PartialType(CreateUserDto) {
+  /** Removes the sign-in password (e.g. a service account that should not log in). */
+  @ApiPropertyOptional() @IsOptional() @IsBoolean() removePassword?: boolean;
+}
 
 export class ListUsersDto {
   @ApiPropertyOptional() @IsOptional() @IsString() q?: string;

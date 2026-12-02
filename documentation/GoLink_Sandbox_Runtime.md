@@ -63,6 +63,9 @@ The sandbox `admin@golink.co.ls` was still on the old development default when V
 2. Migrate the sandbox databases from the host (Transact: `golink_transact_sandbox`; VetX: `golink_vetx`) with `npx prisma migrate deploy`. Never run `migrate dev` against them.
 3. Code-only change: `docker restart <container>`. Env change: recreate the container (below), keeping the previous one as `<name>-prev-YYYYMMDD` (stopped, restart policy `no`) for rollback.
 4. Smoke-test: `/api/health/ready` returns `"status":"ready"` (`degraded` means Redis or CPS SFTP is down; 503 means the database is), and `/api/docs` returns 200; the startup log shows `Nest application successfully started`. For Transact, `Verified CPS SFTP connectivity` should also appear. One `Event processing interrupted` line at startup is normal; repeated ones aren't.
+5. Transact portal — deploy gate: run the access e2e against the target and don't announce the deploy until it passes. It checks the sidebar for a super admin and a merchant user, and that merchant users are kept out of admin pages. Credentials come from the environment, never from the repo:
+   `BASE_URL=https://sandbox.transact.golink.co.ls E2E_ADMIN_EMAIL=… E2E_ADMIN_PASSWORD=… E2E_MERCHANT_EMAIL=… E2E_MERCHANT_PASSWORD=… npx playwright test -c apps/transact-portal-e2e/playwright.config.ts access --project=chromium`
+   The host lacks Chromium libraries; run it in `mcr.microsoft.com/playwright:v1.61.0-noble` with the repo mounted.
 
 ## Recreate commands
 
@@ -86,6 +89,11 @@ docker run -d --name vetx-portal-sandbox --restart unless-stopped --network odoo
 ## Rollback
 
 Stop the new container, rename it aside, `docker rename <name>-prev-YYYYMMDD <name>`, `docker update --restart unless-stopped <name>`, `docker start <name>`. Migrations are forward-only. Roll back code only when the previous build is compatible with the migrated schema.
+
+## Technical debt
+
+- **Angular zone change detection (transact-portal).** Angular 21 is zoneless by default. The portal re-enables `provideZoneChangeDetection` (`app.module.ts`) because the Velzon-derived components rely on it (without it the KYB tab stuck on "Loading…" and tabs needed two clicks). That is the opposite of where Angular is going. Move to zoneless page by page (signals, or `ChangeDetectorRef.markForCheck` after async work), then remove the provider.
+- **Merchant users call `/api/admin/*` routes.** `/api/admin/payments`, `/api/admin/cps-batches` (and `/queue`) and `/api/merchants` answer merchant users with server-side scoping to their memberships. Long term, merchant users belong on merchant-scoped routes (the merchant portal, see WP2), not routes named "admin".
 
 ## Caveat: shared working tree
 

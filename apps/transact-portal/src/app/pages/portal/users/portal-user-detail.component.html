@@ -59,6 +59,20 @@
               <input type="password" class="form-control" formControlName="password" placeholder="Min 8 characters" />
               <div class="form-text">{{ isCreateMode ? 'Optional on create.' : 'Leave blank to keep current password.' }}</div>
             </div>
+            <div class="col-md-6">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="isSuperAdmin" formControlName="isSuperAdmin" />
+                <label class="form-check-label" for="isSuperAdmin">Super admin (platform-wide)</label>
+              </div>
+              <div class="form-text">Changing this always needs a second, different administrator — break-glass can't be used.</div>
+            </div>
+            <div class="col-md-6" *ngIf="!isCreateMode && user?.hasPassword">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="removePassword" formControlName="removePassword" />
+                <label class="form-check-label" for="removePassword">Remove sign-in password</label>
+              </div>
+              <div class="form-text">For service accounts that should not sign in to the portal.</div>
+            </div>
           </form>
         </div>
       </div>
@@ -79,6 +93,12 @@
               <div class="text-muted text-uppercase fs-12 fw-semibold mb-1">Portal Access</div>
               <span class="badge rounded-pill" [ngClass]="user.hasPassword ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning'">
                 {{ user.hasPassword ? 'Configured' : 'Not Set' }}
+              </span>
+            </div>
+            <div class="col-6">
+              <div class="text-muted text-uppercase fs-12 fw-semibold mb-1">Access level</div>
+              <span class="badge rounded-pill" [ngClass]="user.isSuperAdmin ? 'bg-danger-subtle text-danger' : 'bg-light text-body'">
+                {{ user.isSuperAdmin ? 'Super admin — platform-wide' : 'Merchant-scoped' }}
               </span>
             </div>
             <div class="col-6">

@@ -94,8 +94,11 @@ describe('OpsSummaryService', () => {
         count: jest
           .fn()
           .mockResolvedValueOnce(counts['approvalsPending'] ?? 0)
-          .mockResolvedValueOnce(counts['breakGlass'] ?? 0),
+          .mockResolvedValueOnce(counts['breakGlass'] ?? 0)
+          .mockResolvedValueOnce(counts['breakGlassOverdue'] ?? 0)
+          .mockResolvedValueOnce(counts['breakGlass30d'] ?? 0),
       },
+      systemUser: { count: jest.fn().mockResolvedValue(counts['superAdmins'] ?? 2) },
     };
   }
 
@@ -109,7 +112,17 @@ describe('OpsSummaryService', () => {
     const res = await new OpsSummaryService(prismaWith({ approvalsPending: 2, breakGlass: 1 }) as never).summary();
     expect(res.attention[0]).toMatch(/1 break-glass action/);
     expect(res.attention[1]).toMatch(/2 request\(s\) waiting for a second approver/);
-    expect(res.approvals).toEqual({ pending: 2, breakGlassUnacknowledged: 1 });
+    expect(res.approvals).toMatchObject({ pending: 2, breakGlassUnacknowledged: 1 });
+  });
+
+  it('escalates break-glass not reviewed in time, and warns with fewer than two super admins', async () => {
+    const res = await new OpsSummaryService(
+      prismaWith({ breakGlass: 2, breakGlassOverdue: 1, breakGlass30d: 3, superAdmins: 1 }) as never,
+    ).summary();
+    expect(res.attention[0]).toMatch(/^ESCALATE: 1 break-glass/);
+    expect(res.attention[1]).toMatch(/Only 1 active super admin/);
+    expect(res.attention[2]).toMatch(/^1 break-glass action/);
+    expect(res.approvals).toMatchObject({ breakGlassOverdue: 1, breakGlassLast30d: 3, activeSuperAdmins: 1 });
   });
 
   it('leads with what needs attention', async () => {

@@ -4,10 +4,10 @@
   <div class="row mb-3 align-items-center">
     <div class="col">
       <h4 class="mb-0">Operations Dashboard</h4>
-      <p class="text-muted mb-0 fs-13">Platform-wide summary — partners, payments, and KYB status.</p>
+      <p class="text-muted mb-0 fs-13">{{ scopeLabel }}</p>
     </div>
     <div class="col-auto d-flex gap-2">
-      <a class="btn btn-outline-primary btn-sm" routerLink="/portal/organizations">Partners</a>
+      <a class="btn btn-outline-primary btn-sm" routerLink="/portal/merchants">Merchants</a>
       <a class="btn btn-outline-primary btn-sm" routerLink="/portal/payments">Payments</a>
     </div>
   </div>
@@ -28,7 +28,7 @@
           <div class="card-body">
             <div class="d-flex align-items-center">
               <div class="flex-grow-1 overflow-hidden">
-                <p class="text-uppercase fw-medium text-muted text-truncate mb-0 fs-12">Total Partners</p>
+                <p class="text-uppercase fw-medium text-muted text-truncate mb-0 fs-12">Merchants</p>
               </div>
               <div class="flex-shrink-0">
                 <span class="badge bg-primary-subtle text-primary fs-11">Platform</span>
@@ -174,8 +174,8 @@
       <div class="col-xl-4 col-lg-6">
         <div class="card border-0 shadow-sm h-100">
           <div class="card-header border-0 pb-0">
-            <h5 class="card-title mb-1">Partner Readiness</h5>
-            <p class="text-muted mb-0 fs-12">Onboarding status across all partners</p>
+            <h5 class="card-title mb-1">Merchant Readiness</h5>
+            <p class="text-muted mb-0 fs-12">Onboarding status {{ isPlatform ? 'across all merchants' : '' }}</p>
           </div>
           <div class="card-body d-flex flex-column">
             <div style="height: 220px; position: relative;">
@@ -221,7 +221,7 @@
                 <span class="fw-semibold text-success">{{ successRate }}%</span>
               </li>
               <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
-                <span class="text-muted fs-13"><i class="ri-building-2-line text-primary me-2"></i>Live Partners</span>
+                <span class="text-muted fs-13"><i class="ri-building-2-line text-primary me-2"></i>Live Merchants</span>
                 <span class="fw-semibold text-primary">{{ livePartners }}</span>
               </li>
               <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
@@ -247,7 +247,7 @@
           <div class="card-header border-0 d-flex align-items-center justify-content-between">
             <div>
               <h5 class="card-title mb-1">Recent Payments</h5>
-              <p class="text-muted mb-0 fs-12">Last {{ recentPayments.length }} transactions across all partners</p>
+              <p class="text-muted mb-0 fs-12">Last {{ recentPayments.length }} payments{{ isPlatform ? ' across all merchants' : '' }}</p>
             </div>
             <a class="btn btn-sm btn-outline-primary" routerLink="/portal/payments">View all</a>
           </div>
@@ -257,9 +257,9 @@
                 <thead class="table-light">
                   <tr>
                     <th class="ps-3">Date</th>
-                    <th>Customer</th>
-                    <th>Partner / Biller</th>
-                    <th>Type</th>
+                    <th>Payer</th>
+                    <th>Merchant</th>
+                    <th>Rail</th>
                     <th class="text-end">Amount</th>
                     <th class="text-center pe-3">Status</th>
                   </tr>
@@ -269,17 +269,12 @@
                     <td class="ps-3 text-muted fs-12">
                       {{ p.createdAt ? (p.createdAt | date:'dd MMM y, HH:mm') : '—' }}
                     </td>
+                    <td>{{ payerName(p) }}</td>
                     <td>
-                      <span *ngIf="p.customer">{{ p.customer.name || p.customer.email }}</span>
-                      <span *ngIf="!p.customer" class="text-muted">—</span>
+                      <a [routerLink]="['/portal/payments', p.id]">{{ merchantName(p) }}</a>
                     </td>
                     <td>
-                      <span *ngIf="p.bill?.biller">{{ p.bill!.biller!.name }}</span>
-                      <span *ngIf="!p.bill?.biller && p.organization">{{ p.organization!.name }}</span>
-                      <span *ngIf="!p.bill?.biller && !p.organization" class="text-muted">—</span>
-                    </td>
-                    <td>
-                      <span class="badge bg-light text-dark fs-11">{{ p.type || '—' }}</span>
+                      <span class="badge bg-light text-dark fs-11">{{ p.rail }} · {{ p.direction }}</span>
                     </td>
                     <td class="text-end fw-semibold">
                       {{ formatAmount(p.amount, p.currency) }}

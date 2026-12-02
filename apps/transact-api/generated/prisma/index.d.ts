@@ -32255,6 +32255,7 @@ export namespace Prisma {
     acknowledgedAt: Date | null
     executedAt: Date | null
     executionError: string | null
+    resourceVersion: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -32277,6 +32278,7 @@ export namespace Prisma {
     acknowledgedAt: Date | null
     executedAt: Date | null
     executionError: string | null
+    resourceVersion: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -32301,6 +32303,7 @@ export namespace Prisma {
     executedAt: number
     executionResult: number
     executionError: number
+    resourceVersion: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -32325,6 +32328,7 @@ export namespace Prisma {
     acknowledgedAt?: true
     executedAt?: true
     executionError?: true
+    resourceVersion?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -32347,6 +32351,7 @@ export namespace Prisma {
     acknowledgedAt?: true
     executedAt?: true
     executionError?: true
+    resourceVersion?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -32371,6 +32376,7 @@ export namespace Prisma {
     executedAt?: true
     executionResult?: true
     executionError?: true
+    resourceVersion?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -32468,6 +32474,7 @@ export namespace Prisma {
     executedAt: Date | null
     executionResult: JsonValue | null
     executionError: string | null
+    resourceVersion: string | null
     createdAt: Date
     updatedAt: Date
     _count: ApprovalRequestCountAggregateOutputType | null
@@ -32509,6 +32516,7 @@ export namespace Prisma {
     executedAt?: boolean
     executionResult?: boolean
     executionError?: boolean
+    resourceVersion?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     requester?: boolean | SystemUserDefaultArgs<ExtArgs>
@@ -32535,6 +32543,7 @@ export namespace Prisma {
     executedAt?: boolean
     executionResult?: boolean
     executionError?: boolean
+    resourceVersion?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     requester?: boolean | SystemUserDefaultArgs<ExtArgs>
@@ -32561,6 +32570,7 @@ export namespace Prisma {
     executedAt?: boolean
     executionResult?: boolean
     executionError?: boolean
+    resourceVersion?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -32604,6 +32614,10 @@ export namespace Prisma {
       executedAt: Date | null
       executionResult: Prisma.JsonValue | null
       executionError: string | null
+      /**
+       * Fingerprint of the targeted record when requested; approval is withdrawn if it changed.
+       */
+      resourceVersion: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["approvalRequest"]>
@@ -33020,6 +33034,7 @@ export namespace Prisma {
     readonly executedAt: FieldRef<"ApprovalRequest", 'DateTime'>
     readonly executionResult: FieldRef<"ApprovalRequest", 'Json'>
     readonly executionError: FieldRef<"ApprovalRequest", 'String'>
+    readonly resourceVersion: FieldRef<"ApprovalRequest", 'String'>
     readonly createdAt: FieldRef<"ApprovalRequest", 'DateTime'>
     readonly updatedAt: FieldRef<"ApprovalRequest", 'DateTime'>
   }
@@ -37485,6 +37500,7 @@ export namespace Prisma {
     executedAt: 'executedAt',
     executionResult: 'executionResult',
     executionError: 'executionError',
+    resourceVersion: 'resourceVersion',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -40586,6 +40602,7 @@ export namespace Prisma {
     executedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
     executionResult?: JsonNullableFilter<"ApprovalRequest">
     executionError?: StringNullableFilter<"ApprovalRequest"> | string | null
+    resourceVersion?: StringNullableFilter<"ApprovalRequest"> | string | null
     createdAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
     updatedAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
     requester?: XOR<SystemUserRelationFilter, SystemUserWhereInput>
@@ -40612,6 +40629,7 @@ export namespace Prisma {
     executedAt?: SortOrderInput | SortOrder
     executionResult?: SortOrderInput | SortOrder
     executionError?: SortOrderInput | SortOrder
+    resourceVersion?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     requester?: SystemUserOrderByWithRelationInput
@@ -40641,6 +40659,7 @@ export namespace Prisma {
     executedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
     executionResult?: JsonNullableFilter<"ApprovalRequest">
     executionError?: StringNullableFilter<"ApprovalRequest"> | string | null
+    resourceVersion?: StringNullableFilter<"ApprovalRequest"> | string | null
     createdAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
     updatedAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
     requester?: XOR<SystemUserRelationFilter, SystemUserWhereInput>
@@ -40667,6 +40686,7 @@ export namespace Prisma {
     executedAt?: SortOrderInput | SortOrder
     executionResult?: SortOrderInput | SortOrder
     executionError?: SortOrderInput | SortOrder
+    resourceVersion?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ApprovalRequestCountOrderByAggregateInput
@@ -40697,6 +40717,7 @@ export namespace Prisma {
     executedAt?: DateTimeNullableWithAggregatesFilter<"ApprovalRequest"> | Date | string | null
     executionResult?: JsonNullableWithAggregatesFilter<"ApprovalRequest">
     executionError?: StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
+    resourceVersion?: StringNullableWithAggregatesFilter<"ApprovalRequest"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"ApprovalRequest"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ApprovalRequest"> | Date | string
   }
@@ -43757,6 +43778,7 @@ export namespace Prisma {
     executedAt?: Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: string | null
+    resourceVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     requester: SystemUserCreateNestedOneWithoutInitiatedApprovalsInput
@@ -43783,6 +43805,7 @@ export namespace Prisma {
     executedAt?: Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: string | null
+    resourceVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -43805,6 +43828,7 @@ export namespace Prisma {
     executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: NullableStringFieldUpdateOperationsInput | string | null
+    resourceVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     requester?: SystemUserUpdateOneRequiredWithoutInitiatedApprovalsNestedInput
@@ -43831,6 +43855,7 @@ export namespace Prisma {
     executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: NullableStringFieldUpdateOperationsInput | string | null
+    resourceVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -43855,6 +43880,7 @@ export namespace Prisma {
     executedAt?: Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: string | null
+    resourceVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -43877,6 +43903,7 @@ export namespace Prisma {
     executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: NullableStringFieldUpdateOperationsInput | string | null
+    resourceVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -43901,6 +43928,7 @@ export namespace Prisma {
     executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: NullableStringFieldUpdateOperationsInput | string | null
+    resourceVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -46583,6 +46611,7 @@ export namespace Prisma {
     executedAt?: SortOrder
     executionResult?: SortOrder
     executionError?: SortOrder
+    resourceVersion?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -46605,6 +46634,7 @@ export namespace Prisma {
     acknowledgedAt?: SortOrder
     executedAt?: SortOrder
     executionError?: SortOrder
+    resourceVersion?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -46627,6 +46657,7 @@ export namespace Prisma {
     acknowledgedAt?: SortOrder
     executedAt?: SortOrder
     executionError?: SortOrder
+    resourceVersion?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -55818,6 +55849,7 @@ export namespace Prisma {
     executedAt?: Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: string | null
+    resourceVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     reviewer?: SystemUserCreateNestedOneWithoutReviewedApprovalsInput
@@ -55842,6 +55874,7 @@ export namespace Prisma {
     executedAt?: Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: string | null
+    resourceVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -55874,6 +55907,7 @@ export namespace Prisma {
     executedAt?: Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: string | null
+    resourceVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     requester: SystemUserCreateNestedOneWithoutInitiatedApprovalsInput
@@ -55898,6 +55932,7 @@ export namespace Prisma {
     executedAt?: Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: string | null
+    resourceVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -55967,6 +56002,7 @@ export namespace Prisma {
     executedAt?: DateTimeNullableFilter<"ApprovalRequest"> | Date | string | null
     executionResult?: JsonNullableFilter<"ApprovalRequest">
     executionError?: StringNullableFilter<"ApprovalRequest"> | string | null
+    resourceVersion?: StringNullableFilter<"ApprovalRequest"> | string | null
     createdAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
     updatedAt?: DateTimeFilter<"ApprovalRequest"> | Date | string
   }
@@ -58726,6 +58762,7 @@ export namespace Prisma {
     executedAt?: Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: string | null
+    resourceVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -58749,6 +58786,7 @@ export namespace Prisma {
     executedAt?: Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: string | null
+    resourceVersion?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -58801,6 +58839,7 @@ export namespace Prisma {
     executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: NullableStringFieldUpdateOperationsInput | string | null
+    resourceVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     reviewer?: SystemUserUpdateOneWithoutReviewedApprovalsNestedInput
@@ -58825,6 +58864,7 @@ export namespace Prisma {
     executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: NullableStringFieldUpdateOperationsInput | string | null
+    resourceVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58848,6 +58888,7 @@ export namespace Prisma {
     executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: NullableStringFieldUpdateOperationsInput | string | null
+    resourceVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58870,6 +58911,7 @@ export namespace Prisma {
     executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: NullableStringFieldUpdateOperationsInput | string | null
+    resourceVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     requester?: SystemUserUpdateOneRequiredWithoutInitiatedApprovalsNestedInput
@@ -58894,6 +58936,7 @@ export namespace Prisma {
     executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: NullableStringFieldUpdateOperationsInput | string | null
+    resourceVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58917,6 +58960,7 @@ export namespace Prisma {
     executedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     executionResult?: NullableJsonNullValueInput | InputJsonValue
     executionError?: NullableStringFieldUpdateOperationsInput | string | null
+    resourceVersion?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

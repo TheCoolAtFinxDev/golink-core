@@ -6,6 +6,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { hashPassword } from '../auth/password.util';
 import { AuthUser } from '../auth/auth.types';
 import { CreateUserDto, ListUsersDto, MembershipInputDto, UpdateUserDto } from './dto/users.dto';
+import { MIN_SUPER_ADMINS } from '../approvals/four-eyes';
 
 @Injectable()
 export class UsersService {
@@ -117,6 +118,7 @@ export class UsersService {
         email,
         name: dto.name.trim(),
         isActive: dto.isActive ?? true,
+        isSuperAdmin: dto.isSuperAdmin ?? false,
         passwordHash,
         memberships: dto.memberships?.length
           ? { create: await this.buildMembershipCreateData(dto.memberships) }
@@ -131,6 +133,10 @@ export class UsersService {
   async update(_actor: AuthUser, id: string, dto: UpdateUserDto) {
     const existing = await this.prisma.systemUser.findUnique({ where: { id }, select: { id: true, email: true } });
     if (!existing) throw new NotFoundException(`User ${id} not found`);
+    if (dto.isActive === false || dto.isSuperAdmin === false || dto.removePassword) await this.assertSuperAdminsRemain(id);
+    if (dto.removePassword && (dto.password || (dto as { passwordHash?: string }).passwordHash)) {
+      throw new BadRequestException('Either set a password or remove it, not both');
+    }
 
     const email = dto.email?.trim().toLowerCase();
     if (email && email !== existing.email) {
@@ -144,7 +150,10 @@ export class UsersService {
         email: email || undefined,
         name: dto.name?.trim() || undefined,
         isActive: dto.isActive,
-        passwordHash: (dto as { passwordHash?: string }).passwordHash ?? (dto.password?.trim() ? hashPassword(dto.password.trim()) : undefined),
+        isSuperAdmin: dto.isSuperAdmin,
+        passwordHash: dto.removePassword
+          ? null
+          : (dto as { passwordHash?: string }).passwordHash ?? (dto.password?.trim() ? hashPassword(dto.password.trim()) : undefined),
       },
     });
 
@@ -154,6 +163,7 @@ export class UsersService {
   async deactivate(actor: AuthUser, id: string) {
     const existing = await this.prisma.systemUser.findUnique({ where: { id }, select: { id: true } });
     if (!existing) throw new NotFoundException(`User ${id} not found`);
+    await this.assertSuperAdminsRemain(id);
 
     await this.prisma.$transaction([
       this.prisma.merchantMembership.updateMany({ where: { userId: id }, data: { isActive: false, isPrimary: false } }),
@@ -199,6 +209,23 @@ export class UsersService {
 
     await this.prisma.merchantMembership.update({ where: { id: membershipId }, data: { isActive: false, isPrimary: false } });
     return this.findOne(actor, userId);
+  }
+
+  /**
+   * Approvals deadlock with fewer than MIN_SUPER_ADMINS administrators who can sign in, and people
+   * fall back on break-glass. Refuse a change that would take a super admin out of that pool.
+   */
+  private async assertSuperAdminsRemain(changingUserId: string): Promise<void> {
+    const target = await this.prisma.systemUser.findUnique({ where: { id: changingUserId }, select: { isSuperAdmin: true, isActive: true, passwordHash: true } });
+    if (!target?.isSuperAdmin || !target.isActive || !target.passwordHash) return;
+    const others = await this.prisma.systemUser.count({
+      where: { id: { not: changingUserId }, isSuperAdmin: true, isActive: true, passwordHash: { not: null } },
+    });
+    if (others < MIN_SUPER_ADMINS) {
+      throw new ConflictException(
+        `At least ${MIN_SUPER_ADMINS} active super admins must remain — add another before removing this one`,
+      );
+    }
   }
 
   private async resolveRoleId(roleNameOrId: string): Promise<string> {

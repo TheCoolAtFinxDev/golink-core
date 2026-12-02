@@ -3,6 +3,7 @@ import type { PrismaService } from '../prisma/prisma.service';
 import type { AuthUser } from '../auth/auth.types';
 import { ApprovalsService } from './approvals.service';
 import { FourEyesActions } from './four-eyes';
+import { UsersService } from '../users/users.service';
 
 // Disposable database only — same guard as the CPS integration spec.
 const databaseUrl = process.env['CPS_TEST_DATABASE_URL'];
@@ -121,6 +122,54 @@ const user = (id: string, overrides: Partial<AuthUser> = {}): AuthUser => ({
   it('cannot approve a change to your own account', async () => {
     const res = await approvals.gate(alice, { action: FourEyesActions.USER_UPDATE, resourceType: 'SystemUser', resourceId: 'bob', payload: { passwordHash: 'scrypt:x:y' } }) as { approvalRequest: { id: string } };
     await expect(approvals.approve(bob, res.approvalRequest.id)).rejects.toThrow(/your own account/);
+  });
+
+  it('withdraws an approval when the record changed after the request — it never runs against new state', async () => {
+    const res = await approvals.gate(alice, {
+      action: FourEyesActions.USER_UPDATE, resourceType: 'SystemUser', resourceId: 'mop', payload: { n: 2, userId: 'mop', dto: { name: 'X' } },
+    }) as { approvalRequest: { id: string } };
+    await db.systemUser.update({ where: { id: 'mop' }, data: { name: 'changed meanwhile' } });
+    const out = await approvals.approve(bob, res.approvalRequest.id);
+    expect(out).toMatchObject({ status: 'CANCELLED', executedAt: null });
+    expect(out.reviewerNotes).toMatch(/changed after this request/);
+    expect(executed).toHaveLength(0);
+  });
+
+  it('runs when the record is unchanged', async () => {
+    const res = await approvals.gate(alice, {
+      action: FourEyesActions.USER_UPDATE, resourceType: 'SystemUser', resourceId: 'mop', payload: { n: 3, userId: 'mop', dto: { name: 'X' } },
+    }) as { approvalRequest: { id: string } };
+    expect(await approvals.approve(bob, res.approvalRequest.id)).toMatchObject({ status: 'APPROVED', executionResult: { done: 3 } });
+  });
+
+  describe('things break-glass can never do', () => {
+    const blocked = async (action: string, payload: Record<string, unknown>, pattern: RegExp) => {
+      approvals.registerExecutor(action, async () => ({ ran: true }));
+      const res = await approvals.gate(alice, { action, resourceType: 'SystemUser', resourceId: 'mop', payload }) as { approvalRequest: { id: string } };
+      await expect(approvals.breakGlass(alice, res.approvalRequest.id, 'nobody else around today')).rejects.toThrow(pattern);
+    };
+    it('grant or remove super admin', () => blocked(FourEyesActions.USER_UPDATE, { userId: 'mop', dto: { isSuperAdmin: true } }, /super-admin/));
+    it('create a super admin', () => blocked(FourEyesActions.USER_CREATE, { dto: { email: 'x@y', name: 'x', isSuperAdmin: true } }, /super-admin/));
+    it('grant OWNER', () => blocked(FourEyesActions.MEMBERSHIP_ADD, { userId: 'mop', dto: { organizationId: 'm1', role: 'OWNER' } }, /OWNER/));
+    it('change roles or 4-eyes flags', () => blocked(FourEyesActions.ROLE_PERMISSION_SET, { roleId: 'r', permissionId: 'p', requires4Eyes: false }, /roles and approval rules/));
+  });
+
+  it('an account cannot acknowledge the break-glass that created it', async () => {
+    approvals.registerExecutor(FourEyesActions.USER_CREATE, async () => db.systemUser.create({ data: { id: 'dave', email: 'dave@test', name: 'dave', isSuperAdmin: true } }));
+    const res = await approvals.gate(alice, { action: FourEyesActions.USER_CREATE, resourceType: 'SystemUser', payload: { dto: { email: 'dave@test', name: 'dave' } } }) as { approvalRequest: { id: string } };
+    await approvals.breakGlass(alice, res.approvalRequest.id, 'urgent cover for the night shift');
+    await expect(approvals.acknowledge(user('dave'), res.approvalRequest.id)).rejects.toThrow(/created or changed it/);
+    await expect(approvals.acknowledge(bob, res.approvalRequest.id)).resolves.toMatchObject({ acknowledgedById: 'bob' });
+  });
+
+  it('keeps at least two active super admins who can sign in', async () => {
+    const users = new UsersService(db as unknown as PrismaService);
+    await db.systemUser.updateMany({ where: { id: { in: ['alice', 'bob'] } }, data: { isSuperAdmin: true, passwordHash: 'scrypt:a:b' } });
+    await expect(users.deactivate(alice, 'bob')).rejects.toThrow(/At least 2 active super admins/);
+    await expect(users.update(alice, 'bob', { isSuperAdmin: false })).rejects.toThrow(/At least 2/);
+    await expect(users.update(alice, 'bob', { removePassword: true })).rejects.toThrow(/At least 2/);
+    await db.systemUser.create({ data: { id: 'erin', email: 'erin@test', name: 'erin', isSuperAdmin: true, passwordHash: 'scrypt:c:d' } });
+    await expect(users.update(alice, 'bob', { removePassword: true })).resolves.toMatchObject({ hasPassword: false });
   });
 
   it('masks password hashes when listing', async () => {

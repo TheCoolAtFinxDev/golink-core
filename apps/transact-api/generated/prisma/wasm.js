@@ -528,6 +528,7 @@ exports.Prisma.ApprovalRequestScalarFieldEnum = {
   executedAt: 'executedAt',
   executionResult: 'executionResult',
   executionError: 'executionError',
+  resourceVersion: 'resourceVersion',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
