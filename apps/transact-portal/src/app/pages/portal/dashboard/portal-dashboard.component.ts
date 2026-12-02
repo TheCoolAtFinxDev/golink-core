@@ -137,13 +137,16 @@ export class PortalDashboardComponent implements OnInit {
     ).length;
     const other = payments.length - this.successfulPayments - this.failedPayments - pending;
 
-    this.successRate = this.totalPayments > 0
-      ? Math.round((this.successfulPayments / this.totalPayments) * 100)
+    // Rate over finished payments only — in-flight ones are neither successes nor failures yet.
+    const finished = this.totalPayments - pending;
+    this.successRate = finished > 0
+      ? Math.round((this.successfulPayments / finished) * 100)
       : 0;
 
+    // `amount` is a Decimal in major units, serialised as a string — coerce before summing.
     this.totalVolume = payments
       .filter((p) => p.status === 'SUCCEEDED')
-      .reduce((sum, p) => sum + (p.amount ?? 0), 0);
+      .reduce((sum, p) => sum + Number(p.amount ?? 0), 0);
 
     if (payments.length > 0 && payments[0].currency) {
       this.volumeCurrency = payments[0].currency;
@@ -167,12 +170,13 @@ export class PortalDashboardComponent implements OnInit {
       .slice(0, 10);
   }
 
-  formatAmount(amount: number, currency: string): string {
+  /** `amount` is already in major units (Decimal), not minor units. */
+  formatAmount(amount: number | string, currency: string): string {
     return new Intl.NumberFormat('en-LS', {
       style: 'currency',
       currency: currency || 'LSL',
       minimumFractionDigits: 2,
-    }).format(amount / 100);
+    }).format(Number(amount));
   }
 
   statusBadgeClass(status: string): string {

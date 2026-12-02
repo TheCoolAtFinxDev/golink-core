@@ -43,6 +43,8 @@ Thumbs.db
 .env.*
 apps/**/.env
 apps/**/.env.*
+# Issued sandbox/test credentials (passwords, full API keys) — keep only prefixes in docs
+documentation/**/*credentials*.json
 
 # Logs
 error.log

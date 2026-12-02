@@ -7,6 +7,7 @@ import {
 import { randomBytes } from 'node:crypto';
 import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
+import { MerchantScope } from '../auth/merchant-scope';
 import type { CreateMerchantDto, UpdateMerchantDto } from './dto/create-merchant.dto';
 import type { CreatePspConfigDto } from './dto/create-psp-config.dto';
 import type { CreateApiClientDto } from './dto/create-api-client.dto';
@@ -21,8 +22,9 @@ export class MerchantsService {
     return this.prisma.merchant.create({ data: { name: dto.name, slug: dto.slug } });
   }
 
-  async findAll() {
-    return this.prisma.merchant.findMany({ orderBy: { createdAt: 'desc' } });
+  async findAll(scope?: MerchantScope) {
+    const where = scope === undefined ? undefined : { id: Array.isArray(scope) ? { in: scope } : scope };
+    return this.prisma.merchant.findMany({ where, orderBy: { createdAt: 'desc' } });
   }
 
   async findOne(id: string) {

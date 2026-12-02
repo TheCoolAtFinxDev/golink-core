@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import { PrismaService } from '../../prisma/prisma.service';
+import { MerchantScope, merchantWhere } from '../../auth/merchant-scope';
 import { businessDate } from '../../common/time.util';
 import {
   CpsBatchStatus,
@@ -21,6 +22,9 @@ import { CpsSftpService } from './cps-sftp.service';
 /** Filename sequence is 3 digits (…I001…I999) and must be unique per profile per business day. */
 const MAX_DAILY_SEQUENCE = 999;
 
+/** How far back generation looks for an already-filed identical payment. */
+export const DUPLICATE_LOOKBACK_DAYS = 14;
+
 export interface GenerateBatchOptions {
   merchantId: string;
   /** YYYYMMDD or YYYY-MM-DD. Defaults to today. Nedbank only processes files whose action date is
@@ -29,6 +33,9 @@ export interface GenerateBatchOptions {
   actionDate?: string;
   /** Upload to SPEG after generating. Defaults to true. Refused when actionDate isn't today. */
   upload?: boolean;
+  /** Release items even though they match another item in this file or one already sent in the
+   *  last DUPLICATE_LOOKBACK_DAYS. Admin-only override for genuine repeat payments. */
+  allowDuplicates?: boolean;
   /** Who/what triggered it — recorded in logs. */
   triggeredBy?: string;
 }
@@ -66,9 +73,9 @@ export class CpsBatchGenerationService {
   // Queue
   // ---------------------------------------------------------------------------
 
-  async listQueue(merchantId?: string) {
+  async listQueue(merchantId?: MerchantScope) {
     const items = await this.prisma.cpsTransaction.findMany({
-      where: { status: CpsTransactionStatus.QUEUED, ...(merchantId ? { merchantId } : {}) },
+      where: { status: CpsTransactionStatus.QUEUED, ...merchantWhere(merchantId) },
       orderBy: [{ actionDate: 'asc' }, { createdAt: 'asc' }],
       take: 1000,
       include: { paymentExecutions: { select: { paymentInstructionId: true }, take: 1 } },
@@ -81,6 +88,43 @@ export class CpsBatchGenerationService {
       merchantName: item.merchantId ? nameById.get(item.merchantId) ?? null : null,
       paymentId: paymentExecutions[0]?.paymentInstructionId ?? item.internalReference,
     }));
+  }
+
+  /** Queued items that would pay the same beneficiary the same amount under the same reference as
+   *  another item in this file, or as an item already filed (not failed/rejected) recently.
+   *  Intake is idempotent per payment instruction; this catches the same payout submitted twice
+   *  as two instructions — which Nedbank would otherwise pay twice. */
+  private async findDuplicates(
+    tx: Prisma.TransactionClient,
+    merchantId: string,
+    queued: Array<{ id: string; transactionType: CpsTransactionType; destinationBranchCode: string; destinationAccount: string; amount: Prisma.Decimal; narrative: string | null; batchId?: string | null }>,
+  ): Promise<Array<{ cpsTransactionId: string; duplicateOf: string; inBatch: string | null }>> {
+    const key = (t: (typeof queued)[number]) =>
+      [t.transactionType, t.destinationBranchCode, t.destinationAccount, t.amount.toFixed(2), (t.narrative ?? '').trim().toUpperCase()].join('|');
+
+    const since = new Date(Date.now() - DUPLICATE_LOOKBACK_DAYS * 86_400_000);
+    const filed = await tx.cpsTransaction.findMany({
+      where: {
+        merchantId,
+        batchId: { not: null },
+        destinationAccount: { in: [...new Set(queued.map((t) => t.destinationAccount))] },
+        status: { notIn: [CpsTransactionStatus.REJECTED, CpsTransactionStatus.FAILED, CpsTransactionStatus.UNPAID] },
+        batch: { createdAt: { gte: since } },
+      },
+      include: { batch: { select: { fileName: true } } },
+    });
+
+    const seen = new Map<string, { id: string; fileName: string | null }>();
+    for (const t of filed) seen.set(key(t), { id: t.id, fileName: t.batch?.fileName ?? null });
+
+    const duplicates: Array<{ cpsTransactionId: string; duplicateOf: string; inBatch: string | null }> = [];
+    for (const t of queued) {
+      const k = key(t);
+      const prior = seen.get(k);
+      if (prior) duplicates.push({ cpsTransactionId: t.id, duplicateOf: prior.id, inBatch: prior.fileName });
+      else seen.set(k, { id: t.id, fileName: null });
+    }
+    return duplicates;
   }
 
   /** Merchants with QUEUED items due on or before the date — what the scheduled run picks up. */
@@ -129,6 +173,19 @@ export class CpsBatchGenerationService {
       });
       if (queued.length === 0) {
         throw new UnprocessableEntityException(`No queued CPS items due on or before ${actionDate} for this merchant`);
+      }
+
+      if (!options.allowDuplicates) {
+        const duplicates = await this.findDuplicates(tx, options.merchantId, queued);
+        if (duplicates.length > 0) {
+          throw new ConflictException({
+            message:
+              `${duplicates.length} queued CPS item(s) duplicate a payment in this file or one sent in the last ` +
+              `${DUPLICATE_LOOKBACK_DAYS} days (same type, branch, account, amount and reference). Nothing was generated. ` +
+              'Cancel the duplicates, or regenerate with allowDuplicates if they are genuine repeat payments.',
+            duplicates,
+          });
+        }
       }
 
       const sequenceNo = await this.allocateSequence(tx, config, actionDate, remoteNames);

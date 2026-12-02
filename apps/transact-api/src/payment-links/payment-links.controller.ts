@@ -8,6 +8,7 @@ import {
   Param,
   Post,
   Query,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiParam, ApiProperty, ApiPropertyOptional, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
@@ -23,6 +24,8 @@ import {
 import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
 import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
+import { AuthUser } from '../auth/auth.types';
+import { assertMerchantAccess, merchantScope } from '../auth/merchant-scope';
 import { PermissionCodes } from '../auth/permissions.constants';
 import { PaymentLinksService } from './payment-links.service';
 
@@ -78,8 +81,8 @@ export class PaymentLinksController {
   @ApiOperation({ summary: 'List payment links', description: 'Returns all payment links, optionally filtered by merchant.' })
   @ApiQuery({ name: 'merchantId', required: false, description: 'Filter by merchant UUID' })
   @ApiResponse({ status: 200, description: 'Array of payment link records' })
-  findAll(@Query('merchantId') merchantId?: string) {
-    return this.service.findAll(merchantId);
+  findAll(@Req() req: { user: AuthUser }, @Query('merchantId') merchantId?: string) {
+    return this.service.findAll(merchantScope(req.user, merchantId));
   }
 
   @Get(':id')
@@ -88,8 +91,15 @@ export class PaymentLinksController {
   @ApiParam({ name: 'id', description: 'Payment link UUID' })
   @ApiResponse({ status: 200, description: 'Payment link record' })
   @ApiResponse({ status: 404, description: 'Not found' })
-  findOne(@Param('id') id: string) {
-    return this.service.findOne(id);
+  findOne(@Param('id') id: string, @Req() req: { user: AuthUser }) {
+    return this.inScope(req.user, id);
+  }
+
+  /** Loads the link and 404s if its merchant is outside the caller's scope. */
+  private async inScope(user: AuthUser, id: string) {
+    const link = await this.service.findOne(id);
+    assertMerchantAccess(user, link.merchantId);
+    return link;
   }
 
   @Post()
@@ -113,7 +123,8 @@ Set \`maxUses: 1\` for one-time use links (e.g. single invoice). Omit for reusab
   @ApiOperation({ summary: 'Cancel a payment link', description: 'Deactivates the link — the public URL returns 404 immediately. Payments already collected are unaffected.' })
   @ApiParam({ name: 'id', description: 'Payment link UUID' })
   @ApiResponse({ status: 200, description: 'Link cancelled' })
-  cancel(@Param('id') id: string) {
+  async cancel(@Param('id') id: string, @Req() req: { user: AuthUser }) {
+    await this.inScope(req.user, id);
     return this.service.cancel(id);
   }
 
@@ -123,7 +134,8 @@ Set \`maxUses: 1\` for one-time use links (e.g. single invoice). Omit for reusab
   @ApiOperation({ summary: 'Send payment link notification', description: 'Sends the payment link URL to the recipient via the specified channels. Requires \`recipientPhone\` / \`recipientEmail\` to be set on the link.' })
   @ApiParam({ name: 'id', description: 'Payment link UUID' })
   @ApiResponse({ status: 200, description: 'Notification dispatched' })
-  notify(@Param('id') id: string, @Body() dto: NotifyPaymentLinkDto) {
+  async notify(@Param('id') id: string, @Body() dto: NotifyPaymentLinkDto, @Req() req: { user: AuthUser }) {
+    await this.inScope(req.user, id);
     return this.service.notify(id, dto.channels);
   }
 }

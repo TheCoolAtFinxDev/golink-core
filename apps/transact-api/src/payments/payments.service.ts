@@ -9,6 +9,7 @@ import {
 import { randomBytes } from 'node:crypto';
 import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
+import { MerchantScope, merchantWhere } from '../auth/merchant-scope';
 import { PspRegistryService } from '../psp/psp-registry.service';
 import { RedisPublisherService } from '../events/redis-publisher.service';
 import { WebhooksService } from '../webhooks/webhooks.service';
@@ -429,7 +430,7 @@ export class PaymentsService {
   }
 
   async findAllAdmin(opts: {
-    merchantId?: string;
+    merchantId?: MerchantScope;
     status?: string;
     from?: string;
     to?: string;
@@ -440,7 +441,7 @@ export class PaymentsService {
     const { merchantId, status, from, to, rail, limit = 100, offset = 0 } = opts;
     return this.prisma.paymentInstruction.findMany({
       where: {
-        ...(merchantId ? { merchantId } : {}),
+        ...merchantWhere(merchantId),
         ...(status ? { status: status as never } : {}),
         ...(rail ? { rail: rail as never } : {}),
         ...(from || to

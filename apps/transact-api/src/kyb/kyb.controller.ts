@@ -5,6 +5,7 @@ import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
 import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
 import { PermissionCodes } from '../auth/permissions.constants';
+import { MerchantParam } from '../auth/merchant-scope';
 import { StartKybDto, SubmitKybDocumentDto } from './dto/start-kyb.dto';
 import { KybService } from './kyb.service';
 
@@ -30,6 +31,7 @@ const DocumentTypeEnum = Object.fromEntries(DOCUMENT_TYPES.map((t) => [t, t]));
 @ApiTags('Merchants (Admin)')
 @ApiBearerAuth()
 @UseGuards(AdminJwtGuard, PermissionGuard)
+@MerchantParam('id')
 @Controller('merchants/:id/kyb')
 export class KybController {
   constructor(private readonly kyb: KybService) {}

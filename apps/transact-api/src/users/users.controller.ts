@@ -5,6 +5,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
 import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
+import { PlatformOnly } from '../auth/merchant-scope';
 import { PermissionCodes } from '../auth/permissions.constants';
 import { AuthUser } from '../auth/auth.types';
 import { UsersService } from './users.service';
@@ -13,6 +14,7 @@ import { CreateUserDto, ListUsersDto, MembershipInputDto, UpdateUserDto } from '
 @ApiTags('Users')
 @ApiBearerAuth()
 @UseGuards(AdminJwtGuard, PermissionGuard)
+@PlatformOnly()
 @Controller('users')
 export class UsersController {
   constructor(private readonly users: UsersService) {}

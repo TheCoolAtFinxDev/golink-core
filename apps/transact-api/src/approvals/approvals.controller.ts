@@ -6,6 +6,7 @@ import { IsOptional, IsString } from 'class-validator';
 import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
 import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
+import { PlatformOnly } from '../auth/merchant-scope';
 import { PermissionCodes } from '../auth/permissions.constants';
 import { AuthUser } from '../auth/auth.types';
 import { ApprovalsService } from './approvals.service';
@@ -31,11 +32,12 @@ export class ApprovalsController {
   @Get(':id')
   @RequirePermission(PermissionCodes.APPROVALS_READ)
   @ApiOperation({ summary: 'Get an approval request' })
-  findOne(@Param('id') id: string) {
-    return this.approvals.findOne(id);
+  findOne(@Req() req: { user: AuthUser }, @Param('id') id: string) {
+    return this.approvals.findOneFor(req.user, id);
   }
 
   @Post(':id/approve')
+  @PlatformOnly()
   @RequirePermission(PermissionCodes.APPROVALS_REVIEW)
   @ApiOperation({ summary: 'Approve a pending request (must not be the requester)' })
   approve(@Req() req: { user: AuthUser }, @Param('id') id: string, @Body() dto: ReviewDto) {
@@ -43,6 +45,7 @@ export class ApprovalsController {
   }
 
   @Post(':id/reject')
+  @PlatformOnly()
   @RequirePermission(PermissionCodes.APPROVALS_REVIEW)
   @ApiOperation({ summary: 'Reject a pending request' })
   reject(@Req() req: { user: AuthUser }, @Param('id') id: string, @Body() dto: ReviewDto) {

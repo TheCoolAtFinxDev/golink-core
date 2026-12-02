@@ -152,6 +152,43 @@ const CUSTOMERS = [
     await expect(generation().discard(second.batchId)).rejects.toThrow(/never uploaded/);
   });
 
+  it('refuses a file that would pay the same beneficiary twice — same file or a recently sent one', async () => {
+    await queuePayment(0);
+    await queuePayment(1);
+    const first = await generation().generate({ merchantId: 'batlokoa' });
+    expect(first.status).toBe('SENT');
+
+    // The same payout submitted again as a new instruction (different idempotency key).
+    const again = await queuePayment(0);
+    await expect(generation().generate({ merchantId: 'batlokoa' })).rejects.toMatchObject({
+      response: { duplicates: [{ cpsTransactionId: again.result.cpsTransactionId, inBatch: first.fileName }] },
+    });
+    expect(await db.cpsBatch.count()).toBe(1); // nothing generated, sequence not consumed
+    expect(sftp.sendOutboundFile).toHaveBeenCalledTimes(1);
+
+    // Two identical items queued together are caught within the file too.
+    await queuePayment(2);
+    await queuePayment(2);
+    await expect(generation().generate({ merchantId: 'batlokoa' })).rejects.toThrow(/duplicate/);
+  });
+
+  it('allows a flagged duplicate when an administrator overrides it', async () => {
+    await queuePayment(0);
+    await generation().generate({ merchantId: 'batlokoa' });
+    await queuePayment(0);
+    const second = await generation().generate({ merchantId: 'batlokoa', allowDuplicates: true });
+    expect(second).toMatchObject({ totalTransactions: 1, status: 'SENT' });
+  });
+
+  it('does not treat a rejected earlier item as a duplicate', async () => {
+    const a = await queuePayment(0);
+    const gen = await generation().generate({ merchantId: 'batlokoa' });
+    await db.cpsTransaction.update({ where: { id: a.result.cpsTransactionId }, data: { status: 'REJECTED' } });
+    await queuePayment(0);
+    await expect(generation().generate({ merchantId: 'batlokoa' })).resolves.toMatchObject({ totalTransactions: 1 });
+    expect(gen.fileName).toBeDefined();
+  });
+
   it('applies a Nedbank ACK: accepted collection stays in flight, rejected one fails the payment', async () => {
     const a = await queuePayment(0);
     const b = await queuePayment(1);

@@ -119,9 +119,9 @@ export class WebhooksService {
   // Support view (staff, cross-merchant)
   // ---------------------------------------------------------------------------
 
-  listEventsForSupport(opts: { merchantId?: string; status?: WebhookDeliveryStatus; page?: number; pageSize?: number }) {
+  listEventsForSupport(opts: { merchantId?: string | string[]; status?: WebhookDeliveryStatus; page?: number; pageSize?: number }) {
     return this.pageEvents(
-      { status: opts.status, ...(opts.merchantId ? { endpoint: { merchantId: opts.merchantId } } : {}) },
+      { status: opts.status, ...(opts.merchantId !== undefined ? { endpoint: { merchantId: Array.isArray(opts.merchantId) ? { in: opts.merchantId } : opts.merchantId } } : {}) },
       opts,
       true,
     );

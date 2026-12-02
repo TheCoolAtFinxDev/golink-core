@@ -2,6 +2,7 @@ import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/commo
 import { ApprovalStatus } from '../../generated/prisma';
 import { PrismaService } from '../prisma/prisma.service';
 import { AuthUser } from '../auth/auth.types';
+import { isPlatformUser } from '../auth/merchant-scope';
 
 export interface CreateApprovalDto {
   action: string;
@@ -36,7 +37,11 @@ export class ApprovalsService {
   }
 
   async findAll(actor: AuthUser, status?: string) {
-    const where = status ? { status: status as ApprovalStatus } : undefined;
+    // Scoped users see only the requests they raised; reviewing is platform-only (see controller).
+    const where = {
+      ...(status ? { status: status as ApprovalStatus } : {}),
+      ...(isPlatformUser(actor) ? {} : { requesterId: actor.id }),
+    };
     return this.prisma.approvalRequest.findMany({
       where,
       orderBy: { createdAt: 'desc' },
@@ -50,8 +55,19 @@ export class ApprovalsService {
     return req;
   }
 
+  async findOneFor(actor: AuthUser, id: string) {
+    const req = await this.findOne(id);
+    if (!isPlatformUser(actor) && req.requesterId !== actor.id) {
+      throw new NotFoundException(`Approval request ${id} not found`);
+    }
+    return req;
+  }
+
   async approve(actor: AuthUser, id: string, notes?: string) {
     const req = await this.findOne(id);
+    if (!isPlatformUser(actor)) {
+      throw new ForbiddenException('Only platform administrators can review approval requests');
+    }
 
     if (req.status !== ApprovalStatus.PENDING) {
       throw new ForbiddenException('Request is not pending');
@@ -108,6 +124,9 @@ export class ApprovalsService {
 
   async reject(actor: AuthUser, id: string, notes?: string) {
     const req = await this.findOne(id);
+    if (!isPlatformUser(actor)) {
+      throw new ForbiddenException('Only platform administrators can review approval requests');
+    }
 
     if (req.status !== ApprovalStatus.PENDING) {
       throw new ForbiddenException('Request is not pending');

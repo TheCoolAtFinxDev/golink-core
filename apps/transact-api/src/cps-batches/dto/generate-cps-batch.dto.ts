@@ -13,6 +13,13 @@ export class GenerateCpsBatchDto {
   @ApiPropertyOptional({ description: 'Upload to SPEG after generating (default true). Only allowed when actionDate is today.', default: true })
   @IsOptional() @IsBoolean()
   upload?: boolean;
+
+  @ApiPropertyOptional({
+    description: 'Release items even if they duplicate another item in the file or one sent in the last 14 days (same type, branch, account, amount, reference). Use only for genuine repeat payments.',
+    default: false,
+  })
+  @IsOptional() @IsBoolean()
+  allowDuplicates?: boolean;
 }
 
 export class DiscardCpsBatchDto {

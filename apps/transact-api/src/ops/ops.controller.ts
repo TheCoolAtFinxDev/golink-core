@@ -4,6 +4,7 @@ import type { Response } from 'express';
 import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
 import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
+import { PlatformOnly } from '../auth/merchant-scope';
 import { PermissionCodes } from '../auth/permissions.constants';
 import { OpsSummaryService } from './ops-summary.service';
 import { ReadinessService } from './readiness.service';
@@ -35,6 +36,7 @@ export class HealthController {
 @ApiTags('Ops (Admin)')
 @ApiBearerAuth()
 @UseGuards(AdminJwtGuard, PermissionGuard)
+@PlatformOnly()
 @Controller('admin/ops')
 export class OpsController {
   constructor(

@@ -4,6 +4,7 @@ import { IsBoolean, IsOptional } from 'class-validator';
 import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
 import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
+import { PlatformOnly } from '../auth/merchant-scope';
 import { PermissionCodes } from '../auth/permissions.constants';
 import { PayoutsService } from './payouts.service';
 
@@ -20,6 +21,7 @@ class TriggerPayoutRunDto {
 @ApiTags('Payouts (Admin)')
 @ApiBearerAuth()
 @UseGuards(AdminJwtGuard, PermissionGuard)
+@PlatformOnly()
 @Controller('admin/payouts')
 export class PayoutsController {
   constructor(private readonly payoutsService: PayoutsService) {}

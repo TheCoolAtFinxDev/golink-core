@@ -18,6 +18,7 @@ describe('Payment HTTP boundaries', () => {
   const payments = {
     reconciliationQueue: jest.fn().mockResolvedValue([]),
     reconcile: jest.fn().mockResolvedValue({ status: 'PROCESSING' }),
+    findOneAdmin: jest.fn(async (id: string) => ({ id, merchantId: id === 'foreign' ? 'other-merchant' : 'merchant' })),
     handlePspCallback: jest.fn(async (rail: string, _body: unknown, merchant: unknown, credential: unknown) => {
       authenticateCallback(rail, merchant, credential);
       return { accepted: true };
@@ -33,8 +34,13 @@ describe('Payment HTTP boundaries', () => {
       canActivate(context: ExecutionContext) {
         const req = context.switchToHttp().getRequest();
         const role = req.headers['x-test-role'];
-        if (!['viewer', 'operator'].includes(role)) return false;
-        req.user = { id: 'operator-id', isSuperAdmin: false, permissions: role === 'operator' ? ['payments.read', 'payments.reconcile'] : ['payments.read'] };
+        if (!['viewer', 'operator', 'platform'].includes(role)) return false;
+        req.user = {
+          id: 'operator-id',
+          isSuperAdmin: role === 'platform',
+          permissions: role === 'operator' ? ['payments.read', 'payments.reconcile'] : ['payments.read'],
+          merchantIds: ['merchant'],
+        };
         return true;
       },
     }).compile();
@@ -59,8 +65,16 @@ describe('Payment HTTP boundaries', () => {
     expect((await call('/admin/payments/id/reconcile', 'POST', { 'x-test-role': 'operator' })).status).toBe(200);
     expect(payments.reconcile).toHaveBeenCalledWith('id', 'operator-id');
   });
+  it("hides another merchant's payment from a scoped operator", async () => {
+    expect((await call('/admin/payments/foreign/reconcile', 'POST', { 'x-test-role': 'operator' })).status).toBe(404);
+    expect((await call('/admin/payments/foreign', 'GET', { 'x-test-role': 'operator' })).status).toBe(404);
+    expect(payments.reconcile).not.toHaveBeenCalled();
+  });
+  it('keeps the cross-merchant reconciliation queue platform-only', async () => {
+    expect((await call('/admin/payments/reconciliation', 'GET', { 'x-test-role': 'operator' })).status).toBe(403);
+  });
   it('routes the queue ahead of the payment detail route', async () => {
-    const response = await call('/admin/payments/reconciliation?limit=20&offset=10', 'GET', { 'x-test-role': 'viewer' });
+    const response = await call('/admin/payments/reconciliation?limit=20&offset=10', 'GET', { 'x-test-role': 'platform' });
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual([]);
     expect(payments.reconciliationQueue).toHaveBeenCalledWith(20, 10);

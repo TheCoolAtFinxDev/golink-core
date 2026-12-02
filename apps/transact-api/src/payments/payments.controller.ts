@@ -62,6 +62,7 @@ import type { ApiClientContext } from '../auth/api-key.guard';
 import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
 import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
+import { PlatformOnly, assertMerchantAccess, merchantScope } from '../auth/merchant-scope';
 import { PermissionCodes } from '../auth/permissions.constants';
 import type { AuthUser } from '../auth/auth.types';
 import { ApprovalsService } from '../approvals/approvals.service';
@@ -318,6 +319,7 @@ export class AdminPaymentsController {
   @ApiQuery({ name: 'limit', required: false, description: 'Max results (default 100, max 500)' })
   @ApiQuery({ name: 'offset', required: false })
   findAll(
+    @Req() req: { user: AuthUser },
     @Query('merchantId') merchantId?: string,
     @Query('status') status?: string,
     @Query('rail') rail?: string,
@@ -327,7 +329,7 @@ export class AdminPaymentsController {
     @Query('offset') offset?: string,
   ) {
     return this.paymentsService.findAllAdmin({
-      merchantId,
+      merchantId: merchantScope(req.user, merchantId),
       status,
       rail,
       from,
@@ -338,6 +340,7 @@ export class AdminPaymentsController {
   }
 
   @Get('reconciliation')
+  @PlatformOnly()
   @RequirePermission(PermissionCodes.PAYMENTS_READ)
   @ApiOperation({ summary: 'List unresolved attempted payments, oldest first' })
   reconciliationQueue(@Query('limit') limit?: string, @Query('offset') offset?: string) {
@@ -348,15 +351,23 @@ export class AdminPaymentsController {
   @RequirePermission(PermissionCodes.PAYMENTS_RECONCILE)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Query provider status without re-executing a payment' })
-  reconcile(@Param('id') id: string, @Req() req: { user: AuthUser }) {
+  async reconcile(@Param('id') id: string, @Req() req: { user: AuthUser }) {
+    await this.inScope(req.user, id);
     return this.paymentsService.reconcile(id, req.user.id);
   }
 
   @Get(':id')
   @RequirePermission(PermissionCodes.PAYMENTS_READ)
   @ApiOperation({ summary: 'Get a payment (admin)' })
-  findOne(@Param('id') id: string) {
-    return this.paymentsService.findOneAdmin(id);
+  async findOne(@Param('id') id: string, @Req() req: { user: AuthUser }) {
+    return this.inScope(req.user, id);
+  }
+
+  /** Loads the payment and 404s if its merchant is outside the caller's scope. */
+  private async inScope(user: AuthUser, id: string) {
+    const payment = await this.paymentsService.findOneAdmin(id);
+    assertMerchantAccess(user, payment.merchantId);
+    return payment;
   }
 
   @Post(':id/cancel')
@@ -368,6 +379,7 @@ export class AdminPaymentsController {
     @Body() dto: AdminPaymentActionDto,
     @Req() req: { user: AuthUser },
   ) {
+    await this.inScope(req.user, id);
     if (req.user.permissionsRequiring4Eyes.includes(PermissionCodes.PAYMENTS_CANCEL)) {
       const approval = await this.approvals.create(req.user, {
         action: 'payments.cancel',
@@ -390,6 +402,7 @@ export class AdminPaymentsController {
     @Body() dto: AdminPaymentActionDto,
     @Req() req: { user: AuthUser },
   ) {
+    await this.inScope(req.user, id);
     const approval = await this.approvals.create(req.user, {
       action: 'payments.refund',
       resourceType: 'PaymentInstruction',
@@ -404,7 +417,8 @@ export class AdminPaymentsController {
   @RequirePermission(PermissionCodes.PAYMENTS_RETRY)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Re-execution blocked until provider reconciliation is established' })
-  retry(@Param('id') id: string) {
+  async retry(@Param('id') id: string, @Req() req: { user: AuthUser }) {
+    await this.inScope(req.user, id);
     return this.paymentsService.retry(id);
   }
 

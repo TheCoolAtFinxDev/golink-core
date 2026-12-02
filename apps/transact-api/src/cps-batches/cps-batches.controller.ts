@@ -7,6 +7,8 @@ import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
 import { PermissionCodes } from '../auth/permissions.constants';
 import { CpsBatchesService } from './cps-batches.service';
+import { AuthUser } from '../auth/auth.types';
+import { PlatformOnly, assertMerchantAccess, merchantScope } from '../auth/merchant-scope';
 
 @ApiTags('CPS Batches (Admin)')
 @ApiBearerAuth()
@@ -18,11 +20,12 @@ export class CpsBatchesController {
   @Get()
   @RequirePermission(PermissionCodes.CPS_BATCHES_READ)
   @ApiOperation({ summary: 'List CPS batches' })
-  findAll(@Query('merchantId') merchantId?: string) {
-    return this.service.findAll(merchantId);
+  findAll(@Req() req: { user: AuthUser }, @Query('merchantId') merchantId?: string) {
+    return this.service.findAll(merchantScope(req.user, merchantId));
   }
 
   @Get('quarantine')
+  @PlatformOnly()
   @RequirePermission(PermissionCodes.CPS_BATCHES_READ)
   @ApiOperation({ summary: 'List inbound response files quarantined for review (uncorrelated/malformed records, unbalanced trailers)' })
   findQuarantined() {
@@ -32,11 +35,12 @@ export class CpsBatchesController {
   @Get('queue')
   @RequirePermission(PermissionCodes.CPS_BATCHES_READ)
   @ApiOperation({ summary: 'List queued EFT (CPS) items waiting to be put into a file' })
-  queue(@Query('merchantId') merchantId?: string) {
-    return this.service.listQueue(merchantId);
+  queue(@Req() req: { user: AuthUser }, @Query('merchantId') merchantId?: string) {
+    return this.service.listQueue(merchantScope(req.user, merchantId));
   }
 
   @Post('generate')
+  @PlatformOnly()
   @RequirePermission(PermissionCodes.CPS_BATCHES_MANAGE)
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({
@@ -48,6 +52,7 @@ export class CpsBatchesController {
   }
 
   @Post(':id/submit')
+  @PlatformOnly()
   @RequirePermission(PermissionCodes.CPS_BATCHES_MANAGE)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Upload an already-generated (FILE_GENERATED) batch to SPEG — e.g. after a failed upload' })
@@ -56,6 +61,7 @@ export class CpsBatchesController {
   }
 
   @Post(':id/discard')
+  @PlatformOnly()
   @RequirePermission(PermissionCodes.CPS_BATCHES_MANAGE)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Discard a batch that was never uploaded and put its items back in the queue (e.g. to regenerate for a new date)' })
@@ -67,7 +73,8 @@ export class CpsBatchesController {
   @RequirePermission(PermissionCodes.CPS_BATCHES_READ)
   @Header('Content-Type', 'application/octet-stream')
   @ApiOperation({ summary: 'Download the exact CPS input file generated for a batch' })
-  async downloadFile(@Param('id') id: string, @Res() res: Response) {
+  async downloadFile(@Param('id') id: string, @Req() req: { user: AuthUser }, @Res() res: Response) {
+    assertMerchantAccess(req.user, (await this.service.findOne(id)).merchantId);
     const file = await this.service.getFile(id);
     res.setHeader('Content-Disposition', `attachment; filename="${file.fileName}"`);
     res.send(Buffer.from(file.content, 'utf8'));
@@ -76,18 +83,23 @@ export class CpsBatchesController {
   @Get('transactions/:transactionId')
   @RequirePermission(PermissionCodes.CPS_BATCHES_READ)
   @ApiOperation({ summary: 'Get a CPS transaction with its status history and reconciliation data' })
-  findTransaction(@Param('transactionId') transactionId: string) {
-    return this.service.findTransaction(transactionId);
+  async findTransaction(@Param('transactionId') transactionId: string, @Req() req: { user: AuthUser }) {
+    const transaction = await this.service.findTransaction(transactionId);
+    assertMerchantAccess(req.user, transaction.merchantId ?? transaction.batch?.merchantId);
+    return transaction;
   }
 
   @Get(':id')
   @RequirePermission(PermissionCodes.CPS_BATCHES_READ)
   @ApiOperation({ summary: 'Get a CPS batch with its transactions and file logs' })
-  findOne(@Param('id') id: string) {
-    return this.service.findOne(id);
+  async findOne(@Param('id') id: string, @Req() req: { user: AuthUser }) {
+    const batch = await this.service.findOne(id);
+    assertMerchantAccess(req.user, batch.merchantId);
+    return batch;
   }
 
   @Post('files/:fileLogId/reprocess')
+  @PlatformOnly()
   @RequirePermission(PermissionCodes.CPS_BATCHES_MANAGE)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Reprocess a previously received inbound response file from its local archive (idempotent — transactions whose outcome has not changed will not re-fire events/webhooks)' })

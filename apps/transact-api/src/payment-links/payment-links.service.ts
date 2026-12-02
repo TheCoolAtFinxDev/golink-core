@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { MerchantScope, merchantWhere } from '../auth/merchant-scope';
 
 function generateShortCode(length = 8): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
@@ -24,9 +25,9 @@ export interface CreatePaymentLinkDto {
 export class PaymentLinksService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findAll(merchantId?: string) {
+  async findAll(merchantId?: MerchantScope) {
     return this.prisma.paymentLink.findMany({
-      where: merchantId ? { merchantId } : undefined,
+      where: merchantWhere(merchantId),
       orderBy: { createdAt: 'desc' },
       take: 200,
     });

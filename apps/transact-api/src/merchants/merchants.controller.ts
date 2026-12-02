@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Delete,
+  ForbiddenException,
   Get,
   HttpCode,
   HttpStatus,
@@ -18,6 +19,7 @@ import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
 import { PermissionCodes } from '../auth/permissions.constants';
 import { AuthUser } from '../auth/auth.types';
+import { MerchantParam, PlatformOnly, isPlatformUser, merchantScope } from '../auth/merchant-scope';
 import { ApprovalsService } from '../approvals/approvals.service';
 import { MerchantsService } from './merchants.service';
 import { CreateMerchantDto, UpdateMerchantDto } from './dto/create-merchant.dto';
@@ -31,6 +33,7 @@ class SuspendMerchantDto {
 @ApiTags('Merchants (Admin)')
 @ApiBearerAuth()
 @UseGuards(AdminJwtGuard, PermissionGuard)
+@MerchantParam('id')
 @Controller('merchants')
 export class MerchantsController {
   constructor(
@@ -39,6 +42,7 @@ export class MerchantsController {
   ) {}
 
   @Post()
+  @PlatformOnly()
   @RequirePermission(PermissionCodes.MERCHANTS_CREATE)
   @ApiOperation({ summary: 'Create a merchant' })
   create(@Body() dto: CreateMerchantDto) {
@@ -48,8 +52,8 @@ export class MerchantsController {
   @Get()
   @RequirePermission(PermissionCodes.MERCHANTS_READ)
   @ApiOperation({ summary: 'List merchants' })
-  findAll() {
-    return this.merchantsService.findAll();
+  findAll(@Req() req: { user: AuthUser }) {
+    return this.merchantsService.findAll(merchantScope(req.user));
   }
 
   @Get(':id')
@@ -62,11 +66,16 @@ export class MerchantsController {
   @Patch(':id')
   @RequirePermission(PermissionCodes.MERCHANTS_UPDATE)
   @ApiOperation({ summary: 'Update a merchant' })
-  update(@Param('id') id: string, @Body() dto: UpdateMerchantDto) {
+  update(@Param('id') id: string, @Body() dto: UpdateMerchantDto, @Req() req: { user: AuthUser }) {
+    // Status changes go through suspend/unsuspend (4-eyes), never a plain PATCH from a scoped user.
+    if (dto.status !== undefined && !isPlatformUser(req.user)) {
+      throw new ForbiddenException('Use suspend/unsuspend to change merchant status');
+    }
     return this.merchantsService.update(id, dto);
   }
 
   @Post(':id/suspend')
+  @PlatformOnly()
   @RequirePermission(PermissionCodes.MERCHANTS_SUSPEND)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Suspend a merchant (may require 4-eyes approval)' })
@@ -89,6 +98,7 @@ export class MerchantsController {
   }
 
   @Post(':id/unsuspend')
+  @PlatformOnly()
   @RequirePermission(PermissionCodes.MERCHANTS_SUSPEND)
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Reactivate a suspended merchant (may require 4-eyes approval)' })
@@ -111,6 +121,7 @@ export class MerchantsController {
   }
 
   @Post(':id/psp-configs')
+  @PlatformOnly()
   @RequirePermission(PermissionCodes.MERCHANTS_PSP_MANAGE)
   @ApiOperation({ summary: 'Add or update a PSP config (may require 4-eyes approval)' })
   async addPspConfig(

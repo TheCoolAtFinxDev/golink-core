@@ -2,7 +2,19 @@ import { ConflictException, ForbiddenException, Injectable, NotFoundException, U
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '../prisma/prisma.service';
 import { hashPassword, verifyPassword } from '../auth/password.util';
-import { BuiltInRoles, FourEyesDefaults, PermissionDefinitions } from '../auth/permissions.constants';
+import { BuiltInRoles, FourEyesDefaults, PermissionCodes, PermissionDefinitions } from '../auth/permissions.constants';
+
+/** Portal modules only platform administrators (super admins) see. */
+const PLATFORM_MODULES = ['users', 'roles'] as const;
+/** Modules a merchant-scoped user sees, each gated on the permission that backs its page. */
+const MERCHANT_MODULES: Array<{ module: string; permission?: string }> = [
+  { module: 'dashboard' },
+  { module: 'merchants', permission: PermissionCodes.MERCHANTS_READ },
+  { module: 'payments', permission: PermissionCodes.PAYMENTS_READ },
+  { module: 'payment-links', permission: PermissionCodes.PAYMENT_LINKS_READ },
+  { module: 'cps-batches', permission: PermissionCodes.CPS_BATCHES_READ },
+  { module: 'approvals', permission: PermissionCodes.APPROVALS_READ },
+];
 
 @Injectable()
 export class AdminAuthService {
@@ -14,6 +26,15 @@ export class AdminAuthService {
   async login(email: string, password: string) {
     const user = await this.prisma.systemUser.findUnique({
       where: { email: email.toLowerCase().trim() },
+      include: {
+        memberships: {
+          where: { isActive: true },
+          include: {
+            merchant: { select: { id: true, name: true, slug: true } },
+            role: { include: { permissionGrants: { include: { permission: { select: { code: true, isActive: true } } } } } },
+          },
+        },
+      },
     });
     if (!user || !user.isActive) throw new UnauthorizedException('Invalid credentials');
 
@@ -30,10 +51,47 @@ export class AdminAuthService {
         email: user.email,
         name: user.name,
         isSuperAdmin: user.isSuperAdmin,
+        ...this.portalAccess(user),
+      },
+    };
+  }
+
+  /** What the portal may show. Display only — the API enforces the same rules per request
+   *  (PermissionGuard + merchant scope), so a tampered sessionStorage gains nothing. */
+  private portalAccess(user: {
+    isSuperAdmin: boolean;
+    memberships: Array<{
+      isPrimary: boolean;
+      merchant: { id: string; name: string; slug: string };
+      role: { name: string; permissionGrants: Array<{ permission: { code: string; isActive: boolean } }> };
+    }>;
+  }) {
+    if (user.isSuperAdmin) {
+      return {
         scope: 'SYSTEM_OWNER' as const,
         capabilities: ['*'],
-        visibleModules: ['dashboard', 'merchants', 'payments', 'users', 'roles', 'approvals'],
-      },
+        visibleModules: [...PLATFORM_MODULES, ...MERCHANT_MODULES.map((m) => m.module)],
+        primaryOrganizationId: null,
+        accessMemberships: [],
+      };
+    }
+    const permissions = [...new Set(
+      user.memberships.flatMap((m) => m.role.permissionGrants.filter((g) => g.permission.isActive).map((g) => g.permission.code)),
+    )];
+    const primary = user.memberships.find((m) => m.isPrimary) ?? user.memberships[0];
+    return {
+      scope: 'ORGANIZATION' as const,
+      capabilities: permissions,
+      visibleModules: MERCHANT_MODULES.filter((m) => !m.permission || permissions.includes(m.permission)).map((m) => m.module),
+      primaryOrganizationId: primary?.merchant.id ?? null,
+      accessMemberships: user.memberships.map((m) => ({
+        organizationId: m.merchant.id,
+        organizationType: 'MERCHANT' as const,
+        organizationName: m.merchant.name,
+        organizationCode: m.merchant.slug,
+        role: m.role.name,
+        permissions: m.role.permissionGrants.filter((g) => g.permission.isActive).map((g) => g.permission.code),
+      })),
     };
   }
 

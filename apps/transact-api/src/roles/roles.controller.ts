@@ -6,6 +6,7 @@ import { IsBoolean, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
 import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
+import { PlatformOnly } from '../auth/merchant-scope';
 import { PermissionCodes } from '../auth/permissions.constants';
 import { RolesService } from './roles.service';
 
@@ -27,6 +28,7 @@ class SetPermissionDto {
 @ApiTags('Roles')
 @ApiBearerAuth()
 @UseGuards(AdminJwtGuard, PermissionGuard)
+@PlatformOnly()
 @Controller('roles')
 export class RolesController {
   constructor(private readonly roles: RolesService) {}

@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
+import { Controller, Get, Param, Query, Req, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsInt, IsOptional, IsString, Min } from 'class-validator';
@@ -7,6 +7,8 @@ import { PermissionGuard } from '../auth/guards/permission.guard';
 import { RequirePermission } from '../auth/decorators/require-permission.decorator';
 import { PermissionCodes } from '../auth/permissions.constants';
 import { PrismaService } from '../prisma/prisma.service';
+import { AuthUser } from '../auth/auth.types';
+import { MerchantParam, isPlatformUser } from '../auth/merchant-scope';
 
 class ListOrganizationsQuery {
   @IsOptional() @IsString() q?: string;
@@ -26,11 +28,12 @@ export class OrganizationsController {
   @Get()
   @RequirePermission(PermissionCodes.MERCHANTS_READ)
   @ApiOperation({ summary: 'List merchants as organizations (portal compatibility)' })
-  async findAll(@Query() query: ListOrganizationsQuery) {
+  async findAll(@Query() query: ListOrganizationsQuery, @Req() req: { user: AuthUser }) {
     const page = query.page ?? 1;
     const pageSize = query.pageSize ?? 20;
 
     const where: any = {};
+    if (!isPlatformUser(req.user)) where.id = { in: req.user.merchantIds };
     if (query.q?.trim()) {
       where.OR = [
         { name: { contains: query.q.trim(), mode: 'insensitive' } },
@@ -60,6 +63,7 @@ export class OrganizationsController {
   }
 
   @Get(':id')
+  @MerchantParam('id')
   @RequirePermission(PermissionCodes.MERCHANTS_READ)
   @ApiOperation({ summary: 'Get merchant by id as organization' })
   async findOne(@Param('id') id: string) {
