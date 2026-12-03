@@ -82,7 +82,10 @@ export class CpayPaymentProvider implements PaymentProvider {
     if (!status || status < 400 || status >= 500 || [408, 409, 429, ...unresolved].includes(status)) return uncertainOutcome(pspReference);
     const data = e.response?.data;
     const body = data && typeof data === 'object' ? this.parseResp(data as CpayTransactionResponse) : null;
-    const desc = this.pick(body, 'description', 'Description');
+    // Model-validation failures come back as ASP.NET ProblemDetails: { title, errors: { field: [msg] } }.
+    const problem = data as { title?: string; errors?: Record<string, string[]> } | undefined;
+    const validation = problem?.errors ? Object.values(problem.errors).flat().join('; ') : undefined;
+    const desc = this.pick(body, 'description', 'Description') ?? validation ?? problem?.title;
     const reasonCode = this.pick(body, 'reasonCode', 'ReasonCode');
     const detail = [desc, reasonCode && reasonCode !== desc ? `(${reasonCode})` : null].filter(Boolean).join(' ');
     return { status: 'FAILED', pspReference, failureReason: detail || `C-Pay ${context} rejected (HTTP ${status})`, rawResponse: data ?? null };
@@ -268,7 +271,9 @@ export class CpayPaymentProvider implements PaymentProvider {
     try {
       const { data } = await axios.post<CpayTransactionResponse>(
         `${config.baseUrl}/api/disbursements/wallet-topup-advance`,
-        {
+        // This endpoint nests the request twice. Verified against UAT on 3 Dec 2026: a single
+        // transactionRequest fails with HTTP 500 "Object reference not set" and creates nothing.
+        { transactionRequest: {
           transactionRequest: {
             extTransactionId,
             clientCode: config.clientCode,
@@ -280,7 +285,7 @@ export class CpayPaymentProvider implements PaymentProvider {
             redirectUrl,
             ...(recipientKyc ? { additionalData: { recipientKyc } } : {}),
           },
-        },
+        } },
         {
           headers: { Authorization: config.apiKey, 'Content-Type': 'application/json' },
           httpsAgent,

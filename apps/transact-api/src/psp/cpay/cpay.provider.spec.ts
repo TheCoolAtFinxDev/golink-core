@@ -201,8 +201,11 @@ describe('CpayPaymentProvider', () => {
         }),
       );
 
-      const [url, , axiosOptions] = mockedAxios.post.mock.calls[0];
+      const [url, body, axiosOptions] = mockedAxios.post.mock.calls[0];
       expect(url).toBe('https://cpay.test/api/disbursements/wallet-topup-advance');
+      // Nested twice: the single form fails with HTTP 500 in UAT.
+      const inner = (body as { transactionRequest: { transactionRequest: Record<string, unknown> } }).transactionRequest.transactionRequest;
+      expect(inner).toMatchObject({ clientCode: 'CLIENT-1', msisdn: '63607190', amount: '150.99' });
       expect((axiosOptions as { params: Record<string, unknown> }).params).toMatchObject({
         destinationWalletNumber: '63607190',
         destinationOperator: 'mpesa',
@@ -285,6 +288,18 @@ describe('CpayPaymentProvider', () => {
 
       expect(result.status).toBe('PENDING');
       expect(result.failureReason).toContain('reconcile');
+    });
+
+    it('reports the field message from a validation (ProblemDetails) refusal', async () => {
+      mockedAxios.post.mockRejectedValue(httpError(400, {
+        title: 'One or more validation errors occurred.', status: 400,
+        errors: { 'transactionRequest.shortDescription': ["The field shortDescription must be a string or array type with a maximum length of '20'."] },
+      }));
+
+      const result = await provider.execute(baseParams());
+
+      expect(result.status).toBe('FAILED');
+      expect(result.failureReason).toBe("The field shortDescription must be a string or array type with a maximum length of '20'.");
     });
 
     it('marks a refused disbursement FAILED', async () => {
