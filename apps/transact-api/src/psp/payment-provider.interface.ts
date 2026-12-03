@@ -90,6 +90,8 @@ export interface GetStatusParams {
   merchantId: string;
   pspReference: string;
   pspConfig: Record<string, unknown>;
+  /** When the provider request was sent; providers that look transactions up by date need it. */
+  initiatedAt?: Date;
 }
 
 export interface RefundParams {

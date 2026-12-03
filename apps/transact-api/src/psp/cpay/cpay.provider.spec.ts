@@ -220,6 +220,118 @@ describe('CpayPaymentProvider', () => {
     });
   });
 
+  describe('HTTP errors — refusals are final, unknown outcomes stay unresolved', () => {
+    function httpError(status: number, data: unknown = {}) {
+      return { response: { status, data }, message: `Request failed with status code ${status}` };
+    }
+
+    it.each([400, 401, 404, 424])('marks a %s refusal FAILED with the PSP reason', async (status) => {
+      mockedAxios.post.mockRejectedValue(httpError(status, { Description: 'Insufficient funds', ReasonCode: 'insufficientFunds' }));
+
+      const result = await provider.execute(baseParams());
+
+      expect(result).toEqual({
+        status: 'FAILED',
+        pspReference: null,
+        failureReason: 'Insufficient funds (insufficientFunds)',
+        rawResponse: { Description: 'Insufficient funds', ReasonCode: 'insufficientFunds' },
+      });
+    });
+
+    it('falls back to the HTTP status when a refusal has no body', async () => {
+      mockedAxios.post.mockRejectedValue(httpError(400, ''));
+
+      const result = await provider.execute(baseParams({ payer: { phone: '+26663607190', otpMedium: 'sms' } }));
+
+      expect(result.status).toBe('FAILED');
+      expect(result.failureReason).toBe('C-Pay OTP initiate rejected (HTTP 400)');
+    });
+
+    it.each([408, 409, 429, 500, 503])('keeps a %s unresolved for reconciliation', async (status) => {
+      mockedAxios.post.mockRejectedValue(httpError(status, { Description: 'whatever' }));
+
+      const result = await provider.execute(baseParams());
+
+      expect(result.status).toBe('PENDING');
+      expect(result.failureReason).toContain('reconcile');
+    });
+
+    it('keeps a network failure with no response unresolved', async () => {
+      mockedAxios.post.mockRejectedValue(new Error('socket hang up'));
+
+      expect((await provider.execute(baseParams())).status).toBe('PENDING');
+    });
+
+    it('marks an expired-OTP confirm FAILED and keeps the reference', async () => {
+      mockedAxios.post.mockRejectedValue(httpError(425, { return: { description: 'OTP expired', reasonCode: 'otpExpired' } }));
+
+      const result = await provider.confirmOtp({
+        paymentId: 'p-1', merchantId: 'merchant-1', pspReference: 'GLNK-abc123', otp: '123456',
+        amountMinor: 5000, currency: 'LSL', payer: { phone: '63607190' },
+        pspConfig: config as unknown as Record<string, unknown>,
+      });
+
+      expect(result.status).toBe('FAILED');
+      expect(result.pspReference).toBe('GLNK-abc123');
+      expect(result.failureReason).toBe('OTP expired (otpExpired)');
+    });
+
+    it('keeps a disbursement 424 unresolved: on payouts it means an external service was unavailable', async () => {
+      mockedAxios.post.mockRejectedValue(httpError(424, { return: { Description: 'Destination operator unavailable' } }));
+
+      const result = await provider.execute(baseParams({
+        direction: 'CREDIT', transactionType: 'B2C', payer: {}, payee: { phone: '63607190', walletOperator: 'mpesa' },
+      }));
+
+      expect(result.status).toBe('PENDING');
+      expect(result.failureReason).toContain('reconcile');
+    });
+
+    it('marks a refused disbursement FAILED', async () => {
+      mockedAxios.post.mockRejectedValue(httpError(400, { Description: 'Unsupported destination operator' }));
+
+      const result = await provider.execute(baseParams({
+        direction: 'CREDIT', transactionType: 'B2C', payer: {}, payee: { phone: '63607190', walletOperator: 'xyz' },
+      }));
+
+      expect(result.status).toBe('FAILED');
+      expect(result.failureReason).toBe('Unsupported destination operator');
+    });
+  });
+
+  describe('getStatus', () => {
+    // pspReference is C-Pay's own id here, as saved after a USSD push; the lookup must use ours.
+    const statusParams = { paymentId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890', merchantId: 'merchant-1', pspReference: '8842301455', pspConfig: config as unknown as Record<string, unknown> };
+
+    it('queries the Lesotho date the request was sent, not the day of the check', async () => {
+      mockedAxios.get.mockResolvedValue({ data: { paymentRequestStatus: 'processed' } });
+
+      // 22:30 UTC on 2 Dec is 00:30 on 3 Dec in Maseru (UTC+2).
+      const result = await provider.getStatus({ ...statusParams, initiatedAt: new Date('2026-12-02T22:30:00Z') });
+
+      expect(mockedAxios.get.mock.calls[0][1]?.params).toEqual({ requestReference: 'GLNK-a1b2c3d4e5f67890', dateTime: '2026-12-03' });
+      expect(result.status).toBe('SUCCESS');
+    });
+
+    it('uses the request date even when checked days later', async () => {
+      mockedAxios.get.mockResolvedValue({ data: { paymentRequestStatus: 'expired' } });
+
+      await provider.getStatus({ ...statusParams, initiatedAt: new Date('2026-11-28T08:00:00Z') });
+
+      expect(mockedAxios.get.mock.calls[0][1]?.params.dateTime).toBe('2026-11-28');
+    });
+
+    it('reads the documented response wrapped in `return` with PascalCase fields', async () => {
+      mockedAxios.get.mockResolvedValue({ data: { return: { StatusCode: '200', Description: 'Payment denied by customer', ExtTransactionId: 'GLNK-a1b2c3d4e5f67890', PaymentRequestStatus: 'DENIED' } } });
+
+      const result = await provider.getStatus({ ...statusParams, initiatedAt: new Date('2026-12-03T08:00:00Z') });
+
+      expect(result.status).toBe('FAILED');
+      expect(result.failureReason).toBe('Payment denied by customer');
+      expect(result.pspReference).toBe('8842301455');
+    });
+  });
+
   describe('refund', () => {
     it('always fails — C-Pay refunds are not supported via API', async () => {
       const result = await provider.refund({} as never);

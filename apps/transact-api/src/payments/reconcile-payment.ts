@@ -26,7 +26,7 @@ export async function reconcilePayment(db: PrismaService, registry: PspRegistryS
   }
   let response;
   try {
-    response = await registry.get(payment.rail).getStatus({ paymentId: id, merchantId: payment.merchantId, pspReference: execution.pspReference, pspConfig: config.config as Record<string, unknown> });
+    response = await registry.get(payment.rail).getStatus({ paymentId: id, merchantId: payment.merchantId, pspReference: execution.pspReference, pspConfig: config.config as Record<string, unknown>, initiatedAt: execution.executedAt });
   } catch { return result('PROVIDER_UNAVAILABLE'); }
   if (!response || !['SUCCESS', 'FAILED'].includes(response.status)) return result('PROVIDER_UNRESOLVED');
   // Query using the saved reference and merchant configuration. Keep that reference

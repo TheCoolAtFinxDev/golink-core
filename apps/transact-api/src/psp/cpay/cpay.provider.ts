@@ -68,6 +68,36 @@ export class CpayPaymentProvider implements PaymentProvider {
     return crypto.createHmac('sha256', config.clientSecret).update(data).digest('hex');
   }
 
+  /**
+   * C-Pay refuses a request with a 4xx and a reasonCode (bad checksum, missing field, unknown
+   * wallet, insufficient funds, wrong or expired OTP). That answer is final: the request was
+   * rejected, so no money moved. A timeout, a 5xx, 408, 429, or 409 (this extTransactionId already
+   * exists, so an earlier attempt may have gone through) stays unresolved for reconciliation.
+   * Callers add statuses that are not refusals on their endpoint.
+   */
+  private httpFailure(err: unknown, context: string, paymentId: string, pspReference: string | null = null, unresolved: number[] = []): PaymentExecutionResult {
+    const e = err as { response?: { status?: number; data?: unknown }; message?: string };
+    const status = e?.response?.status;
+    this.logger.error(`C-Pay ${context} failed paymentId=${paymentId} status=${status ?? 'none'}`, e?.message);
+    if (!status || status < 400 || status >= 500 || [408, 409, 429, ...unresolved].includes(status)) return uncertainOutcome(pspReference);
+    const data = e.response?.data;
+    const body = data && typeof data === 'object' ? this.parseResp(data as CpayTransactionResponse) : null;
+    const desc = this.pick(body, 'description', 'Description');
+    const reasonCode = this.pick(body, 'reasonCode', 'ReasonCode');
+    const detail = [desc, reasonCode && reasonCode !== desc ? `(${reasonCode})` : null].filter(Boolean).join(' ');
+    return { status: 'FAILED', pspReference, failureReason: detail || `C-Pay ${context} rejected (HTTP ${status})`, rawResponse: data ?? null };
+  }
+
+  /** Our reference at C-Pay. Derived from the payment id, so every attempt and status check agree on it. */
+  private extTransactionId(paymentId: string): string {
+    return `GLNK-${paymentId.replace(/-/g, '').slice(0, 16)}`;
+  }
+
+  /** C-Pay files transactions by Lesotho calendar date, so a status query must use the day the request was sent. */
+  private maseruDate(at: Date): string {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Maseru', year: 'numeric', month: '2-digit', day: '2-digit' }).format(at);
+  }
+
   async execute(params: ExecuteParams): Promise<PaymentExecutionResult> {
     const config = this.parseConfig(params.pspConfig);
 
@@ -89,7 +119,7 @@ export class CpayPaymentProvider implements PaymentProvider {
     }
     const msisdn = this.normalizeMsisdn(raw);
 
-    const extTransactionId = `GLNK-${params.paymentId.replace(/-/g, '').slice(0, 16)}`;
+    const extTransactionId = this.extTransactionId(params.paymentId);
     const amount = (params.amountMinor / 100).toFixed(2);
     const checksum = this.buildChecksum(config, extTransactionId, amount, msisdn);
     const redirectUrl = `${config.callbackBaseUrl}/api/psp/cpay/callback`;
@@ -123,9 +153,7 @@ export class CpayPaymentProvider implements PaymentProvider {
       const desc = this.pick(resp, 'description', 'Description');
       return { status: 'FAILED', pspReference: null, failureReason: desc ?? `C-Pay error ${statusCode}`, rawResponse: data };
     } catch (err: unknown) {
-      const e = err as { response?: { data?: unknown }; message?: string };
-      this.logger.error(`C-Pay USSD collection failed paymentId=${params.paymentId}`, e?.message);
-      return uncertainOutcome();
+      return this.httpFailure(err, 'USSD collection', params.paymentId);
     }
   }
 
@@ -138,7 +166,7 @@ export class CpayPaymentProvider implements PaymentProvider {
     }
     const msisdn = this.normalizeMsisdn(raw);
 
-    const extTransactionId = `GLNK-${params.paymentId.replace(/-/g, '').slice(0, 16)}`;
+    const extTransactionId = this.extTransactionId(params.paymentId);
     const amount = (params.amountMinor / 100).toFixed(2);
     const checksum = this.buildChecksum(config, extTransactionId, amount, msisdn);
     const redirectUrl = `${config.callbackBaseUrl}/api/psp/cpay/callback`;
@@ -173,9 +201,7 @@ export class CpayPaymentProvider implements PaymentProvider {
       const desc = this.pick(resp, 'description', 'Description');
       return { status: 'FAILED', pspReference: null, failureReason: desc ?? `C-Pay error ${statusCode}`, rawResponse: data };
     } catch (err: unknown) {
-      const e = err as { response?: { data?: unknown }; message?: string };
-      this.logger.error(`C-Pay OTP initiate failed paymentId=${params.paymentId}`, e?.message);
-      return uncertainOutcome();
+      return this.httpFailure(err, 'OTP initiate', params.paymentId);
     }
   }
 
@@ -219,9 +245,7 @@ export class CpayPaymentProvider implements PaymentProvider {
         rawResponse: data,
       };
     } catch (err: unknown) {
-      const e = err as { response?: { data?: unknown }; message?: string };
-      this.logger.error(`C-Pay OTP confirm failed paymentId=${params.paymentId}`, e?.message);
-      return uncertainOutcome();
+      return this.httpFailure(err, 'OTP confirm', params.paymentId, params.pspReference);
     }
   }
 
@@ -234,7 +258,7 @@ export class CpayPaymentProvider implements PaymentProvider {
     }
     const msisdn = this.normalizeMsisdn(raw);
 
-    const extTransactionId = `GLNK-${params.paymentId.replace(/-/g, '').slice(0, 16)}`;
+    const extTransactionId = this.extTransactionId(params.paymentId);
     const amount = (params.amountMinor / 100).toFixed(2);
     const checksum = this.buildChecksum(config, extTransactionId, amount, msisdn);
     const redirectUrl = `${config.callbackBaseUrl}/api/psp/cpay/callback`;
@@ -281,32 +305,36 @@ export class CpayPaymentProvider implements PaymentProvider {
       const desc = this.pick(resp, 'description', 'Description');
       return { status: 'FAILED', pspReference: null, failureReason: desc ?? `C-Pay disbursement error ${statusCode}`, rawResponse: data };
     } catch (err: unknown) {
-      const e = err as { response?: { data?: unknown }; message?: string };
-      this.logger.error(`C-Pay disbursement failed paymentId=${params.paymentId}`, e?.message);
-      return uncertainOutcome();
+      // On wallet-topup-advance, 424 means an external service (e.g. the destination wallet) was
+      // unavailable, so the payout's fate is unknown: failing it could invite a second payout.
+      return this.httpFailure(err, 'disbursement', params.paymentId, null, [424]);
     }
   }
 
   async getStatus(params: GetStatusParams): Promise<PaymentExecutionResult> {
     const config = this.parseConfig(params.pspConfig);
-    const today = new Date().toISOString().slice(0, 10);
+    const dateTime = this.maseruDate(params.initiatedAt ?? new Date());
+    // transaction-status looks up OUR extTransactionId. The saved pspReference can be C-Pay's own
+    // cPayTransactionId (USSD push and disbursements return one), which it would not find.
+    const requestReference = this.extTransactionId(params.paymentId);
 
     try {
       const { data } = await axios.get<CpayStatusResponse>(
         `${config.baseUrl}/api/cpaypayments/transaction-status`,
         {
           headers: { Authorization: config.apiKey },
-          params: { requestReference: params.pspReference, dateTime: today },
+          params: { requestReference, dateTime },
           httpsAgent,
           timeout: 15_000,
         },
       );
 
-      const d = data as unknown as Record<string, unknown>;
-      const prsStatus = (d['paymentRequestStatus'] ?? d['PaymentRequestStatus'] ?? '') as string;
+      // Documented both flat camelCase and wrapped in `return` with PascalCase.
+      const resp = this.parseResp(data as unknown as CpayTransactionResponse);
+      const prsStatus = this.pick(resp, 'paymentRequestStatus', 'PaymentRequestStatus') ?? '';
       const finalStatus = this.resolveStatus(prsStatus);
-      const ref = (d['cPayTransactionId'] ?? d['CPayTransactionId'] ?? params.pspReference) as string;
-      const desc = (d['description'] ?? d['Description']) as string | undefined;
+      const ref = this.pick(resp, 'cPayTransactionId', 'CPayTransactionId') ?? params.pspReference;
+      const desc = this.pick(resp, 'description', 'Description');
       return {
         status: finalStatus,
         pspReference: ref,
