@@ -337,6 +337,19 @@ describe('MpesaPaymentProvider', () => {
       const result = await provider.cancelDirectDebit({ merchantId: 'merchant-1', mandateId: '1', msisdnToken: 't', mandateReference: 'M', pspConfig: config as unknown as Record<string, unknown> });
       expect(result.success).toBe(true);
     });
+
+    // Vodacom sandbox MSISDN 000000000003 rejects a mandate with HTTP 401 + INS-6.
+    it('createMandate reports Vodacom\'s reason, not the bare HTTP status', async () => {
+      mockedAxios.post.mockRejectedValue(httpError(401, { output_ResponseCode: 'INS-6', output_ResponseDesc: 'Transaction Failed' }));
+      const result = await provider.createMandate({ merchantId: 'merchant-1', customerPhone: '58001234', agreedTC: true, thirdPartyReference: 'MANDATE001', pspConfig: config as unknown as Record<string, unknown> });
+      expect(result).toMatchObject({ success: false, failureReason: 'Transaction failed — incorrect PIN or customer cancelled' });
+    });
+
+    it('a non-M-PESA error body (e.g. a gateway 503 page) gets a readable reason', async () => {
+      mockedAxios.get.mockRejectedValue(httpError(503, '<html>503 Service Unavailable</html>'));
+      const result = await provider.queryBeneficiary({ merchantId: 'merchant-1', customerPhone: '58001234', pspConfig: config as unknown as Record<string, unknown> });
+      expect(result).toMatchObject({ found: false, failureReason: 'Beneficiary query failed (M-PESA HTTP 503)' });
+    });
   });
 
   it('refuses live use until the production public key is configured', async () => {

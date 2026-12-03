@@ -203,6 +203,15 @@ export class MpesaPaymentProvider implements PaymentProvider {
     return !code || code === 'INS-989';
   }
 
+  // Reason for a failed non-financial call: Vodacom's result code when the body carries one,
+  // otherwise a generic message (never the bare "Request failed with status code N").
+  private describeHttpError(err: { response?: { data?: unknown; status?: number } }, fallback: string): string {
+    const body = err?.response?.data as MpesaC2bResponse | undefined;
+    const code = body && typeof body === 'object' ? body.output_ResponseCode : undefined;
+    if (code) return this.resolveErrorMessage(code, body?.output_ResponseDesc);
+    return err?.response?.status ? `${fallback} (M-PESA HTTP ${err.response.status})` : `${fallback} (M-PESA unreachable)`;
+  }
+
   // ── Session management ────────────────────────────────────────────────────────
 
   private async authenticate(config: MpesaConfig): Promise<{ token: string; expiresAt: Date }> {
@@ -549,7 +558,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown; status?: number }; message?: string };
       this.logger.error(`Direct Debit creation failed merchantId=${params.merchantId}`, e?.message);
-      return { success: false, failureReason: e?.message ?? 'Direct Debit creation failed', rawResponse: e?.response?.data ?? null };
+      return { success: false, failureReason: this.describeHttpError(e, 'Direct Debit creation failed'), rawResponse: e?.response?.data ?? null };
     }
   }
 
@@ -620,7 +629,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown; status?: number }; message?: string };
       this.logger.error(`queryDirectDebit failed HTTP=${e?.response?.status} body=${JSON.stringify(e?.response?.data)} msg=${e?.message}`);
-      return { found: false, failureReason: e?.message ?? 'Direct debit query failed' };
+      return { found: false, failureReason: this.describeHttpError(e, 'Direct debit query failed') };
     }
   }
 
@@ -668,7 +677,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       this.logger.error(`cancelDirectDebit HTTP=${e?.response?.status} body=${JSON.stringify(e?.response?.data)} msg=${e?.message}`);
       // INS-6: mandate already doesn't exist on Vodacom's side — treat as already cancelled
       if (code === 'INS-6') return { success: true };
-      return { success: false, failureReason: e?.message ?? 'Direct debit cancel failed' };
+      return { success: false, failureReason: this.describeHttpError(e, 'Direct debit cancel failed') };
     }
   }
 
@@ -716,7 +725,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       return { found: false, failureReason: this.resolveErrorMessage(code, data?.output_ResponseDesc) };
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown; status?: number }; message?: string };
-      return { found: false, failureReason: e?.message ?? 'Beneficiary query failed' };
+      return { found: false, failureReason: this.describeHttpError(e, 'Beneficiary query failed') };
     }
   }
 
