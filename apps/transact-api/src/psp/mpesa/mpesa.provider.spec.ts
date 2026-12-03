@@ -170,6 +170,32 @@ describe('MpesaPaymentProvider', () => {
       expect(mockedAxios.post).toHaveBeenCalledTimes(2);
       expect(result.status).toBe('FAILED');
     });
+
+    it('retries a 401 that carries no M-PESA result code', async () => {
+      mockedAxios.post
+        .mockRejectedValueOnce(httpError(401, { output_error: 'Session ID is invalid' }))
+        .mockResolvedValueOnce({ data: { output_ResponseCode: 'INS-0', output_TransactionID: 'TX3' } });
+      const pending = provider.execute(baseParams());
+      await jest.advanceTimersByTimeAsync(10_000);
+      expect(await pending).toMatchObject({ status: 'SUCCESS', pspReference: 'TX3' });
+      expect(mockedAxios.post).toHaveBeenCalledTimes(2);
+    });
+
+    // Vodacom sandbox MSISDN 000000000004 (incorrect PIN) answers HTTP 401 + INS-6.
+    it('never retries a 401 carrying INS-6 — no second USSD push to the customer', async () => {
+      mockedAxios.post.mockRejectedValue(httpError(401, { output_ResponseCode: 'INS-6', output_ResponseDesc: 'Transaction Failed', output_ConversationID: 'CONV6' }));
+      const result = await provider.execute(baseParams());
+      expect(mockedAxios.post).toHaveBeenCalledTimes(1);
+      expect(sessionCache.invalidate).not.toHaveBeenCalled();
+      expect(result).toMatchObject({ status: 'FAILED', pspReference: 'CONV6' });
+    });
+
+    it('never retries a reversal rejected with 401 + INS-6', async () => {
+      mockedAxios.put.mockRejectedValue(httpError(401, { output_ResponseCode: 'INS-6', output_ConversationID: 'CONVR' }));
+      const result = await provider.refund({ paymentId: 'p1', merchantId: 'merchant-1', originalPspReference: '0000000000003', amountMinor: 1000, currency: 'LSL', pspConfig: config as unknown as Record<string, unknown> } as RefundParams);
+      expect(mockedAxios.put).toHaveBeenCalledTimes(1);
+      expect(result.status).toBe('FAILED');
+    });
   });
 
   describe('fresh session activation', () => {

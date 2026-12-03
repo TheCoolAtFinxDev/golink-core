@@ -47,6 +47,7 @@ const INS_ERROR_MESSAGES: Record<string, string> = {
   'INS-9':    'M-PESA request timed out',
   'INS-10':   'Duplicate transaction — this reference was already processed',
   'INS-13':   'Invalid service provider shortcode',
+  'INS-14':   'Invalid reference used',
   'INS-15':   'Invalid amount',
   'INS-17':   'Invalid transaction reference (must be 1–20 alphanumeric chars)',
   'INS-18':   'Invalid M-PESA TransactionID — use the output_TransactionID from the original payment',
@@ -66,6 +67,8 @@ const INS_ERROR_MESSAGES: Record<string, string> = {
   'INS-41':   'Invalid start range of days',
   'INS-42':   'Invalid end range of days',
   'INS-43':   'Invalid expiry date',
+  'INS-44':   'This transaction type cannot be reversed',
+  'INS-45':   'Missing reference',
   'INS-50':   'MSISDN token and MSISDN do not match',
   'INS-51':   'Invalid MandateID',
   'INS-52':   'MandateID does not correspond to the ThirdPartyReference',
@@ -84,6 +87,7 @@ const INS_ERROR_MESSAGES: Record<string, string> = {
   'INS-996':  'API called outside of permitted hours',
   'INS-997':  'API not enabled for this application',
   'INS-998':  'Invalid market',
+  'INS-999':  'Invalid Use Case',
   'INS-2006': 'Insufficient M-PESA balance',
   'INS-2051': 'Invalid MSISDN — check the phone number format (266XXXXXXXXX)',
 };
@@ -187,6 +191,16 @@ export class MpesaPaymentProvider implements PaymentProvider {
     const body = err?.response?.data as MpesaC2bResponse | undefined;
     if (!body || typeof body !== 'object' || !body.output_ResponseCode) return uncertainOutcome();
     return this.interpretFinancial(body, body.output_TransactionID ?? body.output_ConversationID ?? null);
+  }
+
+  // HTTP 401 means a rejected session only when it carries no transaction outcome. Vodacom also
+  // answers INS-6 "Transaction Failed" (wrong PIN / cancelled) with 401: retrying that would push a
+  // second USSD prompt to the customer, so it is treated as the provider's answer.
+  private isSessionRejection(err: { response?: { data?: unknown; status?: number } }): boolean {
+    if (err?.response?.status !== 401) return false;
+    const body = err.response.data as MpesaC2bResponse | undefined;
+    const code = body && typeof body === 'object' ? body.output_ResponseCode : undefined;
+    return !code || code === 'INS-989';
   }
 
   // ── Session management ────────────────────────────────────────────────────────
@@ -308,7 +322,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       return this.interpretFinancial(body, body?.output_TransactionID ?? body?.output_ConversationID ?? null);
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown; status?: number }; message?: string };
-      if (e?.response?.status === 401 && !isRetry) {
+      if (this.isSessionRejection(e) && !isRetry) {
         this.logger.warn(`M-PESA C2B 401 paymentId=${params.paymentId} — session warming up, retrying in 10s`);
         await new Promise(r => setTimeout(r, 10_000));
         return this.doC2B(config, params, msisdn, convId, ref, description, true);
@@ -359,7 +373,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       return this.interpretFinancial(body, body?.output_TransactionID ?? body?.output_ConversationID ?? null);
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown; status?: number }; message?: string };
-      if (e?.response?.status === 401 && !isRetry) {
+      if (this.isSessionRejection(e) && !isRetry) {
         this.logger.warn(`M-PESA B2C 401 paymentId=${params.paymentId} — retrying`);
         await new Promise(r => setTimeout(r, 10_000));
         return this.doB2C(config, params, msisdn, convId, ref, description, true);
@@ -410,7 +424,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       return this.interpretFinancial(body, body?.output_TransactionID ?? body?.output_ConversationID ?? null);
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown; status?: number }; message?: string };
-      if (e?.response?.status === 401 && !isRetry) {
+      if (this.isSessionRejection(e) && !isRetry) {
         this.logger.warn(`M-PESA B2B 401 paymentId=${params.paymentId} — retrying`);
         await new Promise(r => setTimeout(r, 10_000));
         return this.doB2B(config, params, receiverShortCode, convId, ref, description, true);
@@ -471,7 +485,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       return this.interpretFinancial(data, data?.output_TransactionID ?? data?.output_ConversationID ?? null);
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown; status?: number }; message?: string };
-      if (e?.response?.status === 401 && !isRetry) {
+      if (this.isSessionRejection(e) && !isRetry) {
         this.logger.warn(`Direct Debit payment 401 paymentId=${params.paymentId} — retrying`);
         await new Promise(r => setTimeout(r, 10_000));
         return this.doDirectDebitPayment(config, params, convId, true);
@@ -831,7 +845,7 @@ export class MpesaPaymentProvider implements PaymentProvider {
       return this.interpretFinancial(data, data?.output_ConversationID ?? data?.output_TransactionID ?? null);
     } catch (err: unknown) {
       const e = err as { response?: { data?: unknown; status?: number }; message?: string };
-      if (e?.response?.status === 401 && !isRetry) {
+      if (this.isSessionRejection(e) && !isRetry) {
         this.logger.warn(`M-PESA Reversal 401 paymentId=${params.paymentId} — retrying`);
         await new Promise(r => setTimeout(r, 10_000));
         return this.doReversal(config, merchantId, params, true);
