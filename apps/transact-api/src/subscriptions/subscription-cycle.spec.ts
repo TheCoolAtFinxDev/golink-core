@@ -117,6 +117,22 @@ describe('SubscriptionsService cycle execution', () => {
     });
   });
 
+  it('never stores the provider credentials in the execution record', async () => {
+    const { prisma, tx, provider, service } = setup();
+    prisma.merchantPspConfig.findUnique.mockResolvedValue({ id: 'cfg1', isActive: true, config: { apiKey: 'live-key', clientSecret: 'live-secret' } });
+    tx.paymentInstruction.create.mockResolvedValue({ id: 'p1', createdAt: new Date(), metadata: {} });
+    tx.paymentExecution.create.mockResolvedValue({ id: 'e1' });
+    provider.execute.mockResolvedValue({ status: 'PENDING', pspReference: 'ref-1', failureReason: null, rawResponse: {} });
+
+    await service.runDue();
+
+    expect(provider.execute.mock.calls[0][0].pspConfig).toEqual({ apiKey: 'live-key', clientSecret: 'live-secret' });
+    const stored = prisma.paymentExecution.update.mock.calls[0][0].data.requestPayload;
+    expect(stored).not.toHaveProperty('pspConfig');
+    expect(JSON.stringify(stored)).not.toMatch(/live-key|live-secret/);
+    expect(stored).toMatchObject({ paymentId: 'p1' });
+  });
+
   it("keeps going when one subscription's cycle throws", async () => {
     const { prisma, service } = setup();
     prisma.subscription.findMany.mockResolvedValue([

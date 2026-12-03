@@ -9,7 +9,7 @@ import {
 import { randomBytes } from 'node:crypto';
 import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
-import { MerchantScope, merchantWhere } from '../auth/merchant-scope';
+import { MerchantScope, merchantWhere, redactSecrets } from '../auth/merchant-scope';
 import { PspRegistryService } from '../psp/psp-registry.service';
 import { RedisPublisherService } from '../events/redis-publisher.service';
 import { WebhooksService } from '../webhooks/webhooks.service';
@@ -26,6 +26,20 @@ import type { PaymentExecutionResult } from '../psp/payment-provider.interface';
 import type { PaymentStatus } from '../../generated/prisma';
 import { extractBillIdFromMetadata } from './payment-bill-id.util';
 import { assertMerchantCanTransact, eligibleMerchantWhere } from '../merchants/merchant-eligibility';
+
+/**
+ * What API callers see of a provider attempt. The stored request payload stays server-side:
+ * older rows (and subscription cycles until Dec 2026) saved the merchant's PSP config in it,
+ * credentials included. Provider responses are returned with secret-looking fields masked.
+ */
+function presentExecution<T extends { requestPayload?: unknown; responsePayload?: unknown }>(execution: T) {
+  const { requestPayload: _omit, ...rest } = execution;
+  return { ...rest, responsePayload: redactSecrets(rest.responsePayload) };
+}
+
+function presentPayment<T extends { executions: { requestPayload?: unknown; responsePayload?: unknown }[] }>(payment: T) {
+  return { ...payment, executions: payment.executions.map(presentExecution) };
+}
 
 @Injectable()
 export class PaymentsService {
@@ -381,7 +395,7 @@ export class PaymentsService {
     } = {},
   ) {
     const { status, from, to, rail, limit = 50, offset = 0 } = opts;
-    return this.prisma.paymentInstruction.findMany({
+    const payments = await this.prisma.paymentInstruction.findMany({
       where: {
         merchantId,
         ...(status ? { status: status as never } : {}),
@@ -403,6 +417,7 @@ export class PaymentsService {
         splits: true,
       },
     });
+    return payments.map(presentPayment);
   }
 
   async findOne(id: string, merchantId: string) {
@@ -414,7 +429,7 @@ export class PaymentsService {
       },
     });
     if (!instruction) throw new NotFoundException(`Payment ${id} not found`);
-    return instruction;
+    return presentPayment(instruction);
   }
 
   async findOneAdmin(id: string) {
@@ -444,7 +459,7 @@ export class PaymentsService {
     offset?: number;
   } = {}) {
     const { merchantId, status, from, to, rail, limit = 100, offset = 0 } = opts;
-    return this.prisma.paymentInstruction.findMany({
+    const payments = await this.prisma.paymentInstruction.findMany({
       where: {
         ...merchantWhere(merchantId),
         ...(status ? { status: status as never } : {}),
@@ -458,6 +473,7 @@ export class PaymentsService {
       skip: offset,
       include: { executions: { orderBy: { attempt: 'desc' }, take: 1 } },
     });
+    return payments.map(presentPayment);
   }
 
   async cancel(id: string) {

@@ -281,7 +281,8 @@ export class SubscriptionsService {
       data: {
         pspReference: result.pspReference,
         responsePayload: result.rawResponse as object ?? {},
-        requestPayload: execParams as unknown as object,
+        // Never store pspConfig: it holds the merchant's provider credentials.
+        requestPayload: (({ pspConfig: _secrets, ...stored }) => stored)(execParams) as unknown as object,
         status: result.status === 'SUCCESS' ? 'SUCCESS' : result.status === 'PENDING' ? 'PENDING' : 'FAILED',
         completedAt: result.status !== 'PENDING' ? new Date() : null,
       },
