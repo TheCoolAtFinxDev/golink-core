@@ -231,7 +231,8 @@ describe('CpayPaymentProvider', () => {
     it.each([400, 401, 404, 424])('marks a %s refusal FAILED with the PSP reason', async (status) => {
       mockedAxios.post.mockRejectedValue(httpError(status, { Description: 'Insufficient funds', ReasonCode: 'insufficientFunds' }));
 
-      const result = await provider.execute(baseParams());
+      // OTP initiate: a refusal there means no code was sent, so the payment cannot complete.
+      const result = await provider.execute(baseParams({ payer: { phone: '+26663607190', otpMedium: 'sms' } }));
 
       expect(result).toEqual({
         status: 'FAILED',
@@ -277,6 +278,25 @@ describe('CpayPaymentProvider', () => {
       expect(result.status).toBe('FAILED');
       expect(result.pspReference).toBe('GLNK-abc123');
       expect(result.failureReason).toBe('OTP expired (otpExpired)');
+    });
+
+    it('keeps a USSD-push 424 unresolved: the request can stay open and be paid by dialling', async () => {
+      mockedAxios.post.mockRejectedValue(httpError(424, { StatusCode: '424', Description: 'Unable to send the USSD push at the moment. Please try again later!' }));
+
+      const result = await provider.execute(baseParams());
+
+      expect(result.status).toBe('PENDING');
+      expect(result.pspReference).toBe('GLNK-a1b2c3d4e5f67890');
+      expect(result.failureReason).toContain('reconcile');
+    });
+
+    it('still fails an OTP-initiate 424 (no code was sent, so it cannot be completed)', async () => {
+      mockedAxios.post.mockRejectedValue(httpError(424, { return: { StatusCode: '424', Description: 'Unable to send the OTP at the moment.', ReasonCode: 'otpFailed' } }));
+
+      const result = await provider.execute(baseParams({ payer: { phone: '63607190', otpMedium: 'email' } }));
+
+      expect(result.status).toBe('FAILED');
+      expect(result.failureReason).toBe('Unable to send the OTP at the moment. (otpFailed)');
     });
 
     it('keeps a disbursement 424 unresolved: on payouts it means an external service was unavailable', async () => {

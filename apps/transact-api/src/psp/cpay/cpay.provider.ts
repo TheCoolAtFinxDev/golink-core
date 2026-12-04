@@ -156,7 +156,10 @@ export class CpayPaymentProvider implements PaymentProvider {
       const desc = this.pick(resp, 'description', 'Description');
       return { status: 'FAILED', pspReference: null, failureReason: desc ?? `C-Pay error ${statusCode}`, rawResponse: data };
     } catch (err: unknown) {
-      return this.httpFailure(err, 'USSD collection', params.paymentId);
+      // 424 here can mean only that the USSD push could not be delivered: UAT on 4 Dec 2026 answered
+      // 424 "Unable to send the USSD push" yet left the request OPEN (payable by dialling C-Pay's
+      // USSD menu > Pay Merchant). Failing it would let a customer pay a payment GoLink calls failed.
+      return this.httpFailure(err, 'USSD collection', params.paymentId, this.extTransactionId(params.paymentId), [424]);
     }
   }
 
