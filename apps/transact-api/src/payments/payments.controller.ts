@@ -3,7 +3,6 @@ import {
   Controller,
   Get,
   HttpCode,
-  Headers,
   HttpStatus,
   OnModuleInit,
   Param,
@@ -478,19 +477,19 @@ export class PspCallbackController {
 
   @Post('mpesa/callback')
   @HttpCode(HttpStatus.OK)
-  mpesaCallback(@Body() body: unknown, @Headers('x-callback-merchant-id') merchant: string, @Headers('x-callback-key') key: string) {
-    return this.paymentsService.handlePspCallback('MPESA', body, merchant, key);
+  mpesaCallback(@Body() body: unknown) {
+    return this.paymentsService.handlePspCallback('MPESA', body);
   }
 
   @Post('ecocash/callback')
   @HttpCode(HttpStatus.OK)
-  ecocashCallback(@Body() body: unknown, @Headers('x-callback-merchant-id') merchant: string, @Headers('x-callback-key') key: string) {
-    return this.paymentsService.handlePspCallback('ECOCASH', body, merchant, key);
+  ecocashCallback(@Body() body: unknown) {
+    return this.paymentsService.handlePspCallback('ECOCASH', body);
   }
 
   @Post('cpay/callback')
   @HttpCode(HttpStatus.OK)
-  cpayCallback(@Body() body: unknown, @Headers('x-callback-merchant-id') merchant: string, @Headers('x-callback-key') key: string) {
-    return this.paymentsService.handlePspCallback('CPAY', body, merchant, key);
+  cpayCallback(@Body() body: unknown) {
+    return this.paymentsService.handlePspCallback('CPAY', body);
   }
 }

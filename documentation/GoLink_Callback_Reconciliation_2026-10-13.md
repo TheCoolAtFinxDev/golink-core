@@ -2,6 +2,21 @@
 
 Implemented 2026-10-13 in the working tree. No deployment, live migration, provider call or credential change was performed.
 
+## Changed 2026-12-04: callbacks no longer need GoLink credentials
+
+The credential check described below (`PSP_CALLBACK_CREDENTIALS`, `X-Callback-Merchant-Id`, `X-Callback-Key`) has been removed. C-Pay, M-PESA and EcoCash cannot send those headers, no verifying gateway was ever put in front of them, and the variable was never set, so every real provider callback would have been rejected with 401. C-Pay UAT on 3–4 December 2026 found no provider callback had reached the sandbox at all.
+
+What stays the same: a callback is only a prompt to query provider status. Its claimed status, amount and merchant are never evidence; the payment is settled only by GoLink's own status lookup, through the same transactional path as the poller and operator reconciliation.
+
+What changed:
+
+- Any caller may post to `/api/psp/{mpesa,ecocash,cpay}/callback`. The payment is found by rail and provider reference alone (C-Pay also accepts `CPayTransactionId`/`ExtTransactionId`).
+- Malformed bodies and references still get HTTP 400. Unknown, ambiguous and superseded references get the normal acknowledgement (HTTP 200, M-PESA shape on the M-PESA route) and trigger no lookup, so the route cannot be used to probe which references exist.
+- A callback triggers at most one status lookup per payment attempt every 10 seconds (in-process), so replayed or forged callbacks cannot flood a provider.
+- The worst a forged callback can do is make a real payment's status lookup happen early.
+
+Sections below about the credential contract are kept for history.
+
 ## Implemented behavior
 
 The MPESA, ECOCASH and CPAY callback routes authenticate a credential scoped to both merchant and rail before accessing payment records. Missing, malformed, ambiguous or incorrect credential configuration fails closed with HTTP 401.

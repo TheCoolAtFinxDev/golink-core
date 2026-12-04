@@ -1,4 +1,4 @@
-import { ConflictException, UnauthorizedException } from '@nestjs/common';
+import { ConflictException } from '@nestjs/common';
 import { PrismaClient } from '../../generated/prisma';
 import { PrismaService } from '../prisma/prisma.service';
 import { PaymentsService } from './payments.service';
@@ -14,8 +14,6 @@ if (databaseUrl) {
 }
 (databaseUrl ? describe : describe.skip)('Payment execution consistency (PostgreSQL)', () => {
   let db: PrismaClient;
-  const callbackKey = 'test-callback-credential-at-least-32-characters';
-  const oldCredentials = process.env['PSP_CALLBACK_CREDENTIALS'];
   const execute = jest.fn();
   const confirmOtp = jest.fn();
   const getStatus = jest.fn();
@@ -31,16 +29,15 @@ if (databaseUrl) {
 
   beforeAll(async () => { db = new PrismaClient({ datasources: { db: { url: databaseUrl } } }); await db.$connect(); });
   beforeEach(async () => {
-    process.env['PSP_CALLBACK_CREDENTIALS'] = JSON.stringify([{ rail: 'ECOCASH', merchantId: 'merchant', key: callbackKey }]);
     await db.$executeRawUnsafe('TRUNCATE "DomainEventOutbox", "Merchant" CASCADE');
-    await db.merchant.createMany({ data: [{ id: 'merchant', name: 'Merchant', slug: 'merchant' }, { id: 'recipient', name: 'Recipient', slug: 'recipient' }] });
+    await db.merchant.createMany({ data: [{ id: 'merchant', name: 'Merchant', slug: 'merchant', kybStatus: 'APPROVED' }, { id: 'recipient', name: 'Recipient', slug: 'recipient', kybStatus: 'APPROVED' }] });
     await db.apiClient.create({ data: { id: 'client', merchantId: 'merchant', name: 'Test', keyHash: 'test', keyPrefix: 'test', sourceSystem: 'GOLINK_COLLECT' } });
     await db.merchantPspConfig.create({ data: { merchantId: 'merchant', rail: 'ECOCASH', config: {} } });
     refund.mockReset().mockResolvedValue(pending);
     execute.mockReset().mockResolvedValue(success); confirmOtp.mockReset().mockResolvedValue(success); getStatus.mockReset().mockResolvedValue(pending);
     webhooks.dispatch.mockReset().mockResolvedValue(undefined);
   });
-  afterAll(async () => { await db?.$disconnect(); if (oldCredentials === undefined) delete process.env['PSP_CALLBACK_CREDENTIALS']; else process.env['PSP_CALLBACK_CREDENTIALS'] = oldCredentials; });
+  afterAll(async () => { await db?.$disconnect(); });
 
   it('admits one provider execution for 20 concurrent requests and persists all splits before dispatch', async () => {
     execute.mockImplementation(async () => { expect(await db.paymentSplit.count()).toBe(1); return success; });
@@ -106,7 +103,7 @@ if (databaseUrl) {
     const first = await service().submit(input({ splits: [{ merchantId: 'recipient', amountMinor: 1234 }] }), context);
     const execution = await db.paymentExecution.findFirstOrThrow();
     getStatus.mockResolvedValue(success);
-    await Promise.all(Array.from({ length: 10 }, () => service().handlePspCallback('ECOCASH', { transactionId: 'provider-ref', code: 0 }, 'merchant', callbackKey)));
+    await Promise.all(Array.from({ length: 10 }, () => service().handlePspCallback('ECOCASH', { transactionId: 'provider-ref', code: 0 })));
     await applyPaymentResult(db as PrismaService, first.id, execution.id, pending);
     await applyPaymentResult(db as PrismaService, first.id, execution.id, { ...success, status: 'FAILED' });
     expect((await db.paymentInstruction.findUniqueOrThrow({ where: { id: first.id } })).status).toBe('SUCCEEDED');
@@ -168,44 +165,50 @@ if (databaseUrl) {
     const execution = await db.paymentExecution.findFirstOrThrow();
     expect(execution.requestPayload).toEqual({ paymentId: execution.paymentInstructionId, amountMinor: 1234, currency: 'LSL' });
   });
-  it('rejects forged credentials before lookup or provider access', async () => {
-    await expect(service().handlePspCallback('ECOCASH', { transactionId: 'provider-ref', code: 0 }, 'merchant', 'forged')).rejects.toBeInstanceOf(UnauthorizedException);
+  it('acknowledges an unknown reference without lookup or provider access', async () => {
+    expect(await service().handlePspCallback('ECOCASH', { transactionId: 'never-issued', code: 0 })).toEqual({ accepted: true });
     expect(getStatus).not.toHaveBeenCalled();
+  });
+
+  it('throttles repeated callbacks for the same attempt to one provider lookup', async () => {
+    execute.mockResolvedValue(pending); getStatus.mockResolvedValue(pending);
+    await service().submit(input(), context);
+    const svc = service();
+    for (let i = 0; i < 5; i++) await svc.handlePspCallback('ECOCASH', { transactionId: 'provider-ref' });
+    expect(getStatus).toHaveBeenCalledTimes(1);
   });
 
   it('does not trust a callback success claim while the provider reports pending', async () => {
     execute.mockResolvedValue(pending);
     const payment = await service().submit(input(), context);
-    await service().handlePspCallback('ECOCASH', { transactionId: 'provider-ref', code: 0, message: 'success' }, 'merchant', callbackKey);
+    await service().handlePspCallback('ECOCASH', { transactionId: 'provider-ref', code: 0, message: 'success' });
     expect((await db.paymentInstruction.findUniqueOrThrow({ where: { id: payment.id } })).status).toBe('PROCESSING');
     expect(getStatus).toHaveBeenCalledWith(expect.objectContaining({ merchantId: 'merchant', pspReference: 'provider-ref' }));
     expect(execute).toHaveBeenCalledTimes(1);
   });
 
-  it('rejects references belonging to another merchant or rail', async () => {
+  it('ignores a reference sent to another rail\'s callback route', async () => {
     execute.mockResolvedValue(pending);
     const payment = await service().submit(input(), context);
-    process.env['PSP_CALLBACK_CREDENTIALS'] = JSON.stringify([{ rail: 'ECOCASH', merchantId: 'recipient', key: callbackKey }, { rail: 'MPESA', merchantId: 'merchant', key: callbackKey }]);
-    await expect(service().handlePspCallback('ECOCASH', { transactionId: 'provider-ref' }, 'recipient', callbackKey)).rejects.toBeInstanceOf(ConflictException);
-    await expect(service().handlePspCallback('MPESA', { input_OriginalConversationID: 'provider-ref' }, 'merchant', callbackKey)).rejects.toBeInstanceOf(ConflictException);
+    expect(await service().handlePspCallback('MPESA', { input_OriginalConversationID: 'provider-ref' })).toMatchObject({ output_ResponseCode: '0' });
     expect((await db.paymentInstruction.findUniqueOrThrow({ where: { id: payment.id } })).status).toBe('PROCESSING');
     expect(getStatus).not.toHaveBeenCalled();
   });
 
-  it('rejects ambiguous references and malformed bodies without querying', async () => {
+  it('acknowledges ambiguous references and rejects malformed bodies without querying', async () => {
     execute.mockResolvedValue(pending);
     await service().submit(input(), context);
     await service().submit(input({ idempotencyKey: 'second' }), context);
-    await expect(service().handlePspCallback('ECOCASH', { transactionId: 'provider-ref' }, 'merchant', callbackKey)).rejects.toBeInstanceOf(ConflictException);
-    for (const body of [null, [], { transactionId: {} }, {}]) await expect(service().handlePspCallback('ECOCASH', body, 'merchant', callbackKey)).rejects.toThrow();
+    expect(await service().handlePspCallback('ECOCASH', { transactionId: 'provider-ref' })).toEqual({ accepted: true });
+    for (const body of [null, [], { transactionId: {} }, {}]) await expect(service().handlePspCallback('ECOCASH', body)).rejects.toThrow();
     expect(getStatus).not.toHaveBeenCalled();
   });
 
-  it('rejects a callback for a superseded attempt', async () => {
+  it('ignores a callback for a superseded attempt', async () => {
     execute.mockResolvedValue(pending);
     const payment = await service().submit(input(), context);
     await db.paymentExecution.create({ data: { paymentInstructionId: payment.id, pspMerchantConfigId: (await db.merchantPspConfig.findFirstOrThrow()).id, attempt: 2, pspRail: 'ECOCASH', pspReference: 'new-ref', status: 'PENDING', requestPayload: {} } });
-    await expect(service().handlePspCallback('ECOCASH', { transactionId: 'provider-ref' }, 'merchant', callbackKey)).rejects.toBeInstanceOf(ConflictException);
+    expect(await service().handlePspCallback('ECOCASH', { transactionId: 'provider-ref' })).toEqual({ accepted: true });
     expect(getStatus).not.toHaveBeenCalled();
   });
 
@@ -227,7 +230,7 @@ if (databaseUrl) {
     await db.paymentInstruction.update({ where: { id: payment.id }, data: { updatedAt: new Date(Date.now() - 3600000) } });
     getStatus.mockResolvedValue({ ...success, pspReference: 'separate-transaction-id' });
     const poller = new PaymentPollerService(db as PrismaService, registry as never, publisher as never, webhooks as never);
-    await Promise.all([service().reconcile(payment.id, 'operator'), service().handlePspCallback('ECOCASH', { transactionId: 'provider-ref', code: 999 }, 'merchant', callbackKey), poller.pollProcessingPayments()]);
+    await Promise.all([service().reconcile(payment.id, 'operator'), service().handlePspCallback('ECOCASH', { transactionId: 'provider-ref', code: 999 }), poller.pollProcessingPayments()]);
     expect(await db.paymentInstruction.count({ where: { direction: 'CREDIT' } })).toBe(1);
     expect((await db.paymentExecution.findFirstOrThrow()).pspReference).toBe('provider-ref');
     expect(webhooks.dispatch.mock.calls.filter(c => c[1] === 'payment.succeeded')).toHaveLength(1);
@@ -248,11 +251,10 @@ if (databaseUrl) {
 
   it.each([RailDto.MPESA, RailDto.CPAY])('queries %s using stored correlation and ignores the callback status', async rail => {
     await db.merchantPspConfig.create({ data: { merchantId: 'merchant', rail, config: {} } });
-    process.env['PSP_CALLBACK_CREDENTIALS'] = JSON.stringify([{ rail, merchantId: 'merchant', key: callbackKey }]);
     execute.mockResolvedValue(pending); getStatus.mockResolvedValue(success);
     const payment = await service().submit(input({ rail }), context);
     const body = rail === RailDto.MPESA ? { input_OriginalConversationID: 'provider-ref', input_ResultCode: 'failure' } : { extTransactionId: 'provider-ref', paymentRequestStatus: 'denied' };
-    await service().handlePspCallback(rail, body, 'merchant', callbackKey);
+    await service().handlePspCallback(rail, body);
     expect((await db.paymentInstruction.findUniqueOrThrow({ where: { id: payment.id } })).status).toBe('SUCCEEDED');
     expect(execute).toHaveBeenCalledTimes(1);
   });

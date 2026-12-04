@@ -102,7 +102,7 @@ This is the single most important thing to understand before integrating.
 For async rails, **two independent mechanisms** resolve the final status, and only one of them involves you:
 
 1. **PSP-to-platform callback** (internal): Configured providers or verified ingress gateways authenticate to Golink using a merchant-and-rail-scoped callback credential. Callback notifications trigger a provider status query; their claimed status is not trusted. This is not part of the merchant-facing API and is not documented here — you never see or configure it.
-2. **Golink-to-merchant webhook** (this is the one you integrate with): once Golink confirms the final status through the provider API — after an authenticated callback or a background status query — Golink delivers a \`payment.succeeded\` / \`payment.failed\` event to **your** registered webhook URL (see Webhooks section).
+2. **Golink-to-merchant webhook** (this is the one you integrate with): once Golink confirms the final status through the provider API — prompted by the provider's callback or a background status query — Golink delivers a \`payment.succeeded\` / \`payment.failed\` event to **your** registered webhook URL (see Webhooks section).
 
 Unresolved payments remain \`PROCESSING\`, including after 24 hours. Elapsed time does not establish failure. Operators must reconcile the original request; do not submit a new key to bypass an unknown outcome. The poller queries eligible async payments every five minutes once they are at least ten minutes old.
 

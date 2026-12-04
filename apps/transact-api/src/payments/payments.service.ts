@@ -19,13 +19,15 @@ import { resolveTransactionType } from '../psp/payment-provider.interface';
 import type { ExecuteParams } from '../psp/payment-provider.interface';
 import { Prisma } from '../../generated/prisma';
 import { assertSamePayment, applyPaymentResult, settlePaymentSplits } from './payment-consistency';
-import { authenticateCallback } from './callback-auth';
 import { reconcilePayment } from './reconcile-payment';
 import { uncertainOutcome } from '../psp/uncertain-outcome';
 import type { PaymentExecutionResult } from '../psp/payment-provider.interface';
 import type { PaymentStatus } from '../../generated/prisma';
 import { extractBillIdFromMetadata } from './payment-bill-id.util';
 import { assertMerchantCanTransact, eligibleMerchantWhere } from '../merchants/merchant-eligibility';
+
+/** A callback can trigger at most one provider status lookup per payment attempt in this window. */
+const CALLBACK_LOOKUP_INTERVAL_MS = 10_000;
 
 /**
  * What API callers see of a provider attempt. The stored request payload stays server-side:
@@ -841,30 +843,58 @@ export class PaymentsService {
     }
   }
 
-  async handlePspCallback(rail: string, body: unknown, merchant?: unknown, key?: unknown): Promise<Record<string, unknown>> {
-    const merchantId = authenticateCallback(rail, merchant, key);
+  /** When each execution last had a callback-triggered status lookup (per process). */
+  private readonly callbackLookups = new Map<string, number>();
+
+  /**
+   * Provider callback. Unauthenticated by design: C-Pay, M-PESA and EcoCash cannot send GoLink
+   * credentials, and a callback is only a wake-up signal. Its claimed status is never evidence:
+   * GoLink looks the payment up with the provider and trusts only that answer. The worst a forged
+   * callback can do is make that lookup happen early, so lookups are throttled per payment and
+   * unknown references get the same acknowledgement as known ones (nothing to probe).
+   */
+  async handlePspCallback(rail: string, body: unknown): Promise<Record<string, unknown>> {
+    if (!['MPESA', 'ECOCASH', 'CPAY'].includes(rail)) throw new BadRequestException('Unsupported callback rail');
     if (!body || typeof body !== 'object' || Array.isArray(body)) throw new BadRequestException('Invalid callback body');
     const payload = body as Record<string, unknown>;
-    const fields = rail === 'MPESA' ? ['input_OriginalConversationID'] : rail === 'CPAY' ? ['cPayTransactionId', 'extTransactionId', 'requestReference'] : ['transactionId', 'transaction_id', 'request_id'];
+    const fields = rail === 'MPESA' ? ['input_OriginalConversationID'] : rail === 'CPAY' ? ['cPayTransactionId', 'extTransactionId', 'requestReference', 'CPayTransactionId', 'ExtTransactionId'] : ['transactionId', 'transaction_id', 'request_id'];
     const refs: string[] = [];
     for (const field of fields) {
       const value = payload[field];
-      if (value === undefined) continue;
+      if (value === undefined || value === null) continue;
       if (typeof value !== 'string' || !value.trim() || value.length > 256) throw new BadRequestException('Invalid callback reference');
       refs.push(value);
     }
     if (!refs.length) throw new BadRequestException('Missing callback reference');
+    const ack = rail === 'MPESA'
+      ? this.mpesaAck(refs[0], typeof payload['input_ThirdPartyConversationID'] === 'string' ? payload['input_ThirdPartyConversationID'] : '')
+      : { accepted: true };
+
     const executions = await this.prisma.paymentExecution.findMany({
-      where: { pspRail: rail as CreatePaymentDto['rail'], pspReference: { in: refs }, paymentInstruction: { merchantId, rail: rail as CreatePaymentDto['rail'] } },
+      where: { pspRail: rail as CreatePaymentDto['rail'], pspReference: { in: refs }, paymentInstruction: { rail: rail as CreatePaymentDto['rail'] } },
       take: 2,
     });
-    if (executions.length !== 1) throw new ConflictException('Callback reference is unknown or ambiguous');
+    if (executions.length !== 1) {
+      this.logger.warn(`${rail} callback ignored: ${executions.length ? 'ambiguous' : 'unknown'} reference`);
+      return ack;
+    }
     const execution = executions[0];
     const latest = await this.prisma.paymentExecution.findFirst({ where: { paymentInstructionId: execution.paymentInstructionId }, orderBy: { attempt: 'desc' } });
-    if (latest?.id !== execution.id) throw new ConflictException('Callback references a superseded attempt');
-    // A callback is only a wake-up signal. Its claimed status is never evidence.
+    if (latest?.id !== execution.id) {
+      this.logger.warn(`${rail} callback ignored: superseded attempt paymentId=${execution.paymentInstructionId}`);
+      return ack;
+    }
+    const now = Date.now();
+    const last = this.callbackLookups.get(execution.id);
+    if (last !== undefined && now - last < CALLBACK_LOOKUP_INTERVAL_MS) return ack;
+    this.callbackLookups.set(execution.id, now);
+    if (this.callbackLookups.size > 10_000) {
+      for (const [id, at] of this.callbackLookups) if (now - at >= CALLBACK_LOOKUP_INTERVAL_MS) this.callbackLookups.delete(id);
+    }
+
+    this.logger.log(`${rail} callback: checking status paymentId=${execution.paymentInstructionId}`);
     await reconcilePayment(this.prisma, this.pspRegistry, this.webhooks, execution.paymentInstructionId);
-    return rail === 'MPESA' ? this.mpesaAck(refs[0], typeof payload['input_ThirdPartyConversationID'] === 'string' ? payload['input_ThirdPartyConversationID'] : '') : { accepted: true };
+    return ack;
   }
 
   private mpesaAck(conversationId: string, thirdPartyConvId: string): Record<string, unknown> {

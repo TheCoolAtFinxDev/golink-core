@@ -5,7 +5,6 @@ import { PaymentsService } from './payments.service';
 import { ApprovalsService } from '../approvals/approvals.service';
 import { AdminJwtGuard } from '../admin-auth/admin-jwt.guard';
 import { PermissionGuard } from '../auth/guards/permission.guard';
-import { authenticateCallback } from './callback-auth';
 
 describe('Payment HTTP boundaries', () => {
   let app: INestApplication;
@@ -13,19 +12,13 @@ describe('Payment HTTP boundaries', () => {
   async function call(path: string, method = 'POST', headers: Record<string, string> = {}) {
     return fetch(`${baseUrl}${path}`, { method, headers: { 'content-type': 'application/json', ...headers }, ...(method === 'POST' ? { body: '{}' } : {}) });
   }
-  const previous = process.env['PSP_CALLBACK_CREDENTIALS'];
-  const key = 'test-gateway-secret-long-enough-for-authentication';
   const payments = {
     reconciliationQueue: jest.fn().mockResolvedValue([]),
     reconcile: jest.fn().mockResolvedValue({ status: 'PROCESSING' }),
     findOneAdmin: jest.fn(async (id: string) => ({ id, merchantId: id === 'foreign' ? 'other-merchant' : 'merchant' })),
-    handlePspCallback: jest.fn(async (rail: string, _body: unknown, merchant: unknown, credential: unknown) => {
-      authenticateCallback(rail, merchant, credential);
-      return { accepted: true };
-    }),
+    handlePspCallback: jest.fn(async () => ({ accepted: true })),
   };
   beforeAll(async () => {
-    process.env['PSP_CALLBACK_CREDENTIALS'] = JSON.stringify(['MPESA', 'CPAY', 'ECOCASH'].map(rail => ({ rail, merchantId: 'merchant', key })));
     const module = await Test.createTestingModule({
       controllers: [AdminPaymentsController, PspCallbackController],
       providers: [{ provide: PaymentsService, useValue: payments }, { provide: ApprovalsService, useValue: { registerExecutor: jest.fn() } }, PermissionGuard],
@@ -49,12 +42,11 @@ describe('Payment HTTP boundaries', () => {
     baseUrl = await app.getUrl();
   });
   beforeEach(() => jest.clearAllMocks());
-  afterAll(async () => { await app?.close(); if (previous === undefined) delete process.env['PSP_CALLBACK_CREDENTIALS']; else process.env['PSP_CALLBACK_CREDENTIALS'] = previous; });
+  afterAll(async () => { await app?.close(); });
 
-  it.each(['mpesa', 'ecocash', 'cpay'])('requires callback credentials on the %s route', async rail => {
-    expect((await call(`/psp/${rail}/callback`)).status).toBe(401);
-    expect((await call(`/psp/${rail}/callback`, 'POST', { 'x-callback-merchant-id': 'merchant', 'x-callback-key': key })).status).toBe(200);
-    expect(payments.handlePspCallback).toHaveBeenLastCalledWith(rail.toUpperCase(), {}, 'merchant', key);
+  it.each(['mpesa', 'ecocash', 'cpay'])('accepts a %s callback without GoLink credentials (providers cannot send them)', async rail => {
+    expect((await call(`/psp/${rail}/callback`)).status).toBe(200);
+    expect(payments.handlePspCallback).toHaveBeenLastCalledWith(rail.toUpperCase(), {});
   });
   it('denies unauthenticated access and a viewer attempting reconciliation', async () => {
     expect((await call('/admin/payments/id/reconcile')).status).toBe(403);
