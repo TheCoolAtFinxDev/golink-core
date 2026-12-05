@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+// Suite service an entitlement applies to. Identity-api stores the grant;
+// each service enforces it on its own side via API lookup.
+enum SuiteService {
+  TRANSACT
+  COLLECT
+  VETX
+  IDENTITY
+}
+
+enum MembershipRole {
+  OWNER
+  ADMIN
+  OPERATOR
+  VIEWER
+}
+
+// ─── Identity ────────────────────────────────────────────────────────────────
+
+// Identity record for a person authenticated by the external identity
+// provider (WSO2). Identity-api never stores passwords or issues credentials;
+// (issuer, subject) is the stable key from the OIDC id/access token.
+model User {
+  id              String  @id @default(cuid())
+  externalIssuer  String
+  externalSubject String
+  email           String  @unique
+  displayName     String?
+  isActive        Boolean @default(true)
+
+  memberships        Membership[]
+  grantedEntitlements Entitlement[] @relation("EntitlementGrantedBy")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([externalIssuer, externalSubject])
+  @@index([isActive])
+}
+
+model Organization {
+  id           String  @id @default(cuid())
+  name         String
+  code         String  @unique
+  contactEmail String?
+  isActive     Boolean @default(true)
+  meta         Json?
+
+  memberships  Membership[]
+  entitlements Entitlement[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive])
+}
+
+model Membership {
+  id             String         @id @default(cuid())
+  organization   Organization   @relation(fields: [organizationId], references: [id])
+  organizationId String
+  user           User           @relation(fields: [userId], references: [id])
+  userId         String
+  role           MembershipRole @default(VIEWER)
+  isActive       Boolean        @default(true)
+  isPrimary      Boolean        @default(false)
+
+  entitlements Entitlement[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+  @@index([organizationId, role])
+}
+
+// Service-scoped capability grant. Either organization-wide
+// (membershipId null) or narrowed to a single membership. Presence of an
+// active, unexpired row means the capability is granted; revocation sets
+// isActive to false so the history is preserved.
+model Entitlement {
+  id             String        @id @default(cuid())
+  service        SuiteService
+  code           String
+  organization   Organization  @relation(fields: [organizationId], references: [id])
+  organizationId String
+  membership     Membership?   @relation(fields: [membershipId], references: [id])
+  membershipId   String?
+  isActive       Boolean       @default(true)
+  grantedBy      User?         @relation("EntitlementGrantedBy", fields: [grantedByUserId], references: [id])
+  grantedByUserId String?
+  expiresAt      DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Note: Postgres treats NULL membershipId values as distinct, so
+  // org-wide uniqueness is enforced by EntitlementsService, not the index.
+  @@unique([service, code, organizationId, membershipId])
+  @@index([organizationId])
+  @@index([membershipId])
+  @@index([service, isActive])
+}
