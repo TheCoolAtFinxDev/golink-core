@@ -8,7 +8,9 @@
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/apps/collect-portal",
         "browser": "apps/collect-portal/src/main.ts",
@@ -20,7 +22,9 @@
             "input": "apps/collect-portal/public"
           }
         ],
-        "styles": ["apps/collect-portal/src/styles.scss"]
+        "styles": [
+          "apps/collect-portal/src/styles.scss"
+        ]
       },
       "configurations": {
         "production": {
@@ -57,7 +61,10 @@
           "buildTarget": "collect-portal:build:development"
         }
       },
-      "defaultConfiguration": "development"
+      "defaultConfiguration": "development",
+      "options": {
+        "proxyConfig": "apps/collect-portal/proxy.conf.json"
+      }
     },
     "lint": {
       "executor": "@nx/eslint:lint"

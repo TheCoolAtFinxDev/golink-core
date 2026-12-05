@@ -1,0 +1,58 @@
+<section class="page">
+  <a class="back" routerLink="/organizations">← All organizations</a>
+  <div class="page-heading"><div><p class="eyebrow">ORGANIZATION WORKSPACE</p><h1>{{ organization?.name }}</h1></div><span class="badge">{{ api.membership(organizationId)?.role }}</span></div>
+  <nav class="tabs" aria-label="Organization sections">
+    <a [routerLink]="['/organizations', organizationId, 'customers']" [class.active]="section === 'customers'" [attr.aria-current]="section === 'customers' ? 'page' : null">Customers</a>
+    <a [routerLink]="['/organizations', organizationId, 'bills']" [class.active]="section === 'bills'" [attr.aria-current]="section === 'bills' ? 'page' : null">Bills & payments</a>
+  </nav>
+  @if (!canWrite) { <p class="notice">You have read-only access to this organization.</p> }
+  <div class="section-heading"><div><h2>{{ section === 'customers' ? 'Customers' : 'Bills & payments' }}</h2><p class="muted">{{ section === 'customers' ? 'Keep customer details and their collections together.' : 'Follow each bill from creation through payment.' }}</p></div>
+    @if (canWrite && !loading()) {
+      @if (section === 'customers') { <button class="primary" (click)="showCustomerForm.set(!showCustomerForm())">{{ showCustomerForm() ? 'Close form' : '+ New customer' }}</button> }
+      @else { <a class="button primary" [routerLink]="['/organizations', organizationId, 'customers']">Choose customer to create bill</a> }
+    }
+  </div>
+  @if (success()) { <p class="notice" role="status">{{ success() }}</p> }
+  @if (error()) { <div class="error" role="alert">{{ error() }} <button class="quiet" [disabled]="loading() || saving()" (click)="load()">Reload records</button></div> }
+  @if (loading()) { <div class="panel empty" role="status">Loading {{ section }}…</div> }
+  @else {
+    @if (canWrite && section === 'customers' && showCustomerForm()) {
+      <form class="panel entry-form" #customerForm="ngForm" (ngSubmit)="createCustomer()">
+        <h3>New customer</h3><div class="form-grid">
+          <label>Full name<input name="name" required maxlength="200" [(ngModel)]="name"></label>
+          <label>Email address<input name="email" type="email" required email [(ngModel)]="email"></label>
+          <label>Phone number <span class="muted">(optional)</span><input name="phone" type="tel" autocomplete="tel" [(ngModel)]="phone"></label>
+        </div><button class="primary" [disabled]="customerForm.invalid || !name.trim() || saving()">{{ saving() ? 'Saving…' : 'Create customer' }}</button>
+      </form>
+    }
+    @if (canWrite && selectedCustomer(); as customer) {
+      <form class="panel entry-form" #billForm="ngForm" (ngSubmit)="createBill()">
+        <p class="eyebrow">NEW BILL</p><h3>Bill for {{ customer.name || customer.email }}</h3>
+        @if (!billers().length) { <p class="notice">This organization needs a biller before you can create bills. Contact your administrator.</p> }
+        <div class="form-grid">
+          <label>Biller<select name="biller" required [(ngModel)]="billerId" (ngModelChange)="chooseBiller()"><option value="" disabled>Select a biller</option>@for (biller of billers(); track biller.id) { <option [value]="biller.id">{{ biller.name }}</option> }</select></label>
+          <label>Bill reference<input name="reference" required maxlength="150" [(ngModel)]="reference" placeholder="e.g. INV-2026-001"></label>
+          <label>Amount<input name="amount" required inputmode="decimal" pattern="[0-9]+(\.[0-9]{1,2})?" [(ngModel)]="amount" placeholder="0.00"><span class="small muted">Use up to two decimal places.</span></label>
+          <label>Currency<input name="currency" required pattern="[A-Za-z]{3}" maxlength="3" [(ngModel)]="currency"></label>
+          <label class="wide">Description <span class="muted">(optional)</span><input name="description" maxlength="500" [(ngModel)]="description"></label>
+        </div>
+        @if (amount && !amountMinor) { <p class="error" role="alert">Enter an amount between 0.01 and 21,474,836.47, with up to two decimal places.</p> }
+        <button class="primary" [disabled]="billForm.invalid || !reference.trim() || !amountMinor || saving() || !billers().length">{{ saving() ? 'Saving…' : 'Create bill' }}</button>
+        <a class="button quiet" [routerLink]="['/organizations', organizationId, 'bills']">Cancel</a>
+      </form>
+    }
+    @if (section === 'customers') {
+      <div class="panel table-wrap"><table><caption class="sr-only">Customers in {{ organization?.name }}</caption><thead><tr><th>Customer</th><th>Email</th><th>Phone</th>@if (canWrite) { <th>Action</th> }</tr></thead><tbody>
+        @for (customer of customers(); track customer.id) {
+          <tr><td class="strong">{{ customer.name || 'Unnamed customer' }}</td><td>{{ customer.email }}</td><td>{{ customer.phoneNumber || '—' }}</td>@if (canWrite) { <td><a [routerLink]="['/organizations', organizationId, 'bills']" [queryParams]="{customer: customer.id}">Create bill<span class="sr-only"> for {{ customer.name || customer.email }}</span> →</a></td> }</tr>
+        } @empty { <tr><td [attr.colspan]="canWrite ? 4 : 3" class="empty"><h3>No customers on this page</h3><p>{{ canWrite ? 'Create a customer to get started with collections.' : 'Customers will appear here when your team adds them.' }}</p></td></tr> }
+      </tbody></table></div>
+    } @else {
+      <div class="panel table-wrap"><table><caption class="sr-only">Bills in {{ organization?.name }}</caption><thead><tr><th>Bill reference</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+        @for (bill of bills(); track bill.id) { <tr><td><a [routerLink]="['/organizations', organizationId, 'bills', bill.id]">{{ bill.externalBillId }}</a></td><td>{{ bill.description || '—' }}</td><td class="money">{{ bill.currency }} {{ bill.amount / 100 | number:'1.2-2' }}</td><td><span class="badge" [class.paid]="bill.status === 'PAID'">{{ bill.status.replaceAll('_', ' ') }}</span></td></tr> }
+        @empty { <tr><td colspan="4" class="empty"><h3>No bills on this page</h3><p>Choose a customer to create their first bill.</p></td></tr> }
+      </tbody></table></div>
+    }
+    <div class="pagination"><span class="muted">{{ total() }} {{ section }} · Page {{ page }} of {{ lastPage }}</span><div><button class="quiet" [disabled]="page <= 1 || saving()" (click)="changePage(page - 1)">Previous</button><button class="quiet" [disabled]="page >= lastPage || saving()" (click)="changePage(page + 1)">Next</button></div></div>
+  }
+</section>
