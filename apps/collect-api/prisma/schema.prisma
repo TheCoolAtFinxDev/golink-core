@@ -51,8 +51,8 @@ enum BillType {
 // the payment channel used to pay a bill, not how the bill data itself arrives.
 enum BillSourceMethod {
   COLLECT_UPLOAD // default: manual entry / file upload by PSO or Biller staff
-  QUERY_API      // on-demand pull from the Biller's own Query Bill API
-  SFTP_FILE      // Biller drops bill files via SFTP
+  QUERY_API // on-demand pull from the Biller's own Query Bill API
+  SFTP_FILE // Biller drops bill files via SFTP
 }
 
 enum OrganizationType {
@@ -118,27 +118,6 @@ enum UsageEventSyncStatus {
   SKIPPED
 }
 
-enum KycSubjectType {
-  CUSTOMER
-  ORGANIZATION
-}
-
-enum KycVerificationType {
-  INDIVIDUAL
-  BUSINESS
-}
-
-enum KycCaseStatus {
-  DRAFT
-  PENDING
-  INPUT_REQUIRED
-  IN_REVIEW
-  APPROVED
-  REJECTED
-  FAILED
-  EXPIRED
-}
-
 enum KycDecisionStatus {
   UNKNOWN
   APPROVED
@@ -168,29 +147,28 @@ enum EmploymentType {
 // ─── Core Collect Models ─────────────────────────────────────────────────────
 
 model Customer {
-  id                    String                 @id @default(cuid())
-  email                 String                 @unique
-  name                  String?
-  phoneNumber           String?
+  id                     String                 @id @default(cuid())
+  email                  String                 @unique
+  name                   String?
+  phoneNumber            String?
   alternativePhoneNumber String?
-  externalRef           String?                @unique
-  identityStatus        CustomerIdentityStatus @default(DRAFT)
-  identityDecision      KycDecisionStatus      @default(UNKNOWN)
-  latestKycCaseId       String?
-  identityRiskScore     Float?
-  identityRiskLabels    Json?
-  identityVerifiedAt    DateTime?
-  identityLastChangedAt DateTime?
+  externalRef            String?                @unique
+  identityStatus         CustomerIdentityStatus @default(DRAFT)
+  identityDecision       KycDecisionStatus      @default(UNKNOWN)
+  latestKycCaseId        String?
+  identityRiskScore      Float?
+  identityRiskLabels     Json?
+  identityVerifiedAt     DateTime?
+  identityLastChangedAt  DateTime?
 
   organizationId String?
-  organization   Organization?       @relation(fields: [organizationId], references: [id])
+  organization   Organization?         @relation(fields: [organizationId], references: [id])
   kycProfile     CustomerKycProfile?
   address        CustomerAddress?
   employer       CustomerEmployer?
   bankAccounts   CustomerBankAccount[]
 
-  bills    Bill[]
-  kycCases KycCase[]
+  bills Bill[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -218,7 +196,6 @@ model Organization {
   memberships       OrganizationMembership[]
   bills             Bill[]
   usageEvents       OrganizationUsageEvent[]
-  kycCases          KycCase[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -229,23 +206,23 @@ model Organization {
 }
 
 model Biller {
-  id             String       @id @default(cuid())
-  organization   Organization @relation(fields: [organizationId], references: [id])
-  organizationId String
-  name           String
-  code           String       @unique
-  profile        String?
-  callbackUrl    String?
-  type           String?
+  id              String       @id @default(cuid())
+  organization    Organization @relation(fields: [organizationId], references: [id])
+  organizationId  String
+  name            String
+  code            String       @unique
+  profile         String?
+  callbackUrl     String?
+  type            String?
   defaultCurrency String?
-  meta           Json?
+  meta            Json?
 
   activeSourceMethod BillSourceMethod @default(COLLECT_UPLOAD)
 
-  bills             Bill[]
-  usageEvents       OrganizationUsageEvent[]
-  sourceConfigs     BillSourceConfig[]
-  railConfigs       BillerCollectionRailConfig[]
+  bills         Bill[]
+  usageEvents   OrganizationUsageEvent[]
+  sourceConfigs BillSourceConfig[]
+  railConfigs   BillerCollectionRailConfig[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -275,12 +252,13 @@ model BillSourceConfig {
 // so it can maintain a matching Merchant(type: BILLER) profile with PSP configs.
 // Distinct from Bill.collectionRail, which is one bill's chosen payment channel.
 model BillerCollectionRailConfig {
-  id       String         @id @default(cuid())
-  biller   Biller         @relation(fields: [billerId], references: [id])
-  billerId String
-  rail     CollectionRail
-  isActive Boolean        @default(true)
-  config   Json?
+  eventVersion Int            @default(0)
+  id           String         @id @default(cuid())
+  biller       Biller         @relation(fields: [billerId], references: [id])
+  billerId     String
+  rail         CollectionRail
+  isActive     Boolean        @default(true)
+  config       Json?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -290,16 +268,16 @@ model BillerCollectionRailConfig {
 }
 
 model Bill {
-  id             String        @id @default(cuid())
-  externalBillId String        @unique
-  organization   Organization  @relation(fields: [organizationId], references: [id])
+  id             String                @id @default(cuid())
+  externalBillId String                @unique
+  organization   Organization          @relation(fields: [organizationId], references: [id])
   organizationId String
-  product        GolinkProduct @default(COLLECT)
-  biller         Biller        @relation(fields: [billerId], references: [id])
+  product        GolinkProduct         @default(COLLECT)
+  biller         Biller                @relation(fields: [billerId], references: [id])
   billerId       String
-  type           BillType      @default(ADHOC)
+  type           BillType              @default(ADHOC)
   collectionRail CollectionRail?
-  customer       Customer?     @relation(fields: [customerId], references: [id])
+  customer       Customer?             @relation(fields: [customerId], references: [id])
   customerId     String?
   amount         Int
   currency       String
@@ -307,7 +285,7 @@ model Bill {
   startDate      DateTime?
   endDate        DateTime?
   interval       SubscriptionInterval?
-  status         BillStatus    @default(PENDING)
+  status         BillStatus            @default(PENDING)
   meta           Json?
 
   paymentProjections PaymentProjection[]
@@ -331,8 +309,8 @@ model PaymentProjection {
   merchantId        String
   amount            Int
   currency          String
-  status            String   // mirrors PaymentStatus from transact-api
-  rail              String   // mirrors CollectionRail key from transact-api
+  status            String // mirrors PaymentStatus from transact-api
+  rail              String // mirrors CollectionRail key from transact-api
   pspReference      String?
   failureReason     String?
   occurredAt        DateTime
@@ -416,53 +394,6 @@ model CustomerBankAccount {
   @@index([customerId])
 }
 
-model KycCase {
-  id                       String              @id @default(cuid())
-  subjectType              KycSubjectType
-  verificationType         KycVerificationType
-  provider                 String              @default("BALLERINE")
-  customer                 Customer?           @relation(fields: [customerId], references: [id])
-  customerId               String?
-  organization             Organization?       @relation(fields: [organizationId], references: [id])
-  organizationId           String?
-  status                   KycCaseStatus       @default(DRAFT)
-  decisionStatus           KycDecisionStatus   @default(UNKNOWN)
-  providerEntityId         String?
-  providerWorkflowRuntimeId String?            @unique
-  correlationId            String?             @unique
-  collectionFlowUrl        String?
-  riskScore                Float?
-  riskLabels               Json?
-  decisionPayload          Json?
-  metadata                 Json?
-  lastWebhookAt            DateTime?
-  completedAt              DateTime?
-  createdAt                DateTime            @default(now())
-  updatedAt                DateTime            @updatedAt
-
-  webhookEvents KycWebhookEvent[]
-
-  @@index([customerId])
-  @@index([organizationId])
-  @@index([status])
-}
-
-model KycWebhookEvent {
-  id              String    @id @default(cuid())
-  kycCase         KycCase?  @relation(fields: [kycCaseId], references: [id])
-  kycCaseId       String?
-  provider        String
-  eventName       String
-  providerEventId String?   @unique
-  correlationId   String?
-  signature       String?
-  payload         Json
-  receivedAt      DateTime  @default(now())
-  processedAt     DateTime?
-
-  @@index([kycCaseId])
-}
-
 // ─── Organisation Profile ─────────────────────────────────────────────────────
 
 model OrganizationBillingProfile {
@@ -492,45 +423,45 @@ model OrganizationBillingProfile {
 }
 
 model OrganizationComplianceProfile {
-  id                              String                        @id @default(cuid())
-  organization                    Organization                  @relation(fields: [organizationId], references: [id])
-  organizationId                  String                        @unique
-  tradingName                     String?
-  registrationNumber              String?
-  taxNumber                       String?
-  vatNumber                       String?
-  businessLicenseNumber           String?
-  businessLicenseExpiry           DateTime?
-  industryCategory                String?
-  websiteUrl                      String?
-  businessModel                   String?
-  countriesServed                 String[]
-  expectedMonthlyVolumeCents      Int?
-  averageTicketSizeCents          Int?
-  settlementCycle                 String?
-  technicalIntegrationMethod      String?
-  financeContactName              String?
-  financeContactEmail             String?
-  operationsContactName           String?
-  operationsContactEmail          String?
-  technicalContactName            String?
-  technicalContactEmail           String?
-  disputeContactName              String?
-  disputeContactEmail             String?
-  refundPolicyUrl                 String?
-  chargebackProcessNote           String?
-  sourceOfBusiness                String?
-  sourceOfFunds                   String?
-  businessType                    String?
-  taxIdentificationNumber         String?
-  dateOfEstablishment             String?
-  iHaveSigningAuthority           Boolean                       @default(false)
-  thereNoCompaniesWithMoreThan25  Boolean                       @default(false)
-  mainRepresentative              Json?
-  headquarters                    Json?
-  bankInformation                 Json?
-  storeActivity                   Json?
-  metadata                        Json?
+  id                             String       @id @default(cuid())
+  organization                   Organization @relation(fields: [organizationId], references: [id])
+  organizationId                 String       @unique
+  tradingName                    String?
+  registrationNumber             String?
+  taxNumber                      String?
+  vatNumber                      String?
+  businessLicenseNumber          String?
+  businessLicenseExpiry          DateTime?
+  industryCategory               String?
+  websiteUrl                     String?
+  businessModel                  String?
+  countriesServed                String[]
+  expectedMonthlyVolumeCents     Int?
+  averageTicketSizeCents         Int?
+  settlementCycle                String?
+  technicalIntegrationMethod     String?
+  financeContactName             String?
+  financeContactEmail            String?
+  operationsContactName          String?
+  operationsContactEmail         String?
+  technicalContactName           String?
+  technicalContactEmail          String?
+  disputeContactName             String?
+  disputeContactEmail            String?
+  refundPolicyUrl                String?
+  chargebackProcessNote          String?
+  sourceOfBusiness               String?
+  sourceOfFunds                  String?
+  businessType                   String?
+  taxIdentificationNumber        String?
+  dateOfEstablishment            String?
+  iHaveSigningAuthority          Boolean      @default(false)
+  thereNoCompaniesWithMoreThan25 Boolean      @default(false)
+  mainRepresentative             Json?
+  headquarters                   Json?
+  bankInformation                Json?
+  storeActivity                  Json?
+  metadata                       Json?
 
   beneficialOwners      BeneficialOwner[]
   authorizedSignatories AuthorizedSignatory[]
@@ -662,25 +593,25 @@ model OrganizationPricingProfile {
 }
 
 model OrganizationUsageEvent {
-  id               String               @id @default(cuid())
-  organization     Organization         @relation(fields: [organizationId], references: [id])
-  organizationId   String
-  biller           Biller?              @relation(fields: [billerId], references: [id])
-  billerId         String?
-  metricCode       UsageMetricCode
-  externalEventId  String               @unique
-  sourceEntityType String?
-  sourceEntityId   String?
-  quantity         Int?
-  amountCents      Int?
-  currency         String?
-  occurredAt       DateTime
-  syncStatus       UsageEventSyncStatus @default(PENDING)
+  id                String               @id @default(cuid())
+  organization      Organization         @relation(fields: [organizationId], references: [id])
+  organizationId    String
+  biller            Biller?              @relation(fields: [billerId], references: [id])
+  billerId          String?
+  metricCode        UsageMetricCode
+  externalEventId   String               @unique
+  sourceEntityType  String?
+  sourceEntityId    String?
+  quantity          Int?
+  amountCents       Int?
+  currency          String?
+  occurredAt        DateTime
+  syncStatus        UsageEventSyncStatus @default(PENDING)
   lagoTransactionId String?
-  lastSyncError    String?
-  metadata         Json?
-  createdAt        DateTime             @default(now())
-  updatedAt        DateTime             @updatedAt
+  lastSyncError     String?
+  metadata          Json?
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
 
   @@index([organizationId, metricCode])
   @@index([billerId])
@@ -749,4 +680,42 @@ model PermissionGrant {
   @@unique([organizationType, membershipRole, permissionId])
   @@index([permissionId])
   @@index([organizationType, membershipRole, isActive])
+}
+
+// Durable transport state. Database triggers own outbox insertion.
+model DomainEventOutbox {
+  id          String    @id @default(uuid())
+  stream      String
+  envelope    Json
+  createdAt   DateTime  @default(now())
+  availableAt DateTime  @default(now())
+  publishedAt DateTime?
+  attempts    Int       @default(0)
+  lastError   String?
+
+  @@index([publishedAt, availableAt, createdAt])
+}
+
+model DomainEventReceipt {
+  id          String   @id
+  processedAt DateTime @default(now())
+}
+
+model DomainEventCursor {
+  subject    String   @id
+  version    Int      @default(0)
+  occurredAt DateTime
+}
+
+model DomainEventFailure {
+  stream     String
+  messageId  String
+  fields     Json
+  attempts   Int       @default(0)
+  lastError  String
+  failedAt   DateTime  @default(now())
+  deadAt     DateTime?
+  replayedAt DateTime?
+
+  @@id([stream, messageId])
 }

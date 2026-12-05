@@ -1,83 +1,24 @@
-import { GOLINK_STREAM_NAMES } from '@golink-suite/domain-events';
-import { RedisPublisherService } from './redis-publisher.service';
+import { createGolinkDomainEvent, GolinkEventType, parseDomainEvent } from '@golink-suite/domain-events';
 
-const xaddMock = jest.fn();
-const onMock = jest.fn();
-const quitMock = jest.fn();
-
-jest.mock('ioredis', () => {
-  return jest.fn().mockImplementation(() => ({
-    xadd: xaddMock,
-    on: onMock,
-    quit: quitMock,
-  }));
-});
-
-function makeConfigMock(url?: string) {
-  return { get: jest.fn().mockReturnValue(url ?? 'redis://localhost:6379') };
-}
-
-describe('RedisPublisherService (collect-api)', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
+describe('Durable event envelope validation', () => {
+  const event = () => createGolinkDomainEvent(GolinkEventType.CollectBillerRailConfigured, 'collect-api', 'biller:1', {
+    billerId: '1', organizationId: 'org', billerName: 'Biller', billerCode: 'B', rail: 'MPESA', isActive: true,
   });
 
-  it('publishes a well-formed collect.biller.rail_configured event onto the Collect stream', async () => {
-    const service = new RedisPublisherService(makeConfigMock() as never);
-    service.onModuleInit();
-
-    await service.publishBillerRailConfigured({
-      billerId: 'biller-1',
-      organizationId: 'org-1',
-      billerName: 'Test Biller',
-      billerCode: 'TEST-BILLER-1',
-      rail: 'MPESA',
-      isActive: true,
-    });
-
-    expect(xaddMock).toHaveBeenCalledTimes(1);
-    const [stream, id, field, json] = xaddMock.mock.calls[0];
-    expect(stream).toBe(GOLINK_STREAM_NAMES.COLLECT);
-    expect(id).toBe('*');
-    expect(field).toBe('event');
-
-    const event = JSON.parse(json);
-    expect(event.type).toBe('collect.biller.rail_configured');
-    expect(event.source).toBe('collect-api');
-    expect(event.subject).toBe('biller:biller-1');
-    expect(event.payload).toEqual({
-      billerId: 'biller-1',
-      organizationId: 'org-1',
-      billerName: 'Test Biller',
-      billerCode: 'TEST-BILLER-1',
-      rail: 'MPESA',
-      isActive: true,
-    });
+  it('reads event field keys rather than confusing a field value with a key', () => {
+    const value = { ...event(), version: 1 };
+    expect(parseDomainEvent(['other', 'event', 'event', JSON.stringify(value)], 'collect-api')).toEqual(value);
   });
 
-  it('swallows a publish failure rather than throwing (fire-and-forget)', async () => {
-    xaddMock.mockRejectedValue(new Error('connection reset'));
-    const service = new RedisPublisherService(makeConfigMock() as never);
-    service.onModuleInit();
-
-    await expect(
-      service.publishBillerRailConfigured({
-        billerId: 'biller-1',
-        organizationId: 'org-1',
-        billerName: 'Test Biller',
-        billerCode: 'TEST-BILLER-1',
-        rail: 'MPESA',
-        isActive: true,
-      }),
-    ).resolves.toBeUndefined();
+  it.each([[], ['event', ''], ['event', '{'], ['event', 'null']])('rejects malformed records for durable failure handling: %j', (...fields) => {
+    expect(() => parseDomainEvent(fields as string[], 'collect-api')).toThrow();
   });
 
-  it('closes the Redis connection on module destroy', async () => {
-    const service = new RedisPublisherService(makeConfigMock() as never);
-    service.onModuleInit();
+  it('rejects an event from the wrong producer', () => {
+    expect(() => parseDomainEvent(['event', JSON.stringify(event())], 'transact-api')).toThrow();
+  });
 
-    await service.onModuleDestroy();
-
-    expect(quitMock).toHaveBeenCalledTimes(1);
+  it.each([0, -1, 1.5, '2'])('rejects invalid source versions: %s', version => {
+    expect(() => parseDomainEvent(['event', JSON.stringify({ ...event(), version })], 'collect-api')).toThrow();
   });
 });

@@ -181,6 +181,7 @@ exports.Prisma.BillSourceConfigScalarFieldEnum = {
 };
 
 exports.Prisma.BillerCollectionRailConfigScalarFieldEnum = {
+  eventVersion: 'eventVersion',
   id: 'id',
   billerId: 'billerId',
   rail: 'rail',
@@ -287,42 +288,6 @@ exports.Prisma.CustomerBankAccountScalarFieldEnum = {
   isVerified: 'isVerified',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
-};
-
-exports.Prisma.KycCaseScalarFieldEnum = {
-  id: 'id',
-  subjectType: 'subjectType',
-  verificationType: 'verificationType',
-  provider: 'provider',
-  customerId: 'customerId',
-  organizationId: 'organizationId',
-  status: 'status',
-  decisionStatus: 'decisionStatus',
-  providerEntityId: 'providerEntityId',
-  providerWorkflowRuntimeId: 'providerWorkflowRuntimeId',
-  correlationId: 'correlationId',
-  collectionFlowUrl: 'collectionFlowUrl',
-  riskScore: 'riskScore',
-  riskLabels: 'riskLabels',
-  decisionPayload: 'decisionPayload',
-  metadata: 'metadata',
-  lastWebhookAt: 'lastWebhookAt',
-  completedAt: 'completedAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-};
-
-exports.Prisma.KycWebhookEventScalarFieldEnum = {
-  id: 'id',
-  kycCaseId: 'kycCaseId',
-  provider: 'provider',
-  eventName: 'eventName',
-  providerEventId: 'providerEventId',
-  correlationId: 'correlationId',
-  signature: 'signature',
-  payload: 'payload',
-  receivedAt: 'receivedAt',
-  processedAt: 'processedAt'
 };
 
 exports.Prisma.OrganizationBillingProfileScalarFieldEnum = {
@@ -547,6 +512,39 @@ exports.Prisma.PermissionGrantScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.DomainEventOutboxScalarFieldEnum = {
+  id: 'id',
+  stream: 'stream',
+  envelope: 'envelope',
+  createdAt: 'createdAt',
+  availableAt: 'availableAt',
+  publishedAt: 'publishedAt',
+  attempts: 'attempts',
+  lastError: 'lastError'
+};
+
+exports.Prisma.DomainEventReceiptScalarFieldEnum = {
+  id: 'id',
+  processedAt: 'processedAt'
+};
+
+exports.Prisma.DomainEventCursorScalarFieldEnum = {
+  subject: 'subject',
+  version: 'version',
+  occurredAt: 'occurredAt'
+};
+
+exports.Prisma.DomainEventFailureScalarFieldEnum = {
+  stream: 'stream',
+  messageId: 'messageId',
+  fields: 'fields',
+  attempts: 'attempts',
+  lastError: 'lastError',
+  failedAt: 'failedAt',
+  deadAt: 'deadAt',
+  replayedAt: 'replayedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -653,27 +651,6 @@ exports.EmploymentType = exports.$Enums.EmploymentType = {
   OTHER: 'OTHER'
 };
 
-exports.KycSubjectType = exports.$Enums.KycSubjectType = {
-  CUSTOMER: 'CUSTOMER',
-  ORGANIZATION: 'ORGANIZATION'
-};
-
-exports.KycVerificationType = exports.$Enums.KycVerificationType = {
-  INDIVIDUAL: 'INDIVIDUAL',
-  BUSINESS: 'BUSINESS'
-};
-
-exports.KycCaseStatus = exports.$Enums.KycCaseStatus = {
-  DRAFT: 'DRAFT',
-  PENDING: 'PENDING',
-  INPUT_REQUIRED: 'INPUT_REQUIRED',
-  IN_REVIEW: 'IN_REVIEW',
-  APPROVED: 'APPROVED',
-  REJECTED: 'REJECTED',
-  FAILED: 'FAILED',
-  EXPIRED: 'EXPIRED'
-};
-
 exports.OrganizationReadinessStatus = exports.$Enums.OrganizationReadinessStatus = {
   DRAFT: 'DRAFT',
   INCOMPLETE: 'INCOMPLETE',
@@ -741,8 +718,6 @@ exports.Prisma.ModelName = {
   CustomerAddress: 'CustomerAddress',
   CustomerEmployer: 'CustomerEmployer',
   CustomerBankAccount: 'CustomerBankAccount',
-  KycCase: 'KycCase',
-  KycWebhookEvent: 'KycWebhookEvent',
   OrganizationBillingProfile: 'OrganizationBillingProfile',
   OrganizationComplianceProfile: 'OrganizationComplianceProfile',
   BeneficialOwner: 'BeneficialOwner',
@@ -755,7 +730,11 @@ exports.Prisma.ModelName = {
   SystemUser: 'SystemUser',
   OrganizationMembership: 'OrganizationMembership',
   Permission: 'Permission',
-  PermissionGrant: 'PermissionGrant'
+  PermissionGrant: 'PermissionGrant',
+  DomainEventOutbox: 'DomainEventOutbox',
+  DomainEventReceipt: 'DomainEventReceipt',
+  DomainEventCursor: 'DomainEventCursor',
+  DomainEventFailure: 'DomainEventFailure'
 };
 
 /**

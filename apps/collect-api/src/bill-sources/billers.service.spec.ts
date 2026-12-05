@@ -13,13 +13,11 @@ const testBiller = { id: 'biller-1', organizationId: 'org-1', name: 'Test Biller
 
 describe('BillersService', () => {
   let prisma: ReturnType<typeof makePrismaMock>;
-  let publisher: { publishBillerRailConfigured: jest.Mock };
   let service: BillersService;
 
   beforeEach(() => {
     prisma = makePrismaMock();
-    publisher = { publishBillerRailConfigured: jest.fn().mockResolvedValue(undefined) };
-    service = new BillersService(prisma as never, publisher as never);
+    service = new BillersService(prisma as never);
   });
 
   describe('upsertSourceConfig', () => {
@@ -27,7 +25,7 @@ describe('BillersService', () => {
       prisma.biller.findUnique.mockResolvedValue(null);
 
       await expect(
-        service.upsertSourceConfig('biller-1', { method: 'QUERY_API', config: {} }),
+        service.upsertSourceConfig({ userId: 'operator-1' }, 'biller-1', { method: 'QUERY_API', config: {} }),
       ).rejects.toBeInstanceOf(NotFoundException);
     });
 
@@ -36,10 +34,10 @@ describe('BillersService', () => {
       const saved = { id: 'src-1', billerId: 'biller-1', method: 'QUERY_API', isActive: true, config: { baseUrl: 'https://x' } };
       prisma.billSourceConfig.upsert.mockResolvedValue(saved);
 
-      const result = await service.upsertSourceConfig('biller-1', { method: 'QUERY_API', config: { baseUrl: 'https://x' } });
+      const result = await service.upsertSourceConfig({ userId: 'operator-1' }, 'biller-1', { method: 'QUERY_API', config: { baseUrl: 'https://x' } });
 
       expect(prisma.billSourceConfig.upsert).toHaveBeenCalledWith(
-        expect.objectContaining({ where: { billerId_method: { billerId: 'biller-1', method: 'QUERY_API' } } }),
+        expect.objectContaining({ where: expect.objectContaining({ billerId_method: { billerId: 'biller-1', method: 'QUERY_API' } }) }),
       );
       expect(result).toBe(saved);
     });
@@ -48,7 +46,7 @@ describe('BillersService', () => {
       prisma.biller.findUnique.mockResolvedValue(testBiller);
       prisma.billSourceConfig.upsert.mockResolvedValue({});
 
-      await service.upsertSourceConfig('biller-1', { method: 'QUERY_API', config: {} });
+      await service.upsertSourceConfig({ userId: 'operator-1' }, 'biller-1', { method: 'QUERY_API', config: {} });
 
       const call = prisma.billSourceConfig.upsert.mock.calls[0][0];
       expect(call.create.isActive).toBe(true);
@@ -59,11 +57,11 @@ describe('BillersService', () => {
       prisma.biller.findUnique.mockResolvedValue(testBiller);
       prisma.billSourceConfig.upsert.mockResolvedValue({});
 
-      await service.upsertSourceConfig('biller-1', { method: 'QUERY_API', config: {}, setActive: false });
+      await service.upsertSourceConfig({ userId: 'operator-1' }, 'biller-1', { method: 'QUERY_API', config: {}, setActive: false });
       expect(prisma.biller.update).not.toHaveBeenCalled();
 
-      await service.upsertSourceConfig('biller-1', { method: 'SFTP_FILE', config: {}, setActive: true });
-      expect(prisma.biller.update).toHaveBeenCalledWith({ where: { id: 'biller-1' }, data: { activeSourceMethod: 'SFTP_FILE' } });
+      await service.upsertSourceConfig({ userId: 'operator-1' }, 'biller-1', { method: 'SFTP_FILE', config: {}, setActive: true });
+      expect(prisma.biller.update).toHaveBeenCalledWith({ where: expect.objectContaining({ id: 'biller-1' }), data: { activeSourceMethod: 'SFTP_FILE' } });
     });
   });
 
@@ -71,8 +69,7 @@ describe('BillersService', () => {
     it('throws NotFoundException for an unknown biller and never publishes', async () => {
       prisma.biller.findUnique.mockResolvedValue(null);
 
-      await expect(service.upsertRailConfig('biller-1', { rail: 'MPESA' })).rejects.toBeInstanceOf(NotFoundException);
-      expect(publisher.publishBillerRailConfigured).not.toHaveBeenCalled();
+      await expect(service.upsertRailConfig({ userId: 'operator-1' }, 'biller-1', { rail: 'MPESA' })).rejects.toBeInstanceOf(NotFoundException);
     });
 
     it('upserts the rail config keyed on [billerId, rail] and publishes the sync event', async () => {
@@ -80,31 +77,37 @@ describe('BillersService', () => {
       const saved = { id: 'rail-1', billerId: 'biller-1', rail: 'MPESA', isActive: true, config: null };
       prisma.billerCollectionRailConfig.upsert.mockResolvedValue(saved);
 
-      const result = await service.upsertRailConfig('biller-1', { rail: 'MPESA' });
+      const result = await service.upsertRailConfig({ userId: 'operator-1' }, 'biller-1', { rail: 'MPESA' });
 
       expect(prisma.billerCollectionRailConfig.upsert).toHaveBeenCalledWith(
-        expect.objectContaining({ where: { billerId_rail: { billerId: 'biller-1', rail: 'MPESA' } } }),
+        expect.objectContaining({ where: expect.objectContaining({ billerId_rail: { billerId: 'biller-1', rail: 'MPESA' } }) }),
       );
-      expect(publisher.publishBillerRailConfigured).toHaveBeenCalledWith({
-        billerId: 'biller-1',
-        organizationId: 'org-1',
-        billerName: 'Test Biller',
-        billerCode: 'TEST-BILLER-1',
-        rail: 'MPESA',
-        isActive: true,
-      });
+      expect(result).toMatchObject({ rail: 'MPESA', isActive: true });
       expect(result).toBe(saved);
     });
 
-    it('publishes the rail config isActive state as returned from the upsert, not the raw input default', async () => {
+    it('preserves an inactive rail setting', async () => {
       prisma.biller.findUnique.mockResolvedValue(testBiller);
       prisma.billerCollectionRailConfig.upsert.mockResolvedValue({ isActive: false });
 
-      await service.upsertRailConfig('biller-1', { rail: 'ECOCASH', isActive: false });
+      await service.upsertRailConfig({ userId: 'operator-1' }, 'biller-1', { rail: 'ECOCASH', isActive: false });
 
-      expect(publisher.publishBillerRailConfigured).toHaveBeenCalledWith(
-        expect.objectContaining({ isActive: false, rail: 'ECOCASH' }),
+      expect(prisma.billerCollectionRailConfig.upsert).toHaveBeenCalledWith(
+        expect.objectContaining({ update: expect.objectContaining({ isActive: false }) }),
       );
+    });
+
+    it('rejects an active BANK rail without a complete CPS contract', async () => {
+      prisma.biller.findUnique.mockResolvedValue(testBiller);
+
+      await expect(
+        service.upsertRailConfig({ userId: 'operator-1' }, 'biller-1', {
+          rail: 'BANK',
+          config: { clientProfileNumber: 'NEDLES0012' },
+        }),
+      ).rejects.toThrow('nominatedAccountNumber, fileNamePrefix, clientIndicator');
+
+      expect(prisma.billerCollectionRailConfig.upsert).not.toHaveBeenCalled();
     });
   });
 });

@@ -7,10 +7,12 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import type { AuthenticatedRequest } from '../auth/organization-access';
 import {
   BankAccountDto,
   CreateCustomerDto,
@@ -27,43 +29,52 @@ export class CustomersController {
 
   @Post()
   @ApiOperation({ summary: 'Create a customer (with optional profile, address, employer)' })
-  create(@Body() dto: CreateCustomerDto) {
-    return this.customers.create(dto);
+  create(@Req() req: AuthenticatedRequest, @Body() dto: CreateCustomerDto) {
+    return this.customers.create(req.user, dto);
   }
 
   @Get()
   @ApiOperation({ summary: 'List customers' })
-  findAll(@Query('organizationId') organizationId?: string) {
-    return this.customers.findAll(organizationId);
+  findAll(
+    @Req() req: AuthenticatedRequest,
+    @Query('organizationId') organizationId?: string,
+    @Query('page') page?: string,
+    @Query('pageSize') pageSize?: string,
+  ) {
+    return this.customers.findAll(req.user, {
+      organizationId,
+      page: page ? Number(page) : undefined,
+      pageSize: pageSize ? Number(pageSize) : undefined,
+    });
   }
 
   @Get(':id')
   @ApiOperation({ summary: 'Get a customer with all profile data' })
-  findOne(@Param('id') id: string) {
-    return this.customers.findOne(id);
+  findOne(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.customers.findOne(req.user, id);
   }
 
   @Patch(':id')
   @ApiOperation({ summary: 'Update customer, KYC profile, address or employer (all upserted)' })
-  update(@Param('id') id: string, @Body() dto: UpdateCustomerDto) {
-    return this.customers.update(id, dto);
+  update(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Body() dto: UpdateCustomerDto) {
+    return this.customers.update(req.user, id, dto);
   }
 
   @Post(':id/bank-accounts')
   @ApiOperation({ summary: 'Add a bank account for a customer' })
-  addBankAccount(@Param('id') id: string, @Body() dto: BankAccountDto) {
-    return this.customers.addBankAccount(id, dto);
+  addBankAccount(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Body() dto: BankAccountDto) {
+    return this.customers.addBankAccount(req.user, id, dto);
   }
 
   @Get(':id/bank-accounts')
   @ApiOperation({ summary: 'List bank accounts for a customer' })
-  getBankAccounts(@Param('id') id: string) {
-    return this.customers.getBankAccounts(id);
+  getBankAccounts(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+    return this.customers.getBankAccounts(req.user, id);
   }
 
   @Delete(':id/bank-accounts/:accountId')
   @ApiOperation({ summary: 'Remove a bank account' })
-  deleteBankAccount(@Param('id') id: string, @Param('accountId') accountId: string) {
-    return this.customers.deleteBankAccount(id, accountId);
+  deleteBankAccount(@Req() req: AuthenticatedRequest, @Param('id') id: string, @Param('accountId') accountId: string) {
+    return this.customers.deleteBankAccount(req.user, id, accountId);
   }
 }

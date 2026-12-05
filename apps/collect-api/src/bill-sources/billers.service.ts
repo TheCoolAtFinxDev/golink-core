@@ -1,9 +1,11 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsEnum, IsObject, IsOptional, IsString } from 'class-validator';
 import { BillSourceMethod, CollectionRail, Prisma } from '../../generated/prisma';
 import { PrismaService } from '../prisma/prisma.service';
-import { RedisPublisherService } from '../events/redis-publisher.service';
+import { organizationAccessWhere, scopedResult } from '../auth/organization-access';
+import type { CollectActor } from '../auth/organization-access';
+
 
 export class UpsertBillSourceConfigDto {
   @ApiProperty({ enum: BillSourceMethod }) @IsEnum(BillSourceMethod) method!: BillSourceMethod;
@@ -28,49 +30,90 @@ export class DiscoverBillDto {
 export class BillersService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly publisher: RedisPublisherService,
   ) {}
 
-  private async findBillerOrThrow(billerId: string) {
-    const biller = await this.prisma.biller.findUnique({ where: { id: billerId } });
+  private async findBillerOrThrow(actor: CollectActor, billerId: string) {
+    const biller = await this.prisma.biller.findUnique({ where: { id: billerId, organization: organizationAccessWhere(actor, true) } });
     if (!biller) throw new NotFoundException(`Biller ${billerId} not found`);
     return biller;
   }
 
-  async upsertSourceConfig(billerId: string, dto: UpsertBillSourceConfigDto) {
-    await this.findBillerOrThrow(billerId);
+  async findAll(actor: CollectActor, opts: { organizationId?: string; page?: number; pageSize?: number }) {
+    const page = opts.page && opts.page > 0 ? opts.page : 1;
+    const pageSize = opts.pageSize && opts.pageSize > 0 ? opts.pageSize : 20;
+    const where = { organization: organizationAccessWhere(actor), ...(opts.organizationId ? { organizationId: opts.organizationId } : {}) };
+    const [items, total] = await Promise.all([
+      this.prisma.biller.findMany({
+        where,
+        include: { organization: true },
+        orderBy: { createdAt: 'desc' },
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+      }),
+      this.prisma.biller.count({ where }),
+    ]);
+    return { items, total, page, pageSize };
+  }
 
-    const sourceConfig = await this.prisma.billSourceConfig.upsert({
-      where: { billerId_method: { billerId, method: dto.method } },
-      update: { config: dto.config as Prisma.InputJsonValue, isActive: dto.isActive ?? true },
-      create: { billerId, method: dto.method, config: dto.config as Prisma.InputJsonValue, isActive: dto.isActive ?? true },
+  async findOne(actor: CollectActor, billerId: string) {
+    const biller = await this.prisma.biller.findUnique({
+      where: { id: billerId, organization: organizationAccessWhere(actor) },
+      include: {
+        organization: true,
+        sourceConfigs: { select: { id: true, billerId: true, method: true, isActive: true } },
+        railConfigs: { select: { id: true, billerId: true, rail: true, isActive: true } },
+      },
     });
+    if (!biller) throw new NotFoundException(`Biller ${billerId} not found`);
+    return biller;
+  }
+
+  async upsertSourceConfig(actor: CollectActor, billerId: string, dto: UpsertBillSourceConfigDto) {
+    await this.findBillerOrThrow(actor, billerId);
+
+    const sourceConfig = await scopedResult(this.prisma.billSourceConfig.upsert({
+      where: { billerId_method: { billerId, method: dto.method }, biller: { organization: organizationAccessWhere(actor, true) } },
+      update: { config: dto.config as Prisma.InputJsonValue, isActive: dto.isActive ?? true },
+      create: { biller: { connect: { id: billerId, organization: organizationAccessWhere(actor, true) } }, method: dto.method, config: dto.config as Prisma.InputJsonValue, isActive: dto.isActive ?? true },
+    }));
 
     if (dto.setActive) {
-      await this.prisma.biller.update({ where: { id: billerId }, data: { activeSourceMethod: dto.method } });
+      await scopedResult(this.prisma.biller.update({ where: { id: billerId, organization: organizationAccessWhere(actor, true) }, data: { activeSourceMethod: dto.method } }));
     }
 
     return sourceConfig;
   }
 
-  async upsertRailConfig(billerId: string, dto: UpsertRailConfigDto) {
-    const biller = await this.findBillerOrThrow(billerId);
+  async upsertRailConfig(actor: CollectActor, billerId: string, dto: UpsertRailConfigDto) {
+    await this.findBillerOrThrow(actor, billerId);
+    this.validateBankCpsConfig(dto);
 
-    const railConfig = await this.prisma.billerCollectionRailConfig.upsert({
-      where: { billerId_rail: { billerId, rail: dto.rail } },
+    const railConfig = await scopedResult(this.prisma.billerCollectionRailConfig.upsert({
+      where: { billerId_rail: { billerId, rail: dto.rail }, biller: { organization: organizationAccessWhere(actor, true) } },
       update: { isActive: dto.isActive ?? true, config: dto.config as Prisma.InputJsonValue | undefined },
-      create: { billerId, rail: dto.rail, isActive: dto.isActive ?? true, config: dto.config as Prisma.InputJsonValue | undefined },
-    });
+      create: { biller: { connect: { id: billerId, organization: organizationAccessWhere(actor, true) } }, rail: dto.rail, isActive: dto.isActive ?? true, config: dto.config as Prisma.InputJsonValue | undefined },
+    }));
 
-    await this.publisher.publishBillerRailConfigured({
-      billerId,
-      organizationId: biller.organizationId,
-      billerName: biller.name,
-      billerCode: biller.code,
-      rail: dto.rail,
-      isActive: railConfig.isActive,
-    });
+    // The rail row trigger queues its snapshot in the same transaction.
 
     return railConfig;
+  }
+
+  private validateBankCpsConfig(dto: UpsertRailConfigDto) {
+    if (dto.rail !== 'BANK' || dto.isActive === false) return;
+
+    const config = dto.config;
+    const requiredFields = [
+      'clientProfileNumber',
+      'nominatedAccountNumber',
+      'fileNamePrefix',
+      'clientIndicator',
+    ];
+    const missing = requiredFields.filter((field) => typeof config?.[field] !== 'string' || !String(config[field]).trim());
+    if (missing.length) {
+      throw new UnprocessableEntityException(
+        `An active BANK rail requires CPS config fields: ${missing.join(', ')}`,
+      );
+    }
   }
 }

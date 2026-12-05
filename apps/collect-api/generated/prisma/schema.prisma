@@ -118,27 +118,6 @@ enum UsageEventSyncStatus {
   SKIPPED
 }
 
-enum KycSubjectType {
-  CUSTOMER
-  ORGANIZATION
-}
-
-enum KycVerificationType {
-  INDIVIDUAL
-  BUSINESS
-}
-
-enum KycCaseStatus {
-  DRAFT
-  PENDING
-  INPUT_REQUIRED
-  IN_REVIEW
-  APPROVED
-  REJECTED
-  FAILED
-  EXPIRED
-}
-
 enum KycDecisionStatus {
   UNKNOWN
   APPROVED
@@ -189,8 +168,7 @@ model Customer {
   employer       CustomerEmployer?
   bankAccounts   CustomerBankAccount[]
 
-  bills    Bill[]
-  kycCases KycCase[]
+  bills Bill[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -218,7 +196,6 @@ model Organization {
   memberships       OrganizationMembership[]
   bills             Bill[]
   usageEvents       OrganizationUsageEvent[]
-  kycCases          KycCase[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -275,12 +252,13 @@ model BillSourceConfig {
 // so it can maintain a matching Merchant(type: BILLER) profile with PSP configs.
 // Distinct from Bill.collectionRail, which is one bill's chosen payment channel.
 model BillerCollectionRailConfig {
-  id       String         @id @default(cuid())
-  biller   Biller         @relation(fields: [billerId], references: [id])
-  billerId String
-  rail     CollectionRail
-  isActive Boolean        @default(true)
-  config   Json?
+  eventVersion Int            @default(0)
+  id           String         @id @default(cuid())
+  biller       Biller         @relation(fields: [billerId], references: [id])
+  billerId     String
+  rail         CollectionRail
+  isActive     Boolean        @default(true)
+  config       Json?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -414,53 +392,6 @@ model CustomerBankAccount {
   updatedAt     DateTime @updatedAt
 
   @@index([customerId])
-}
-
-model KycCase {
-  id                        String              @id @default(cuid())
-  subjectType               KycSubjectType
-  verificationType          KycVerificationType
-  provider                  String              @default("BALLERINE")
-  customer                  Customer?           @relation(fields: [customerId], references: [id])
-  customerId                String?
-  organization              Organization?       @relation(fields: [organizationId], references: [id])
-  organizationId            String?
-  status                    KycCaseStatus       @default(DRAFT)
-  decisionStatus            KycDecisionStatus   @default(UNKNOWN)
-  providerEntityId          String?
-  providerWorkflowRuntimeId String?             @unique
-  correlationId             String?             @unique
-  collectionFlowUrl         String?
-  riskScore                 Float?
-  riskLabels                Json?
-  decisionPayload           Json?
-  metadata                  Json?
-  lastWebhookAt             DateTime?
-  completedAt               DateTime?
-  createdAt                 DateTime            @default(now())
-  updatedAt                 DateTime            @updatedAt
-
-  webhookEvents KycWebhookEvent[]
-
-  @@index([customerId])
-  @@index([organizationId])
-  @@index([status])
-}
-
-model KycWebhookEvent {
-  id              String    @id @default(cuid())
-  kycCase         KycCase?  @relation(fields: [kycCaseId], references: [id])
-  kycCaseId       String?
-  provider        String
-  eventName       String
-  providerEventId String?   @unique
-  correlationId   String?
-  signature       String?
-  payload         Json
-  receivedAt      DateTime  @default(now())
-  processedAt     DateTime?
-
-  @@index([kycCaseId])
 }
 
 // ─── Organisation Profile ─────────────────────────────────────────────────────
@@ -749,4 +680,42 @@ model PermissionGrant {
   @@unique([organizationType, membershipRole, permissionId])
   @@index([permissionId])
   @@index([organizationType, membershipRole, isActive])
+}
+
+// Durable transport state. Database triggers own outbox insertion.
+model DomainEventOutbox {
+  id          String    @id @default(uuid())
+  stream      String
+  envelope    Json
+  createdAt   DateTime  @default(now())
+  availableAt DateTime  @default(now())
+  publishedAt DateTime?
+  attempts    Int       @default(0)
+  lastError   String?
+
+  @@index([publishedAt, availableAt, createdAt])
+}
+
+model DomainEventReceipt {
+  id          String   @id
+  processedAt DateTime @default(now())
+}
+
+model DomainEventCursor {
+  subject    String   @id
+  version    Int      @default(0)
+  occurredAt DateTime
+}
+
+model DomainEventFailure {
+  stream     String
+  messageId  String
+  fields     Json
+  attempts   Int       @default(0)
+  lastError  String
+  failedAt   DateTime  @default(now())
+  deadAt     DateTime?
+  replayedAt DateTime?
+
+  @@id([stream, messageId])
 }

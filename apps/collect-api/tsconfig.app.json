@@ -14,6 +14,9 @@
   "references": [
     {
       "path": "../../libs/domain-events/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/vetx-client/tsconfig.lib.json"
     }
   ]
 }

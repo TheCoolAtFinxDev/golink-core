@@ -1,5 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { organizationAccessWhere, scopedResult } from '../auth/organization-access';
+import type { CollectActor } from '../auth/organization-access';
+
 import { BillSourceRegistryService } from './bill-source-registry.service';
 
 @Injectable()
@@ -12,15 +15,15 @@ export class BillDiscoveryService {
   // The hook a future Golink Connect "Bill Discovery" feature will call. For QUERY_API billers
   // this pulls the freshest bill on demand; for COLLECT_UPLOAD/SFTP_FILE billers there is no
   // synchronous fetch, so it just returns whatever is already on file in Collect.
-  async discoverBill(billerId: string, opts: { customerRef?: string; externalBillId?: string }) {
-    const biller = await this.prisma.biller.findUnique({ where: { id: billerId } });
+  async discoverBill(actor: CollectActor, billerId: string, opts: { customerRef?: string; externalBillId?: string }) {
+    const biller = await this.prisma.biller.findUnique({ where: { id: billerId, organization: organizationAccessWhere(actor, true) } });
     if (!biller) throw new NotFoundException(`Biller ${billerId} not found`);
 
     if (biller.activeSourceMethod !== 'QUERY_API') {
       if (!opts.externalBillId) {
         return { discovered: false, bill: null };
       }
-      const bill = await this.prisma.bill.findUnique({ where: { externalBillId: opts.externalBillId } });
+      const bill = await this.prisma.bill.findUnique({ where: { externalBillId: opts.externalBillId, billerId, organization: organizationAccessWhere(actor) } });
       return { discovered: false, bill };
     }
 
@@ -46,12 +49,12 @@ export class BillDiscoveryService {
     // Upsert each discovered bill, matched on externalBillId — Collect stays the freshest copy.
     const upserted = await Promise.all(
       result.bills.map(b =>
-        this.prisma.bill.upsert({
-          where: { externalBillId: b.externalBillId },
+        scopedResult(this.prisma.bill.upsert({
+          where: { externalBillId: b.externalBillId, billerId, organization: organizationAccessWhere(actor, true) },
           create: {
             externalBillId: b.externalBillId,
-            organizationId: biller.organizationId,
-            billerId,
+            organization: { connect: { id: biller.organizationId, AND: [organizationAccessWhere(actor, true)] } },
+            biller: { connect: { id: billerId, organizationId: biller.organizationId, organization: organizationAccessWhere(actor, true) } },
             amount: b.amount,
             currency: b.currency,
             description: b.description,
@@ -61,7 +64,7 @@ export class BillDiscoveryService {
             currency: b.currency,
             description: b.description,
           },
-        }),
+        })),
       ),
     );
 

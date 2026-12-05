@@ -69,16 +69,6 @@ export type CustomerEmployer = $Result.DefaultSelection<Prisma.$CustomerEmployer
  */
 export type CustomerBankAccount = $Result.DefaultSelection<Prisma.$CustomerBankAccountPayload>
 /**
- * Model KycCase
- * 
- */
-export type KycCase = $Result.DefaultSelection<Prisma.$KycCasePayload>
-/**
- * Model KycWebhookEvent
- * 
- */
-export type KycWebhookEvent = $Result.DefaultSelection<Prisma.$KycWebhookEventPayload>
-/**
  * Model OrganizationBillingProfile
  * 
  */
@@ -143,6 +133,26 @@ export type Permission = $Result.DefaultSelection<Prisma.$PermissionPayload>
  * 
  */
 export type PermissionGrant = $Result.DefaultSelection<Prisma.$PermissionGrantPayload>
+/**
+ * Model DomainEventOutbox
+ * 
+ */
+export type DomainEventOutbox = $Result.DefaultSelection<Prisma.$DomainEventOutboxPayload>
+/**
+ * Model DomainEventReceipt
+ * 
+ */
+export type DomainEventReceipt = $Result.DefaultSelection<Prisma.$DomainEventReceiptPayload>
+/**
+ * Model DomainEventCursor
+ * 
+ */
+export type DomainEventCursor = $Result.DefaultSelection<Prisma.$DomainEventCursorPayload>
+/**
+ * Model DomainEventFailure
+ * 
+ */
+export type DomainEventFailure = $Result.DefaultSelection<Prisma.$DomainEventFailurePayload>
 
 /**
  * Enums
@@ -253,36 +263,6 @@ export const EmploymentType: {
 };
 
 export type EmploymentType = (typeof EmploymentType)[keyof typeof EmploymentType]
-
-
-export const KycSubjectType: {
-  CUSTOMER: 'CUSTOMER',
-  ORGANIZATION: 'ORGANIZATION'
-};
-
-export type KycSubjectType = (typeof KycSubjectType)[keyof typeof KycSubjectType]
-
-
-export const KycVerificationType: {
-  INDIVIDUAL: 'INDIVIDUAL',
-  BUSINESS: 'BUSINESS'
-};
-
-export type KycVerificationType = (typeof KycVerificationType)[keyof typeof KycVerificationType]
-
-
-export const KycCaseStatus: {
-  DRAFT: 'DRAFT',
-  PENDING: 'PENDING',
-  INPUT_REQUIRED: 'INPUT_REQUIRED',
-  IN_REVIEW: 'IN_REVIEW',
-  APPROVED: 'APPROVED',
-  REJECTED: 'REJECTED',
-  FAILED: 'FAILED',
-  EXPIRED: 'EXPIRED'
-};
-
-export type KycCaseStatus = (typeof KycCaseStatus)[keyof typeof KycCaseStatus]
 
 
 export const OrganizationReadinessStatus: {
@@ -401,18 +381,6 @@ export const BillStatus: typeof $Enums.BillStatus
 export type EmploymentType = $Enums.EmploymentType
 
 export const EmploymentType: typeof $Enums.EmploymentType
-
-export type KycSubjectType = $Enums.KycSubjectType
-
-export const KycSubjectType: typeof $Enums.KycSubjectType
-
-export type KycVerificationType = $Enums.KycVerificationType
-
-export const KycVerificationType: typeof $Enums.KycVerificationType
-
-export type KycCaseStatus = $Enums.KycCaseStatus
-
-export const KycCaseStatus: typeof $Enums.KycCaseStatus
 
 export type OrganizationReadinessStatus = $Enums.OrganizationReadinessStatus
 
@@ -676,26 +644,6 @@ export class PrismaClient<
   get customerBankAccount(): Prisma.CustomerBankAccountDelegate<ExtArgs>;
 
   /**
-   * `prisma.kycCase`: Exposes CRUD operations for the **KycCase** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more KycCases
-    * const kycCases = await prisma.kycCase.findMany()
-    * ```
-    */
-  get kycCase(): Prisma.KycCaseDelegate<ExtArgs>;
-
-  /**
-   * `prisma.kycWebhookEvent`: Exposes CRUD operations for the **KycWebhookEvent** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more KycWebhookEvents
-    * const kycWebhookEvents = await prisma.kycWebhookEvent.findMany()
-    * ```
-    */
-  get kycWebhookEvent(): Prisma.KycWebhookEventDelegate<ExtArgs>;
-
-  /**
    * `prisma.organizationBillingProfile`: Exposes CRUD operations for the **OrganizationBillingProfile** model.
     * Example usage:
     * ```ts
@@ -824,6 +772,46 @@ export class PrismaClient<
     * ```
     */
   get permissionGrant(): Prisma.PermissionGrantDelegate<ExtArgs>;
+
+  /**
+   * `prisma.domainEventOutbox`: Exposes CRUD operations for the **DomainEventOutbox** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DomainEventOutboxes
+    * const domainEventOutboxes = await prisma.domainEventOutbox.findMany()
+    * ```
+    */
+  get domainEventOutbox(): Prisma.DomainEventOutboxDelegate<ExtArgs>;
+
+  /**
+   * `prisma.domainEventReceipt`: Exposes CRUD operations for the **DomainEventReceipt** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DomainEventReceipts
+    * const domainEventReceipts = await prisma.domainEventReceipt.findMany()
+    * ```
+    */
+  get domainEventReceipt(): Prisma.DomainEventReceiptDelegate<ExtArgs>;
+
+  /**
+   * `prisma.domainEventCursor`: Exposes CRUD operations for the **DomainEventCursor** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DomainEventCursors
+    * const domainEventCursors = await prisma.domainEventCursor.findMany()
+    * ```
+    */
+  get domainEventCursor(): Prisma.DomainEventCursorDelegate<ExtArgs>;
+
+  /**
+   * `prisma.domainEventFailure`: Exposes CRUD operations for the **DomainEventFailure** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DomainEventFailures
+    * const domainEventFailures = await prisma.domainEventFailure.findMany()
+    * ```
+    */
+  get domainEventFailure(): Prisma.DomainEventFailureDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -1276,8 +1264,6 @@ export namespace Prisma {
     CustomerAddress: 'CustomerAddress',
     CustomerEmployer: 'CustomerEmployer',
     CustomerBankAccount: 'CustomerBankAccount',
-    KycCase: 'KycCase',
-    KycWebhookEvent: 'KycWebhookEvent',
     OrganizationBillingProfile: 'OrganizationBillingProfile',
     OrganizationComplianceProfile: 'OrganizationComplianceProfile',
     BeneficialOwner: 'BeneficialOwner',
@@ -1290,7 +1276,11 @@ export namespace Prisma {
     SystemUser: 'SystemUser',
     OrganizationMembership: 'OrganizationMembership',
     Permission: 'Permission',
-    PermissionGrant: 'PermissionGrant'
+    PermissionGrant: 'PermissionGrant',
+    DomainEventOutbox: 'DomainEventOutbox',
+    DomainEventReceipt: 'DomainEventReceipt',
+    DomainEventCursor: 'DomainEventCursor',
+    DomainEventFailure: 'DomainEventFailure'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1306,7 +1296,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "customer" | "organization" | "biller" | "billSourceConfig" | "billerCollectionRailConfig" | "bill" | "paymentProjection" | "customerKycProfile" | "customerAddress" | "customerEmployer" | "customerBankAccount" | "kycCase" | "kycWebhookEvent" | "organizationBillingProfile" | "organizationComplianceProfile" | "beneficialOwner" | "complianceAssociatedCompany" | "complianceDocument" | "authorizedSignatory" | "settlementAccount" | "organizationPricingProfile" | "organizationUsageEvent" | "systemUser" | "organizationMembership" | "permission" | "permissionGrant"
+      modelProps: "customer" | "organization" | "biller" | "billSourceConfig" | "billerCollectionRailConfig" | "bill" | "paymentProjection" | "customerKycProfile" | "customerAddress" | "customerEmployer" | "customerBankAccount" | "organizationBillingProfile" | "organizationComplianceProfile" | "beneficialOwner" | "complianceAssociatedCompany" | "complianceDocument" | "authorizedSignatory" | "settlementAccount" | "organizationPricingProfile" | "organizationUsageEvent" | "systemUser" | "organizationMembership" | "permission" | "permissionGrant" | "domainEventOutbox" | "domainEventReceipt" | "domainEventCursor" | "domainEventFailure"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2077,146 +2067,6 @@ export namespace Prisma {
           count: {
             args: Prisma.CustomerBankAccountCountArgs<ExtArgs>
             result: $Utils.Optional<CustomerBankAccountCountAggregateOutputType> | number
-          }
-        }
-      }
-      KycCase: {
-        payload: Prisma.$KycCasePayload<ExtArgs>
-        fields: Prisma.KycCaseFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.KycCaseFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycCasePayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.KycCaseFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycCasePayload>
-          }
-          findFirst: {
-            args: Prisma.KycCaseFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycCasePayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.KycCaseFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycCasePayload>
-          }
-          findMany: {
-            args: Prisma.KycCaseFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycCasePayload>[]
-          }
-          create: {
-            args: Prisma.KycCaseCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycCasePayload>
-          }
-          createMany: {
-            args: Prisma.KycCaseCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.KycCaseCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycCasePayload>[]
-          }
-          delete: {
-            args: Prisma.KycCaseDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycCasePayload>
-          }
-          update: {
-            args: Prisma.KycCaseUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycCasePayload>
-          }
-          deleteMany: {
-            args: Prisma.KycCaseDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.KycCaseUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          upsert: {
-            args: Prisma.KycCaseUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycCasePayload>
-          }
-          aggregate: {
-            args: Prisma.KycCaseAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateKycCase>
-          }
-          groupBy: {
-            args: Prisma.KycCaseGroupByArgs<ExtArgs>
-            result: $Utils.Optional<KycCaseGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.KycCaseCountArgs<ExtArgs>
-            result: $Utils.Optional<KycCaseCountAggregateOutputType> | number
-          }
-        }
-      }
-      KycWebhookEvent: {
-        payload: Prisma.$KycWebhookEventPayload<ExtArgs>
-        fields: Prisma.KycWebhookEventFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.KycWebhookEventFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycWebhookEventPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.KycWebhookEventFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycWebhookEventPayload>
-          }
-          findFirst: {
-            args: Prisma.KycWebhookEventFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycWebhookEventPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.KycWebhookEventFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycWebhookEventPayload>
-          }
-          findMany: {
-            args: Prisma.KycWebhookEventFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycWebhookEventPayload>[]
-          }
-          create: {
-            args: Prisma.KycWebhookEventCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycWebhookEventPayload>
-          }
-          createMany: {
-            args: Prisma.KycWebhookEventCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.KycWebhookEventCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycWebhookEventPayload>[]
-          }
-          delete: {
-            args: Prisma.KycWebhookEventDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycWebhookEventPayload>
-          }
-          update: {
-            args: Prisma.KycWebhookEventUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycWebhookEventPayload>
-          }
-          deleteMany: {
-            args: Prisma.KycWebhookEventDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.KycWebhookEventUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          upsert: {
-            args: Prisma.KycWebhookEventUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$KycWebhookEventPayload>
-          }
-          aggregate: {
-            args: Prisma.KycWebhookEventAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateKycWebhookEvent>
-          }
-          groupBy: {
-            args: Prisma.KycWebhookEventGroupByArgs<ExtArgs>
-            result: $Utils.Optional<KycWebhookEventGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.KycWebhookEventCountArgs<ExtArgs>
-            result: $Utils.Optional<KycWebhookEventCountAggregateOutputType> | number
           }
         }
       }
@@ -3130,6 +2980,286 @@ export namespace Prisma {
           }
         }
       }
+      DomainEventOutbox: {
+        payload: Prisma.$DomainEventOutboxPayload<ExtArgs>
+        fields: Prisma.DomainEventOutboxFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DomainEventOutboxFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DomainEventOutboxFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>
+          }
+          findFirst: {
+            args: Prisma.DomainEventOutboxFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DomainEventOutboxFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>
+          }
+          findMany: {
+            args: Prisma.DomainEventOutboxFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>[]
+          }
+          create: {
+            args: Prisma.DomainEventOutboxCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>
+          }
+          createMany: {
+            args: Prisma.DomainEventOutboxCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DomainEventOutboxCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>[]
+          }
+          delete: {
+            args: Prisma.DomainEventOutboxDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>
+          }
+          update: {
+            args: Prisma.DomainEventOutboxUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>
+          }
+          deleteMany: {
+            args: Prisma.DomainEventOutboxDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DomainEventOutboxUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.DomainEventOutboxUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventOutboxPayload>
+          }
+          aggregate: {
+            args: Prisma.DomainEventOutboxAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDomainEventOutbox>
+          }
+          groupBy: {
+            args: Prisma.DomainEventOutboxGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventOutboxGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DomainEventOutboxCountArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventOutboxCountAggregateOutputType> | number
+          }
+        }
+      }
+      DomainEventReceipt: {
+        payload: Prisma.$DomainEventReceiptPayload<ExtArgs>
+        fields: Prisma.DomainEventReceiptFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DomainEventReceiptFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DomainEventReceiptFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>
+          }
+          findFirst: {
+            args: Prisma.DomainEventReceiptFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DomainEventReceiptFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>
+          }
+          findMany: {
+            args: Prisma.DomainEventReceiptFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>[]
+          }
+          create: {
+            args: Prisma.DomainEventReceiptCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>
+          }
+          createMany: {
+            args: Prisma.DomainEventReceiptCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DomainEventReceiptCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>[]
+          }
+          delete: {
+            args: Prisma.DomainEventReceiptDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>
+          }
+          update: {
+            args: Prisma.DomainEventReceiptUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>
+          }
+          deleteMany: {
+            args: Prisma.DomainEventReceiptDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DomainEventReceiptUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.DomainEventReceiptUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventReceiptPayload>
+          }
+          aggregate: {
+            args: Prisma.DomainEventReceiptAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDomainEventReceipt>
+          }
+          groupBy: {
+            args: Prisma.DomainEventReceiptGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventReceiptGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DomainEventReceiptCountArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventReceiptCountAggregateOutputType> | number
+          }
+        }
+      }
+      DomainEventCursor: {
+        payload: Prisma.$DomainEventCursorPayload<ExtArgs>
+        fields: Prisma.DomainEventCursorFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DomainEventCursorFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DomainEventCursorFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>
+          }
+          findFirst: {
+            args: Prisma.DomainEventCursorFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DomainEventCursorFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>
+          }
+          findMany: {
+            args: Prisma.DomainEventCursorFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>[]
+          }
+          create: {
+            args: Prisma.DomainEventCursorCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>
+          }
+          createMany: {
+            args: Prisma.DomainEventCursorCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DomainEventCursorCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>[]
+          }
+          delete: {
+            args: Prisma.DomainEventCursorDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>
+          }
+          update: {
+            args: Prisma.DomainEventCursorUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>
+          }
+          deleteMany: {
+            args: Prisma.DomainEventCursorDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DomainEventCursorUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.DomainEventCursorUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventCursorPayload>
+          }
+          aggregate: {
+            args: Prisma.DomainEventCursorAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDomainEventCursor>
+          }
+          groupBy: {
+            args: Prisma.DomainEventCursorGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventCursorGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DomainEventCursorCountArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventCursorCountAggregateOutputType> | number
+          }
+        }
+      }
+      DomainEventFailure: {
+        payload: Prisma.$DomainEventFailurePayload<ExtArgs>
+        fields: Prisma.DomainEventFailureFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DomainEventFailureFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DomainEventFailureFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>
+          }
+          findFirst: {
+            args: Prisma.DomainEventFailureFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DomainEventFailureFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>
+          }
+          findMany: {
+            args: Prisma.DomainEventFailureFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>[]
+          }
+          create: {
+            args: Prisma.DomainEventFailureCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>
+          }
+          createMany: {
+            args: Prisma.DomainEventFailureCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DomainEventFailureCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>[]
+          }
+          delete: {
+            args: Prisma.DomainEventFailureDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>
+          }
+          update: {
+            args: Prisma.DomainEventFailureUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>
+          }
+          deleteMany: {
+            args: Prisma.DomainEventFailureDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DomainEventFailureUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.DomainEventFailureUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DomainEventFailurePayload>
+          }
+          aggregate: {
+            args: Prisma.DomainEventFailureAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDomainEventFailure>
+          }
+          groupBy: {
+            args: Prisma.DomainEventFailureGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventFailureGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DomainEventFailureCountArgs<ExtArgs>
+            result: $Utils.Optional<DomainEventFailureCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3293,13 +3423,11 @@ export namespace Prisma {
   export type CustomerCountOutputType = {
     bankAccounts: number
     bills: number
-    kycCases: number
   }
 
   export type CustomerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     bankAccounts?: boolean | CustomerCountOutputTypeCountBankAccountsArgs
     bills?: boolean | CustomerCountOutputTypeCountBillsArgs
-    kycCases?: boolean | CustomerCountOutputTypeCountKycCasesArgs
   }
 
   // Custom InputTypes
@@ -3327,13 +3455,6 @@ export namespace Prisma {
     where?: BillWhereInput
   }
 
-  /**
-   * CustomerCountOutputType without action
-   */
-  export type CustomerCountOutputTypeCountKycCasesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: KycCaseWhereInput
-  }
-
 
   /**
    * Count Type OrganizationCountOutputType
@@ -3345,7 +3466,6 @@ export namespace Prisma {
     memberships: number
     bills: number
     usageEvents: number
-    kycCases: number
   }
 
   export type OrganizationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3354,7 +3474,6 @@ export namespace Prisma {
     memberships?: boolean | OrganizationCountOutputTypeCountMembershipsArgs
     bills?: boolean | OrganizationCountOutputTypeCountBillsArgs
     usageEvents?: boolean | OrganizationCountOutputTypeCountUsageEventsArgs
-    kycCases?: boolean | OrganizationCountOutputTypeCountKycCasesArgs
   }
 
   // Custom InputTypes
@@ -3401,13 +3520,6 @@ export namespace Prisma {
    */
   export type OrganizationCountOutputTypeCountUsageEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrganizationUsageEventWhereInput
-  }
-
-  /**
-   * OrganizationCountOutputType without action
-   */
-  export type OrganizationCountOutputTypeCountKycCasesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: KycCaseWhereInput
   }
 
 
@@ -3497,37 +3609,6 @@ export namespace Prisma {
    */
   export type BillCountOutputTypeCountPaymentProjectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PaymentProjectionWhereInput
-  }
-
-
-  /**
-   * Count Type KycCaseCountOutputType
-   */
-
-  export type KycCaseCountOutputType = {
-    webhookEvents: number
-  }
-
-  export type KycCaseCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    webhookEvents?: boolean | KycCaseCountOutputTypeCountWebhookEventsArgs
-  }
-
-  // Custom InputTypes
-  /**
-   * KycCaseCountOutputType without action
-   */
-  export type KycCaseCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCaseCountOutputType
-     */
-    select?: KycCaseCountOutputTypeSelect<ExtArgs> | null
-  }
-
-  /**
-   * KycCaseCountOutputType without action
-   */
-  export type KycCaseCountOutputTypeCountWebhookEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: KycWebhookEventWhereInput
   }
 
 
@@ -3952,7 +4033,6 @@ export namespace Prisma {
     employer?: boolean | Customer$employerArgs<ExtArgs>
     bankAccounts?: boolean | Customer$bankAccountsArgs<ExtArgs>
     bills?: boolean | Customer$billsArgs<ExtArgs>
-    kycCases?: boolean | Customer$kycCasesArgs<ExtArgs>
     _count?: boolean | CustomerCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["customer"]>
 
@@ -4002,7 +4082,6 @@ export namespace Prisma {
     employer?: boolean | Customer$employerArgs<ExtArgs>
     bankAccounts?: boolean | Customer$bankAccountsArgs<ExtArgs>
     bills?: boolean | Customer$billsArgs<ExtArgs>
-    kycCases?: boolean | Customer$kycCasesArgs<ExtArgs>
     _count?: boolean | CustomerCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CustomerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4018,7 +4097,6 @@ export namespace Prisma {
       employer: Prisma.$CustomerEmployerPayload<ExtArgs> | null
       bankAccounts: Prisma.$CustomerBankAccountPayload<ExtArgs>[]
       bills: Prisma.$BillPayload<ExtArgs>[]
-      kycCases: Prisma.$KycCasePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4407,7 +4485,6 @@ export namespace Prisma {
     employer<T extends Customer$employerArgs<ExtArgs> = {}>(args?: Subset<T, Customer$employerArgs<ExtArgs>>): Prisma__CustomerEmployerClient<$Result.GetResult<Prisma.$CustomerEmployerPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     bankAccounts<T extends Customer$bankAccountsArgs<ExtArgs> = {}>(args?: Subset<T, Customer$bankAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerBankAccountPayload<ExtArgs>, T, "findMany"> | Null>
     bills<T extends Customer$billsArgs<ExtArgs> = {}>(args?: Subset<T, Customer$billsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BillPayload<ExtArgs>, T, "findMany"> | Null>
-    kycCases<T extends Customer$kycCasesArgs<ExtArgs> = {}>(args?: Subset<T, Customer$kycCasesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4871,26 +4948,6 @@ export namespace Prisma {
   }
 
   /**
-   * Customer.kycCases
-   */
-  export type Customer$kycCasesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCase
-     */
-    select?: KycCaseSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycCaseInclude<ExtArgs> | null
-    where?: KycCaseWhereInput
-    orderBy?: KycCaseOrderByWithRelationInput | KycCaseOrderByWithRelationInput[]
-    cursor?: KycCaseWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: KycCaseScalarFieldEnum | KycCaseScalarFieldEnum[]
-  }
-
-  /**
    * Customer without action
    */
   export type CustomerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5121,7 +5178,6 @@ export namespace Prisma {
     memberships?: boolean | Organization$membershipsArgs<ExtArgs>
     bills?: boolean | Organization$billsArgs<ExtArgs>
     usageEvents?: boolean | Organization$usageEventsArgs<ExtArgs>
-    kycCases?: boolean | Organization$kycCasesArgs<ExtArgs>
     _count?: boolean | OrganizationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["organization"]>
 
@@ -5162,7 +5218,6 @@ export namespace Prisma {
     memberships?: boolean | Organization$membershipsArgs<ExtArgs>
     bills?: boolean | Organization$billsArgs<ExtArgs>
     usageEvents?: boolean | Organization$usageEventsArgs<ExtArgs>
-    kycCases?: boolean | Organization$kycCasesArgs<ExtArgs>
     _count?: boolean | OrganizationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -5178,7 +5233,6 @@ export namespace Prisma {
       memberships: Prisma.$OrganizationMembershipPayload<ExtArgs>[]
       bills: Prisma.$BillPayload<ExtArgs>[]
       usageEvents: Prisma.$OrganizationUsageEventPayload<ExtArgs>[]
-      kycCases: Prisma.$KycCasePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5564,7 +5618,6 @@ export namespace Prisma {
     memberships<T extends Organization$membershipsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationMembershipPayload<ExtArgs>, T, "findMany"> | Null>
     bills<T extends Organization$billsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$billsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BillPayload<ExtArgs>, T, "findMany"> | Null>
     usageEvents<T extends Organization$usageEventsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$usageEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizationUsageEventPayload<ExtArgs>, T, "findMany"> | Null>
-    kycCases<T extends Organization$kycCasesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$kycCasesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6061,26 +6114,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrganizationUsageEventScalarFieldEnum | OrganizationUsageEventScalarFieldEnum[]
-  }
-
-  /**
-   * Organization.kycCases
-   */
-  export type Organization$kycCasesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCase
-     */
-    select?: KycCaseSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycCaseInclude<ExtArgs> | null
-    where?: KycCaseWhereInput
-    orderBy?: KycCaseOrderByWithRelationInput | KycCaseOrderByWithRelationInput[]
-    cursor?: KycCaseWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: KycCaseScalarFieldEnum | KycCaseScalarFieldEnum[]
   }
 
   /**
@@ -8168,11 +8201,22 @@ export namespace Prisma {
 
   export type AggregateBillerCollectionRailConfig = {
     _count: BillerCollectionRailConfigCountAggregateOutputType | null
+    _avg: BillerCollectionRailConfigAvgAggregateOutputType | null
+    _sum: BillerCollectionRailConfigSumAggregateOutputType | null
     _min: BillerCollectionRailConfigMinAggregateOutputType | null
     _max: BillerCollectionRailConfigMaxAggregateOutputType | null
   }
 
+  export type BillerCollectionRailConfigAvgAggregateOutputType = {
+    eventVersion: number | null
+  }
+
+  export type BillerCollectionRailConfigSumAggregateOutputType = {
+    eventVersion: number | null
+  }
+
   export type BillerCollectionRailConfigMinAggregateOutputType = {
+    eventVersion: number | null
     id: string | null
     billerId: string | null
     rail: $Enums.CollectionRail | null
@@ -8182,6 +8226,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigMaxAggregateOutputType = {
+    eventVersion: number | null
     id: string | null
     billerId: string | null
     rail: $Enums.CollectionRail | null
@@ -8191,6 +8236,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigCountAggregateOutputType = {
+    eventVersion: number
     id: number
     billerId: number
     rail: number
@@ -8202,7 +8248,16 @@ export namespace Prisma {
   }
 
 
+  export type BillerCollectionRailConfigAvgAggregateInputType = {
+    eventVersion?: true
+  }
+
+  export type BillerCollectionRailConfigSumAggregateInputType = {
+    eventVersion?: true
+  }
+
   export type BillerCollectionRailConfigMinAggregateInputType = {
+    eventVersion?: true
     id?: true
     billerId?: true
     rail?: true
@@ -8212,6 +8267,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigMaxAggregateInputType = {
+    eventVersion?: true
     id?: true
     billerId?: true
     rail?: true
@@ -8221,6 +8277,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigCountAggregateInputType = {
+    eventVersion?: true
     id?: true
     billerId?: true
     rail?: true
@@ -8269,6 +8326,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: BillerCollectionRailConfigAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BillerCollectionRailConfigSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: BillerCollectionRailConfigMinAggregateInputType
@@ -8299,11 +8368,14 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: BillerCollectionRailConfigCountAggregateInputType | true
+    _avg?: BillerCollectionRailConfigAvgAggregateInputType
+    _sum?: BillerCollectionRailConfigSumAggregateInputType
     _min?: BillerCollectionRailConfigMinAggregateInputType
     _max?: BillerCollectionRailConfigMaxAggregateInputType
   }
 
   export type BillerCollectionRailConfigGroupByOutputType = {
+    eventVersion: number
     id: string
     billerId: string
     rail: $Enums.CollectionRail
@@ -8312,6 +8384,8 @@ export namespace Prisma {
     createdAt: Date
     updatedAt: Date
     _count: BillerCollectionRailConfigCountAggregateOutputType | null
+    _avg: BillerCollectionRailConfigAvgAggregateOutputType | null
+    _sum: BillerCollectionRailConfigSumAggregateOutputType | null
     _min: BillerCollectionRailConfigMinAggregateOutputType | null
     _max: BillerCollectionRailConfigMaxAggregateOutputType | null
   }
@@ -8331,6 +8405,7 @@ export namespace Prisma {
 
 
   export type BillerCollectionRailConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    eventVersion?: boolean
     id?: boolean
     billerId?: boolean
     rail?: boolean
@@ -8342,6 +8417,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["billerCollectionRailConfig"]>
 
   export type BillerCollectionRailConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    eventVersion?: boolean
     id?: boolean
     billerId?: boolean
     rail?: boolean
@@ -8353,6 +8429,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["billerCollectionRailConfig"]>
 
   export type BillerCollectionRailConfigSelectScalar = {
+    eventVersion?: boolean
     id?: boolean
     billerId?: boolean
     rail?: boolean
@@ -8375,6 +8452,7 @@ export namespace Prisma {
       biller: Prisma.$BillerPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
+      eventVersion: number
       id: string
       billerId: string
       rail: $Enums.CollectionRail
@@ -8465,8 +8543,8 @@ export namespace Prisma {
      * // Get first 10 BillerCollectionRailConfigs
      * const billerCollectionRailConfigs = await prisma.billerCollectionRailConfig.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const billerCollectionRailConfigWithIdOnly = await prisma.billerCollectionRailConfig.findMany({ select: { id: true } })
+     * // Only select the `eventVersion`
+     * const billerCollectionRailConfigWithEventVersionOnly = await prisma.billerCollectionRailConfig.findMany({ select: { eventVersion: true } })
      * 
      */
     findMany<T extends BillerCollectionRailConfigFindManyArgs>(args?: SelectSubset<T, BillerCollectionRailConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BillerCollectionRailConfigPayload<ExtArgs>, T, "findMany">>
@@ -8510,9 +8588,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many BillerCollectionRailConfigs and only return the `id`
-     * const billerCollectionRailConfigWithIdOnly = await prisma.billerCollectionRailConfig.createManyAndReturn({ 
-     *   select: { id: true },
+     * // Create many BillerCollectionRailConfigs and only return the `eventVersion`
+     * const billerCollectionRailConfigWithEventVersionOnly = await prisma.billerCollectionRailConfig.createManyAndReturn({ 
+     *   select: { eventVersion: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -8776,6 +8854,7 @@ export namespace Prisma {
    * Fields of the BillerCollectionRailConfig model
    */ 
   interface BillerCollectionRailConfigFieldRefs {
+    readonly eventVersion: FieldRef<"BillerCollectionRailConfig", 'Int'>
     readonly id: FieldRef<"BillerCollectionRailConfig", 'String'>
     readonly billerId: FieldRef<"BillerCollectionRailConfig", 'String'>
     readonly rail: FieldRef<"BillerCollectionRailConfig", 'CollectionRail'>
@@ -15450,2207 +15529,6 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: CustomerBankAccountInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model KycCase
-   */
-
-  export type AggregateKycCase = {
-    _count: KycCaseCountAggregateOutputType | null
-    _avg: KycCaseAvgAggregateOutputType | null
-    _sum: KycCaseSumAggregateOutputType | null
-    _min: KycCaseMinAggregateOutputType | null
-    _max: KycCaseMaxAggregateOutputType | null
-  }
-
-  export type KycCaseAvgAggregateOutputType = {
-    riskScore: number | null
-  }
-
-  export type KycCaseSumAggregateOutputType = {
-    riskScore: number | null
-  }
-
-  export type KycCaseMinAggregateOutputType = {
-    id: string | null
-    subjectType: $Enums.KycSubjectType | null
-    verificationType: $Enums.KycVerificationType | null
-    provider: string | null
-    customerId: string | null
-    organizationId: string | null
-    status: $Enums.KycCaseStatus | null
-    decisionStatus: $Enums.KycDecisionStatus | null
-    providerEntityId: string | null
-    providerWorkflowRuntimeId: string | null
-    correlationId: string | null
-    collectionFlowUrl: string | null
-    riskScore: number | null
-    lastWebhookAt: Date | null
-    completedAt: Date | null
-    createdAt: Date | null
-    updatedAt: Date | null
-  }
-
-  export type KycCaseMaxAggregateOutputType = {
-    id: string | null
-    subjectType: $Enums.KycSubjectType | null
-    verificationType: $Enums.KycVerificationType | null
-    provider: string | null
-    customerId: string | null
-    organizationId: string | null
-    status: $Enums.KycCaseStatus | null
-    decisionStatus: $Enums.KycDecisionStatus | null
-    providerEntityId: string | null
-    providerWorkflowRuntimeId: string | null
-    correlationId: string | null
-    collectionFlowUrl: string | null
-    riskScore: number | null
-    lastWebhookAt: Date | null
-    completedAt: Date | null
-    createdAt: Date | null
-    updatedAt: Date | null
-  }
-
-  export type KycCaseCountAggregateOutputType = {
-    id: number
-    subjectType: number
-    verificationType: number
-    provider: number
-    customerId: number
-    organizationId: number
-    status: number
-    decisionStatus: number
-    providerEntityId: number
-    providerWorkflowRuntimeId: number
-    correlationId: number
-    collectionFlowUrl: number
-    riskScore: number
-    riskLabels: number
-    decisionPayload: number
-    metadata: number
-    lastWebhookAt: number
-    completedAt: number
-    createdAt: number
-    updatedAt: number
-    _all: number
-  }
-
-
-  export type KycCaseAvgAggregateInputType = {
-    riskScore?: true
-  }
-
-  export type KycCaseSumAggregateInputType = {
-    riskScore?: true
-  }
-
-  export type KycCaseMinAggregateInputType = {
-    id?: true
-    subjectType?: true
-    verificationType?: true
-    provider?: true
-    customerId?: true
-    organizationId?: true
-    status?: true
-    decisionStatus?: true
-    providerEntityId?: true
-    providerWorkflowRuntimeId?: true
-    correlationId?: true
-    collectionFlowUrl?: true
-    riskScore?: true
-    lastWebhookAt?: true
-    completedAt?: true
-    createdAt?: true
-    updatedAt?: true
-  }
-
-  export type KycCaseMaxAggregateInputType = {
-    id?: true
-    subjectType?: true
-    verificationType?: true
-    provider?: true
-    customerId?: true
-    organizationId?: true
-    status?: true
-    decisionStatus?: true
-    providerEntityId?: true
-    providerWorkflowRuntimeId?: true
-    correlationId?: true
-    collectionFlowUrl?: true
-    riskScore?: true
-    lastWebhookAt?: true
-    completedAt?: true
-    createdAt?: true
-    updatedAt?: true
-  }
-
-  export type KycCaseCountAggregateInputType = {
-    id?: true
-    subjectType?: true
-    verificationType?: true
-    provider?: true
-    customerId?: true
-    organizationId?: true
-    status?: true
-    decisionStatus?: true
-    providerEntityId?: true
-    providerWorkflowRuntimeId?: true
-    correlationId?: true
-    collectionFlowUrl?: true
-    riskScore?: true
-    riskLabels?: true
-    decisionPayload?: true
-    metadata?: true
-    lastWebhookAt?: true
-    completedAt?: true
-    createdAt?: true
-    updatedAt?: true
-    _all?: true
-  }
-
-  export type KycCaseAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which KycCase to aggregate.
-     */
-    where?: KycCaseWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of KycCases to fetch.
-     */
-    orderBy?: KycCaseOrderByWithRelationInput | KycCaseOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: KycCaseWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` KycCases from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` KycCases.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned KycCases
-    **/
-    _count?: true | KycCaseCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: KycCaseAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: KycCaseSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: KycCaseMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: KycCaseMaxAggregateInputType
-  }
-
-  export type GetKycCaseAggregateType<T extends KycCaseAggregateArgs> = {
-        [P in keyof T & keyof AggregateKycCase]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateKycCase[P]>
-      : GetScalarType<T[P], AggregateKycCase[P]>
-  }
-
-
-
-
-  export type KycCaseGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: KycCaseWhereInput
-    orderBy?: KycCaseOrderByWithAggregationInput | KycCaseOrderByWithAggregationInput[]
-    by: KycCaseScalarFieldEnum[] | KycCaseScalarFieldEnum
-    having?: KycCaseScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: KycCaseCountAggregateInputType | true
-    _avg?: KycCaseAvgAggregateInputType
-    _sum?: KycCaseSumAggregateInputType
-    _min?: KycCaseMinAggregateInputType
-    _max?: KycCaseMaxAggregateInputType
-  }
-
-  export type KycCaseGroupByOutputType = {
-    id: string
-    subjectType: $Enums.KycSubjectType
-    verificationType: $Enums.KycVerificationType
-    provider: string
-    customerId: string | null
-    organizationId: string | null
-    status: $Enums.KycCaseStatus
-    decisionStatus: $Enums.KycDecisionStatus
-    providerEntityId: string | null
-    providerWorkflowRuntimeId: string | null
-    correlationId: string | null
-    collectionFlowUrl: string | null
-    riskScore: number | null
-    riskLabels: JsonValue | null
-    decisionPayload: JsonValue | null
-    metadata: JsonValue | null
-    lastWebhookAt: Date | null
-    completedAt: Date | null
-    createdAt: Date
-    updatedAt: Date
-    _count: KycCaseCountAggregateOutputType | null
-    _avg: KycCaseAvgAggregateOutputType | null
-    _sum: KycCaseSumAggregateOutputType | null
-    _min: KycCaseMinAggregateOutputType | null
-    _max: KycCaseMaxAggregateOutputType | null
-  }
-
-  type GetKycCaseGroupByPayload<T extends KycCaseGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<KycCaseGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof KycCaseGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], KycCaseGroupByOutputType[P]>
-            : GetScalarType<T[P], KycCaseGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type KycCaseSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    subjectType?: boolean
-    verificationType?: boolean
-    provider?: boolean
-    customerId?: boolean
-    organizationId?: boolean
-    status?: boolean
-    decisionStatus?: boolean
-    providerEntityId?: boolean
-    providerWorkflowRuntimeId?: boolean
-    correlationId?: boolean
-    collectionFlowUrl?: boolean
-    riskScore?: boolean
-    riskLabels?: boolean
-    decisionPayload?: boolean
-    metadata?: boolean
-    lastWebhookAt?: boolean
-    completedAt?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    customer?: boolean | KycCase$customerArgs<ExtArgs>
-    organization?: boolean | KycCase$organizationArgs<ExtArgs>
-    webhookEvents?: boolean | KycCase$webhookEventsArgs<ExtArgs>
-    _count?: boolean | KycCaseCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["kycCase"]>
-
-  export type KycCaseSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    subjectType?: boolean
-    verificationType?: boolean
-    provider?: boolean
-    customerId?: boolean
-    organizationId?: boolean
-    status?: boolean
-    decisionStatus?: boolean
-    providerEntityId?: boolean
-    providerWorkflowRuntimeId?: boolean
-    correlationId?: boolean
-    collectionFlowUrl?: boolean
-    riskScore?: boolean
-    riskLabels?: boolean
-    decisionPayload?: boolean
-    metadata?: boolean
-    lastWebhookAt?: boolean
-    completedAt?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    customer?: boolean | KycCase$customerArgs<ExtArgs>
-    organization?: boolean | KycCase$organizationArgs<ExtArgs>
-  }, ExtArgs["result"]["kycCase"]>
-
-  export type KycCaseSelectScalar = {
-    id?: boolean
-    subjectType?: boolean
-    verificationType?: boolean
-    provider?: boolean
-    customerId?: boolean
-    organizationId?: boolean
-    status?: boolean
-    decisionStatus?: boolean
-    providerEntityId?: boolean
-    providerWorkflowRuntimeId?: boolean
-    correlationId?: boolean
-    collectionFlowUrl?: boolean
-    riskScore?: boolean
-    riskLabels?: boolean
-    decisionPayload?: boolean
-    metadata?: boolean
-    lastWebhookAt?: boolean
-    completedAt?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-  }
-
-  export type KycCaseInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    customer?: boolean | KycCase$customerArgs<ExtArgs>
-    organization?: boolean | KycCase$organizationArgs<ExtArgs>
-    webhookEvents?: boolean | KycCase$webhookEventsArgs<ExtArgs>
-    _count?: boolean | KycCaseCountOutputTypeDefaultArgs<ExtArgs>
-  }
-  export type KycCaseIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    customer?: boolean | KycCase$customerArgs<ExtArgs>
-    organization?: boolean | KycCase$organizationArgs<ExtArgs>
-  }
-
-  export type $KycCasePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "KycCase"
-    objects: {
-      customer: Prisma.$CustomerPayload<ExtArgs> | null
-      organization: Prisma.$OrganizationPayload<ExtArgs> | null
-      webhookEvents: Prisma.$KycWebhookEventPayload<ExtArgs>[]
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      subjectType: $Enums.KycSubjectType
-      verificationType: $Enums.KycVerificationType
-      provider: string
-      customerId: string | null
-      organizationId: string | null
-      status: $Enums.KycCaseStatus
-      decisionStatus: $Enums.KycDecisionStatus
-      providerEntityId: string | null
-      providerWorkflowRuntimeId: string | null
-      correlationId: string | null
-      collectionFlowUrl: string | null
-      riskScore: number | null
-      riskLabels: Prisma.JsonValue | null
-      decisionPayload: Prisma.JsonValue | null
-      metadata: Prisma.JsonValue | null
-      lastWebhookAt: Date | null
-      completedAt: Date | null
-      createdAt: Date
-      updatedAt: Date
-    }, ExtArgs["result"]["kycCase"]>
-    composites: {}
-  }
-
-  type KycCaseGetPayload<S extends boolean | null | undefined | KycCaseDefaultArgs> = $Result.GetResult<Prisma.$KycCasePayload, S>
-
-  type KycCaseCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<KycCaseFindManyArgs, 'select' | 'include' | 'distinct'> & {
-      select?: KycCaseCountAggregateInputType | true
-    }
-
-  export interface KycCaseDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['KycCase'], meta: { name: 'KycCase' } }
-    /**
-     * Find zero or one KycCase that matches the filter.
-     * @param {KycCaseFindUniqueArgs} args - Arguments to find a KycCase
-     * @example
-     * // Get one KycCase
-     * const kycCase = await prisma.kycCase.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends KycCaseFindUniqueArgs>(args: SelectSubset<T, KycCaseFindUniqueArgs<ExtArgs>>): Prisma__KycCaseClient<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
-
-    /**
-     * Find one KycCase that matches the filter or throw an error with `error.code='P2025'` 
-     * if no matches were found.
-     * @param {KycCaseFindUniqueOrThrowArgs} args - Arguments to find a KycCase
-     * @example
-     * // Get one KycCase
-     * const kycCase = await prisma.kycCase.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends KycCaseFindUniqueOrThrowArgs>(args: SelectSubset<T, KycCaseFindUniqueOrThrowArgs<ExtArgs>>): Prisma__KycCaseClient<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
-
-    /**
-     * Find the first KycCase that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {KycCaseFindFirstArgs} args - Arguments to find a KycCase
-     * @example
-     * // Get one KycCase
-     * const kycCase = await prisma.kycCase.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends KycCaseFindFirstArgs>(args?: SelectSubset<T, KycCaseFindFirstArgs<ExtArgs>>): Prisma__KycCaseClient<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
-
-    /**
-     * Find the first KycCase that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {KycCaseFindFirstOrThrowArgs} args - Arguments to find a KycCase
-     * @example
-     * // Get one KycCase
-     * const kycCase = await prisma.kycCase.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends KycCaseFindFirstOrThrowArgs>(args?: SelectSubset<T, KycCaseFindFirstOrThrowArgs<ExtArgs>>): Prisma__KycCaseClient<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
-
-    /**
-     * Find zero or more KycCases that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {KycCaseFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all KycCases
-     * const kycCases = await prisma.kycCase.findMany()
-     * 
-     * // Get first 10 KycCases
-     * const kycCases = await prisma.kycCase.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const kycCaseWithIdOnly = await prisma.kycCase.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends KycCaseFindManyArgs>(args?: SelectSubset<T, KycCaseFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "findMany">>
-
-    /**
-     * Create a KycCase.
-     * @param {KycCaseCreateArgs} args - Arguments to create a KycCase.
-     * @example
-     * // Create one KycCase
-     * const KycCase = await prisma.kycCase.create({
-     *   data: {
-     *     // ... data to create a KycCase
-     *   }
-     * })
-     * 
-     */
-    create<T extends KycCaseCreateArgs>(args: SelectSubset<T, KycCaseCreateArgs<ExtArgs>>): Prisma__KycCaseClient<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "create">, never, ExtArgs>
-
-    /**
-     * Create many KycCases.
-     * @param {KycCaseCreateManyArgs} args - Arguments to create many KycCases.
-     * @example
-     * // Create many KycCases
-     * const kycCase = await prisma.kycCase.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends KycCaseCreateManyArgs>(args?: SelectSubset<T, KycCaseCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many KycCases and returns the data saved in the database.
-     * @param {KycCaseCreateManyAndReturnArgs} args - Arguments to create many KycCases.
-     * @example
-     * // Create many KycCases
-     * const kycCase = await prisma.kycCase.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many KycCases and only return the `id`
-     * const kycCaseWithIdOnly = await prisma.kycCase.createManyAndReturn({ 
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends KycCaseCreateManyAndReturnArgs>(args?: SelectSubset<T, KycCaseCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "createManyAndReturn">>
-
-    /**
-     * Delete a KycCase.
-     * @param {KycCaseDeleteArgs} args - Arguments to delete one KycCase.
-     * @example
-     * // Delete one KycCase
-     * const KycCase = await prisma.kycCase.delete({
-     *   where: {
-     *     // ... filter to delete one KycCase
-     *   }
-     * })
-     * 
-     */
-    delete<T extends KycCaseDeleteArgs>(args: SelectSubset<T, KycCaseDeleteArgs<ExtArgs>>): Prisma__KycCaseClient<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "delete">, never, ExtArgs>
-
-    /**
-     * Update one KycCase.
-     * @param {KycCaseUpdateArgs} args - Arguments to update one KycCase.
-     * @example
-     * // Update one KycCase
-     * const kycCase = await prisma.kycCase.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends KycCaseUpdateArgs>(args: SelectSubset<T, KycCaseUpdateArgs<ExtArgs>>): Prisma__KycCaseClient<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "update">, never, ExtArgs>
-
-    /**
-     * Delete zero or more KycCases.
-     * @param {KycCaseDeleteManyArgs} args - Arguments to filter KycCases to delete.
-     * @example
-     * // Delete a few KycCases
-     * const { count } = await prisma.kycCase.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends KycCaseDeleteManyArgs>(args?: SelectSubset<T, KycCaseDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more KycCases.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {KycCaseUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many KycCases
-     * const kycCase = await prisma.kycCase.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends KycCaseUpdateManyArgs>(args: SelectSubset<T, KycCaseUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create or update one KycCase.
-     * @param {KycCaseUpsertArgs} args - Arguments to update or create a KycCase.
-     * @example
-     * // Update or create a KycCase
-     * const kycCase = await prisma.kycCase.upsert({
-     *   create: {
-     *     // ... data to create a KycCase
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the KycCase we want to update
-     *   }
-     * })
-     */
-    upsert<T extends KycCaseUpsertArgs>(args: SelectSubset<T, KycCaseUpsertArgs<ExtArgs>>): Prisma__KycCaseClient<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
-
-
-    /**
-     * Count the number of KycCases.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {KycCaseCountArgs} args - Arguments to filter KycCases to count.
-     * @example
-     * // Count the number of KycCases
-     * const count = await prisma.kycCase.count({
-     *   where: {
-     *     // ... the filter for the KycCases we want to count
-     *   }
-     * })
-    **/
-    count<T extends KycCaseCountArgs>(
-      args?: Subset<T, KycCaseCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], KycCaseCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a KycCase.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {KycCaseAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends KycCaseAggregateArgs>(args: Subset<T, KycCaseAggregateArgs>): Prisma.PrismaPromise<GetKycCaseAggregateType<T>>
-
-    /**
-     * Group by KycCase.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {KycCaseGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends KycCaseGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: KycCaseGroupByArgs['orderBy'] }
-        : { orderBy?: KycCaseGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, KycCaseGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetKycCaseGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the KycCase model
-   */
-  readonly fields: KycCaseFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for KycCase.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__KycCaseClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    customer<T extends KycCase$customerArgs<ExtArgs> = {}>(args?: Subset<T, KycCase$customerArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    organization<T extends KycCase$organizationArgs<ExtArgs> = {}>(args?: Subset<T, KycCase$organizationArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    webhookEvents<T extends KycCase$webhookEventsArgs<ExtArgs> = {}>(args?: Subset<T, KycCase$webhookEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KycWebhookEventPayload<ExtArgs>, T, "findMany"> | Null>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the KycCase model
-   */ 
-  interface KycCaseFieldRefs {
-    readonly id: FieldRef<"KycCase", 'String'>
-    readonly subjectType: FieldRef<"KycCase", 'KycSubjectType'>
-    readonly verificationType: FieldRef<"KycCase", 'KycVerificationType'>
-    readonly provider: FieldRef<"KycCase", 'String'>
-    readonly customerId: FieldRef<"KycCase", 'String'>
-    readonly organizationId: FieldRef<"KycCase", 'String'>
-    readonly status: FieldRef<"KycCase", 'KycCaseStatus'>
-    readonly decisionStatus: FieldRef<"KycCase", 'KycDecisionStatus'>
-    readonly providerEntityId: FieldRef<"KycCase", 'String'>
-    readonly providerWorkflowRuntimeId: FieldRef<"KycCase", 'String'>
-    readonly correlationId: FieldRef<"KycCase", 'String'>
-    readonly collectionFlowUrl: FieldRef<"KycCase", 'String'>
-    readonly riskScore: FieldRef<"KycCase", 'Float'>
-    readonly riskLabels: FieldRef<"KycCase", 'Json'>
-    readonly decisionPayload: FieldRef<"KycCase", 'Json'>
-    readonly metadata: FieldRef<"KycCase", 'Json'>
-    readonly lastWebhookAt: FieldRef<"KycCase", 'DateTime'>
-    readonly completedAt: FieldRef<"KycCase", 'DateTime'>
-    readonly createdAt: FieldRef<"KycCase", 'DateTime'>
-    readonly updatedAt: FieldRef<"KycCase", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * KycCase findUnique
-   */
-  export type KycCaseFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCase
-     */
-    select?: KycCaseSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycCaseInclude<ExtArgs> | null
-    /**
-     * Filter, which KycCase to fetch.
-     */
-    where: KycCaseWhereUniqueInput
-  }
-
-  /**
-   * KycCase findUniqueOrThrow
-   */
-  export type KycCaseFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCase
-     */
-    select?: KycCaseSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycCaseInclude<ExtArgs> | null
-    /**
-     * Filter, which KycCase to fetch.
-     */
-    where: KycCaseWhereUniqueInput
-  }
-
-  /**
-   * KycCase findFirst
-   */
-  export type KycCaseFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCase
-     */
-    select?: KycCaseSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycCaseInclude<ExtArgs> | null
-    /**
-     * Filter, which KycCase to fetch.
-     */
-    where?: KycCaseWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of KycCases to fetch.
-     */
-    orderBy?: KycCaseOrderByWithRelationInput | KycCaseOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for KycCases.
-     */
-    cursor?: KycCaseWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` KycCases from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` KycCases.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of KycCases.
-     */
-    distinct?: KycCaseScalarFieldEnum | KycCaseScalarFieldEnum[]
-  }
-
-  /**
-   * KycCase findFirstOrThrow
-   */
-  export type KycCaseFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCase
-     */
-    select?: KycCaseSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycCaseInclude<ExtArgs> | null
-    /**
-     * Filter, which KycCase to fetch.
-     */
-    where?: KycCaseWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of KycCases to fetch.
-     */
-    orderBy?: KycCaseOrderByWithRelationInput | KycCaseOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for KycCases.
-     */
-    cursor?: KycCaseWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` KycCases from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` KycCases.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of KycCases.
-     */
-    distinct?: KycCaseScalarFieldEnum | KycCaseScalarFieldEnum[]
-  }
-
-  /**
-   * KycCase findMany
-   */
-  export type KycCaseFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCase
-     */
-    select?: KycCaseSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycCaseInclude<ExtArgs> | null
-    /**
-     * Filter, which KycCases to fetch.
-     */
-    where?: KycCaseWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of KycCases to fetch.
-     */
-    orderBy?: KycCaseOrderByWithRelationInput | KycCaseOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing KycCases.
-     */
-    cursor?: KycCaseWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` KycCases from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` KycCases.
-     */
-    skip?: number
-    distinct?: KycCaseScalarFieldEnum | KycCaseScalarFieldEnum[]
-  }
-
-  /**
-   * KycCase create
-   */
-  export type KycCaseCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCase
-     */
-    select?: KycCaseSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycCaseInclude<ExtArgs> | null
-    /**
-     * The data needed to create a KycCase.
-     */
-    data: XOR<KycCaseCreateInput, KycCaseUncheckedCreateInput>
-  }
-
-  /**
-   * KycCase createMany
-   */
-  export type KycCaseCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many KycCases.
-     */
-    data: KycCaseCreateManyInput | KycCaseCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * KycCase createManyAndReturn
-   */
-  export type KycCaseCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCase
-     */
-    select?: KycCaseSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * The data used to create many KycCases.
-     */
-    data: KycCaseCreateManyInput | KycCaseCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycCaseIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * KycCase update
-   */
-  export type KycCaseUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCase
-     */
-    select?: KycCaseSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycCaseInclude<ExtArgs> | null
-    /**
-     * The data needed to update a KycCase.
-     */
-    data: XOR<KycCaseUpdateInput, KycCaseUncheckedUpdateInput>
-    /**
-     * Choose, which KycCase to update.
-     */
-    where: KycCaseWhereUniqueInput
-  }
-
-  /**
-   * KycCase updateMany
-   */
-  export type KycCaseUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update KycCases.
-     */
-    data: XOR<KycCaseUpdateManyMutationInput, KycCaseUncheckedUpdateManyInput>
-    /**
-     * Filter which KycCases to update
-     */
-    where?: KycCaseWhereInput
-  }
-
-  /**
-   * KycCase upsert
-   */
-  export type KycCaseUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCase
-     */
-    select?: KycCaseSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycCaseInclude<ExtArgs> | null
-    /**
-     * The filter to search for the KycCase to update in case it exists.
-     */
-    where: KycCaseWhereUniqueInput
-    /**
-     * In case the KycCase found by the `where` argument doesn't exist, create a new KycCase with this data.
-     */
-    create: XOR<KycCaseCreateInput, KycCaseUncheckedCreateInput>
-    /**
-     * In case the KycCase was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<KycCaseUpdateInput, KycCaseUncheckedUpdateInput>
-  }
-
-  /**
-   * KycCase delete
-   */
-  export type KycCaseDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCase
-     */
-    select?: KycCaseSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycCaseInclude<ExtArgs> | null
-    /**
-     * Filter which KycCase to delete.
-     */
-    where: KycCaseWhereUniqueInput
-  }
-
-  /**
-   * KycCase deleteMany
-   */
-  export type KycCaseDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which KycCases to delete
-     */
-    where?: KycCaseWhereInput
-  }
-
-  /**
-   * KycCase.customer
-   */
-  export type KycCase$customerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Customer
-     */
-    select?: CustomerSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CustomerInclude<ExtArgs> | null
-    where?: CustomerWhereInput
-  }
-
-  /**
-   * KycCase.organization
-   */
-  export type KycCase$organizationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Organization
-     */
-    select?: OrganizationSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrganizationInclude<ExtArgs> | null
-    where?: OrganizationWhereInput
-  }
-
-  /**
-   * KycCase.webhookEvents
-   */
-  export type KycCase$webhookEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycWebhookEvent
-     */
-    select?: KycWebhookEventSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycWebhookEventInclude<ExtArgs> | null
-    where?: KycWebhookEventWhereInput
-    orderBy?: KycWebhookEventOrderByWithRelationInput | KycWebhookEventOrderByWithRelationInput[]
-    cursor?: KycWebhookEventWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: KycWebhookEventScalarFieldEnum | KycWebhookEventScalarFieldEnum[]
-  }
-
-  /**
-   * KycCase without action
-   */
-  export type KycCaseDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCase
-     */
-    select?: KycCaseSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycCaseInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model KycWebhookEvent
-   */
-
-  export type AggregateKycWebhookEvent = {
-    _count: KycWebhookEventCountAggregateOutputType | null
-    _min: KycWebhookEventMinAggregateOutputType | null
-    _max: KycWebhookEventMaxAggregateOutputType | null
-  }
-
-  export type KycWebhookEventMinAggregateOutputType = {
-    id: string | null
-    kycCaseId: string | null
-    provider: string | null
-    eventName: string | null
-    providerEventId: string | null
-    correlationId: string | null
-    signature: string | null
-    receivedAt: Date | null
-    processedAt: Date | null
-  }
-
-  export type KycWebhookEventMaxAggregateOutputType = {
-    id: string | null
-    kycCaseId: string | null
-    provider: string | null
-    eventName: string | null
-    providerEventId: string | null
-    correlationId: string | null
-    signature: string | null
-    receivedAt: Date | null
-    processedAt: Date | null
-  }
-
-  export type KycWebhookEventCountAggregateOutputType = {
-    id: number
-    kycCaseId: number
-    provider: number
-    eventName: number
-    providerEventId: number
-    correlationId: number
-    signature: number
-    payload: number
-    receivedAt: number
-    processedAt: number
-    _all: number
-  }
-
-
-  export type KycWebhookEventMinAggregateInputType = {
-    id?: true
-    kycCaseId?: true
-    provider?: true
-    eventName?: true
-    providerEventId?: true
-    correlationId?: true
-    signature?: true
-    receivedAt?: true
-    processedAt?: true
-  }
-
-  export type KycWebhookEventMaxAggregateInputType = {
-    id?: true
-    kycCaseId?: true
-    provider?: true
-    eventName?: true
-    providerEventId?: true
-    correlationId?: true
-    signature?: true
-    receivedAt?: true
-    processedAt?: true
-  }
-
-  export type KycWebhookEventCountAggregateInputType = {
-    id?: true
-    kycCaseId?: true
-    provider?: true
-    eventName?: true
-    providerEventId?: true
-    correlationId?: true
-    signature?: true
-    payload?: true
-    receivedAt?: true
-    processedAt?: true
-    _all?: true
-  }
-
-  export type KycWebhookEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which KycWebhookEvent to aggregate.
-     */
-    where?: KycWebhookEventWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of KycWebhookEvents to fetch.
-     */
-    orderBy?: KycWebhookEventOrderByWithRelationInput | KycWebhookEventOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: KycWebhookEventWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` KycWebhookEvents from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` KycWebhookEvents.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned KycWebhookEvents
-    **/
-    _count?: true | KycWebhookEventCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: KycWebhookEventMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: KycWebhookEventMaxAggregateInputType
-  }
-
-  export type GetKycWebhookEventAggregateType<T extends KycWebhookEventAggregateArgs> = {
-        [P in keyof T & keyof AggregateKycWebhookEvent]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateKycWebhookEvent[P]>
-      : GetScalarType<T[P], AggregateKycWebhookEvent[P]>
-  }
-
-
-
-
-  export type KycWebhookEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: KycWebhookEventWhereInput
-    orderBy?: KycWebhookEventOrderByWithAggregationInput | KycWebhookEventOrderByWithAggregationInput[]
-    by: KycWebhookEventScalarFieldEnum[] | KycWebhookEventScalarFieldEnum
-    having?: KycWebhookEventScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: KycWebhookEventCountAggregateInputType | true
-    _min?: KycWebhookEventMinAggregateInputType
-    _max?: KycWebhookEventMaxAggregateInputType
-  }
-
-  export type KycWebhookEventGroupByOutputType = {
-    id: string
-    kycCaseId: string | null
-    provider: string
-    eventName: string
-    providerEventId: string | null
-    correlationId: string | null
-    signature: string | null
-    payload: JsonValue
-    receivedAt: Date
-    processedAt: Date | null
-    _count: KycWebhookEventCountAggregateOutputType | null
-    _min: KycWebhookEventMinAggregateOutputType | null
-    _max: KycWebhookEventMaxAggregateOutputType | null
-  }
-
-  type GetKycWebhookEventGroupByPayload<T extends KycWebhookEventGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<KycWebhookEventGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof KycWebhookEventGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], KycWebhookEventGroupByOutputType[P]>
-            : GetScalarType<T[P], KycWebhookEventGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type KycWebhookEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    kycCaseId?: boolean
-    provider?: boolean
-    eventName?: boolean
-    providerEventId?: boolean
-    correlationId?: boolean
-    signature?: boolean
-    payload?: boolean
-    receivedAt?: boolean
-    processedAt?: boolean
-    kycCase?: boolean | KycWebhookEvent$kycCaseArgs<ExtArgs>
-  }, ExtArgs["result"]["kycWebhookEvent"]>
-
-  export type KycWebhookEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    kycCaseId?: boolean
-    provider?: boolean
-    eventName?: boolean
-    providerEventId?: boolean
-    correlationId?: boolean
-    signature?: boolean
-    payload?: boolean
-    receivedAt?: boolean
-    processedAt?: boolean
-    kycCase?: boolean | KycWebhookEvent$kycCaseArgs<ExtArgs>
-  }, ExtArgs["result"]["kycWebhookEvent"]>
-
-  export type KycWebhookEventSelectScalar = {
-    id?: boolean
-    kycCaseId?: boolean
-    provider?: boolean
-    eventName?: boolean
-    providerEventId?: boolean
-    correlationId?: boolean
-    signature?: boolean
-    payload?: boolean
-    receivedAt?: boolean
-    processedAt?: boolean
-  }
-
-  export type KycWebhookEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    kycCase?: boolean | KycWebhookEvent$kycCaseArgs<ExtArgs>
-  }
-  export type KycWebhookEventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    kycCase?: boolean | KycWebhookEvent$kycCaseArgs<ExtArgs>
-  }
-
-  export type $KycWebhookEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "KycWebhookEvent"
-    objects: {
-      kycCase: Prisma.$KycCasePayload<ExtArgs> | null
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      kycCaseId: string | null
-      provider: string
-      eventName: string
-      providerEventId: string | null
-      correlationId: string | null
-      signature: string | null
-      payload: Prisma.JsonValue
-      receivedAt: Date
-      processedAt: Date | null
-    }, ExtArgs["result"]["kycWebhookEvent"]>
-    composites: {}
-  }
-
-  type KycWebhookEventGetPayload<S extends boolean | null | undefined | KycWebhookEventDefaultArgs> = $Result.GetResult<Prisma.$KycWebhookEventPayload, S>
-
-  type KycWebhookEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<KycWebhookEventFindManyArgs, 'select' | 'include' | 'distinct'> & {
-      select?: KycWebhookEventCountAggregateInputType | true
-    }
-
-  export interface KycWebhookEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['KycWebhookEvent'], meta: { name: 'KycWebhookEvent' } }
-    /**
-     * Find zero or one KycWebhookEvent that matches the filter.
-     * @param {KycWebhookEventFindUniqueArgs} args - Arguments to find a KycWebhookEvent
-     * @example
-     * // Get one KycWebhookEvent
-     * const kycWebhookEvent = await prisma.kycWebhookEvent.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends KycWebhookEventFindUniqueArgs>(args: SelectSubset<T, KycWebhookEventFindUniqueArgs<ExtArgs>>): Prisma__KycWebhookEventClient<$Result.GetResult<Prisma.$KycWebhookEventPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
-
-    /**
-     * Find one KycWebhookEvent that matches the filter or throw an error with `error.code='P2025'` 
-     * if no matches were found.
-     * @param {KycWebhookEventFindUniqueOrThrowArgs} args - Arguments to find a KycWebhookEvent
-     * @example
-     * // Get one KycWebhookEvent
-     * const kycWebhookEvent = await prisma.kycWebhookEvent.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends KycWebhookEventFindUniqueOrThrowArgs>(args: SelectSubset<T, KycWebhookEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__KycWebhookEventClient<$Result.GetResult<Prisma.$KycWebhookEventPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
-
-    /**
-     * Find the first KycWebhookEvent that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {KycWebhookEventFindFirstArgs} args - Arguments to find a KycWebhookEvent
-     * @example
-     * // Get one KycWebhookEvent
-     * const kycWebhookEvent = await prisma.kycWebhookEvent.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends KycWebhookEventFindFirstArgs>(args?: SelectSubset<T, KycWebhookEventFindFirstArgs<ExtArgs>>): Prisma__KycWebhookEventClient<$Result.GetResult<Prisma.$KycWebhookEventPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
-
-    /**
-     * Find the first KycWebhookEvent that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {KycWebhookEventFindFirstOrThrowArgs} args - Arguments to find a KycWebhookEvent
-     * @example
-     * // Get one KycWebhookEvent
-     * const kycWebhookEvent = await prisma.kycWebhookEvent.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends KycWebhookEventFindFirstOrThrowArgs>(args?: SelectSubset<T, KycWebhookEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__KycWebhookEventClient<$Result.GetResult<Prisma.$KycWebhookEventPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
-
-    /**
-     * Find zero or more KycWebhookEvents that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {KycWebhookEventFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all KycWebhookEvents
-     * const kycWebhookEvents = await prisma.kycWebhookEvent.findMany()
-     * 
-     * // Get first 10 KycWebhookEvents
-     * const kycWebhookEvents = await prisma.kycWebhookEvent.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const kycWebhookEventWithIdOnly = await prisma.kycWebhookEvent.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends KycWebhookEventFindManyArgs>(args?: SelectSubset<T, KycWebhookEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KycWebhookEventPayload<ExtArgs>, T, "findMany">>
-
-    /**
-     * Create a KycWebhookEvent.
-     * @param {KycWebhookEventCreateArgs} args - Arguments to create a KycWebhookEvent.
-     * @example
-     * // Create one KycWebhookEvent
-     * const KycWebhookEvent = await prisma.kycWebhookEvent.create({
-     *   data: {
-     *     // ... data to create a KycWebhookEvent
-     *   }
-     * })
-     * 
-     */
-    create<T extends KycWebhookEventCreateArgs>(args: SelectSubset<T, KycWebhookEventCreateArgs<ExtArgs>>): Prisma__KycWebhookEventClient<$Result.GetResult<Prisma.$KycWebhookEventPayload<ExtArgs>, T, "create">, never, ExtArgs>
-
-    /**
-     * Create many KycWebhookEvents.
-     * @param {KycWebhookEventCreateManyArgs} args - Arguments to create many KycWebhookEvents.
-     * @example
-     * // Create many KycWebhookEvents
-     * const kycWebhookEvent = await prisma.kycWebhookEvent.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends KycWebhookEventCreateManyArgs>(args?: SelectSubset<T, KycWebhookEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many KycWebhookEvents and returns the data saved in the database.
-     * @param {KycWebhookEventCreateManyAndReturnArgs} args - Arguments to create many KycWebhookEvents.
-     * @example
-     * // Create many KycWebhookEvents
-     * const kycWebhookEvent = await prisma.kycWebhookEvent.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many KycWebhookEvents and only return the `id`
-     * const kycWebhookEventWithIdOnly = await prisma.kycWebhookEvent.createManyAndReturn({ 
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends KycWebhookEventCreateManyAndReturnArgs>(args?: SelectSubset<T, KycWebhookEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KycWebhookEventPayload<ExtArgs>, T, "createManyAndReturn">>
-
-    /**
-     * Delete a KycWebhookEvent.
-     * @param {KycWebhookEventDeleteArgs} args - Arguments to delete one KycWebhookEvent.
-     * @example
-     * // Delete one KycWebhookEvent
-     * const KycWebhookEvent = await prisma.kycWebhookEvent.delete({
-     *   where: {
-     *     // ... filter to delete one KycWebhookEvent
-     *   }
-     * })
-     * 
-     */
-    delete<T extends KycWebhookEventDeleteArgs>(args: SelectSubset<T, KycWebhookEventDeleteArgs<ExtArgs>>): Prisma__KycWebhookEventClient<$Result.GetResult<Prisma.$KycWebhookEventPayload<ExtArgs>, T, "delete">, never, ExtArgs>
-
-    /**
-     * Update one KycWebhookEvent.
-     * @param {KycWebhookEventUpdateArgs} args - Arguments to update one KycWebhookEvent.
-     * @example
-     * // Update one KycWebhookEvent
-     * const kycWebhookEvent = await prisma.kycWebhookEvent.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends KycWebhookEventUpdateArgs>(args: SelectSubset<T, KycWebhookEventUpdateArgs<ExtArgs>>): Prisma__KycWebhookEventClient<$Result.GetResult<Prisma.$KycWebhookEventPayload<ExtArgs>, T, "update">, never, ExtArgs>
-
-    /**
-     * Delete zero or more KycWebhookEvents.
-     * @param {KycWebhookEventDeleteManyArgs} args - Arguments to filter KycWebhookEvents to delete.
-     * @example
-     * // Delete a few KycWebhookEvents
-     * const { count } = await prisma.kycWebhookEvent.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends KycWebhookEventDeleteManyArgs>(args?: SelectSubset<T, KycWebhookEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more KycWebhookEvents.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {KycWebhookEventUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many KycWebhookEvents
-     * const kycWebhookEvent = await prisma.kycWebhookEvent.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends KycWebhookEventUpdateManyArgs>(args: SelectSubset<T, KycWebhookEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create or update one KycWebhookEvent.
-     * @param {KycWebhookEventUpsertArgs} args - Arguments to update or create a KycWebhookEvent.
-     * @example
-     * // Update or create a KycWebhookEvent
-     * const kycWebhookEvent = await prisma.kycWebhookEvent.upsert({
-     *   create: {
-     *     // ... data to create a KycWebhookEvent
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the KycWebhookEvent we want to update
-     *   }
-     * })
-     */
-    upsert<T extends KycWebhookEventUpsertArgs>(args: SelectSubset<T, KycWebhookEventUpsertArgs<ExtArgs>>): Prisma__KycWebhookEventClient<$Result.GetResult<Prisma.$KycWebhookEventPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
-
-
-    /**
-     * Count the number of KycWebhookEvents.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {KycWebhookEventCountArgs} args - Arguments to filter KycWebhookEvents to count.
-     * @example
-     * // Count the number of KycWebhookEvents
-     * const count = await prisma.kycWebhookEvent.count({
-     *   where: {
-     *     // ... the filter for the KycWebhookEvents we want to count
-     *   }
-     * })
-    **/
-    count<T extends KycWebhookEventCountArgs>(
-      args?: Subset<T, KycWebhookEventCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], KycWebhookEventCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a KycWebhookEvent.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {KycWebhookEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends KycWebhookEventAggregateArgs>(args: Subset<T, KycWebhookEventAggregateArgs>): Prisma.PrismaPromise<GetKycWebhookEventAggregateType<T>>
-
-    /**
-     * Group by KycWebhookEvent.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {KycWebhookEventGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends KycWebhookEventGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: KycWebhookEventGroupByArgs['orderBy'] }
-        : { orderBy?: KycWebhookEventGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, KycWebhookEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetKycWebhookEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the KycWebhookEvent model
-   */
-  readonly fields: KycWebhookEventFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for KycWebhookEvent.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__KycWebhookEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    kycCase<T extends KycWebhookEvent$kycCaseArgs<ExtArgs> = {}>(args?: Subset<T, KycWebhookEvent$kycCaseArgs<ExtArgs>>): Prisma__KycCaseClient<$Result.GetResult<Prisma.$KycCasePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the KycWebhookEvent model
-   */ 
-  interface KycWebhookEventFieldRefs {
-    readonly id: FieldRef<"KycWebhookEvent", 'String'>
-    readonly kycCaseId: FieldRef<"KycWebhookEvent", 'String'>
-    readonly provider: FieldRef<"KycWebhookEvent", 'String'>
-    readonly eventName: FieldRef<"KycWebhookEvent", 'String'>
-    readonly providerEventId: FieldRef<"KycWebhookEvent", 'String'>
-    readonly correlationId: FieldRef<"KycWebhookEvent", 'String'>
-    readonly signature: FieldRef<"KycWebhookEvent", 'String'>
-    readonly payload: FieldRef<"KycWebhookEvent", 'Json'>
-    readonly receivedAt: FieldRef<"KycWebhookEvent", 'DateTime'>
-    readonly processedAt: FieldRef<"KycWebhookEvent", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * KycWebhookEvent findUnique
-   */
-  export type KycWebhookEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycWebhookEvent
-     */
-    select?: KycWebhookEventSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycWebhookEventInclude<ExtArgs> | null
-    /**
-     * Filter, which KycWebhookEvent to fetch.
-     */
-    where: KycWebhookEventWhereUniqueInput
-  }
-
-  /**
-   * KycWebhookEvent findUniqueOrThrow
-   */
-  export type KycWebhookEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycWebhookEvent
-     */
-    select?: KycWebhookEventSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycWebhookEventInclude<ExtArgs> | null
-    /**
-     * Filter, which KycWebhookEvent to fetch.
-     */
-    where: KycWebhookEventWhereUniqueInput
-  }
-
-  /**
-   * KycWebhookEvent findFirst
-   */
-  export type KycWebhookEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycWebhookEvent
-     */
-    select?: KycWebhookEventSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycWebhookEventInclude<ExtArgs> | null
-    /**
-     * Filter, which KycWebhookEvent to fetch.
-     */
-    where?: KycWebhookEventWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of KycWebhookEvents to fetch.
-     */
-    orderBy?: KycWebhookEventOrderByWithRelationInput | KycWebhookEventOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for KycWebhookEvents.
-     */
-    cursor?: KycWebhookEventWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` KycWebhookEvents from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` KycWebhookEvents.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of KycWebhookEvents.
-     */
-    distinct?: KycWebhookEventScalarFieldEnum | KycWebhookEventScalarFieldEnum[]
-  }
-
-  /**
-   * KycWebhookEvent findFirstOrThrow
-   */
-  export type KycWebhookEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycWebhookEvent
-     */
-    select?: KycWebhookEventSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycWebhookEventInclude<ExtArgs> | null
-    /**
-     * Filter, which KycWebhookEvent to fetch.
-     */
-    where?: KycWebhookEventWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of KycWebhookEvents to fetch.
-     */
-    orderBy?: KycWebhookEventOrderByWithRelationInput | KycWebhookEventOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for KycWebhookEvents.
-     */
-    cursor?: KycWebhookEventWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` KycWebhookEvents from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` KycWebhookEvents.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of KycWebhookEvents.
-     */
-    distinct?: KycWebhookEventScalarFieldEnum | KycWebhookEventScalarFieldEnum[]
-  }
-
-  /**
-   * KycWebhookEvent findMany
-   */
-  export type KycWebhookEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycWebhookEvent
-     */
-    select?: KycWebhookEventSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycWebhookEventInclude<ExtArgs> | null
-    /**
-     * Filter, which KycWebhookEvents to fetch.
-     */
-    where?: KycWebhookEventWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of KycWebhookEvents to fetch.
-     */
-    orderBy?: KycWebhookEventOrderByWithRelationInput | KycWebhookEventOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing KycWebhookEvents.
-     */
-    cursor?: KycWebhookEventWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` KycWebhookEvents from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` KycWebhookEvents.
-     */
-    skip?: number
-    distinct?: KycWebhookEventScalarFieldEnum | KycWebhookEventScalarFieldEnum[]
-  }
-
-  /**
-   * KycWebhookEvent create
-   */
-  export type KycWebhookEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycWebhookEvent
-     */
-    select?: KycWebhookEventSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycWebhookEventInclude<ExtArgs> | null
-    /**
-     * The data needed to create a KycWebhookEvent.
-     */
-    data: XOR<KycWebhookEventCreateInput, KycWebhookEventUncheckedCreateInput>
-  }
-
-  /**
-   * KycWebhookEvent createMany
-   */
-  export type KycWebhookEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many KycWebhookEvents.
-     */
-    data: KycWebhookEventCreateManyInput | KycWebhookEventCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * KycWebhookEvent createManyAndReturn
-   */
-  export type KycWebhookEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycWebhookEvent
-     */
-    select?: KycWebhookEventSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * The data used to create many KycWebhookEvents.
-     */
-    data: KycWebhookEventCreateManyInput | KycWebhookEventCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycWebhookEventIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * KycWebhookEvent update
-   */
-  export type KycWebhookEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycWebhookEvent
-     */
-    select?: KycWebhookEventSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycWebhookEventInclude<ExtArgs> | null
-    /**
-     * The data needed to update a KycWebhookEvent.
-     */
-    data: XOR<KycWebhookEventUpdateInput, KycWebhookEventUncheckedUpdateInput>
-    /**
-     * Choose, which KycWebhookEvent to update.
-     */
-    where: KycWebhookEventWhereUniqueInput
-  }
-
-  /**
-   * KycWebhookEvent updateMany
-   */
-  export type KycWebhookEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update KycWebhookEvents.
-     */
-    data: XOR<KycWebhookEventUpdateManyMutationInput, KycWebhookEventUncheckedUpdateManyInput>
-    /**
-     * Filter which KycWebhookEvents to update
-     */
-    where?: KycWebhookEventWhereInput
-  }
-
-  /**
-   * KycWebhookEvent upsert
-   */
-  export type KycWebhookEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycWebhookEvent
-     */
-    select?: KycWebhookEventSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycWebhookEventInclude<ExtArgs> | null
-    /**
-     * The filter to search for the KycWebhookEvent to update in case it exists.
-     */
-    where: KycWebhookEventWhereUniqueInput
-    /**
-     * In case the KycWebhookEvent found by the `where` argument doesn't exist, create a new KycWebhookEvent with this data.
-     */
-    create: XOR<KycWebhookEventCreateInput, KycWebhookEventUncheckedCreateInput>
-    /**
-     * In case the KycWebhookEvent was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<KycWebhookEventUpdateInput, KycWebhookEventUncheckedUpdateInput>
-  }
-
-  /**
-   * KycWebhookEvent delete
-   */
-  export type KycWebhookEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycWebhookEvent
-     */
-    select?: KycWebhookEventSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycWebhookEventInclude<ExtArgs> | null
-    /**
-     * Filter which KycWebhookEvent to delete.
-     */
-    where: KycWebhookEventWhereUniqueInput
-  }
-
-  /**
-   * KycWebhookEvent deleteMany
-   */
-  export type KycWebhookEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which KycWebhookEvents to delete
-     */
-    where?: KycWebhookEventWhereInput
-  }
-
-  /**
-   * KycWebhookEvent.kycCase
-   */
-  export type KycWebhookEvent$kycCaseArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycCase
-     */
-    select?: KycCaseSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycCaseInclude<ExtArgs> | null
-    where?: KycCaseWhereInput
-  }
-
-  /**
-   * KycWebhookEvent without action
-   */
-  export type KycWebhookEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the KycWebhookEvent
-     */
-    select?: KycWebhookEventSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: KycWebhookEventInclude<ExtArgs> | null
   }
 
 
@@ -31541,6 +29419,3624 @@ export namespace Prisma {
 
 
   /**
+   * Model DomainEventOutbox
+   */
+
+  export type AggregateDomainEventOutbox = {
+    _count: DomainEventOutboxCountAggregateOutputType | null
+    _avg: DomainEventOutboxAvgAggregateOutputType | null
+    _sum: DomainEventOutboxSumAggregateOutputType | null
+    _min: DomainEventOutboxMinAggregateOutputType | null
+    _max: DomainEventOutboxMaxAggregateOutputType | null
+  }
+
+  export type DomainEventOutboxAvgAggregateOutputType = {
+    attempts: number | null
+  }
+
+  export type DomainEventOutboxSumAggregateOutputType = {
+    attempts: number | null
+  }
+
+  export type DomainEventOutboxMinAggregateOutputType = {
+    id: string | null
+    stream: string | null
+    createdAt: Date | null
+    availableAt: Date | null
+    publishedAt: Date | null
+    attempts: number | null
+    lastError: string | null
+  }
+
+  export type DomainEventOutboxMaxAggregateOutputType = {
+    id: string | null
+    stream: string | null
+    createdAt: Date | null
+    availableAt: Date | null
+    publishedAt: Date | null
+    attempts: number | null
+    lastError: string | null
+  }
+
+  export type DomainEventOutboxCountAggregateOutputType = {
+    id: number
+    stream: number
+    envelope: number
+    createdAt: number
+    availableAt: number
+    publishedAt: number
+    attempts: number
+    lastError: number
+    _all: number
+  }
+
+
+  export type DomainEventOutboxAvgAggregateInputType = {
+    attempts?: true
+  }
+
+  export type DomainEventOutboxSumAggregateInputType = {
+    attempts?: true
+  }
+
+  export type DomainEventOutboxMinAggregateInputType = {
+    id?: true
+    stream?: true
+    createdAt?: true
+    availableAt?: true
+    publishedAt?: true
+    attempts?: true
+    lastError?: true
+  }
+
+  export type DomainEventOutboxMaxAggregateInputType = {
+    id?: true
+    stream?: true
+    createdAt?: true
+    availableAt?: true
+    publishedAt?: true
+    attempts?: true
+    lastError?: true
+  }
+
+  export type DomainEventOutboxCountAggregateInputType = {
+    id?: true
+    stream?: true
+    envelope?: true
+    createdAt?: true
+    availableAt?: true
+    publishedAt?: true
+    attempts?: true
+    lastError?: true
+    _all?: true
+  }
+
+  export type DomainEventOutboxAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventOutbox to aggregate.
+     */
+    where?: DomainEventOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventOutboxes to fetch.
+     */
+    orderBy?: DomainEventOutboxOrderByWithRelationInput | DomainEventOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DomainEventOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventOutboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DomainEventOutboxes
+    **/
+    _count?: true | DomainEventOutboxCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DomainEventOutboxAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DomainEventOutboxSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DomainEventOutboxMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DomainEventOutboxMaxAggregateInputType
+  }
+
+  export type GetDomainEventOutboxAggregateType<T extends DomainEventOutboxAggregateArgs> = {
+        [P in keyof T & keyof AggregateDomainEventOutbox]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDomainEventOutbox[P]>
+      : GetScalarType<T[P], AggregateDomainEventOutbox[P]>
+  }
+
+
+
+
+  export type DomainEventOutboxGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DomainEventOutboxWhereInput
+    orderBy?: DomainEventOutboxOrderByWithAggregationInput | DomainEventOutboxOrderByWithAggregationInput[]
+    by: DomainEventOutboxScalarFieldEnum[] | DomainEventOutboxScalarFieldEnum
+    having?: DomainEventOutboxScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DomainEventOutboxCountAggregateInputType | true
+    _avg?: DomainEventOutboxAvgAggregateInputType
+    _sum?: DomainEventOutboxSumAggregateInputType
+    _min?: DomainEventOutboxMinAggregateInputType
+    _max?: DomainEventOutboxMaxAggregateInputType
+  }
+
+  export type DomainEventOutboxGroupByOutputType = {
+    id: string
+    stream: string
+    envelope: JsonValue
+    createdAt: Date
+    availableAt: Date
+    publishedAt: Date | null
+    attempts: number
+    lastError: string | null
+    _count: DomainEventOutboxCountAggregateOutputType | null
+    _avg: DomainEventOutboxAvgAggregateOutputType | null
+    _sum: DomainEventOutboxSumAggregateOutputType | null
+    _min: DomainEventOutboxMinAggregateOutputType | null
+    _max: DomainEventOutboxMaxAggregateOutputType | null
+  }
+
+  type GetDomainEventOutboxGroupByPayload<T extends DomainEventOutboxGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DomainEventOutboxGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DomainEventOutboxGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DomainEventOutboxGroupByOutputType[P]>
+            : GetScalarType<T[P], DomainEventOutboxGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DomainEventOutboxSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    stream?: boolean
+    envelope?: boolean
+    createdAt?: boolean
+    availableAt?: boolean
+    publishedAt?: boolean
+    attempts?: boolean
+    lastError?: boolean
+  }, ExtArgs["result"]["domainEventOutbox"]>
+
+  export type DomainEventOutboxSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    stream?: boolean
+    envelope?: boolean
+    createdAt?: boolean
+    availableAt?: boolean
+    publishedAt?: boolean
+    attempts?: boolean
+    lastError?: boolean
+  }, ExtArgs["result"]["domainEventOutbox"]>
+
+  export type DomainEventOutboxSelectScalar = {
+    id?: boolean
+    stream?: boolean
+    envelope?: boolean
+    createdAt?: boolean
+    availableAt?: boolean
+    publishedAt?: boolean
+    attempts?: boolean
+    lastError?: boolean
+  }
+
+
+  export type $DomainEventOutboxPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DomainEventOutbox"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      stream: string
+      envelope: Prisma.JsonValue
+      createdAt: Date
+      availableAt: Date
+      publishedAt: Date | null
+      attempts: number
+      lastError: string | null
+    }, ExtArgs["result"]["domainEventOutbox"]>
+    composites: {}
+  }
+
+  type DomainEventOutboxGetPayload<S extends boolean | null | undefined | DomainEventOutboxDefaultArgs> = $Result.GetResult<Prisma.$DomainEventOutboxPayload, S>
+
+  type DomainEventOutboxCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<DomainEventOutboxFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: DomainEventOutboxCountAggregateInputType | true
+    }
+
+  export interface DomainEventOutboxDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DomainEventOutbox'], meta: { name: 'DomainEventOutbox' } }
+    /**
+     * Find zero or one DomainEventOutbox that matches the filter.
+     * @param {DomainEventOutboxFindUniqueArgs} args - Arguments to find a DomainEventOutbox
+     * @example
+     * // Get one DomainEventOutbox
+     * const domainEventOutbox = await prisma.domainEventOutbox.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DomainEventOutboxFindUniqueArgs>(args: SelectSubset<T, DomainEventOutboxFindUniqueArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one DomainEventOutbox that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {DomainEventOutboxFindUniqueOrThrowArgs} args - Arguments to find a DomainEventOutbox
+     * @example
+     * // Get one DomainEventOutbox
+     * const domainEventOutbox = await prisma.domainEventOutbox.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DomainEventOutboxFindUniqueOrThrowArgs>(args: SelectSubset<T, DomainEventOutboxFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first DomainEventOutbox that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventOutboxFindFirstArgs} args - Arguments to find a DomainEventOutbox
+     * @example
+     * // Get one DomainEventOutbox
+     * const domainEventOutbox = await prisma.domainEventOutbox.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DomainEventOutboxFindFirstArgs>(args?: SelectSubset<T, DomainEventOutboxFindFirstArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first DomainEventOutbox that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventOutboxFindFirstOrThrowArgs} args - Arguments to find a DomainEventOutbox
+     * @example
+     * // Get one DomainEventOutbox
+     * const domainEventOutbox = await prisma.domainEventOutbox.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DomainEventOutboxFindFirstOrThrowArgs>(args?: SelectSubset<T, DomainEventOutboxFindFirstOrThrowArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more DomainEventOutboxes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventOutboxFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DomainEventOutboxes
+     * const domainEventOutboxes = await prisma.domainEventOutbox.findMany()
+     * 
+     * // Get first 10 DomainEventOutboxes
+     * const domainEventOutboxes = await prisma.domainEventOutbox.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const domainEventOutboxWithIdOnly = await prisma.domainEventOutbox.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DomainEventOutboxFindManyArgs>(args?: SelectSubset<T, DomainEventOutboxFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a DomainEventOutbox.
+     * @param {DomainEventOutboxCreateArgs} args - Arguments to create a DomainEventOutbox.
+     * @example
+     * // Create one DomainEventOutbox
+     * const DomainEventOutbox = await prisma.domainEventOutbox.create({
+     *   data: {
+     *     // ... data to create a DomainEventOutbox
+     *   }
+     * })
+     * 
+     */
+    create<T extends DomainEventOutboxCreateArgs>(args: SelectSubset<T, DomainEventOutboxCreateArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many DomainEventOutboxes.
+     * @param {DomainEventOutboxCreateManyArgs} args - Arguments to create many DomainEventOutboxes.
+     * @example
+     * // Create many DomainEventOutboxes
+     * const domainEventOutbox = await prisma.domainEventOutbox.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DomainEventOutboxCreateManyArgs>(args?: SelectSubset<T, DomainEventOutboxCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DomainEventOutboxes and returns the data saved in the database.
+     * @param {DomainEventOutboxCreateManyAndReturnArgs} args - Arguments to create many DomainEventOutboxes.
+     * @example
+     * // Create many DomainEventOutboxes
+     * const domainEventOutbox = await prisma.domainEventOutbox.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DomainEventOutboxes and only return the `id`
+     * const domainEventOutboxWithIdOnly = await prisma.domainEventOutbox.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DomainEventOutboxCreateManyAndReturnArgs>(args?: SelectSubset<T, DomainEventOutboxCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a DomainEventOutbox.
+     * @param {DomainEventOutboxDeleteArgs} args - Arguments to delete one DomainEventOutbox.
+     * @example
+     * // Delete one DomainEventOutbox
+     * const DomainEventOutbox = await prisma.domainEventOutbox.delete({
+     *   where: {
+     *     // ... filter to delete one DomainEventOutbox
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DomainEventOutboxDeleteArgs>(args: SelectSubset<T, DomainEventOutboxDeleteArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one DomainEventOutbox.
+     * @param {DomainEventOutboxUpdateArgs} args - Arguments to update one DomainEventOutbox.
+     * @example
+     * // Update one DomainEventOutbox
+     * const domainEventOutbox = await prisma.domainEventOutbox.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DomainEventOutboxUpdateArgs>(args: SelectSubset<T, DomainEventOutboxUpdateArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more DomainEventOutboxes.
+     * @param {DomainEventOutboxDeleteManyArgs} args - Arguments to filter DomainEventOutboxes to delete.
+     * @example
+     * // Delete a few DomainEventOutboxes
+     * const { count } = await prisma.domainEventOutbox.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DomainEventOutboxDeleteManyArgs>(args?: SelectSubset<T, DomainEventOutboxDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DomainEventOutboxes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventOutboxUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DomainEventOutboxes
+     * const domainEventOutbox = await prisma.domainEventOutbox.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DomainEventOutboxUpdateManyArgs>(args: SelectSubset<T, DomainEventOutboxUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one DomainEventOutbox.
+     * @param {DomainEventOutboxUpsertArgs} args - Arguments to update or create a DomainEventOutbox.
+     * @example
+     * // Update or create a DomainEventOutbox
+     * const domainEventOutbox = await prisma.domainEventOutbox.upsert({
+     *   create: {
+     *     // ... data to create a DomainEventOutbox
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DomainEventOutbox we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DomainEventOutboxUpsertArgs>(args: SelectSubset<T, DomainEventOutboxUpsertArgs<ExtArgs>>): Prisma__DomainEventOutboxClient<$Result.GetResult<Prisma.$DomainEventOutboxPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of DomainEventOutboxes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventOutboxCountArgs} args - Arguments to filter DomainEventOutboxes to count.
+     * @example
+     * // Count the number of DomainEventOutboxes
+     * const count = await prisma.domainEventOutbox.count({
+     *   where: {
+     *     // ... the filter for the DomainEventOutboxes we want to count
+     *   }
+     * })
+    **/
+    count<T extends DomainEventOutboxCountArgs>(
+      args?: Subset<T, DomainEventOutboxCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DomainEventOutboxCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DomainEventOutbox.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventOutboxAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DomainEventOutboxAggregateArgs>(args: Subset<T, DomainEventOutboxAggregateArgs>): Prisma.PrismaPromise<GetDomainEventOutboxAggregateType<T>>
+
+    /**
+     * Group by DomainEventOutbox.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventOutboxGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DomainEventOutboxGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DomainEventOutboxGroupByArgs['orderBy'] }
+        : { orderBy?: DomainEventOutboxGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DomainEventOutboxGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDomainEventOutboxGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DomainEventOutbox model
+   */
+  readonly fields: DomainEventOutboxFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DomainEventOutbox.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DomainEventOutboxClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DomainEventOutbox model
+   */ 
+  interface DomainEventOutboxFieldRefs {
+    readonly id: FieldRef<"DomainEventOutbox", 'String'>
+    readonly stream: FieldRef<"DomainEventOutbox", 'String'>
+    readonly envelope: FieldRef<"DomainEventOutbox", 'Json'>
+    readonly createdAt: FieldRef<"DomainEventOutbox", 'DateTime'>
+    readonly availableAt: FieldRef<"DomainEventOutbox", 'DateTime'>
+    readonly publishedAt: FieldRef<"DomainEventOutbox", 'DateTime'>
+    readonly attempts: FieldRef<"DomainEventOutbox", 'Int'>
+    readonly lastError: FieldRef<"DomainEventOutbox", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DomainEventOutbox findUnique
+   */
+  export type DomainEventOutboxFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventOutbox to fetch.
+     */
+    where: DomainEventOutboxWhereUniqueInput
+  }
+
+  /**
+   * DomainEventOutbox findUniqueOrThrow
+   */
+  export type DomainEventOutboxFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventOutbox to fetch.
+     */
+    where: DomainEventOutboxWhereUniqueInput
+  }
+
+  /**
+   * DomainEventOutbox findFirst
+   */
+  export type DomainEventOutboxFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventOutbox to fetch.
+     */
+    where?: DomainEventOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventOutboxes to fetch.
+     */
+    orderBy?: DomainEventOutboxOrderByWithRelationInput | DomainEventOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventOutboxes.
+     */
+    cursor?: DomainEventOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventOutboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventOutboxes.
+     */
+    distinct?: DomainEventOutboxScalarFieldEnum | DomainEventOutboxScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventOutbox findFirstOrThrow
+   */
+  export type DomainEventOutboxFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventOutbox to fetch.
+     */
+    where?: DomainEventOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventOutboxes to fetch.
+     */
+    orderBy?: DomainEventOutboxOrderByWithRelationInput | DomainEventOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventOutboxes.
+     */
+    cursor?: DomainEventOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventOutboxes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventOutboxes.
+     */
+    distinct?: DomainEventOutboxScalarFieldEnum | DomainEventOutboxScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventOutbox findMany
+   */
+  export type DomainEventOutboxFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventOutboxes to fetch.
+     */
+    where?: DomainEventOutboxWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventOutboxes to fetch.
+     */
+    orderBy?: DomainEventOutboxOrderByWithRelationInput | DomainEventOutboxOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DomainEventOutboxes.
+     */
+    cursor?: DomainEventOutboxWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventOutboxes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventOutboxes.
+     */
+    skip?: number
+    distinct?: DomainEventOutboxScalarFieldEnum | DomainEventOutboxScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventOutbox create
+   */
+  export type DomainEventOutboxCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * The data needed to create a DomainEventOutbox.
+     */
+    data: XOR<DomainEventOutboxCreateInput, DomainEventOutboxUncheckedCreateInput>
+  }
+
+  /**
+   * DomainEventOutbox createMany
+   */
+  export type DomainEventOutboxCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DomainEventOutboxes.
+     */
+    data: DomainEventOutboxCreateManyInput | DomainEventOutboxCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventOutbox createManyAndReturn
+   */
+  export type DomainEventOutboxCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many DomainEventOutboxes.
+     */
+    data: DomainEventOutboxCreateManyInput | DomainEventOutboxCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventOutbox update
+   */
+  export type DomainEventOutboxUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * The data needed to update a DomainEventOutbox.
+     */
+    data: XOR<DomainEventOutboxUpdateInput, DomainEventOutboxUncheckedUpdateInput>
+    /**
+     * Choose, which DomainEventOutbox to update.
+     */
+    where: DomainEventOutboxWhereUniqueInput
+  }
+
+  /**
+   * DomainEventOutbox updateMany
+   */
+  export type DomainEventOutboxUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DomainEventOutboxes.
+     */
+    data: XOR<DomainEventOutboxUpdateManyMutationInput, DomainEventOutboxUncheckedUpdateManyInput>
+    /**
+     * Filter which DomainEventOutboxes to update
+     */
+    where?: DomainEventOutboxWhereInput
+  }
+
+  /**
+   * DomainEventOutbox upsert
+   */
+  export type DomainEventOutboxUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * The filter to search for the DomainEventOutbox to update in case it exists.
+     */
+    where: DomainEventOutboxWhereUniqueInput
+    /**
+     * In case the DomainEventOutbox found by the `where` argument doesn't exist, create a new DomainEventOutbox with this data.
+     */
+    create: XOR<DomainEventOutboxCreateInput, DomainEventOutboxUncheckedCreateInput>
+    /**
+     * In case the DomainEventOutbox was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DomainEventOutboxUpdateInput, DomainEventOutboxUncheckedUpdateInput>
+  }
+
+  /**
+   * DomainEventOutbox delete
+   */
+  export type DomainEventOutboxDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+    /**
+     * Filter which DomainEventOutbox to delete.
+     */
+    where: DomainEventOutboxWhereUniqueInput
+  }
+
+  /**
+   * DomainEventOutbox deleteMany
+   */
+  export type DomainEventOutboxDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventOutboxes to delete
+     */
+    where?: DomainEventOutboxWhereInput
+  }
+
+  /**
+   * DomainEventOutbox without action
+   */
+  export type DomainEventOutboxDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventOutbox
+     */
+    select?: DomainEventOutboxSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DomainEventReceipt
+   */
+
+  export type AggregateDomainEventReceipt = {
+    _count: DomainEventReceiptCountAggregateOutputType | null
+    _min: DomainEventReceiptMinAggregateOutputType | null
+    _max: DomainEventReceiptMaxAggregateOutputType | null
+  }
+
+  export type DomainEventReceiptMinAggregateOutputType = {
+    id: string | null
+    processedAt: Date | null
+  }
+
+  export type DomainEventReceiptMaxAggregateOutputType = {
+    id: string | null
+    processedAt: Date | null
+  }
+
+  export type DomainEventReceiptCountAggregateOutputType = {
+    id: number
+    processedAt: number
+    _all: number
+  }
+
+
+  export type DomainEventReceiptMinAggregateInputType = {
+    id?: true
+    processedAt?: true
+  }
+
+  export type DomainEventReceiptMaxAggregateInputType = {
+    id?: true
+    processedAt?: true
+  }
+
+  export type DomainEventReceiptCountAggregateInputType = {
+    id?: true
+    processedAt?: true
+    _all?: true
+  }
+
+  export type DomainEventReceiptAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventReceipt to aggregate.
+     */
+    where?: DomainEventReceiptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventReceipts to fetch.
+     */
+    orderBy?: DomainEventReceiptOrderByWithRelationInput | DomainEventReceiptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DomainEventReceiptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventReceipts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventReceipts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DomainEventReceipts
+    **/
+    _count?: true | DomainEventReceiptCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DomainEventReceiptMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DomainEventReceiptMaxAggregateInputType
+  }
+
+  export type GetDomainEventReceiptAggregateType<T extends DomainEventReceiptAggregateArgs> = {
+        [P in keyof T & keyof AggregateDomainEventReceipt]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDomainEventReceipt[P]>
+      : GetScalarType<T[P], AggregateDomainEventReceipt[P]>
+  }
+
+
+
+
+  export type DomainEventReceiptGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DomainEventReceiptWhereInput
+    orderBy?: DomainEventReceiptOrderByWithAggregationInput | DomainEventReceiptOrderByWithAggregationInput[]
+    by: DomainEventReceiptScalarFieldEnum[] | DomainEventReceiptScalarFieldEnum
+    having?: DomainEventReceiptScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DomainEventReceiptCountAggregateInputType | true
+    _min?: DomainEventReceiptMinAggregateInputType
+    _max?: DomainEventReceiptMaxAggregateInputType
+  }
+
+  export type DomainEventReceiptGroupByOutputType = {
+    id: string
+    processedAt: Date
+    _count: DomainEventReceiptCountAggregateOutputType | null
+    _min: DomainEventReceiptMinAggregateOutputType | null
+    _max: DomainEventReceiptMaxAggregateOutputType | null
+  }
+
+  type GetDomainEventReceiptGroupByPayload<T extends DomainEventReceiptGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DomainEventReceiptGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DomainEventReceiptGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DomainEventReceiptGroupByOutputType[P]>
+            : GetScalarType<T[P], DomainEventReceiptGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DomainEventReceiptSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    processedAt?: boolean
+  }, ExtArgs["result"]["domainEventReceipt"]>
+
+  export type DomainEventReceiptSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    processedAt?: boolean
+  }, ExtArgs["result"]["domainEventReceipt"]>
+
+  export type DomainEventReceiptSelectScalar = {
+    id?: boolean
+    processedAt?: boolean
+  }
+
+
+  export type $DomainEventReceiptPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DomainEventReceipt"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      processedAt: Date
+    }, ExtArgs["result"]["domainEventReceipt"]>
+    composites: {}
+  }
+
+  type DomainEventReceiptGetPayload<S extends boolean | null | undefined | DomainEventReceiptDefaultArgs> = $Result.GetResult<Prisma.$DomainEventReceiptPayload, S>
+
+  type DomainEventReceiptCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<DomainEventReceiptFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: DomainEventReceiptCountAggregateInputType | true
+    }
+
+  export interface DomainEventReceiptDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DomainEventReceipt'], meta: { name: 'DomainEventReceipt' } }
+    /**
+     * Find zero or one DomainEventReceipt that matches the filter.
+     * @param {DomainEventReceiptFindUniqueArgs} args - Arguments to find a DomainEventReceipt
+     * @example
+     * // Get one DomainEventReceipt
+     * const domainEventReceipt = await prisma.domainEventReceipt.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DomainEventReceiptFindUniqueArgs>(args: SelectSubset<T, DomainEventReceiptFindUniqueArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one DomainEventReceipt that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {DomainEventReceiptFindUniqueOrThrowArgs} args - Arguments to find a DomainEventReceipt
+     * @example
+     * // Get one DomainEventReceipt
+     * const domainEventReceipt = await prisma.domainEventReceipt.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DomainEventReceiptFindUniqueOrThrowArgs>(args: SelectSubset<T, DomainEventReceiptFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first DomainEventReceipt that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventReceiptFindFirstArgs} args - Arguments to find a DomainEventReceipt
+     * @example
+     * // Get one DomainEventReceipt
+     * const domainEventReceipt = await prisma.domainEventReceipt.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DomainEventReceiptFindFirstArgs>(args?: SelectSubset<T, DomainEventReceiptFindFirstArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first DomainEventReceipt that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventReceiptFindFirstOrThrowArgs} args - Arguments to find a DomainEventReceipt
+     * @example
+     * // Get one DomainEventReceipt
+     * const domainEventReceipt = await prisma.domainEventReceipt.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DomainEventReceiptFindFirstOrThrowArgs>(args?: SelectSubset<T, DomainEventReceiptFindFirstOrThrowArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more DomainEventReceipts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventReceiptFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DomainEventReceipts
+     * const domainEventReceipts = await prisma.domainEventReceipt.findMany()
+     * 
+     * // Get first 10 DomainEventReceipts
+     * const domainEventReceipts = await prisma.domainEventReceipt.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const domainEventReceiptWithIdOnly = await prisma.domainEventReceipt.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DomainEventReceiptFindManyArgs>(args?: SelectSubset<T, DomainEventReceiptFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a DomainEventReceipt.
+     * @param {DomainEventReceiptCreateArgs} args - Arguments to create a DomainEventReceipt.
+     * @example
+     * // Create one DomainEventReceipt
+     * const DomainEventReceipt = await prisma.domainEventReceipt.create({
+     *   data: {
+     *     // ... data to create a DomainEventReceipt
+     *   }
+     * })
+     * 
+     */
+    create<T extends DomainEventReceiptCreateArgs>(args: SelectSubset<T, DomainEventReceiptCreateArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many DomainEventReceipts.
+     * @param {DomainEventReceiptCreateManyArgs} args - Arguments to create many DomainEventReceipts.
+     * @example
+     * // Create many DomainEventReceipts
+     * const domainEventReceipt = await prisma.domainEventReceipt.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DomainEventReceiptCreateManyArgs>(args?: SelectSubset<T, DomainEventReceiptCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DomainEventReceipts and returns the data saved in the database.
+     * @param {DomainEventReceiptCreateManyAndReturnArgs} args - Arguments to create many DomainEventReceipts.
+     * @example
+     * // Create many DomainEventReceipts
+     * const domainEventReceipt = await prisma.domainEventReceipt.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DomainEventReceipts and only return the `id`
+     * const domainEventReceiptWithIdOnly = await prisma.domainEventReceipt.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DomainEventReceiptCreateManyAndReturnArgs>(args?: SelectSubset<T, DomainEventReceiptCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a DomainEventReceipt.
+     * @param {DomainEventReceiptDeleteArgs} args - Arguments to delete one DomainEventReceipt.
+     * @example
+     * // Delete one DomainEventReceipt
+     * const DomainEventReceipt = await prisma.domainEventReceipt.delete({
+     *   where: {
+     *     // ... filter to delete one DomainEventReceipt
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DomainEventReceiptDeleteArgs>(args: SelectSubset<T, DomainEventReceiptDeleteArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one DomainEventReceipt.
+     * @param {DomainEventReceiptUpdateArgs} args - Arguments to update one DomainEventReceipt.
+     * @example
+     * // Update one DomainEventReceipt
+     * const domainEventReceipt = await prisma.domainEventReceipt.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DomainEventReceiptUpdateArgs>(args: SelectSubset<T, DomainEventReceiptUpdateArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more DomainEventReceipts.
+     * @param {DomainEventReceiptDeleteManyArgs} args - Arguments to filter DomainEventReceipts to delete.
+     * @example
+     * // Delete a few DomainEventReceipts
+     * const { count } = await prisma.domainEventReceipt.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DomainEventReceiptDeleteManyArgs>(args?: SelectSubset<T, DomainEventReceiptDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DomainEventReceipts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventReceiptUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DomainEventReceipts
+     * const domainEventReceipt = await prisma.domainEventReceipt.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DomainEventReceiptUpdateManyArgs>(args: SelectSubset<T, DomainEventReceiptUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one DomainEventReceipt.
+     * @param {DomainEventReceiptUpsertArgs} args - Arguments to update or create a DomainEventReceipt.
+     * @example
+     * // Update or create a DomainEventReceipt
+     * const domainEventReceipt = await prisma.domainEventReceipt.upsert({
+     *   create: {
+     *     // ... data to create a DomainEventReceipt
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DomainEventReceipt we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DomainEventReceiptUpsertArgs>(args: SelectSubset<T, DomainEventReceiptUpsertArgs<ExtArgs>>): Prisma__DomainEventReceiptClient<$Result.GetResult<Prisma.$DomainEventReceiptPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of DomainEventReceipts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventReceiptCountArgs} args - Arguments to filter DomainEventReceipts to count.
+     * @example
+     * // Count the number of DomainEventReceipts
+     * const count = await prisma.domainEventReceipt.count({
+     *   where: {
+     *     // ... the filter for the DomainEventReceipts we want to count
+     *   }
+     * })
+    **/
+    count<T extends DomainEventReceiptCountArgs>(
+      args?: Subset<T, DomainEventReceiptCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DomainEventReceiptCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DomainEventReceipt.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventReceiptAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DomainEventReceiptAggregateArgs>(args: Subset<T, DomainEventReceiptAggregateArgs>): Prisma.PrismaPromise<GetDomainEventReceiptAggregateType<T>>
+
+    /**
+     * Group by DomainEventReceipt.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventReceiptGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DomainEventReceiptGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DomainEventReceiptGroupByArgs['orderBy'] }
+        : { orderBy?: DomainEventReceiptGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DomainEventReceiptGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDomainEventReceiptGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DomainEventReceipt model
+   */
+  readonly fields: DomainEventReceiptFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DomainEventReceipt.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DomainEventReceiptClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DomainEventReceipt model
+   */ 
+  interface DomainEventReceiptFieldRefs {
+    readonly id: FieldRef<"DomainEventReceipt", 'String'>
+    readonly processedAt: FieldRef<"DomainEventReceipt", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DomainEventReceipt findUnique
+   */
+  export type DomainEventReceiptFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventReceipt to fetch.
+     */
+    where: DomainEventReceiptWhereUniqueInput
+  }
+
+  /**
+   * DomainEventReceipt findUniqueOrThrow
+   */
+  export type DomainEventReceiptFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventReceipt to fetch.
+     */
+    where: DomainEventReceiptWhereUniqueInput
+  }
+
+  /**
+   * DomainEventReceipt findFirst
+   */
+  export type DomainEventReceiptFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventReceipt to fetch.
+     */
+    where?: DomainEventReceiptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventReceipts to fetch.
+     */
+    orderBy?: DomainEventReceiptOrderByWithRelationInput | DomainEventReceiptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventReceipts.
+     */
+    cursor?: DomainEventReceiptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventReceipts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventReceipts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventReceipts.
+     */
+    distinct?: DomainEventReceiptScalarFieldEnum | DomainEventReceiptScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventReceipt findFirstOrThrow
+   */
+  export type DomainEventReceiptFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventReceipt to fetch.
+     */
+    where?: DomainEventReceiptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventReceipts to fetch.
+     */
+    orderBy?: DomainEventReceiptOrderByWithRelationInput | DomainEventReceiptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventReceipts.
+     */
+    cursor?: DomainEventReceiptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventReceipts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventReceipts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventReceipts.
+     */
+    distinct?: DomainEventReceiptScalarFieldEnum | DomainEventReceiptScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventReceipt findMany
+   */
+  export type DomainEventReceiptFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventReceipts to fetch.
+     */
+    where?: DomainEventReceiptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventReceipts to fetch.
+     */
+    orderBy?: DomainEventReceiptOrderByWithRelationInput | DomainEventReceiptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DomainEventReceipts.
+     */
+    cursor?: DomainEventReceiptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventReceipts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventReceipts.
+     */
+    skip?: number
+    distinct?: DomainEventReceiptScalarFieldEnum | DomainEventReceiptScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventReceipt create
+   */
+  export type DomainEventReceiptCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * The data needed to create a DomainEventReceipt.
+     */
+    data: XOR<DomainEventReceiptCreateInput, DomainEventReceiptUncheckedCreateInput>
+  }
+
+  /**
+   * DomainEventReceipt createMany
+   */
+  export type DomainEventReceiptCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DomainEventReceipts.
+     */
+    data: DomainEventReceiptCreateManyInput | DomainEventReceiptCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventReceipt createManyAndReturn
+   */
+  export type DomainEventReceiptCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many DomainEventReceipts.
+     */
+    data: DomainEventReceiptCreateManyInput | DomainEventReceiptCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventReceipt update
+   */
+  export type DomainEventReceiptUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * The data needed to update a DomainEventReceipt.
+     */
+    data: XOR<DomainEventReceiptUpdateInput, DomainEventReceiptUncheckedUpdateInput>
+    /**
+     * Choose, which DomainEventReceipt to update.
+     */
+    where: DomainEventReceiptWhereUniqueInput
+  }
+
+  /**
+   * DomainEventReceipt updateMany
+   */
+  export type DomainEventReceiptUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DomainEventReceipts.
+     */
+    data: XOR<DomainEventReceiptUpdateManyMutationInput, DomainEventReceiptUncheckedUpdateManyInput>
+    /**
+     * Filter which DomainEventReceipts to update
+     */
+    where?: DomainEventReceiptWhereInput
+  }
+
+  /**
+   * DomainEventReceipt upsert
+   */
+  export type DomainEventReceiptUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * The filter to search for the DomainEventReceipt to update in case it exists.
+     */
+    where: DomainEventReceiptWhereUniqueInput
+    /**
+     * In case the DomainEventReceipt found by the `where` argument doesn't exist, create a new DomainEventReceipt with this data.
+     */
+    create: XOR<DomainEventReceiptCreateInput, DomainEventReceiptUncheckedCreateInput>
+    /**
+     * In case the DomainEventReceipt was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DomainEventReceiptUpdateInput, DomainEventReceiptUncheckedUpdateInput>
+  }
+
+  /**
+   * DomainEventReceipt delete
+   */
+  export type DomainEventReceiptDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+    /**
+     * Filter which DomainEventReceipt to delete.
+     */
+    where: DomainEventReceiptWhereUniqueInput
+  }
+
+  /**
+   * DomainEventReceipt deleteMany
+   */
+  export type DomainEventReceiptDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventReceipts to delete
+     */
+    where?: DomainEventReceiptWhereInput
+  }
+
+  /**
+   * DomainEventReceipt without action
+   */
+  export type DomainEventReceiptDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventReceipt
+     */
+    select?: DomainEventReceiptSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DomainEventCursor
+   */
+
+  export type AggregateDomainEventCursor = {
+    _count: DomainEventCursorCountAggregateOutputType | null
+    _avg: DomainEventCursorAvgAggregateOutputType | null
+    _sum: DomainEventCursorSumAggregateOutputType | null
+    _min: DomainEventCursorMinAggregateOutputType | null
+    _max: DomainEventCursorMaxAggregateOutputType | null
+  }
+
+  export type DomainEventCursorAvgAggregateOutputType = {
+    version: number | null
+  }
+
+  export type DomainEventCursorSumAggregateOutputType = {
+    version: number | null
+  }
+
+  export type DomainEventCursorMinAggregateOutputType = {
+    subject: string | null
+    version: number | null
+    occurredAt: Date | null
+  }
+
+  export type DomainEventCursorMaxAggregateOutputType = {
+    subject: string | null
+    version: number | null
+    occurredAt: Date | null
+  }
+
+  export type DomainEventCursorCountAggregateOutputType = {
+    subject: number
+    version: number
+    occurredAt: number
+    _all: number
+  }
+
+
+  export type DomainEventCursorAvgAggregateInputType = {
+    version?: true
+  }
+
+  export type DomainEventCursorSumAggregateInputType = {
+    version?: true
+  }
+
+  export type DomainEventCursorMinAggregateInputType = {
+    subject?: true
+    version?: true
+    occurredAt?: true
+  }
+
+  export type DomainEventCursorMaxAggregateInputType = {
+    subject?: true
+    version?: true
+    occurredAt?: true
+  }
+
+  export type DomainEventCursorCountAggregateInputType = {
+    subject?: true
+    version?: true
+    occurredAt?: true
+    _all?: true
+  }
+
+  export type DomainEventCursorAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventCursor to aggregate.
+     */
+    where?: DomainEventCursorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventCursors to fetch.
+     */
+    orderBy?: DomainEventCursorOrderByWithRelationInput | DomainEventCursorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DomainEventCursorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventCursors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventCursors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DomainEventCursors
+    **/
+    _count?: true | DomainEventCursorCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DomainEventCursorAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DomainEventCursorSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DomainEventCursorMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DomainEventCursorMaxAggregateInputType
+  }
+
+  export type GetDomainEventCursorAggregateType<T extends DomainEventCursorAggregateArgs> = {
+        [P in keyof T & keyof AggregateDomainEventCursor]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDomainEventCursor[P]>
+      : GetScalarType<T[P], AggregateDomainEventCursor[P]>
+  }
+
+
+
+
+  export type DomainEventCursorGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DomainEventCursorWhereInput
+    orderBy?: DomainEventCursorOrderByWithAggregationInput | DomainEventCursorOrderByWithAggregationInput[]
+    by: DomainEventCursorScalarFieldEnum[] | DomainEventCursorScalarFieldEnum
+    having?: DomainEventCursorScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DomainEventCursorCountAggregateInputType | true
+    _avg?: DomainEventCursorAvgAggregateInputType
+    _sum?: DomainEventCursorSumAggregateInputType
+    _min?: DomainEventCursorMinAggregateInputType
+    _max?: DomainEventCursorMaxAggregateInputType
+  }
+
+  export type DomainEventCursorGroupByOutputType = {
+    subject: string
+    version: number
+    occurredAt: Date
+    _count: DomainEventCursorCountAggregateOutputType | null
+    _avg: DomainEventCursorAvgAggregateOutputType | null
+    _sum: DomainEventCursorSumAggregateOutputType | null
+    _min: DomainEventCursorMinAggregateOutputType | null
+    _max: DomainEventCursorMaxAggregateOutputType | null
+  }
+
+  type GetDomainEventCursorGroupByPayload<T extends DomainEventCursorGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DomainEventCursorGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DomainEventCursorGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DomainEventCursorGroupByOutputType[P]>
+            : GetScalarType<T[P], DomainEventCursorGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DomainEventCursorSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    subject?: boolean
+    version?: boolean
+    occurredAt?: boolean
+  }, ExtArgs["result"]["domainEventCursor"]>
+
+  export type DomainEventCursorSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    subject?: boolean
+    version?: boolean
+    occurredAt?: boolean
+  }, ExtArgs["result"]["domainEventCursor"]>
+
+  export type DomainEventCursorSelectScalar = {
+    subject?: boolean
+    version?: boolean
+    occurredAt?: boolean
+  }
+
+
+  export type $DomainEventCursorPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DomainEventCursor"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      subject: string
+      version: number
+      occurredAt: Date
+    }, ExtArgs["result"]["domainEventCursor"]>
+    composites: {}
+  }
+
+  type DomainEventCursorGetPayload<S extends boolean | null | undefined | DomainEventCursorDefaultArgs> = $Result.GetResult<Prisma.$DomainEventCursorPayload, S>
+
+  type DomainEventCursorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<DomainEventCursorFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: DomainEventCursorCountAggregateInputType | true
+    }
+
+  export interface DomainEventCursorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DomainEventCursor'], meta: { name: 'DomainEventCursor' } }
+    /**
+     * Find zero or one DomainEventCursor that matches the filter.
+     * @param {DomainEventCursorFindUniqueArgs} args - Arguments to find a DomainEventCursor
+     * @example
+     * // Get one DomainEventCursor
+     * const domainEventCursor = await prisma.domainEventCursor.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DomainEventCursorFindUniqueArgs>(args: SelectSubset<T, DomainEventCursorFindUniqueArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one DomainEventCursor that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {DomainEventCursorFindUniqueOrThrowArgs} args - Arguments to find a DomainEventCursor
+     * @example
+     * // Get one DomainEventCursor
+     * const domainEventCursor = await prisma.domainEventCursor.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DomainEventCursorFindUniqueOrThrowArgs>(args: SelectSubset<T, DomainEventCursorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first DomainEventCursor that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventCursorFindFirstArgs} args - Arguments to find a DomainEventCursor
+     * @example
+     * // Get one DomainEventCursor
+     * const domainEventCursor = await prisma.domainEventCursor.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DomainEventCursorFindFirstArgs>(args?: SelectSubset<T, DomainEventCursorFindFirstArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first DomainEventCursor that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventCursorFindFirstOrThrowArgs} args - Arguments to find a DomainEventCursor
+     * @example
+     * // Get one DomainEventCursor
+     * const domainEventCursor = await prisma.domainEventCursor.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DomainEventCursorFindFirstOrThrowArgs>(args?: SelectSubset<T, DomainEventCursorFindFirstOrThrowArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more DomainEventCursors that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventCursorFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DomainEventCursors
+     * const domainEventCursors = await prisma.domainEventCursor.findMany()
+     * 
+     * // Get first 10 DomainEventCursors
+     * const domainEventCursors = await prisma.domainEventCursor.findMany({ take: 10 })
+     * 
+     * // Only select the `subject`
+     * const domainEventCursorWithSubjectOnly = await prisma.domainEventCursor.findMany({ select: { subject: true } })
+     * 
+     */
+    findMany<T extends DomainEventCursorFindManyArgs>(args?: SelectSubset<T, DomainEventCursorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a DomainEventCursor.
+     * @param {DomainEventCursorCreateArgs} args - Arguments to create a DomainEventCursor.
+     * @example
+     * // Create one DomainEventCursor
+     * const DomainEventCursor = await prisma.domainEventCursor.create({
+     *   data: {
+     *     // ... data to create a DomainEventCursor
+     *   }
+     * })
+     * 
+     */
+    create<T extends DomainEventCursorCreateArgs>(args: SelectSubset<T, DomainEventCursorCreateArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many DomainEventCursors.
+     * @param {DomainEventCursorCreateManyArgs} args - Arguments to create many DomainEventCursors.
+     * @example
+     * // Create many DomainEventCursors
+     * const domainEventCursor = await prisma.domainEventCursor.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DomainEventCursorCreateManyArgs>(args?: SelectSubset<T, DomainEventCursorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DomainEventCursors and returns the data saved in the database.
+     * @param {DomainEventCursorCreateManyAndReturnArgs} args - Arguments to create many DomainEventCursors.
+     * @example
+     * // Create many DomainEventCursors
+     * const domainEventCursor = await prisma.domainEventCursor.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DomainEventCursors and only return the `subject`
+     * const domainEventCursorWithSubjectOnly = await prisma.domainEventCursor.createManyAndReturn({ 
+     *   select: { subject: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DomainEventCursorCreateManyAndReturnArgs>(args?: SelectSubset<T, DomainEventCursorCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a DomainEventCursor.
+     * @param {DomainEventCursorDeleteArgs} args - Arguments to delete one DomainEventCursor.
+     * @example
+     * // Delete one DomainEventCursor
+     * const DomainEventCursor = await prisma.domainEventCursor.delete({
+     *   where: {
+     *     // ... filter to delete one DomainEventCursor
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DomainEventCursorDeleteArgs>(args: SelectSubset<T, DomainEventCursorDeleteArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one DomainEventCursor.
+     * @param {DomainEventCursorUpdateArgs} args - Arguments to update one DomainEventCursor.
+     * @example
+     * // Update one DomainEventCursor
+     * const domainEventCursor = await prisma.domainEventCursor.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DomainEventCursorUpdateArgs>(args: SelectSubset<T, DomainEventCursorUpdateArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more DomainEventCursors.
+     * @param {DomainEventCursorDeleteManyArgs} args - Arguments to filter DomainEventCursors to delete.
+     * @example
+     * // Delete a few DomainEventCursors
+     * const { count } = await prisma.domainEventCursor.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DomainEventCursorDeleteManyArgs>(args?: SelectSubset<T, DomainEventCursorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DomainEventCursors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventCursorUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DomainEventCursors
+     * const domainEventCursor = await prisma.domainEventCursor.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DomainEventCursorUpdateManyArgs>(args: SelectSubset<T, DomainEventCursorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one DomainEventCursor.
+     * @param {DomainEventCursorUpsertArgs} args - Arguments to update or create a DomainEventCursor.
+     * @example
+     * // Update or create a DomainEventCursor
+     * const domainEventCursor = await prisma.domainEventCursor.upsert({
+     *   create: {
+     *     // ... data to create a DomainEventCursor
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DomainEventCursor we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DomainEventCursorUpsertArgs>(args: SelectSubset<T, DomainEventCursorUpsertArgs<ExtArgs>>): Prisma__DomainEventCursorClient<$Result.GetResult<Prisma.$DomainEventCursorPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of DomainEventCursors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventCursorCountArgs} args - Arguments to filter DomainEventCursors to count.
+     * @example
+     * // Count the number of DomainEventCursors
+     * const count = await prisma.domainEventCursor.count({
+     *   where: {
+     *     // ... the filter for the DomainEventCursors we want to count
+     *   }
+     * })
+    **/
+    count<T extends DomainEventCursorCountArgs>(
+      args?: Subset<T, DomainEventCursorCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DomainEventCursorCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DomainEventCursor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventCursorAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DomainEventCursorAggregateArgs>(args: Subset<T, DomainEventCursorAggregateArgs>): Prisma.PrismaPromise<GetDomainEventCursorAggregateType<T>>
+
+    /**
+     * Group by DomainEventCursor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventCursorGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DomainEventCursorGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DomainEventCursorGroupByArgs['orderBy'] }
+        : { orderBy?: DomainEventCursorGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DomainEventCursorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDomainEventCursorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DomainEventCursor model
+   */
+  readonly fields: DomainEventCursorFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DomainEventCursor.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DomainEventCursorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DomainEventCursor model
+   */ 
+  interface DomainEventCursorFieldRefs {
+    readonly subject: FieldRef<"DomainEventCursor", 'String'>
+    readonly version: FieldRef<"DomainEventCursor", 'Int'>
+    readonly occurredAt: FieldRef<"DomainEventCursor", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DomainEventCursor findUnique
+   */
+  export type DomainEventCursorFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventCursor to fetch.
+     */
+    where: DomainEventCursorWhereUniqueInput
+  }
+
+  /**
+   * DomainEventCursor findUniqueOrThrow
+   */
+  export type DomainEventCursorFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventCursor to fetch.
+     */
+    where: DomainEventCursorWhereUniqueInput
+  }
+
+  /**
+   * DomainEventCursor findFirst
+   */
+  export type DomainEventCursorFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventCursor to fetch.
+     */
+    where?: DomainEventCursorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventCursors to fetch.
+     */
+    orderBy?: DomainEventCursorOrderByWithRelationInput | DomainEventCursorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventCursors.
+     */
+    cursor?: DomainEventCursorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventCursors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventCursors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventCursors.
+     */
+    distinct?: DomainEventCursorScalarFieldEnum | DomainEventCursorScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventCursor findFirstOrThrow
+   */
+  export type DomainEventCursorFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventCursor to fetch.
+     */
+    where?: DomainEventCursorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventCursors to fetch.
+     */
+    orderBy?: DomainEventCursorOrderByWithRelationInput | DomainEventCursorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventCursors.
+     */
+    cursor?: DomainEventCursorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventCursors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventCursors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventCursors.
+     */
+    distinct?: DomainEventCursorScalarFieldEnum | DomainEventCursorScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventCursor findMany
+   */
+  export type DomainEventCursorFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventCursors to fetch.
+     */
+    where?: DomainEventCursorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventCursors to fetch.
+     */
+    orderBy?: DomainEventCursorOrderByWithRelationInput | DomainEventCursorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DomainEventCursors.
+     */
+    cursor?: DomainEventCursorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventCursors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventCursors.
+     */
+    skip?: number
+    distinct?: DomainEventCursorScalarFieldEnum | DomainEventCursorScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventCursor create
+   */
+  export type DomainEventCursorCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * The data needed to create a DomainEventCursor.
+     */
+    data: XOR<DomainEventCursorCreateInput, DomainEventCursorUncheckedCreateInput>
+  }
+
+  /**
+   * DomainEventCursor createMany
+   */
+  export type DomainEventCursorCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DomainEventCursors.
+     */
+    data: DomainEventCursorCreateManyInput | DomainEventCursorCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventCursor createManyAndReturn
+   */
+  export type DomainEventCursorCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many DomainEventCursors.
+     */
+    data: DomainEventCursorCreateManyInput | DomainEventCursorCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventCursor update
+   */
+  export type DomainEventCursorUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * The data needed to update a DomainEventCursor.
+     */
+    data: XOR<DomainEventCursorUpdateInput, DomainEventCursorUncheckedUpdateInput>
+    /**
+     * Choose, which DomainEventCursor to update.
+     */
+    where: DomainEventCursorWhereUniqueInput
+  }
+
+  /**
+   * DomainEventCursor updateMany
+   */
+  export type DomainEventCursorUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DomainEventCursors.
+     */
+    data: XOR<DomainEventCursorUpdateManyMutationInput, DomainEventCursorUncheckedUpdateManyInput>
+    /**
+     * Filter which DomainEventCursors to update
+     */
+    where?: DomainEventCursorWhereInput
+  }
+
+  /**
+   * DomainEventCursor upsert
+   */
+  export type DomainEventCursorUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * The filter to search for the DomainEventCursor to update in case it exists.
+     */
+    where: DomainEventCursorWhereUniqueInput
+    /**
+     * In case the DomainEventCursor found by the `where` argument doesn't exist, create a new DomainEventCursor with this data.
+     */
+    create: XOR<DomainEventCursorCreateInput, DomainEventCursorUncheckedCreateInput>
+    /**
+     * In case the DomainEventCursor was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DomainEventCursorUpdateInput, DomainEventCursorUncheckedUpdateInput>
+  }
+
+  /**
+   * DomainEventCursor delete
+   */
+  export type DomainEventCursorDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+    /**
+     * Filter which DomainEventCursor to delete.
+     */
+    where: DomainEventCursorWhereUniqueInput
+  }
+
+  /**
+   * DomainEventCursor deleteMany
+   */
+  export type DomainEventCursorDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventCursors to delete
+     */
+    where?: DomainEventCursorWhereInput
+  }
+
+  /**
+   * DomainEventCursor without action
+   */
+  export type DomainEventCursorDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventCursor
+     */
+    select?: DomainEventCursorSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DomainEventFailure
+   */
+
+  export type AggregateDomainEventFailure = {
+    _count: DomainEventFailureCountAggregateOutputType | null
+    _avg: DomainEventFailureAvgAggregateOutputType | null
+    _sum: DomainEventFailureSumAggregateOutputType | null
+    _min: DomainEventFailureMinAggregateOutputType | null
+    _max: DomainEventFailureMaxAggregateOutputType | null
+  }
+
+  export type DomainEventFailureAvgAggregateOutputType = {
+    attempts: number | null
+  }
+
+  export type DomainEventFailureSumAggregateOutputType = {
+    attempts: number | null
+  }
+
+  export type DomainEventFailureMinAggregateOutputType = {
+    stream: string | null
+    messageId: string | null
+    attempts: number | null
+    lastError: string | null
+    failedAt: Date | null
+    deadAt: Date | null
+    replayedAt: Date | null
+  }
+
+  export type DomainEventFailureMaxAggregateOutputType = {
+    stream: string | null
+    messageId: string | null
+    attempts: number | null
+    lastError: string | null
+    failedAt: Date | null
+    deadAt: Date | null
+    replayedAt: Date | null
+  }
+
+  export type DomainEventFailureCountAggregateOutputType = {
+    stream: number
+    messageId: number
+    fields: number
+    attempts: number
+    lastError: number
+    failedAt: number
+    deadAt: number
+    replayedAt: number
+    _all: number
+  }
+
+
+  export type DomainEventFailureAvgAggregateInputType = {
+    attempts?: true
+  }
+
+  export type DomainEventFailureSumAggregateInputType = {
+    attempts?: true
+  }
+
+  export type DomainEventFailureMinAggregateInputType = {
+    stream?: true
+    messageId?: true
+    attempts?: true
+    lastError?: true
+    failedAt?: true
+    deadAt?: true
+    replayedAt?: true
+  }
+
+  export type DomainEventFailureMaxAggregateInputType = {
+    stream?: true
+    messageId?: true
+    attempts?: true
+    lastError?: true
+    failedAt?: true
+    deadAt?: true
+    replayedAt?: true
+  }
+
+  export type DomainEventFailureCountAggregateInputType = {
+    stream?: true
+    messageId?: true
+    fields?: true
+    attempts?: true
+    lastError?: true
+    failedAt?: true
+    deadAt?: true
+    replayedAt?: true
+    _all?: true
+  }
+
+  export type DomainEventFailureAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventFailure to aggregate.
+     */
+    where?: DomainEventFailureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventFailures to fetch.
+     */
+    orderBy?: DomainEventFailureOrderByWithRelationInput | DomainEventFailureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DomainEventFailureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventFailures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventFailures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DomainEventFailures
+    **/
+    _count?: true | DomainEventFailureCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DomainEventFailureAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DomainEventFailureSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DomainEventFailureMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DomainEventFailureMaxAggregateInputType
+  }
+
+  export type GetDomainEventFailureAggregateType<T extends DomainEventFailureAggregateArgs> = {
+        [P in keyof T & keyof AggregateDomainEventFailure]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDomainEventFailure[P]>
+      : GetScalarType<T[P], AggregateDomainEventFailure[P]>
+  }
+
+
+
+
+  export type DomainEventFailureGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DomainEventFailureWhereInput
+    orderBy?: DomainEventFailureOrderByWithAggregationInput | DomainEventFailureOrderByWithAggregationInput[]
+    by: DomainEventFailureScalarFieldEnum[] | DomainEventFailureScalarFieldEnum
+    having?: DomainEventFailureScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DomainEventFailureCountAggregateInputType | true
+    _avg?: DomainEventFailureAvgAggregateInputType
+    _sum?: DomainEventFailureSumAggregateInputType
+    _min?: DomainEventFailureMinAggregateInputType
+    _max?: DomainEventFailureMaxAggregateInputType
+  }
+
+  export type DomainEventFailureGroupByOutputType = {
+    stream: string
+    messageId: string
+    fields: JsonValue
+    attempts: number
+    lastError: string
+    failedAt: Date
+    deadAt: Date | null
+    replayedAt: Date | null
+    _count: DomainEventFailureCountAggregateOutputType | null
+    _avg: DomainEventFailureAvgAggregateOutputType | null
+    _sum: DomainEventFailureSumAggregateOutputType | null
+    _min: DomainEventFailureMinAggregateOutputType | null
+    _max: DomainEventFailureMaxAggregateOutputType | null
+  }
+
+  type GetDomainEventFailureGroupByPayload<T extends DomainEventFailureGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DomainEventFailureGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DomainEventFailureGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DomainEventFailureGroupByOutputType[P]>
+            : GetScalarType<T[P], DomainEventFailureGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DomainEventFailureSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    stream?: boolean
+    messageId?: boolean
+    fields?: boolean
+    attempts?: boolean
+    lastError?: boolean
+    failedAt?: boolean
+    deadAt?: boolean
+    replayedAt?: boolean
+  }, ExtArgs["result"]["domainEventFailure"]>
+
+  export type DomainEventFailureSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    stream?: boolean
+    messageId?: boolean
+    fields?: boolean
+    attempts?: boolean
+    lastError?: boolean
+    failedAt?: boolean
+    deadAt?: boolean
+    replayedAt?: boolean
+  }, ExtArgs["result"]["domainEventFailure"]>
+
+  export type DomainEventFailureSelectScalar = {
+    stream?: boolean
+    messageId?: boolean
+    fields?: boolean
+    attempts?: boolean
+    lastError?: boolean
+    failedAt?: boolean
+    deadAt?: boolean
+    replayedAt?: boolean
+  }
+
+
+  export type $DomainEventFailurePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DomainEventFailure"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      stream: string
+      messageId: string
+      fields: Prisma.JsonValue
+      attempts: number
+      lastError: string
+      failedAt: Date
+      deadAt: Date | null
+      replayedAt: Date | null
+    }, ExtArgs["result"]["domainEventFailure"]>
+    composites: {}
+  }
+
+  type DomainEventFailureGetPayload<S extends boolean | null | undefined | DomainEventFailureDefaultArgs> = $Result.GetResult<Prisma.$DomainEventFailurePayload, S>
+
+  type DomainEventFailureCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<DomainEventFailureFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: DomainEventFailureCountAggregateInputType | true
+    }
+
+  export interface DomainEventFailureDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DomainEventFailure'], meta: { name: 'DomainEventFailure' } }
+    /**
+     * Find zero or one DomainEventFailure that matches the filter.
+     * @param {DomainEventFailureFindUniqueArgs} args - Arguments to find a DomainEventFailure
+     * @example
+     * // Get one DomainEventFailure
+     * const domainEventFailure = await prisma.domainEventFailure.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DomainEventFailureFindUniqueArgs>(args: SelectSubset<T, DomainEventFailureFindUniqueArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one DomainEventFailure that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {DomainEventFailureFindUniqueOrThrowArgs} args - Arguments to find a DomainEventFailure
+     * @example
+     * // Get one DomainEventFailure
+     * const domainEventFailure = await prisma.domainEventFailure.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DomainEventFailureFindUniqueOrThrowArgs>(args: SelectSubset<T, DomainEventFailureFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first DomainEventFailure that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventFailureFindFirstArgs} args - Arguments to find a DomainEventFailure
+     * @example
+     * // Get one DomainEventFailure
+     * const domainEventFailure = await prisma.domainEventFailure.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DomainEventFailureFindFirstArgs>(args?: SelectSubset<T, DomainEventFailureFindFirstArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first DomainEventFailure that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventFailureFindFirstOrThrowArgs} args - Arguments to find a DomainEventFailure
+     * @example
+     * // Get one DomainEventFailure
+     * const domainEventFailure = await prisma.domainEventFailure.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DomainEventFailureFindFirstOrThrowArgs>(args?: SelectSubset<T, DomainEventFailureFindFirstOrThrowArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more DomainEventFailures that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventFailureFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DomainEventFailures
+     * const domainEventFailures = await prisma.domainEventFailure.findMany()
+     * 
+     * // Get first 10 DomainEventFailures
+     * const domainEventFailures = await prisma.domainEventFailure.findMany({ take: 10 })
+     * 
+     * // Only select the `stream`
+     * const domainEventFailureWithStreamOnly = await prisma.domainEventFailure.findMany({ select: { stream: true } })
+     * 
+     */
+    findMany<T extends DomainEventFailureFindManyArgs>(args?: SelectSubset<T, DomainEventFailureFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a DomainEventFailure.
+     * @param {DomainEventFailureCreateArgs} args - Arguments to create a DomainEventFailure.
+     * @example
+     * // Create one DomainEventFailure
+     * const DomainEventFailure = await prisma.domainEventFailure.create({
+     *   data: {
+     *     // ... data to create a DomainEventFailure
+     *   }
+     * })
+     * 
+     */
+    create<T extends DomainEventFailureCreateArgs>(args: SelectSubset<T, DomainEventFailureCreateArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many DomainEventFailures.
+     * @param {DomainEventFailureCreateManyArgs} args - Arguments to create many DomainEventFailures.
+     * @example
+     * // Create many DomainEventFailures
+     * const domainEventFailure = await prisma.domainEventFailure.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DomainEventFailureCreateManyArgs>(args?: SelectSubset<T, DomainEventFailureCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DomainEventFailures and returns the data saved in the database.
+     * @param {DomainEventFailureCreateManyAndReturnArgs} args - Arguments to create many DomainEventFailures.
+     * @example
+     * // Create many DomainEventFailures
+     * const domainEventFailure = await prisma.domainEventFailure.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DomainEventFailures and only return the `stream`
+     * const domainEventFailureWithStreamOnly = await prisma.domainEventFailure.createManyAndReturn({ 
+     *   select: { stream: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DomainEventFailureCreateManyAndReturnArgs>(args?: SelectSubset<T, DomainEventFailureCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a DomainEventFailure.
+     * @param {DomainEventFailureDeleteArgs} args - Arguments to delete one DomainEventFailure.
+     * @example
+     * // Delete one DomainEventFailure
+     * const DomainEventFailure = await prisma.domainEventFailure.delete({
+     *   where: {
+     *     // ... filter to delete one DomainEventFailure
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DomainEventFailureDeleteArgs>(args: SelectSubset<T, DomainEventFailureDeleteArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one DomainEventFailure.
+     * @param {DomainEventFailureUpdateArgs} args - Arguments to update one DomainEventFailure.
+     * @example
+     * // Update one DomainEventFailure
+     * const domainEventFailure = await prisma.domainEventFailure.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DomainEventFailureUpdateArgs>(args: SelectSubset<T, DomainEventFailureUpdateArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more DomainEventFailures.
+     * @param {DomainEventFailureDeleteManyArgs} args - Arguments to filter DomainEventFailures to delete.
+     * @example
+     * // Delete a few DomainEventFailures
+     * const { count } = await prisma.domainEventFailure.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DomainEventFailureDeleteManyArgs>(args?: SelectSubset<T, DomainEventFailureDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DomainEventFailures.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventFailureUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DomainEventFailures
+     * const domainEventFailure = await prisma.domainEventFailure.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DomainEventFailureUpdateManyArgs>(args: SelectSubset<T, DomainEventFailureUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one DomainEventFailure.
+     * @param {DomainEventFailureUpsertArgs} args - Arguments to update or create a DomainEventFailure.
+     * @example
+     * // Update or create a DomainEventFailure
+     * const domainEventFailure = await prisma.domainEventFailure.upsert({
+     *   create: {
+     *     // ... data to create a DomainEventFailure
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DomainEventFailure we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DomainEventFailureUpsertArgs>(args: SelectSubset<T, DomainEventFailureUpsertArgs<ExtArgs>>): Prisma__DomainEventFailureClient<$Result.GetResult<Prisma.$DomainEventFailurePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of DomainEventFailures.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventFailureCountArgs} args - Arguments to filter DomainEventFailures to count.
+     * @example
+     * // Count the number of DomainEventFailures
+     * const count = await prisma.domainEventFailure.count({
+     *   where: {
+     *     // ... the filter for the DomainEventFailures we want to count
+     *   }
+     * })
+    **/
+    count<T extends DomainEventFailureCountArgs>(
+      args?: Subset<T, DomainEventFailureCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DomainEventFailureCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DomainEventFailure.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventFailureAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DomainEventFailureAggregateArgs>(args: Subset<T, DomainEventFailureAggregateArgs>): Prisma.PrismaPromise<GetDomainEventFailureAggregateType<T>>
+
+    /**
+     * Group by DomainEventFailure.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DomainEventFailureGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DomainEventFailureGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DomainEventFailureGroupByArgs['orderBy'] }
+        : { orderBy?: DomainEventFailureGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DomainEventFailureGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDomainEventFailureGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DomainEventFailure model
+   */
+  readonly fields: DomainEventFailureFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DomainEventFailure.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DomainEventFailureClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DomainEventFailure model
+   */ 
+  interface DomainEventFailureFieldRefs {
+    readonly stream: FieldRef<"DomainEventFailure", 'String'>
+    readonly messageId: FieldRef<"DomainEventFailure", 'String'>
+    readonly fields: FieldRef<"DomainEventFailure", 'Json'>
+    readonly attempts: FieldRef<"DomainEventFailure", 'Int'>
+    readonly lastError: FieldRef<"DomainEventFailure", 'String'>
+    readonly failedAt: FieldRef<"DomainEventFailure", 'DateTime'>
+    readonly deadAt: FieldRef<"DomainEventFailure", 'DateTime'>
+    readonly replayedAt: FieldRef<"DomainEventFailure", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DomainEventFailure findUnique
+   */
+  export type DomainEventFailureFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventFailure to fetch.
+     */
+    where: DomainEventFailureWhereUniqueInput
+  }
+
+  /**
+   * DomainEventFailure findUniqueOrThrow
+   */
+  export type DomainEventFailureFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventFailure to fetch.
+     */
+    where: DomainEventFailureWhereUniqueInput
+  }
+
+  /**
+   * DomainEventFailure findFirst
+   */
+  export type DomainEventFailureFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventFailure to fetch.
+     */
+    where?: DomainEventFailureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventFailures to fetch.
+     */
+    orderBy?: DomainEventFailureOrderByWithRelationInput | DomainEventFailureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventFailures.
+     */
+    cursor?: DomainEventFailureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventFailures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventFailures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventFailures.
+     */
+    distinct?: DomainEventFailureScalarFieldEnum | DomainEventFailureScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventFailure findFirstOrThrow
+   */
+  export type DomainEventFailureFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventFailure to fetch.
+     */
+    where?: DomainEventFailureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventFailures to fetch.
+     */
+    orderBy?: DomainEventFailureOrderByWithRelationInput | DomainEventFailureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DomainEventFailures.
+     */
+    cursor?: DomainEventFailureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventFailures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventFailures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DomainEventFailures.
+     */
+    distinct?: DomainEventFailureScalarFieldEnum | DomainEventFailureScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventFailure findMany
+   */
+  export type DomainEventFailureFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * Filter, which DomainEventFailures to fetch.
+     */
+    where?: DomainEventFailureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DomainEventFailures to fetch.
+     */
+    orderBy?: DomainEventFailureOrderByWithRelationInput | DomainEventFailureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DomainEventFailures.
+     */
+    cursor?: DomainEventFailureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DomainEventFailures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DomainEventFailures.
+     */
+    skip?: number
+    distinct?: DomainEventFailureScalarFieldEnum | DomainEventFailureScalarFieldEnum[]
+  }
+
+  /**
+   * DomainEventFailure create
+   */
+  export type DomainEventFailureCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * The data needed to create a DomainEventFailure.
+     */
+    data: XOR<DomainEventFailureCreateInput, DomainEventFailureUncheckedCreateInput>
+  }
+
+  /**
+   * DomainEventFailure createMany
+   */
+  export type DomainEventFailureCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DomainEventFailures.
+     */
+    data: DomainEventFailureCreateManyInput | DomainEventFailureCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventFailure createManyAndReturn
+   */
+  export type DomainEventFailureCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many DomainEventFailures.
+     */
+    data: DomainEventFailureCreateManyInput | DomainEventFailureCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DomainEventFailure update
+   */
+  export type DomainEventFailureUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * The data needed to update a DomainEventFailure.
+     */
+    data: XOR<DomainEventFailureUpdateInput, DomainEventFailureUncheckedUpdateInput>
+    /**
+     * Choose, which DomainEventFailure to update.
+     */
+    where: DomainEventFailureWhereUniqueInput
+  }
+
+  /**
+   * DomainEventFailure updateMany
+   */
+  export type DomainEventFailureUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DomainEventFailures.
+     */
+    data: XOR<DomainEventFailureUpdateManyMutationInput, DomainEventFailureUncheckedUpdateManyInput>
+    /**
+     * Filter which DomainEventFailures to update
+     */
+    where?: DomainEventFailureWhereInput
+  }
+
+  /**
+   * DomainEventFailure upsert
+   */
+  export type DomainEventFailureUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * The filter to search for the DomainEventFailure to update in case it exists.
+     */
+    where: DomainEventFailureWhereUniqueInput
+    /**
+     * In case the DomainEventFailure found by the `where` argument doesn't exist, create a new DomainEventFailure with this data.
+     */
+    create: XOR<DomainEventFailureCreateInput, DomainEventFailureUncheckedCreateInput>
+    /**
+     * In case the DomainEventFailure was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DomainEventFailureUpdateInput, DomainEventFailureUncheckedUpdateInput>
+  }
+
+  /**
+   * DomainEventFailure delete
+   */
+  export type DomainEventFailureDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+    /**
+     * Filter which DomainEventFailure to delete.
+     */
+    where: DomainEventFailureWhereUniqueInput
+  }
+
+  /**
+   * DomainEventFailure deleteMany
+   */
+  export type DomainEventFailureDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DomainEventFailures to delete
+     */
+    where?: DomainEventFailureWhereInput
+  }
+
+  /**
+   * DomainEventFailure without action
+   */
+  export type DomainEventFailureDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DomainEventFailure
+     */
+    select?: DomainEventFailureSelect<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -31625,6 +33121,7 @@ export namespace Prisma {
 
 
   export const BillerCollectionRailConfigScalarFieldEnum: {
+    eventVersion: 'eventVersion',
     id: 'id',
     billerId: 'billerId',
     rail: 'rail',
@@ -31752,48 +33249,6 @@ export namespace Prisma {
   };
 
   export type CustomerBankAccountScalarFieldEnum = (typeof CustomerBankAccountScalarFieldEnum)[keyof typeof CustomerBankAccountScalarFieldEnum]
-
-
-  export const KycCaseScalarFieldEnum: {
-    id: 'id',
-    subjectType: 'subjectType',
-    verificationType: 'verificationType',
-    provider: 'provider',
-    customerId: 'customerId',
-    organizationId: 'organizationId',
-    status: 'status',
-    decisionStatus: 'decisionStatus',
-    providerEntityId: 'providerEntityId',
-    providerWorkflowRuntimeId: 'providerWorkflowRuntimeId',
-    correlationId: 'correlationId',
-    collectionFlowUrl: 'collectionFlowUrl',
-    riskScore: 'riskScore',
-    riskLabels: 'riskLabels',
-    decisionPayload: 'decisionPayload',
-    metadata: 'metadata',
-    lastWebhookAt: 'lastWebhookAt',
-    completedAt: 'completedAt',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
-  };
-
-  export type KycCaseScalarFieldEnum = (typeof KycCaseScalarFieldEnum)[keyof typeof KycCaseScalarFieldEnum]
-
-
-  export const KycWebhookEventScalarFieldEnum: {
-    id: 'id',
-    kycCaseId: 'kycCaseId',
-    provider: 'provider',
-    eventName: 'eventName',
-    providerEventId: 'providerEventId',
-    correlationId: 'correlationId',
-    signature: 'signature',
-    payload: 'payload',
-    receivedAt: 'receivedAt',
-    processedAt: 'processedAt'
-  };
-
-  export type KycWebhookEventScalarFieldEnum = (typeof KycWebhookEventScalarFieldEnum)[keyof typeof KycWebhookEventScalarFieldEnum]
 
 
   export const OrganizationBillingProfileScalarFieldEnum: {
@@ -32057,6 +33512,51 @@ export namespace Prisma {
   export type PermissionGrantScalarFieldEnum = (typeof PermissionGrantScalarFieldEnum)[keyof typeof PermissionGrantScalarFieldEnum]
 
 
+  export const DomainEventOutboxScalarFieldEnum: {
+    id: 'id',
+    stream: 'stream',
+    envelope: 'envelope',
+    createdAt: 'createdAt',
+    availableAt: 'availableAt',
+    publishedAt: 'publishedAt',
+    attempts: 'attempts',
+    lastError: 'lastError'
+  };
+
+  export type DomainEventOutboxScalarFieldEnum = (typeof DomainEventOutboxScalarFieldEnum)[keyof typeof DomainEventOutboxScalarFieldEnum]
+
+
+  export const DomainEventReceiptScalarFieldEnum: {
+    id: 'id',
+    processedAt: 'processedAt'
+  };
+
+  export type DomainEventReceiptScalarFieldEnum = (typeof DomainEventReceiptScalarFieldEnum)[keyof typeof DomainEventReceiptScalarFieldEnum]
+
+
+  export const DomainEventCursorScalarFieldEnum: {
+    subject: 'subject',
+    version: 'version',
+    occurredAt: 'occurredAt'
+  };
+
+  export type DomainEventCursorScalarFieldEnum = (typeof DomainEventCursorScalarFieldEnum)[keyof typeof DomainEventCursorScalarFieldEnum]
+
+
+  export const DomainEventFailureScalarFieldEnum: {
+    stream: 'stream',
+    messageId: 'messageId',
+    fields: 'fields',
+    attempts: 'attempts',
+    lastError: 'lastError',
+    failedAt: 'failedAt',
+    deadAt: 'deadAt',
+    replayedAt: 'replayedAt'
+  };
+
+  export type DomainEventFailureScalarFieldEnum = (typeof DomainEventFailureScalarFieldEnum)[keyof typeof DomainEventFailureScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -32223,6 +33723,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Int'
+   */
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
    * Reference to a field of type 'CollectionRail'
    */
   export type EnumCollectionRailFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CollectionRail'>
@@ -32265,20 +33779,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Int'
-   */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int[]'
-   */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-  /**
    * Reference to a field of type 'SubscriptionInterval'
    */
   export type EnumSubscriptionIntervalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubscriptionInterval'>
@@ -32317,48 +33817,6 @@ export namespace Prisma {
    * Reference to a field of type 'EmploymentType[]'
    */
   export type ListEnumEmploymentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmploymentType[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'KycSubjectType'
-   */
-  export type EnumKycSubjectTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KycSubjectType'>
-    
-
-
-  /**
-   * Reference to a field of type 'KycSubjectType[]'
-   */
-  export type ListEnumKycSubjectTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KycSubjectType[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'KycVerificationType'
-   */
-  export type EnumKycVerificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KycVerificationType'>
-    
-
-
-  /**
-   * Reference to a field of type 'KycVerificationType[]'
-   */
-  export type ListEnumKycVerificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KycVerificationType[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'KycCaseStatus'
-   */
-  export type EnumKycCaseStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KycCaseStatus'>
-    
-
-
-  /**
-   * Reference to a field of type 'KycCaseStatus[]'
-   */
-  export type ListEnumKycCaseStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KycCaseStatus[]'>
     
 
 
@@ -32489,7 +33947,6 @@ export namespace Prisma {
     employer?: XOR<CustomerEmployerNullableRelationFilter, CustomerEmployerWhereInput> | null
     bankAccounts?: CustomerBankAccountListRelationFilter
     bills?: BillListRelationFilter
-    kycCases?: KycCaseListRelationFilter
   }
 
   export type CustomerOrderByWithRelationInput = {
@@ -32515,7 +33972,6 @@ export namespace Prisma {
     employer?: CustomerEmployerOrderByWithRelationInput
     bankAccounts?: CustomerBankAccountOrderByRelationAggregateInput
     bills?: BillOrderByRelationAggregateInput
-    kycCases?: KycCaseOrderByRelationAggregateInput
   }
 
   export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -32544,7 +34000,6 @@ export namespace Prisma {
     employer?: XOR<CustomerEmployerNullableRelationFilter, CustomerEmployerWhereInput> | null
     bankAccounts?: CustomerBankAccountListRelationFilter
     bills?: BillListRelationFilter
-    kycCases?: KycCaseListRelationFilter
   }, "id" | "email" | "externalRef">
 
   export type CustomerOrderByWithAggregationInput = {
@@ -32616,7 +34071,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipListRelationFilter
     bills?: BillListRelationFilter
     usageEvents?: OrganizationUsageEventListRelationFilter
-    kycCases?: KycCaseListRelationFilter
   }
 
   export type OrganizationOrderByWithRelationInput = {
@@ -32639,7 +34093,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipOrderByRelationAggregateInput
     bills?: BillOrderByRelationAggregateInput
     usageEvents?: OrganizationUsageEventOrderByRelationAggregateInput
-    kycCases?: KycCaseOrderByRelationAggregateInput
   }
 
   export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -32665,7 +34118,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipListRelationFilter
     bills?: BillListRelationFilter
     usageEvents?: OrganizationUsageEventListRelationFilter
-    kycCases?: KycCaseListRelationFilter
   }, "id" | "code">
 
   export type OrganizationOrderByWithAggregationInput = {
@@ -32874,6 +34326,7 @@ export namespace Prisma {
     AND?: BillerCollectionRailConfigWhereInput | BillerCollectionRailConfigWhereInput[]
     OR?: BillerCollectionRailConfigWhereInput[]
     NOT?: BillerCollectionRailConfigWhereInput | BillerCollectionRailConfigWhereInput[]
+    eventVersion?: IntFilter<"BillerCollectionRailConfig"> | number
     id?: StringFilter<"BillerCollectionRailConfig"> | string
     billerId?: StringFilter<"BillerCollectionRailConfig"> | string
     rail?: EnumCollectionRailFilter<"BillerCollectionRailConfig"> | $Enums.CollectionRail
@@ -32885,6 +34338,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigOrderByWithRelationInput = {
+    eventVersion?: SortOrder
     id?: SortOrder
     billerId?: SortOrder
     rail?: SortOrder
@@ -32901,6 +34355,7 @@ export namespace Prisma {
     AND?: BillerCollectionRailConfigWhereInput | BillerCollectionRailConfigWhereInput[]
     OR?: BillerCollectionRailConfigWhereInput[]
     NOT?: BillerCollectionRailConfigWhereInput | BillerCollectionRailConfigWhereInput[]
+    eventVersion?: IntFilter<"BillerCollectionRailConfig"> | number
     billerId?: StringFilter<"BillerCollectionRailConfig"> | string
     rail?: EnumCollectionRailFilter<"BillerCollectionRailConfig"> | $Enums.CollectionRail
     isActive?: BoolFilter<"BillerCollectionRailConfig"> | boolean
@@ -32911,6 +34366,7 @@ export namespace Prisma {
   }, "id" | "billerId_rail">
 
   export type BillerCollectionRailConfigOrderByWithAggregationInput = {
+    eventVersion?: SortOrder
     id?: SortOrder
     billerId?: SortOrder
     rail?: SortOrder
@@ -32919,14 +34375,17 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: BillerCollectionRailConfigCountOrderByAggregateInput
+    _avg?: BillerCollectionRailConfigAvgOrderByAggregateInput
     _max?: BillerCollectionRailConfigMaxOrderByAggregateInput
     _min?: BillerCollectionRailConfigMinOrderByAggregateInput
+    _sum?: BillerCollectionRailConfigSumOrderByAggregateInput
   }
 
   export type BillerCollectionRailConfigScalarWhereWithAggregatesInput = {
     AND?: BillerCollectionRailConfigScalarWhereWithAggregatesInput | BillerCollectionRailConfigScalarWhereWithAggregatesInput[]
     OR?: BillerCollectionRailConfigScalarWhereWithAggregatesInput[]
     NOT?: BillerCollectionRailConfigScalarWhereWithAggregatesInput | BillerCollectionRailConfigScalarWhereWithAggregatesInput[]
+    eventVersion?: IntWithAggregatesFilter<"BillerCollectionRailConfig"> | number
     id?: StringWithAggregatesFilter<"BillerCollectionRailConfig"> | string
     billerId?: StringWithAggregatesFilter<"BillerCollectionRailConfig"> | string
     rail?: EnumCollectionRailWithAggregatesFilter<"BillerCollectionRailConfig"> | $Enums.CollectionRail
@@ -33532,224 +34991,6 @@ export namespace Prisma {
     isVerified?: BoolWithAggregatesFilter<"CustomerBankAccount"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"CustomerBankAccount"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"CustomerBankAccount"> | Date | string
-  }
-
-  export type KycCaseWhereInput = {
-    AND?: KycCaseWhereInput | KycCaseWhereInput[]
-    OR?: KycCaseWhereInput[]
-    NOT?: KycCaseWhereInput | KycCaseWhereInput[]
-    id?: StringFilter<"KycCase"> | string
-    subjectType?: EnumKycSubjectTypeFilter<"KycCase"> | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFilter<"KycCase"> | $Enums.KycVerificationType
-    provider?: StringFilter<"KycCase"> | string
-    customerId?: StringNullableFilter<"KycCase"> | string | null
-    organizationId?: StringNullableFilter<"KycCase"> | string | null
-    status?: EnumKycCaseStatusFilter<"KycCase"> | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFilter<"KycCase"> | $Enums.KycDecisionStatus
-    providerEntityId?: StringNullableFilter<"KycCase"> | string | null
-    providerWorkflowRuntimeId?: StringNullableFilter<"KycCase"> | string | null
-    correlationId?: StringNullableFilter<"KycCase"> | string | null
-    collectionFlowUrl?: StringNullableFilter<"KycCase"> | string | null
-    riskScore?: FloatNullableFilter<"KycCase"> | number | null
-    riskLabels?: JsonNullableFilter<"KycCase">
-    decisionPayload?: JsonNullableFilter<"KycCase">
-    metadata?: JsonNullableFilter<"KycCase">
-    lastWebhookAt?: DateTimeNullableFilter<"KycCase"> | Date | string | null
-    completedAt?: DateTimeNullableFilter<"KycCase"> | Date | string | null
-    createdAt?: DateTimeFilter<"KycCase"> | Date | string
-    updatedAt?: DateTimeFilter<"KycCase"> | Date | string
-    customer?: XOR<CustomerNullableRelationFilter, CustomerWhereInput> | null
-    organization?: XOR<OrganizationNullableRelationFilter, OrganizationWhereInput> | null
-    webhookEvents?: KycWebhookEventListRelationFilter
-  }
-
-  export type KycCaseOrderByWithRelationInput = {
-    id?: SortOrder
-    subjectType?: SortOrder
-    verificationType?: SortOrder
-    provider?: SortOrder
-    customerId?: SortOrderInput | SortOrder
-    organizationId?: SortOrderInput | SortOrder
-    status?: SortOrder
-    decisionStatus?: SortOrder
-    providerEntityId?: SortOrderInput | SortOrder
-    providerWorkflowRuntimeId?: SortOrderInput | SortOrder
-    correlationId?: SortOrderInput | SortOrder
-    collectionFlowUrl?: SortOrderInput | SortOrder
-    riskScore?: SortOrderInput | SortOrder
-    riskLabels?: SortOrderInput | SortOrder
-    decisionPayload?: SortOrderInput | SortOrder
-    metadata?: SortOrderInput | SortOrder
-    lastWebhookAt?: SortOrderInput | SortOrder
-    completedAt?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    customer?: CustomerOrderByWithRelationInput
-    organization?: OrganizationOrderByWithRelationInput
-    webhookEvents?: KycWebhookEventOrderByRelationAggregateInput
-  }
-
-  export type KycCaseWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    providerWorkflowRuntimeId?: string
-    correlationId?: string
-    AND?: KycCaseWhereInput | KycCaseWhereInput[]
-    OR?: KycCaseWhereInput[]
-    NOT?: KycCaseWhereInput | KycCaseWhereInput[]
-    subjectType?: EnumKycSubjectTypeFilter<"KycCase"> | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFilter<"KycCase"> | $Enums.KycVerificationType
-    provider?: StringFilter<"KycCase"> | string
-    customerId?: StringNullableFilter<"KycCase"> | string | null
-    organizationId?: StringNullableFilter<"KycCase"> | string | null
-    status?: EnumKycCaseStatusFilter<"KycCase"> | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFilter<"KycCase"> | $Enums.KycDecisionStatus
-    providerEntityId?: StringNullableFilter<"KycCase"> | string | null
-    collectionFlowUrl?: StringNullableFilter<"KycCase"> | string | null
-    riskScore?: FloatNullableFilter<"KycCase"> | number | null
-    riskLabels?: JsonNullableFilter<"KycCase">
-    decisionPayload?: JsonNullableFilter<"KycCase">
-    metadata?: JsonNullableFilter<"KycCase">
-    lastWebhookAt?: DateTimeNullableFilter<"KycCase"> | Date | string | null
-    completedAt?: DateTimeNullableFilter<"KycCase"> | Date | string | null
-    createdAt?: DateTimeFilter<"KycCase"> | Date | string
-    updatedAt?: DateTimeFilter<"KycCase"> | Date | string
-    customer?: XOR<CustomerNullableRelationFilter, CustomerWhereInput> | null
-    organization?: XOR<OrganizationNullableRelationFilter, OrganizationWhereInput> | null
-    webhookEvents?: KycWebhookEventListRelationFilter
-  }, "id" | "providerWorkflowRuntimeId" | "correlationId">
-
-  export type KycCaseOrderByWithAggregationInput = {
-    id?: SortOrder
-    subjectType?: SortOrder
-    verificationType?: SortOrder
-    provider?: SortOrder
-    customerId?: SortOrderInput | SortOrder
-    organizationId?: SortOrderInput | SortOrder
-    status?: SortOrder
-    decisionStatus?: SortOrder
-    providerEntityId?: SortOrderInput | SortOrder
-    providerWorkflowRuntimeId?: SortOrderInput | SortOrder
-    correlationId?: SortOrderInput | SortOrder
-    collectionFlowUrl?: SortOrderInput | SortOrder
-    riskScore?: SortOrderInput | SortOrder
-    riskLabels?: SortOrderInput | SortOrder
-    decisionPayload?: SortOrderInput | SortOrder
-    metadata?: SortOrderInput | SortOrder
-    lastWebhookAt?: SortOrderInput | SortOrder
-    completedAt?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    _count?: KycCaseCountOrderByAggregateInput
-    _avg?: KycCaseAvgOrderByAggregateInput
-    _max?: KycCaseMaxOrderByAggregateInput
-    _min?: KycCaseMinOrderByAggregateInput
-    _sum?: KycCaseSumOrderByAggregateInput
-  }
-
-  export type KycCaseScalarWhereWithAggregatesInput = {
-    AND?: KycCaseScalarWhereWithAggregatesInput | KycCaseScalarWhereWithAggregatesInput[]
-    OR?: KycCaseScalarWhereWithAggregatesInput[]
-    NOT?: KycCaseScalarWhereWithAggregatesInput | KycCaseScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"KycCase"> | string
-    subjectType?: EnumKycSubjectTypeWithAggregatesFilter<"KycCase"> | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeWithAggregatesFilter<"KycCase"> | $Enums.KycVerificationType
-    provider?: StringWithAggregatesFilter<"KycCase"> | string
-    customerId?: StringNullableWithAggregatesFilter<"KycCase"> | string | null
-    organizationId?: StringNullableWithAggregatesFilter<"KycCase"> | string | null
-    status?: EnumKycCaseStatusWithAggregatesFilter<"KycCase"> | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusWithAggregatesFilter<"KycCase"> | $Enums.KycDecisionStatus
-    providerEntityId?: StringNullableWithAggregatesFilter<"KycCase"> | string | null
-    providerWorkflowRuntimeId?: StringNullableWithAggregatesFilter<"KycCase"> | string | null
-    correlationId?: StringNullableWithAggregatesFilter<"KycCase"> | string | null
-    collectionFlowUrl?: StringNullableWithAggregatesFilter<"KycCase"> | string | null
-    riskScore?: FloatNullableWithAggregatesFilter<"KycCase"> | number | null
-    riskLabels?: JsonNullableWithAggregatesFilter<"KycCase">
-    decisionPayload?: JsonNullableWithAggregatesFilter<"KycCase">
-    metadata?: JsonNullableWithAggregatesFilter<"KycCase">
-    lastWebhookAt?: DateTimeNullableWithAggregatesFilter<"KycCase"> | Date | string | null
-    completedAt?: DateTimeNullableWithAggregatesFilter<"KycCase"> | Date | string | null
-    createdAt?: DateTimeWithAggregatesFilter<"KycCase"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"KycCase"> | Date | string
-  }
-
-  export type KycWebhookEventWhereInput = {
-    AND?: KycWebhookEventWhereInput | KycWebhookEventWhereInput[]
-    OR?: KycWebhookEventWhereInput[]
-    NOT?: KycWebhookEventWhereInput | KycWebhookEventWhereInput[]
-    id?: StringFilter<"KycWebhookEvent"> | string
-    kycCaseId?: StringNullableFilter<"KycWebhookEvent"> | string | null
-    provider?: StringFilter<"KycWebhookEvent"> | string
-    eventName?: StringFilter<"KycWebhookEvent"> | string
-    providerEventId?: StringNullableFilter<"KycWebhookEvent"> | string | null
-    correlationId?: StringNullableFilter<"KycWebhookEvent"> | string | null
-    signature?: StringNullableFilter<"KycWebhookEvent"> | string | null
-    payload?: JsonFilter<"KycWebhookEvent">
-    receivedAt?: DateTimeFilter<"KycWebhookEvent"> | Date | string
-    processedAt?: DateTimeNullableFilter<"KycWebhookEvent"> | Date | string | null
-    kycCase?: XOR<KycCaseNullableRelationFilter, KycCaseWhereInput> | null
-  }
-
-  export type KycWebhookEventOrderByWithRelationInput = {
-    id?: SortOrder
-    kycCaseId?: SortOrderInput | SortOrder
-    provider?: SortOrder
-    eventName?: SortOrder
-    providerEventId?: SortOrderInput | SortOrder
-    correlationId?: SortOrderInput | SortOrder
-    signature?: SortOrderInput | SortOrder
-    payload?: SortOrder
-    receivedAt?: SortOrder
-    processedAt?: SortOrderInput | SortOrder
-    kycCase?: KycCaseOrderByWithRelationInput
-  }
-
-  export type KycWebhookEventWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    providerEventId?: string
-    AND?: KycWebhookEventWhereInput | KycWebhookEventWhereInput[]
-    OR?: KycWebhookEventWhereInput[]
-    NOT?: KycWebhookEventWhereInput | KycWebhookEventWhereInput[]
-    kycCaseId?: StringNullableFilter<"KycWebhookEvent"> | string | null
-    provider?: StringFilter<"KycWebhookEvent"> | string
-    eventName?: StringFilter<"KycWebhookEvent"> | string
-    correlationId?: StringNullableFilter<"KycWebhookEvent"> | string | null
-    signature?: StringNullableFilter<"KycWebhookEvent"> | string | null
-    payload?: JsonFilter<"KycWebhookEvent">
-    receivedAt?: DateTimeFilter<"KycWebhookEvent"> | Date | string
-    processedAt?: DateTimeNullableFilter<"KycWebhookEvent"> | Date | string | null
-    kycCase?: XOR<KycCaseNullableRelationFilter, KycCaseWhereInput> | null
-  }, "id" | "providerEventId">
-
-  export type KycWebhookEventOrderByWithAggregationInput = {
-    id?: SortOrder
-    kycCaseId?: SortOrderInput | SortOrder
-    provider?: SortOrder
-    eventName?: SortOrder
-    providerEventId?: SortOrderInput | SortOrder
-    correlationId?: SortOrderInput | SortOrder
-    signature?: SortOrderInput | SortOrder
-    payload?: SortOrder
-    receivedAt?: SortOrder
-    processedAt?: SortOrderInput | SortOrder
-    _count?: KycWebhookEventCountOrderByAggregateInput
-    _max?: KycWebhookEventMaxOrderByAggregateInput
-    _min?: KycWebhookEventMinOrderByAggregateInput
-  }
-
-  export type KycWebhookEventScalarWhereWithAggregatesInput = {
-    AND?: KycWebhookEventScalarWhereWithAggregatesInput | KycWebhookEventScalarWhereWithAggregatesInput[]
-    OR?: KycWebhookEventScalarWhereWithAggregatesInput[]
-    NOT?: KycWebhookEventScalarWhereWithAggregatesInput | KycWebhookEventScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"KycWebhookEvent"> | string
-    kycCaseId?: StringNullableWithAggregatesFilter<"KycWebhookEvent"> | string | null
-    provider?: StringWithAggregatesFilter<"KycWebhookEvent"> | string
-    eventName?: StringWithAggregatesFilter<"KycWebhookEvent"> | string
-    providerEventId?: StringNullableWithAggregatesFilter<"KycWebhookEvent"> | string | null
-    correlationId?: StringNullableWithAggregatesFilter<"KycWebhookEvent"> | string | null
-    signature?: StringNullableWithAggregatesFilter<"KycWebhookEvent"> | string | null
-    payload?: JsonWithAggregatesFilter<"KycWebhookEvent">
-    receivedAt?: DateTimeWithAggregatesFilter<"KycWebhookEvent"> | Date | string
-    processedAt?: DateTimeNullableWithAggregatesFilter<"KycWebhookEvent"> | Date | string | null
   }
 
   export type OrganizationBillingProfileWhereInput = {
@@ -35091,6 +36332,226 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"PermissionGrant"> | Date | string
   }
 
+  export type DomainEventOutboxWhereInput = {
+    AND?: DomainEventOutboxWhereInput | DomainEventOutboxWhereInput[]
+    OR?: DomainEventOutboxWhereInput[]
+    NOT?: DomainEventOutboxWhereInput | DomainEventOutboxWhereInput[]
+    id?: StringFilter<"DomainEventOutbox"> | string
+    stream?: StringFilter<"DomainEventOutbox"> | string
+    envelope?: JsonFilter<"DomainEventOutbox">
+    createdAt?: DateTimeFilter<"DomainEventOutbox"> | Date | string
+    availableAt?: DateTimeFilter<"DomainEventOutbox"> | Date | string
+    publishedAt?: DateTimeNullableFilter<"DomainEventOutbox"> | Date | string | null
+    attempts?: IntFilter<"DomainEventOutbox"> | number
+    lastError?: StringNullableFilter<"DomainEventOutbox"> | string | null
+  }
+
+  export type DomainEventOutboxOrderByWithRelationInput = {
+    id?: SortOrder
+    stream?: SortOrder
+    envelope?: SortOrder
+    createdAt?: SortOrder
+    availableAt?: SortOrder
+    publishedAt?: SortOrderInput | SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrderInput | SortOrder
+  }
+
+  export type DomainEventOutboxWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DomainEventOutboxWhereInput | DomainEventOutboxWhereInput[]
+    OR?: DomainEventOutboxWhereInput[]
+    NOT?: DomainEventOutboxWhereInput | DomainEventOutboxWhereInput[]
+    stream?: StringFilter<"DomainEventOutbox"> | string
+    envelope?: JsonFilter<"DomainEventOutbox">
+    createdAt?: DateTimeFilter<"DomainEventOutbox"> | Date | string
+    availableAt?: DateTimeFilter<"DomainEventOutbox"> | Date | string
+    publishedAt?: DateTimeNullableFilter<"DomainEventOutbox"> | Date | string | null
+    attempts?: IntFilter<"DomainEventOutbox"> | number
+    lastError?: StringNullableFilter<"DomainEventOutbox"> | string | null
+  }, "id">
+
+  export type DomainEventOutboxOrderByWithAggregationInput = {
+    id?: SortOrder
+    stream?: SortOrder
+    envelope?: SortOrder
+    createdAt?: SortOrder
+    availableAt?: SortOrder
+    publishedAt?: SortOrderInput | SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrderInput | SortOrder
+    _count?: DomainEventOutboxCountOrderByAggregateInput
+    _avg?: DomainEventOutboxAvgOrderByAggregateInput
+    _max?: DomainEventOutboxMaxOrderByAggregateInput
+    _min?: DomainEventOutboxMinOrderByAggregateInput
+    _sum?: DomainEventOutboxSumOrderByAggregateInput
+  }
+
+  export type DomainEventOutboxScalarWhereWithAggregatesInput = {
+    AND?: DomainEventOutboxScalarWhereWithAggregatesInput | DomainEventOutboxScalarWhereWithAggregatesInput[]
+    OR?: DomainEventOutboxScalarWhereWithAggregatesInput[]
+    NOT?: DomainEventOutboxScalarWhereWithAggregatesInput | DomainEventOutboxScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DomainEventOutbox"> | string
+    stream?: StringWithAggregatesFilter<"DomainEventOutbox"> | string
+    envelope?: JsonWithAggregatesFilter<"DomainEventOutbox">
+    createdAt?: DateTimeWithAggregatesFilter<"DomainEventOutbox"> | Date | string
+    availableAt?: DateTimeWithAggregatesFilter<"DomainEventOutbox"> | Date | string
+    publishedAt?: DateTimeNullableWithAggregatesFilter<"DomainEventOutbox"> | Date | string | null
+    attempts?: IntWithAggregatesFilter<"DomainEventOutbox"> | number
+    lastError?: StringNullableWithAggregatesFilter<"DomainEventOutbox"> | string | null
+  }
+
+  export type DomainEventReceiptWhereInput = {
+    AND?: DomainEventReceiptWhereInput | DomainEventReceiptWhereInput[]
+    OR?: DomainEventReceiptWhereInput[]
+    NOT?: DomainEventReceiptWhereInput | DomainEventReceiptWhereInput[]
+    id?: StringFilter<"DomainEventReceipt"> | string
+    processedAt?: DateTimeFilter<"DomainEventReceipt"> | Date | string
+  }
+
+  export type DomainEventReceiptOrderByWithRelationInput = {
+    id?: SortOrder
+    processedAt?: SortOrder
+  }
+
+  export type DomainEventReceiptWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DomainEventReceiptWhereInput | DomainEventReceiptWhereInput[]
+    OR?: DomainEventReceiptWhereInput[]
+    NOT?: DomainEventReceiptWhereInput | DomainEventReceiptWhereInput[]
+    processedAt?: DateTimeFilter<"DomainEventReceipt"> | Date | string
+  }, "id">
+
+  export type DomainEventReceiptOrderByWithAggregationInput = {
+    id?: SortOrder
+    processedAt?: SortOrder
+    _count?: DomainEventReceiptCountOrderByAggregateInput
+    _max?: DomainEventReceiptMaxOrderByAggregateInput
+    _min?: DomainEventReceiptMinOrderByAggregateInput
+  }
+
+  export type DomainEventReceiptScalarWhereWithAggregatesInput = {
+    AND?: DomainEventReceiptScalarWhereWithAggregatesInput | DomainEventReceiptScalarWhereWithAggregatesInput[]
+    OR?: DomainEventReceiptScalarWhereWithAggregatesInput[]
+    NOT?: DomainEventReceiptScalarWhereWithAggregatesInput | DomainEventReceiptScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DomainEventReceipt"> | string
+    processedAt?: DateTimeWithAggregatesFilter<"DomainEventReceipt"> | Date | string
+  }
+
+  export type DomainEventCursorWhereInput = {
+    AND?: DomainEventCursorWhereInput | DomainEventCursorWhereInput[]
+    OR?: DomainEventCursorWhereInput[]
+    NOT?: DomainEventCursorWhereInput | DomainEventCursorWhereInput[]
+    subject?: StringFilter<"DomainEventCursor"> | string
+    version?: IntFilter<"DomainEventCursor"> | number
+    occurredAt?: DateTimeFilter<"DomainEventCursor"> | Date | string
+  }
+
+  export type DomainEventCursorOrderByWithRelationInput = {
+    subject?: SortOrder
+    version?: SortOrder
+    occurredAt?: SortOrder
+  }
+
+  export type DomainEventCursorWhereUniqueInput = Prisma.AtLeast<{
+    subject?: string
+    AND?: DomainEventCursorWhereInput | DomainEventCursorWhereInput[]
+    OR?: DomainEventCursorWhereInput[]
+    NOT?: DomainEventCursorWhereInput | DomainEventCursorWhereInput[]
+    version?: IntFilter<"DomainEventCursor"> | number
+    occurredAt?: DateTimeFilter<"DomainEventCursor"> | Date | string
+  }, "subject">
+
+  export type DomainEventCursorOrderByWithAggregationInput = {
+    subject?: SortOrder
+    version?: SortOrder
+    occurredAt?: SortOrder
+    _count?: DomainEventCursorCountOrderByAggregateInput
+    _avg?: DomainEventCursorAvgOrderByAggregateInput
+    _max?: DomainEventCursorMaxOrderByAggregateInput
+    _min?: DomainEventCursorMinOrderByAggregateInput
+    _sum?: DomainEventCursorSumOrderByAggregateInput
+  }
+
+  export type DomainEventCursorScalarWhereWithAggregatesInput = {
+    AND?: DomainEventCursorScalarWhereWithAggregatesInput | DomainEventCursorScalarWhereWithAggregatesInput[]
+    OR?: DomainEventCursorScalarWhereWithAggregatesInput[]
+    NOT?: DomainEventCursorScalarWhereWithAggregatesInput | DomainEventCursorScalarWhereWithAggregatesInput[]
+    subject?: StringWithAggregatesFilter<"DomainEventCursor"> | string
+    version?: IntWithAggregatesFilter<"DomainEventCursor"> | number
+    occurredAt?: DateTimeWithAggregatesFilter<"DomainEventCursor"> | Date | string
+  }
+
+  export type DomainEventFailureWhereInput = {
+    AND?: DomainEventFailureWhereInput | DomainEventFailureWhereInput[]
+    OR?: DomainEventFailureWhereInput[]
+    NOT?: DomainEventFailureWhereInput | DomainEventFailureWhereInput[]
+    stream?: StringFilter<"DomainEventFailure"> | string
+    messageId?: StringFilter<"DomainEventFailure"> | string
+    fields?: JsonFilter<"DomainEventFailure">
+    attempts?: IntFilter<"DomainEventFailure"> | number
+    lastError?: StringFilter<"DomainEventFailure"> | string
+    failedAt?: DateTimeFilter<"DomainEventFailure"> | Date | string
+    deadAt?: DateTimeNullableFilter<"DomainEventFailure"> | Date | string | null
+    replayedAt?: DateTimeNullableFilter<"DomainEventFailure"> | Date | string | null
+  }
+
+  export type DomainEventFailureOrderByWithRelationInput = {
+    stream?: SortOrder
+    messageId?: SortOrder
+    fields?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+    failedAt?: SortOrder
+    deadAt?: SortOrderInput | SortOrder
+    replayedAt?: SortOrderInput | SortOrder
+  }
+
+  export type DomainEventFailureWhereUniqueInput = Prisma.AtLeast<{
+    stream_messageId?: DomainEventFailureStreamMessageIdCompoundUniqueInput
+    AND?: DomainEventFailureWhereInput | DomainEventFailureWhereInput[]
+    OR?: DomainEventFailureWhereInput[]
+    NOT?: DomainEventFailureWhereInput | DomainEventFailureWhereInput[]
+    stream?: StringFilter<"DomainEventFailure"> | string
+    messageId?: StringFilter<"DomainEventFailure"> | string
+    fields?: JsonFilter<"DomainEventFailure">
+    attempts?: IntFilter<"DomainEventFailure"> | number
+    lastError?: StringFilter<"DomainEventFailure"> | string
+    failedAt?: DateTimeFilter<"DomainEventFailure"> | Date | string
+    deadAt?: DateTimeNullableFilter<"DomainEventFailure"> | Date | string | null
+    replayedAt?: DateTimeNullableFilter<"DomainEventFailure"> | Date | string | null
+  }, "stream_messageId">
+
+  export type DomainEventFailureOrderByWithAggregationInput = {
+    stream?: SortOrder
+    messageId?: SortOrder
+    fields?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+    failedAt?: SortOrder
+    deadAt?: SortOrderInput | SortOrder
+    replayedAt?: SortOrderInput | SortOrder
+    _count?: DomainEventFailureCountOrderByAggregateInput
+    _avg?: DomainEventFailureAvgOrderByAggregateInput
+    _max?: DomainEventFailureMaxOrderByAggregateInput
+    _min?: DomainEventFailureMinOrderByAggregateInput
+    _sum?: DomainEventFailureSumOrderByAggregateInput
+  }
+
+  export type DomainEventFailureScalarWhereWithAggregatesInput = {
+    AND?: DomainEventFailureScalarWhereWithAggregatesInput | DomainEventFailureScalarWhereWithAggregatesInput[]
+    OR?: DomainEventFailureScalarWhereWithAggregatesInput[]
+    NOT?: DomainEventFailureScalarWhereWithAggregatesInput | DomainEventFailureScalarWhereWithAggregatesInput[]
+    stream?: StringWithAggregatesFilter<"DomainEventFailure"> | string
+    messageId?: StringWithAggregatesFilter<"DomainEventFailure"> | string
+    fields?: JsonWithAggregatesFilter<"DomainEventFailure">
+    attempts?: IntWithAggregatesFilter<"DomainEventFailure"> | number
+    lastError?: StringWithAggregatesFilter<"DomainEventFailure"> | string
+    failedAt?: DateTimeWithAggregatesFilter<"DomainEventFailure"> | Date | string
+    deadAt?: DateTimeNullableWithAggregatesFilter<"DomainEventFailure"> | Date | string | null
+    replayedAt?: DateTimeNullableWithAggregatesFilter<"DomainEventFailure"> | Date | string | null
+  }
+
   export type CustomerCreateInput = {
     id?: string
     email: string
@@ -35113,7 +36574,6 @@ export namespace Prisma {
     employer?: CustomerEmployerCreateNestedOneWithoutCustomerInput
     bankAccounts?: CustomerBankAccountCreateNestedManyWithoutCustomerInput
     bills?: BillCreateNestedManyWithoutCustomerInput
-    kycCases?: KycCaseCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateInput = {
@@ -35138,7 +36598,6 @@ export namespace Prisma {
     employer?: CustomerEmployerUncheckedCreateNestedOneWithoutCustomerInput
     bankAccounts?: CustomerBankAccountUncheckedCreateNestedManyWithoutCustomerInput
     bills?: BillUncheckedCreateNestedManyWithoutCustomerInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUpdateInput = {
@@ -35163,7 +36622,6 @@ export namespace Prisma {
     employer?: CustomerEmployerUpdateOneWithoutCustomerNestedInput
     bankAccounts?: CustomerBankAccountUpdateManyWithoutCustomerNestedInput
     bills?: BillUpdateManyWithoutCustomerNestedInput
-    kycCases?: KycCaseUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateInput = {
@@ -35188,7 +36646,6 @@ export namespace Prisma {
     employer?: CustomerEmployerUncheckedUpdateOneWithoutCustomerNestedInput
     bankAccounts?: CustomerBankAccountUncheckedUpdateManyWithoutCustomerNestedInput
     bills?: BillUncheckedUpdateManyWithoutCustomerNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerCreateManyInput = {
@@ -35267,7 +36724,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipCreateNestedManyWithoutOrganizationInput
     bills?: BillCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateInput = {
@@ -35290,7 +36746,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
     bills?: BillUncheckedCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventUncheckedCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUpdateInput = {
@@ -35313,7 +36768,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
     bills?: BillUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateInput = {
@@ -35336,7 +36790,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
     bills?: BillUncheckedUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUncheckedUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationCreateManyInput = {
@@ -35571,6 +37024,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigCreateInput = {
+    eventVersion?: number
     id?: string
     rail: $Enums.CollectionRail
     isActive?: boolean
@@ -35581,6 +37035,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigUncheckedCreateInput = {
+    eventVersion?: number
     id?: string
     billerId: string
     rail: $Enums.CollectionRail
@@ -35591,6 +37046,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigUpdateInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
     id?: StringFieldUpdateOperationsInput | string
     rail?: EnumCollectionRailFieldUpdateOperationsInput | $Enums.CollectionRail
     isActive?: BoolFieldUpdateOperationsInput | boolean
@@ -35601,6 +37057,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigUncheckedUpdateInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
     id?: StringFieldUpdateOperationsInput | string
     billerId?: StringFieldUpdateOperationsInput | string
     rail?: EnumCollectionRailFieldUpdateOperationsInput | $Enums.CollectionRail
@@ -35611,6 +37068,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigCreateManyInput = {
+    eventVersion?: number
     id?: string
     billerId: string
     rail: $Enums.CollectionRail
@@ -35621,6 +37079,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigUpdateManyMutationInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
     id?: StringFieldUpdateOperationsInput | string
     rail?: EnumCollectionRailFieldUpdateOperationsInput | $Enums.CollectionRail
     isActive?: BoolFieldUpdateOperationsInput | boolean
@@ -35630,6 +37089,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigUncheckedUpdateManyInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
     id?: StringFieldUpdateOperationsInput | string
     billerId?: StringFieldUpdateOperationsInput | string
     rail?: EnumCollectionRailFieldUpdateOperationsInput | $Enums.CollectionRail
@@ -36326,259 +37786,6 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type KycCaseCreateInput = {
-    id?: string
-    subjectType: $Enums.KycSubjectType
-    verificationType: $Enums.KycVerificationType
-    provider?: string
-    status?: $Enums.KycCaseStatus
-    decisionStatus?: $Enums.KycDecisionStatus
-    providerEntityId?: string | null
-    providerWorkflowRuntimeId?: string | null
-    correlationId?: string | null
-    collectionFlowUrl?: string | null
-    riskScore?: number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: Date | string | null
-    completedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    customer?: CustomerCreateNestedOneWithoutKycCasesInput
-    organization?: OrganizationCreateNestedOneWithoutKycCasesInput
-    webhookEvents?: KycWebhookEventCreateNestedManyWithoutKycCaseInput
-  }
-
-  export type KycCaseUncheckedCreateInput = {
-    id?: string
-    subjectType: $Enums.KycSubjectType
-    verificationType: $Enums.KycVerificationType
-    provider?: string
-    customerId?: string | null
-    organizationId?: string | null
-    status?: $Enums.KycCaseStatus
-    decisionStatus?: $Enums.KycDecisionStatus
-    providerEntityId?: string | null
-    providerWorkflowRuntimeId?: string | null
-    correlationId?: string | null
-    collectionFlowUrl?: string | null
-    riskScore?: number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: Date | string | null
-    completedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    webhookEvents?: KycWebhookEventUncheckedCreateNestedManyWithoutKycCaseInput
-  }
-
-  export type KycCaseUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
-    provider?: StringFieldUpdateOperationsInput | string
-    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
-    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
-    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    customer?: CustomerUpdateOneWithoutKycCasesNestedInput
-    organization?: OrganizationUpdateOneWithoutKycCasesNestedInput
-    webhookEvents?: KycWebhookEventUpdateManyWithoutKycCaseNestedInput
-  }
-
-  export type KycCaseUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
-    provider?: StringFieldUpdateOperationsInput | string
-    customerId?: NullableStringFieldUpdateOperationsInput | string | null
-    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
-    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
-    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    webhookEvents?: KycWebhookEventUncheckedUpdateManyWithoutKycCaseNestedInput
-  }
-
-  export type KycCaseCreateManyInput = {
-    id?: string
-    subjectType: $Enums.KycSubjectType
-    verificationType: $Enums.KycVerificationType
-    provider?: string
-    customerId?: string | null
-    organizationId?: string | null
-    status?: $Enums.KycCaseStatus
-    decisionStatus?: $Enums.KycDecisionStatus
-    providerEntityId?: string | null
-    providerWorkflowRuntimeId?: string | null
-    correlationId?: string | null
-    collectionFlowUrl?: string | null
-    riskScore?: number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: Date | string | null
-    completedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type KycCaseUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
-    provider?: StringFieldUpdateOperationsInput | string
-    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
-    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
-    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type KycCaseUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
-    provider?: StringFieldUpdateOperationsInput | string
-    customerId?: NullableStringFieldUpdateOperationsInput | string | null
-    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
-    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
-    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type KycWebhookEventCreateInput = {
-    id?: string
-    provider: string
-    eventName: string
-    providerEventId?: string | null
-    correlationId?: string | null
-    signature?: string | null
-    payload: JsonNullValueInput | InputJsonValue
-    receivedAt?: Date | string
-    processedAt?: Date | string | null
-    kycCase?: KycCaseCreateNestedOneWithoutWebhookEventsInput
-  }
-
-  export type KycWebhookEventUncheckedCreateInput = {
-    id?: string
-    kycCaseId?: string | null
-    provider: string
-    eventName: string
-    providerEventId?: string | null
-    correlationId?: string | null
-    signature?: string | null
-    payload: JsonNullValueInput | InputJsonValue
-    receivedAt?: Date | string
-    processedAt?: Date | string | null
-  }
-
-  export type KycWebhookEventUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: StringFieldUpdateOperationsInput | string
-    eventName?: StringFieldUpdateOperationsInput | string
-    providerEventId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    signature?: NullableStringFieldUpdateOperationsInput | string | null
-    payload?: JsonNullValueInput | InputJsonValue
-    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    kycCase?: KycCaseUpdateOneWithoutWebhookEventsNestedInput
-  }
-
-  export type KycWebhookEventUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    kycCaseId?: NullableStringFieldUpdateOperationsInput | string | null
-    provider?: StringFieldUpdateOperationsInput | string
-    eventName?: StringFieldUpdateOperationsInput | string
-    providerEventId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    signature?: NullableStringFieldUpdateOperationsInput | string | null
-    payload?: JsonNullValueInput | InputJsonValue
-    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type KycWebhookEventCreateManyInput = {
-    id?: string
-    kycCaseId?: string | null
-    provider: string
-    eventName: string
-    providerEventId?: string | null
-    correlationId?: string | null
-    signature?: string | null
-    payload: JsonNullValueInput | InputJsonValue
-    receivedAt?: Date | string
-    processedAt?: Date | string | null
-  }
-
-  export type KycWebhookEventUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: StringFieldUpdateOperationsInput | string
-    eventName?: StringFieldUpdateOperationsInput | string
-    providerEventId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    signature?: NullableStringFieldUpdateOperationsInput | string | null
-    payload?: JsonNullValueInput | InputJsonValue
-    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type KycWebhookEventUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    kycCaseId?: NullableStringFieldUpdateOperationsInput | string | null
-    provider?: StringFieldUpdateOperationsInput | string
-    eventName?: StringFieldUpdateOperationsInput | string
-    providerEventId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    signature?: NullableStringFieldUpdateOperationsInput | string | null
-    payload?: JsonNullValueInput | InputJsonValue
-    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type OrganizationBillingProfileCreateInput = {
@@ -38150,6 +39357,237 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DomainEventOutboxCreateInput = {
+    id?: string
+    stream: string
+    envelope: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    availableAt?: Date | string
+    publishedAt?: Date | string | null
+    attempts?: number
+    lastError?: string | null
+  }
+
+  export type DomainEventOutboxUncheckedCreateInput = {
+    id?: string
+    stream: string
+    envelope: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    availableAt?: Date | string
+    publishedAt?: Date | string | null
+    attempts?: number
+    lastError?: string | null
+  }
+
+  export type DomainEventOutboxUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stream?: StringFieldUpdateOperationsInput | string
+    envelope?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    availableAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type DomainEventOutboxUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stream?: StringFieldUpdateOperationsInput | string
+    envelope?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    availableAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type DomainEventOutboxCreateManyInput = {
+    id?: string
+    stream: string
+    envelope: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    availableAt?: Date | string
+    publishedAt?: Date | string | null
+    attempts?: number
+    lastError?: string | null
+  }
+
+  export type DomainEventOutboxUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stream?: StringFieldUpdateOperationsInput | string
+    envelope?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    availableAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type DomainEventOutboxUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stream?: StringFieldUpdateOperationsInput | string
+    envelope?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    availableAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type DomainEventReceiptCreateInput = {
+    id: string
+    processedAt?: Date | string
+  }
+
+  export type DomainEventReceiptUncheckedCreateInput = {
+    id: string
+    processedAt?: Date | string
+  }
+
+  export type DomainEventReceiptUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventReceiptUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventReceiptCreateManyInput = {
+    id: string
+    processedAt?: Date | string
+  }
+
+  export type DomainEventReceiptUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventReceiptUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    processedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventCursorCreateInput = {
+    subject: string
+    version?: number
+    occurredAt: Date | string
+  }
+
+  export type DomainEventCursorUncheckedCreateInput = {
+    subject: string
+    version?: number
+    occurredAt: Date | string
+  }
+
+  export type DomainEventCursorUpdateInput = {
+    subject?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventCursorUncheckedUpdateInput = {
+    subject?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventCursorCreateManyInput = {
+    subject: string
+    version?: number
+    occurredAt: Date | string
+  }
+
+  export type DomainEventCursorUpdateManyMutationInput = {
+    subject?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventCursorUncheckedUpdateManyInput = {
+    subject?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DomainEventFailureCreateInput = {
+    stream: string
+    messageId: string
+    fields: JsonNullValueInput | InputJsonValue
+    attempts?: number
+    lastError: string
+    failedAt?: Date | string
+    deadAt?: Date | string | null
+    replayedAt?: Date | string | null
+  }
+
+  export type DomainEventFailureUncheckedCreateInput = {
+    stream: string
+    messageId: string
+    fields: JsonNullValueInput | InputJsonValue
+    attempts?: number
+    lastError: string
+    failedAt?: Date | string
+    deadAt?: Date | string | null
+    replayedAt?: Date | string | null
+  }
+
+  export type DomainEventFailureUpdateInput = {
+    stream?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    fields?: JsonNullValueInput | InputJsonValue
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: StringFieldUpdateOperationsInput | string
+    failedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deadAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    replayedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type DomainEventFailureUncheckedUpdateInput = {
+    stream?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    fields?: JsonNullValueInput | InputJsonValue
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: StringFieldUpdateOperationsInput | string
+    failedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deadAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    replayedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type DomainEventFailureCreateManyInput = {
+    stream: string
+    messageId: string
+    fields: JsonNullValueInput | InputJsonValue
+    attempts?: number
+    lastError: string
+    failedAt?: Date | string
+    deadAt?: Date | string | null
+    replayedAt?: Date | string | null
+  }
+
+  export type DomainEventFailureUpdateManyMutationInput = {
+    stream?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    fields?: JsonNullValueInput | InputJsonValue
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: StringFieldUpdateOperationsInput | string
+    failedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deadAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    replayedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type DomainEventFailureUncheckedUpdateManyInput = {
+    stream?: StringFieldUpdateOperationsInput | string
+    messageId?: StringFieldUpdateOperationsInput | string
+    fields?: JsonNullValueInput | InputJsonValue
+    attempts?: IntFieldUpdateOperationsInput | number
+    lastError?: StringFieldUpdateOperationsInput | string
+    failedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deadAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    replayedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -38281,12 +39719,6 @@ export namespace Prisma {
     none?: BillWhereInput
   }
 
-  export type KycCaseListRelationFilter = {
-    every?: KycCaseWhereInput
-    some?: KycCaseWhereInput
-    none?: KycCaseWhereInput
-  }
-
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -38297,10 +39729,6 @@ export namespace Prisma {
   }
 
   export type BillOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type KycCaseOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -38787,6 +40215,17 @@ export namespace Prisma {
     _max?: NestedJsonFilter<$PrismaModel>
   }
 
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
   export type EnumCollectionRailFilter<$PrismaModel = never> = {
     equals?: $Enums.CollectionRail | EnumCollectionRailFieldRefInput<$PrismaModel>
     in?: $Enums.CollectionRail[] | ListEnumCollectionRailFieldRefInput<$PrismaModel>
@@ -38800,6 +40239,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigCountOrderByAggregateInput = {
+    eventVersion?: SortOrder
     id?: SortOrder
     billerId?: SortOrder
     rail?: SortOrder
@@ -38809,7 +40249,12 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type BillerCollectionRailConfigAvgOrderByAggregateInput = {
+    eventVersion?: SortOrder
+  }
+
   export type BillerCollectionRailConfigMaxOrderByAggregateInput = {
+    eventVersion?: SortOrder
     id?: SortOrder
     billerId?: SortOrder
     rail?: SortOrder
@@ -38819,12 +40264,33 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigMinOrderByAggregateInput = {
+    eventVersion?: SortOrder
     id?: SortOrder
     billerId?: SortOrder
     rail?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type BillerCollectionRailConfigSumOrderByAggregateInput = {
+    eventVersion?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type EnumCollectionRailWithAggregatesFilter<$PrismaModel = never> = {
@@ -38856,17 +40322,6 @@ export namespace Prisma {
     in?: $Enums.CollectionRail[] | ListEnumCollectionRailFieldRefInput<$PrismaModel> | null
     notIn?: $Enums.CollectionRail[] | ListEnumCollectionRailFieldRefInput<$PrismaModel> | null
     not?: NestedEnumCollectionRailNullableFilter<$PrismaModel> | $Enums.CollectionRail | null
-  }
-
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type EnumSubscriptionIntervalNullableFilter<$PrismaModel = never> = {
@@ -38995,22 +40450,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumCollectionRailNullableFilter<$PrismaModel>
     _max?: NestedEnumCollectionRailNullableFilter<$PrismaModel>
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type EnumSubscriptionIntervalNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -39298,180 +40737,6 @@ export namespace Prisma {
     isVerified?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-  }
-
-  export type EnumKycSubjectTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.KycSubjectType | EnumKycSubjectTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.KycSubjectType[] | ListEnumKycSubjectTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.KycSubjectType[] | ListEnumKycSubjectTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumKycSubjectTypeFilter<$PrismaModel> | $Enums.KycSubjectType
-  }
-
-  export type EnumKycVerificationTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.KycVerificationType | EnumKycVerificationTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.KycVerificationType[] | ListEnumKycVerificationTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.KycVerificationType[] | ListEnumKycVerificationTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumKycVerificationTypeFilter<$PrismaModel> | $Enums.KycVerificationType
-  }
-
-  export type EnumKycCaseStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.KycCaseStatus | EnumKycCaseStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.KycCaseStatus[] | ListEnumKycCaseStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.KycCaseStatus[] | ListEnumKycCaseStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumKycCaseStatusFilter<$PrismaModel> | $Enums.KycCaseStatus
-  }
-
-  export type KycWebhookEventListRelationFilter = {
-    every?: KycWebhookEventWhereInput
-    some?: KycWebhookEventWhereInput
-    none?: KycWebhookEventWhereInput
-  }
-
-  export type KycWebhookEventOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type KycCaseCountOrderByAggregateInput = {
-    id?: SortOrder
-    subjectType?: SortOrder
-    verificationType?: SortOrder
-    provider?: SortOrder
-    customerId?: SortOrder
-    organizationId?: SortOrder
-    status?: SortOrder
-    decisionStatus?: SortOrder
-    providerEntityId?: SortOrder
-    providerWorkflowRuntimeId?: SortOrder
-    correlationId?: SortOrder
-    collectionFlowUrl?: SortOrder
-    riskScore?: SortOrder
-    riskLabels?: SortOrder
-    decisionPayload?: SortOrder
-    metadata?: SortOrder
-    lastWebhookAt?: SortOrder
-    completedAt?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type KycCaseAvgOrderByAggregateInput = {
-    riskScore?: SortOrder
-  }
-
-  export type KycCaseMaxOrderByAggregateInput = {
-    id?: SortOrder
-    subjectType?: SortOrder
-    verificationType?: SortOrder
-    provider?: SortOrder
-    customerId?: SortOrder
-    organizationId?: SortOrder
-    status?: SortOrder
-    decisionStatus?: SortOrder
-    providerEntityId?: SortOrder
-    providerWorkflowRuntimeId?: SortOrder
-    correlationId?: SortOrder
-    collectionFlowUrl?: SortOrder
-    riskScore?: SortOrder
-    lastWebhookAt?: SortOrder
-    completedAt?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type KycCaseMinOrderByAggregateInput = {
-    id?: SortOrder
-    subjectType?: SortOrder
-    verificationType?: SortOrder
-    provider?: SortOrder
-    customerId?: SortOrder
-    organizationId?: SortOrder
-    status?: SortOrder
-    decisionStatus?: SortOrder
-    providerEntityId?: SortOrder
-    providerWorkflowRuntimeId?: SortOrder
-    correlationId?: SortOrder
-    collectionFlowUrl?: SortOrder
-    riskScore?: SortOrder
-    lastWebhookAt?: SortOrder
-    completedAt?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type KycCaseSumOrderByAggregateInput = {
-    riskScore?: SortOrder
-  }
-
-  export type EnumKycSubjectTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.KycSubjectType | EnumKycSubjectTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.KycSubjectType[] | ListEnumKycSubjectTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.KycSubjectType[] | ListEnumKycSubjectTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumKycSubjectTypeWithAggregatesFilter<$PrismaModel> | $Enums.KycSubjectType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumKycSubjectTypeFilter<$PrismaModel>
-    _max?: NestedEnumKycSubjectTypeFilter<$PrismaModel>
-  }
-
-  export type EnumKycVerificationTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.KycVerificationType | EnumKycVerificationTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.KycVerificationType[] | ListEnumKycVerificationTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.KycVerificationType[] | ListEnumKycVerificationTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumKycVerificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.KycVerificationType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumKycVerificationTypeFilter<$PrismaModel>
-    _max?: NestedEnumKycVerificationTypeFilter<$PrismaModel>
-  }
-
-  export type EnumKycCaseStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.KycCaseStatus | EnumKycCaseStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.KycCaseStatus[] | ListEnumKycCaseStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.KycCaseStatus[] | ListEnumKycCaseStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumKycCaseStatusWithAggregatesFilter<$PrismaModel> | $Enums.KycCaseStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumKycCaseStatusFilter<$PrismaModel>
-    _max?: NestedEnumKycCaseStatusFilter<$PrismaModel>
-  }
-
-  export type KycCaseNullableRelationFilter = {
-    is?: KycCaseWhereInput | null
-    isNot?: KycCaseWhereInput | null
-  }
-
-  export type KycWebhookEventCountOrderByAggregateInput = {
-    id?: SortOrder
-    kycCaseId?: SortOrder
-    provider?: SortOrder
-    eventName?: SortOrder
-    providerEventId?: SortOrder
-    correlationId?: SortOrder
-    signature?: SortOrder
-    payload?: SortOrder
-    receivedAt?: SortOrder
-    processedAt?: SortOrder
-  }
-
-  export type KycWebhookEventMaxOrderByAggregateInput = {
-    id?: SortOrder
-    kycCaseId?: SortOrder
-    provider?: SortOrder
-    eventName?: SortOrder
-    providerEventId?: SortOrder
-    correlationId?: SortOrder
-    signature?: SortOrder
-    receivedAt?: SortOrder
-    processedAt?: SortOrder
-  }
-
-  export type KycWebhookEventMinOrderByAggregateInput = {
-    id?: SortOrder
-    kycCaseId?: SortOrder
-    provider?: SortOrder
-    eventName?: SortOrder
-    providerEventId?: SortOrder
-    correlationId?: SortOrder
-    signature?: SortOrder
-    receivedAt?: SortOrder
-    processedAt?: SortOrder
   }
 
   export type EnumOrganizationReadinessStatusFilter<$PrismaModel = never> = {
@@ -40426,6 +41691,130 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type DomainEventOutboxCountOrderByAggregateInput = {
+    id?: SortOrder
+    stream?: SortOrder
+    envelope?: SortOrder
+    createdAt?: SortOrder
+    availableAt?: SortOrder
+    publishedAt?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+  }
+
+  export type DomainEventOutboxAvgOrderByAggregateInput = {
+    attempts?: SortOrder
+  }
+
+  export type DomainEventOutboxMaxOrderByAggregateInput = {
+    id?: SortOrder
+    stream?: SortOrder
+    createdAt?: SortOrder
+    availableAt?: SortOrder
+    publishedAt?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+  }
+
+  export type DomainEventOutboxMinOrderByAggregateInput = {
+    id?: SortOrder
+    stream?: SortOrder
+    createdAt?: SortOrder
+    availableAt?: SortOrder
+    publishedAt?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+  }
+
+  export type DomainEventOutboxSumOrderByAggregateInput = {
+    attempts?: SortOrder
+  }
+
+  export type DomainEventReceiptCountOrderByAggregateInput = {
+    id?: SortOrder
+    processedAt?: SortOrder
+  }
+
+  export type DomainEventReceiptMaxOrderByAggregateInput = {
+    id?: SortOrder
+    processedAt?: SortOrder
+  }
+
+  export type DomainEventReceiptMinOrderByAggregateInput = {
+    id?: SortOrder
+    processedAt?: SortOrder
+  }
+
+  export type DomainEventCursorCountOrderByAggregateInput = {
+    subject?: SortOrder
+    version?: SortOrder
+    occurredAt?: SortOrder
+  }
+
+  export type DomainEventCursorAvgOrderByAggregateInput = {
+    version?: SortOrder
+  }
+
+  export type DomainEventCursorMaxOrderByAggregateInput = {
+    subject?: SortOrder
+    version?: SortOrder
+    occurredAt?: SortOrder
+  }
+
+  export type DomainEventCursorMinOrderByAggregateInput = {
+    subject?: SortOrder
+    version?: SortOrder
+    occurredAt?: SortOrder
+  }
+
+  export type DomainEventCursorSumOrderByAggregateInput = {
+    version?: SortOrder
+  }
+
+  export type DomainEventFailureStreamMessageIdCompoundUniqueInput = {
+    stream: string
+    messageId: string
+  }
+
+  export type DomainEventFailureCountOrderByAggregateInput = {
+    stream?: SortOrder
+    messageId?: SortOrder
+    fields?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+    failedAt?: SortOrder
+    deadAt?: SortOrder
+    replayedAt?: SortOrder
+  }
+
+  export type DomainEventFailureAvgOrderByAggregateInput = {
+    attempts?: SortOrder
+  }
+
+  export type DomainEventFailureMaxOrderByAggregateInput = {
+    stream?: SortOrder
+    messageId?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+    failedAt?: SortOrder
+    deadAt?: SortOrder
+    replayedAt?: SortOrder
+  }
+
+  export type DomainEventFailureMinOrderByAggregateInput = {
+    stream?: SortOrder
+    messageId?: SortOrder
+    attempts?: SortOrder
+    lastError?: SortOrder
+    failedAt?: SortOrder
+    deadAt?: SortOrder
+    replayedAt?: SortOrder
+  }
+
+  export type DomainEventFailureSumOrderByAggregateInput = {
+    attempts?: SortOrder
+  }
+
   export type OrganizationCreateNestedOneWithoutCustomersInput = {
     create?: XOR<OrganizationCreateWithoutCustomersInput, OrganizationUncheckedCreateWithoutCustomersInput>
     connectOrCreate?: OrganizationCreateOrConnectWithoutCustomersInput
@@ -40464,13 +41853,6 @@ export namespace Prisma {
     connect?: BillWhereUniqueInput | BillWhereUniqueInput[]
   }
 
-  export type KycCaseCreateNestedManyWithoutCustomerInput = {
-    create?: XOR<KycCaseCreateWithoutCustomerInput, KycCaseUncheckedCreateWithoutCustomerInput> | KycCaseCreateWithoutCustomerInput[] | KycCaseUncheckedCreateWithoutCustomerInput[]
-    connectOrCreate?: KycCaseCreateOrConnectWithoutCustomerInput | KycCaseCreateOrConnectWithoutCustomerInput[]
-    createMany?: KycCaseCreateManyCustomerInputEnvelope
-    connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-  }
-
   export type CustomerKycProfileUncheckedCreateNestedOneWithoutCustomerInput = {
     create?: XOR<CustomerKycProfileCreateWithoutCustomerInput, CustomerKycProfileUncheckedCreateWithoutCustomerInput>
     connectOrCreate?: CustomerKycProfileCreateOrConnectWithoutCustomerInput
@@ -40501,13 +41883,6 @@ export namespace Prisma {
     connectOrCreate?: BillCreateOrConnectWithoutCustomerInput | BillCreateOrConnectWithoutCustomerInput[]
     createMany?: BillCreateManyCustomerInputEnvelope
     connect?: BillWhereUniqueInput | BillWhereUniqueInput[]
-  }
-
-  export type KycCaseUncheckedCreateNestedManyWithoutCustomerInput = {
-    create?: XOR<KycCaseCreateWithoutCustomerInput, KycCaseUncheckedCreateWithoutCustomerInput> | KycCaseCreateWithoutCustomerInput[] | KycCaseUncheckedCreateWithoutCustomerInput[]
-    connectOrCreate?: KycCaseCreateOrConnectWithoutCustomerInput | KycCaseCreateOrConnectWithoutCustomerInput[]
-    createMany?: KycCaseCreateManyCustomerInputEnvelope
-    connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -40610,20 +41985,6 @@ export namespace Prisma {
     deleteMany?: BillScalarWhereInput | BillScalarWhereInput[]
   }
 
-  export type KycCaseUpdateManyWithoutCustomerNestedInput = {
-    create?: XOR<KycCaseCreateWithoutCustomerInput, KycCaseUncheckedCreateWithoutCustomerInput> | KycCaseCreateWithoutCustomerInput[] | KycCaseUncheckedCreateWithoutCustomerInput[]
-    connectOrCreate?: KycCaseCreateOrConnectWithoutCustomerInput | KycCaseCreateOrConnectWithoutCustomerInput[]
-    upsert?: KycCaseUpsertWithWhereUniqueWithoutCustomerInput | KycCaseUpsertWithWhereUniqueWithoutCustomerInput[]
-    createMany?: KycCaseCreateManyCustomerInputEnvelope
-    set?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    disconnect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    delete?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    update?: KycCaseUpdateWithWhereUniqueWithoutCustomerInput | KycCaseUpdateWithWhereUniqueWithoutCustomerInput[]
-    updateMany?: KycCaseUpdateManyWithWhereWithoutCustomerInput | KycCaseUpdateManyWithWhereWithoutCustomerInput[]
-    deleteMany?: KycCaseScalarWhereInput | KycCaseScalarWhereInput[]
-  }
-
   export type CustomerKycProfileUncheckedUpdateOneWithoutCustomerNestedInput = {
     create?: XOR<CustomerKycProfileCreateWithoutCustomerInput, CustomerKycProfileUncheckedCreateWithoutCustomerInput>
     connectOrCreate?: CustomerKycProfileCreateOrConnectWithoutCustomerInput
@@ -40682,20 +42043,6 @@ export namespace Prisma {
     deleteMany?: BillScalarWhereInput | BillScalarWhereInput[]
   }
 
-  export type KycCaseUncheckedUpdateManyWithoutCustomerNestedInput = {
-    create?: XOR<KycCaseCreateWithoutCustomerInput, KycCaseUncheckedCreateWithoutCustomerInput> | KycCaseCreateWithoutCustomerInput[] | KycCaseUncheckedCreateWithoutCustomerInput[]
-    connectOrCreate?: KycCaseCreateOrConnectWithoutCustomerInput | KycCaseCreateOrConnectWithoutCustomerInput[]
-    upsert?: KycCaseUpsertWithWhereUniqueWithoutCustomerInput | KycCaseUpsertWithWhereUniqueWithoutCustomerInput[]
-    createMany?: KycCaseCreateManyCustomerInputEnvelope
-    set?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    disconnect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    delete?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    update?: KycCaseUpdateWithWhereUniqueWithoutCustomerInput | KycCaseUpdateWithWhereUniqueWithoutCustomerInput[]
-    updateMany?: KycCaseUpdateManyWithWhereWithoutCustomerInput | KycCaseUpdateManyWithWhereWithoutCustomerInput[]
-    deleteMany?: KycCaseScalarWhereInput | KycCaseScalarWhereInput[]
-  }
-
   export type BillerCreateNestedManyWithoutOrganizationInput = {
     create?: XOR<BillerCreateWithoutOrganizationInput, BillerUncheckedCreateWithoutOrganizationInput> | BillerCreateWithoutOrganizationInput[] | BillerUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: BillerCreateOrConnectWithoutOrganizationInput | BillerCreateOrConnectWithoutOrganizationInput[]
@@ -40749,13 +42096,6 @@ export namespace Prisma {
     connect?: OrganizationUsageEventWhereUniqueInput | OrganizationUsageEventWhereUniqueInput[]
   }
 
-  export type KycCaseCreateNestedManyWithoutOrganizationInput = {
-    create?: XOR<KycCaseCreateWithoutOrganizationInput, KycCaseUncheckedCreateWithoutOrganizationInput> | KycCaseCreateWithoutOrganizationInput[] | KycCaseUncheckedCreateWithoutOrganizationInput[]
-    connectOrCreate?: KycCaseCreateOrConnectWithoutOrganizationInput | KycCaseCreateOrConnectWithoutOrganizationInput[]
-    createMany?: KycCaseCreateManyOrganizationInputEnvelope
-    connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-  }
-
   export type BillerUncheckedCreateNestedManyWithoutOrganizationInput = {
     create?: XOR<BillerCreateWithoutOrganizationInput, BillerUncheckedCreateWithoutOrganizationInput> | BillerCreateWithoutOrganizationInput[] | BillerUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: BillerCreateOrConnectWithoutOrganizationInput | BillerCreateOrConnectWithoutOrganizationInput[]
@@ -40807,13 +42147,6 @@ export namespace Prisma {
     connectOrCreate?: OrganizationUsageEventCreateOrConnectWithoutOrganizationInput | OrganizationUsageEventCreateOrConnectWithoutOrganizationInput[]
     createMany?: OrganizationUsageEventCreateManyOrganizationInputEnvelope
     connect?: OrganizationUsageEventWhereUniqueInput | OrganizationUsageEventWhereUniqueInput[]
-  }
-
-  export type KycCaseUncheckedCreateNestedManyWithoutOrganizationInput = {
-    create?: XOR<KycCaseCreateWithoutOrganizationInput, KycCaseUncheckedCreateWithoutOrganizationInput> | KycCaseCreateWithoutOrganizationInput[] | KycCaseUncheckedCreateWithoutOrganizationInput[]
-    connectOrCreate?: KycCaseCreateOrConnectWithoutOrganizationInput | KycCaseCreateOrConnectWithoutOrganizationInput[]
-    createMany?: KycCaseCreateManyOrganizationInputEnvelope
-    connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
   }
 
   export type EnumOrganizationTypeFieldUpdateOperationsInput = {
@@ -40924,20 +42257,6 @@ export namespace Prisma {
     deleteMany?: OrganizationUsageEventScalarWhereInput | OrganizationUsageEventScalarWhereInput[]
   }
 
-  export type KycCaseUpdateManyWithoutOrganizationNestedInput = {
-    create?: XOR<KycCaseCreateWithoutOrganizationInput, KycCaseUncheckedCreateWithoutOrganizationInput> | KycCaseCreateWithoutOrganizationInput[] | KycCaseUncheckedCreateWithoutOrganizationInput[]
-    connectOrCreate?: KycCaseCreateOrConnectWithoutOrganizationInput | KycCaseCreateOrConnectWithoutOrganizationInput[]
-    upsert?: KycCaseUpsertWithWhereUniqueWithoutOrganizationInput | KycCaseUpsertWithWhereUniqueWithoutOrganizationInput[]
-    createMany?: KycCaseCreateManyOrganizationInputEnvelope
-    set?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    disconnect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    delete?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    update?: KycCaseUpdateWithWhereUniqueWithoutOrganizationInput | KycCaseUpdateWithWhereUniqueWithoutOrganizationInput[]
-    updateMany?: KycCaseUpdateManyWithWhereWithoutOrganizationInput | KycCaseUpdateManyWithWhereWithoutOrganizationInput[]
-    deleteMany?: KycCaseScalarWhereInput | KycCaseScalarWhereInput[]
-  }
-
   export type BillerUncheckedUpdateManyWithoutOrganizationNestedInput = {
     create?: XOR<BillerCreateWithoutOrganizationInput, BillerUncheckedCreateWithoutOrganizationInput> | BillerCreateWithoutOrganizationInput[] | BillerUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: BillerCreateOrConnectWithoutOrganizationInput | BillerCreateOrConnectWithoutOrganizationInput[]
@@ -41036,20 +42355,6 @@ export namespace Prisma {
     update?: OrganizationUsageEventUpdateWithWhereUniqueWithoutOrganizationInput | OrganizationUsageEventUpdateWithWhereUniqueWithoutOrganizationInput[]
     updateMany?: OrganizationUsageEventUpdateManyWithWhereWithoutOrganizationInput | OrganizationUsageEventUpdateManyWithWhereWithoutOrganizationInput[]
     deleteMany?: OrganizationUsageEventScalarWhereInput | OrganizationUsageEventScalarWhereInput[]
-  }
-
-  export type KycCaseUncheckedUpdateManyWithoutOrganizationNestedInput = {
-    create?: XOR<KycCaseCreateWithoutOrganizationInput, KycCaseUncheckedCreateWithoutOrganizationInput> | KycCaseCreateWithoutOrganizationInput[] | KycCaseUncheckedCreateWithoutOrganizationInput[]
-    connectOrCreate?: KycCaseCreateOrConnectWithoutOrganizationInput | KycCaseCreateOrConnectWithoutOrganizationInput[]
-    upsert?: KycCaseUpsertWithWhereUniqueWithoutOrganizationInput | KycCaseUpsertWithWhereUniqueWithoutOrganizationInput[]
-    createMany?: KycCaseCreateManyOrganizationInputEnvelope
-    set?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    disconnect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    delete?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    connect?: KycCaseWhereUniqueInput | KycCaseWhereUniqueInput[]
-    update?: KycCaseUpdateWithWhereUniqueWithoutOrganizationInput | KycCaseUpdateWithWhereUniqueWithoutOrganizationInput[]
-    updateMany?: KycCaseUpdateManyWithWhereWithoutOrganizationInput | KycCaseUpdateManyWithWhereWithoutOrganizationInput[]
-    deleteMany?: KycCaseScalarWhereInput | KycCaseScalarWhereInput[]
   }
 
   export type OrganizationCreateNestedOneWithoutBillersInput = {
@@ -41258,6 +42563,14 @@ export namespace Prisma {
     connect?: BillerWhereUniqueInput
   }
 
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type EnumCollectionRailFieldUpdateOperationsInput = {
     set?: $Enums.CollectionRail
   }
@@ -41312,14 +42625,6 @@ export namespace Prisma {
 
   export type NullableEnumCollectionRailFieldUpdateOperationsInput = {
     set?: $Enums.CollectionRail | null
-  }
-
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type NullableEnumSubscriptionIntervalFieldUpdateOperationsInput = {
@@ -41458,108 +42763,6 @@ export namespace Prisma {
     upsert?: CustomerUpsertWithoutBankAccountsInput
     connect?: CustomerWhereUniqueInput
     update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutBankAccountsInput, CustomerUpdateWithoutBankAccountsInput>, CustomerUncheckedUpdateWithoutBankAccountsInput>
-  }
-
-  export type CustomerCreateNestedOneWithoutKycCasesInput = {
-    create?: XOR<CustomerCreateWithoutKycCasesInput, CustomerUncheckedCreateWithoutKycCasesInput>
-    connectOrCreate?: CustomerCreateOrConnectWithoutKycCasesInput
-    connect?: CustomerWhereUniqueInput
-  }
-
-  export type OrganizationCreateNestedOneWithoutKycCasesInput = {
-    create?: XOR<OrganizationCreateWithoutKycCasesInput, OrganizationUncheckedCreateWithoutKycCasesInput>
-    connectOrCreate?: OrganizationCreateOrConnectWithoutKycCasesInput
-    connect?: OrganizationWhereUniqueInput
-  }
-
-  export type KycWebhookEventCreateNestedManyWithoutKycCaseInput = {
-    create?: XOR<KycWebhookEventCreateWithoutKycCaseInput, KycWebhookEventUncheckedCreateWithoutKycCaseInput> | KycWebhookEventCreateWithoutKycCaseInput[] | KycWebhookEventUncheckedCreateWithoutKycCaseInput[]
-    connectOrCreate?: KycWebhookEventCreateOrConnectWithoutKycCaseInput | KycWebhookEventCreateOrConnectWithoutKycCaseInput[]
-    createMany?: KycWebhookEventCreateManyKycCaseInputEnvelope
-    connect?: KycWebhookEventWhereUniqueInput | KycWebhookEventWhereUniqueInput[]
-  }
-
-  export type KycWebhookEventUncheckedCreateNestedManyWithoutKycCaseInput = {
-    create?: XOR<KycWebhookEventCreateWithoutKycCaseInput, KycWebhookEventUncheckedCreateWithoutKycCaseInput> | KycWebhookEventCreateWithoutKycCaseInput[] | KycWebhookEventUncheckedCreateWithoutKycCaseInput[]
-    connectOrCreate?: KycWebhookEventCreateOrConnectWithoutKycCaseInput | KycWebhookEventCreateOrConnectWithoutKycCaseInput[]
-    createMany?: KycWebhookEventCreateManyKycCaseInputEnvelope
-    connect?: KycWebhookEventWhereUniqueInput | KycWebhookEventWhereUniqueInput[]
-  }
-
-  export type EnumKycSubjectTypeFieldUpdateOperationsInput = {
-    set?: $Enums.KycSubjectType
-  }
-
-  export type EnumKycVerificationTypeFieldUpdateOperationsInput = {
-    set?: $Enums.KycVerificationType
-  }
-
-  export type EnumKycCaseStatusFieldUpdateOperationsInput = {
-    set?: $Enums.KycCaseStatus
-  }
-
-  export type CustomerUpdateOneWithoutKycCasesNestedInput = {
-    create?: XOR<CustomerCreateWithoutKycCasesInput, CustomerUncheckedCreateWithoutKycCasesInput>
-    connectOrCreate?: CustomerCreateOrConnectWithoutKycCasesInput
-    upsert?: CustomerUpsertWithoutKycCasesInput
-    disconnect?: CustomerWhereInput | boolean
-    delete?: CustomerWhereInput | boolean
-    connect?: CustomerWhereUniqueInput
-    update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutKycCasesInput, CustomerUpdateWithoutKycCasesInput>, CustomerUncheckedUpdateWithoutKycCasesInput>
-  }
-
-  export type OrganizationUpdateOneWithoutKycCasesNestedInput = {
-    create?: XOR<OrganizationCreateWithoutKycCasesInput, OrganizationUncheckedCreateWithoutKycCasesInput>
-    connectOrCreate?: OrganizationCreateOrConnectWithoutKycCasesInput
-    upsert?: OrganizationUpsertWithoutKycCasesInput
-    disconnect?: OrganizationWhereInput | boolean
-    delete?: OrganizationWhereInput | boolean
-    connect?: OrganizationWhereUniqueInput
-    update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutKycCasesInput, OrganizationUpdateWithoutKycCasesInput>, OrganizationUncheckedUpdateWithoutKycCasesInput>
-  }
-
-  export type KycWebhookEventUpdateManyWithoutKycCaseNestedInput = {
-    create?: XOR<KycWebhookEventCreateWithoutKycCaseInput, KycWebhookEventUncheckedCreateWithoutKycCaseInput> | KycWebhookEventCreateWithoutKycCaseInput[] | KycWebhookEventUncheckedCreateWithoutKycCaseInput[]
-    connectOrCreate?: KycWebhookEventCreateOrConnectWithoutKycCaseInput | KycWebhookEventCreateOrConnectWithoutKycCaseInput[]
-    upsert?: KycWebhookEventUpsertWithWhereUniqueWithoutKycCaseInput | KycWebhookEventUpsertWithWhereUniqueWithoutKycCaseInput[]
-    createMany?: KycWebhookEventCreateManyKycCaseInputEnvelope
-    set?: KycWebhookEventWhereUniqueInput | KycWebhookEventWhereUniqueInput[]
-    disconnect?: KycWebhookEventWhereUniqueInput | KycWebhookEventWhereUniqueInput[]
-    delete?: KycWebhookEventWhereUniqueInput | KycWebhookEventWhereUniqueInput[]
-    connect?: KycWebhookEventWhereUniqueInput | KycWebhookEventWhereUniqueInput[]
-    update?: KycWebhookEventUpdateWithWhereUniqueWithoutKycCaseInput | KycWebhookEventUpdateWithWhereUniqueWithoutKycCaseInput[]
-    updateMany?: KycWebhookEventUpdateManyWithWhereWithoutKycCaseInput | KycWebhookEventUpdateManyWithWhereWithoutKycCaseInput[]
-    deleteMany?: KycWebhookEventScalarWhereInput | KycWebhookEventScalarWhereInput[]
-  }
-
-  export type KycWebhookEventUncheckedUpdateManyWithoutKycCaseNestedInput = {
-    create?: XOR<KycWebhookEventCreateWithoutKycCaseInput, KycWebhookEventUncheckedCreateWithoutKycCaseInput> | KycWebhookEventCreateWithoutKycCaseInput[] | KycWebhookEventUncheckedCreateWithoutKycCaseInput[]
-    connectOrCreate?: KycWebhookEventCreateOrConnectWithoutKycCaseInput | KycWebhookEventCreateOrConnectWithoutKycCaseInput[]
-    upsert?: KycWebhookEventUpsertWithWhereUniqueWithoutKycCaseInput | KycWebhookEventUpsertWithWhereUniqueWithoutKycCaseInput[]
-    createMany?: KycWebhookEventCreateManyKycCaseInputEnvelope
-    set?: KycWebhookEventWhereUniqueInput | KycWebhookEventWhereUniqueInput[]
-    disconnect?: KycWebhookEventWhereUniqueInput | KycWebhookEventWhereUniqueInput[]
-    delete?: KycWebhookEventWhereUniqueInput | KycWebhookEventWhereUniqueInput[]
-    connect?: KycWebhookEventWhereUniqueInput | KycWebhookEventWhereUniqueInput[]
-    update?: KycWebhookEventUpdateWithWhereUniqueWithoutKycCaseInput | KycWebhookEventUpdateWithWhereUniqueWithoutKycCaseInput[]
-    updateMany?: KycWebhookEventUpdateManyWithWhereWithoutKycCaseInput | KycWebhookEventUpdateManyWithWhereWithoutKycCaseInput[]
-    deleteMany?: KycWebhookEventScalarWhereInput | KycWebhookEventScalarWhereInput[]
-  }
-
-  export type KycCaseCreateNestedOneWithoutWebhookEventsInput = {
-    create?: XOR<KycCaseCreateWithoutWebhookEventsInput, KycCaseUncheckedCreateWithoutWebhookEventsInput>
-    connectOrCreate?: KycCaseCreateOrConnectWithoutWebhookEventsInput
-    connect?: KycCaseWhereUniqueInput
-  }
-
-  export type KycCaseUpdateOneWithoutWebhookEventsNestedInput = {
-    create?: XOR<KycCaseCreateWithoutWebhookEventsInput, KycCaseUncheckedCreateWithoutWebhookEventsInput>
-    connectOrCreate?: KycCaseCreateOrConnectWithoutWebhookEventsInput
-    upsert?: KycCaseUpsertWithoutWebhookEventsInput
-    disconnect?: KycCaseWhereInput | boolean
-    delete?: KycCaseWhereInput | boolean
-    connect?: KycCaseWhereUniqueInput
-    update?: XOR<XOR<KycCaseUpdateToOneWithWhereWithoutWebhookEventsInput, KycCaseUpdateWithoutWebhookEventsInput>, KycCaseUncheckedUpdateWithoutWebhookEventsInput>
   }
 
   export type OrganizationCreateNestedOneWithoutBillingProfileInput = {
@@ -42378,6 +43581,33 @@ export namespace Prisma {
     not?: NestedEnumCollectionRailFilter<$PrismaModel> | $Enums.CollectionRail
   }
 
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
   export type NestedEnumCollectionRailWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.CollectionRail | EnumCollectionRailFieldRefInput<$PrismaModel>
     in?: $Enums.CollectionRail[] | ListEnumCollectionRailFieldRefInput<$PrismaModel>
@@ -42453,33 +43683,6 @@ export namespace Prisma {
     _max?: NestedEnumCollectionRailNullableFilter<$PrismaModel>
   }
 
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
-  }
-
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
-  }
-
   export type NestedEnumSubscriptionIntervalNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.SubscriptionInterval | EnumSubscriptionIntervalFieldRefInput<$PrismaModel> | null
     in?: $Enums.SubscriptionInterval[] | ListEnumSubscriptionIntervalFieldRefInput<$PrismaModel> | null
@@ -42515,57 +43718,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumEmploymentTypeFilter<$PrismaModel>
     _max?: NestedEnumEmploymentTypeFilter<$PrismaModel>
-  }
-
-  export type NestedEnumKycSubjectTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.KycSubjectType | EnumKycSubjectTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.KycSubjectType[] | ListEnumKycSubjectTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.KycSubjectType[] | ListEnumKycSubjectTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumKycSubjectTypeFilter<$PrismaModel> | $Enums.KycSubjectType
-  }
-
-  export type NestedEnumKycVerificationTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.KycVerificationType | EnumKycVerificationTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.KycVerificationType[] | ListEnumKycVerificationTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.KycVerificationType[] | ListEnumKycVerificationTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumKycVerificationTypeFilter<$PrismaModel> | $Enums.KycVerificationType
-  }
-
-  export type NestedEnumKycCaseStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.KycCaseStatus | EnumKycCaseStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.KycCaseStatus[] | ListEnumKycCaseStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.KycCaseStatus[] | ListEnumKycCaseStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumKycCaseStatusFilter<$PrismaModel> | $Enums.KycCaseStatus
-  }
-
-  export type NestedEnumKycSubjectTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.KycSubjectType | EnumKycSubjectTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.KycSubjectType[] | ListEnumKycSubjectTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.KycSubjectType[] | ListEnumKycSubjectTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumKycSubjectTypeWithAggregatesFilter<$PrismaModel> | $Enums.KycSubjectType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumKycSubjectTypeFilter<$PrismaModel>
-    _max?: NestedEnumKycSubjectTypeFilter<$PrismaModel>
-  }
-
-  export type NestedEnumKycVerificationTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.KycVerificationType | EnumKycVerificationTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.KycVerificationType[] | ListEnumKycVerificationTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.KycVerificationType[] | ListEnumKycVerificationTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumKycVerificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.KycVerificationType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumKycVerificationTypeFilter<$PrismaModel>
-    _max?: NestedEnumKycVerificationTypeFilter<$PrismaModel>
-  }
-
-  export type NestedEnumKycCaseStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.KycCaseStatus | EnumKycCaseStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.KycCaseStatus[] | ListEnumKycCaseStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.KycCaseStatus[] | ListEnumKycCaseStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumKycCaseStatusWithAggregatesFilter<$PrismaModel> | $Enums.KycCaseStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumKycCaseStatusFilter<$PrismaModel>
-    _max?: NestedEnumKycCaseStatusFilter<$PrismaModel>
   }
 
   export type NestedEnumOrganizationReadinessStatusFilter<$PrismaModel = never> = {
@@ -42722,7 +43874,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipCreateNestedManyWithoutOrganizationInput
     bills?: BillCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutCustomersInput = {
@@ -42744,7 +43895,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
     bills?: BillUncheckedCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventUncheckedCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutCustomersInput = {
@@ -42945,62 +44095,6 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type KycCaseCreateWithoutCustomerInput = {
-    id?: string
-    subjectType: $Enums.KycSubjectType
-    verificationType: $Enums.KycVerificationType
-    provider?: string
-    status?: $Enums.KycCaseStatus
-    decisionStatus?: $Enums.KycDecisionStatus
-    providerEntityId?: string | null
-    providerWorkflowRuntimeId?: string | null
-    correlationId?: string | null
-    collectionFlowUrl?: string | null
-    riskScore?: number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: Date | string | null
-    completedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    organization?: OrganizationCreateNestedOneWithoutKycCasesInput
-    webhookEvents?: KycWebhookEventCreateNestedManyWithoutKycCaseInput
-  }
-
-  export type KycCaseUncheckedCreateWithoutCustomerInput = {
-    id?: string
-    subjectType: $Enums.KycSubjectType
-    verificationType: $Enums.KycVerificationType
-    provider?: string
-    organizationId?: string | null
-    status?: $Enums.KycCaseStatus
-    decisionStatus?: $Enums.KycDecisionStatus
-    providerEntityId?: string | null
-    providerWorkflowRuntimeId?: string | null
-    correlationId?: string | null
-    collectionFlowUrl?: string | null
-    riskScore?: number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: Date | string | null
-    completedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    webhookEvents?: KycWebhookEventUncheckedCreateNestedManyWithoutKycCaseInput
-  }
-
-  export type KycCaseCreateOrConnectWithoutCustomerInput = {
-    where: KycCaseWhereUniqueInput
-    create: XOR<KycCaseCreateWithoutCustomerInput, KycCaseUncheckedCreateWithoutCustomerInput>
-  }
-
-  export type KycCaseCreateManyCustomerInputEnvelope = {
-    data: KycCaseCreateManyCustomerInput | KycCaseCreateManyCustomerInput[]
-    skipDuplicates?: boolean
-  }
-
   export type OrganizationUpsertWithoutCustomersInput = {
     update: XOR<OrganizationUpdateWithoutCustomersInput, OrganizationUncheckedUpdateWithoutCustomersInput>
     create: XOR<OrganizationCreateWithoutCustomersInput, OrganizationUncheckedCreateWithoutCustomersInput>
@@ -43031,7 +44125,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
     bills?: BillUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutCustomersInput = {
@@ -43053,7 +44146,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
     bills?: BillUncheckedUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUncheckedUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type CustomerKycProfileUpsertWithoutCustomerInput = {
@@ -43250,48 +44342,6 @@ export namespace Prisma {
     meta?: JsonNullableFilter<"Bill">
     createdAt?: DateTimeFilter<"Bill"> | Date | string
     updatedAt?: DateTimeFilter<"Bill"> | Date | string
-  }
-
-  export type KycCaseUpsertWithWhereUniqueWithoutCustomerInput = {
-    where: KycCaseWhereUniqueInput
-    update: XOR<KycCaseUpdateWithoutCustomerInput, KycCaseUncheckedUpdateWithoutCustomerInput>
-    create: XOR<KycCaseCreateWithoutCustomerInput, KycCaseUncheckedCreateWithoutCustomerInput>
-  }
-
-  export type KycCaseUpdateWithWhereUniqueWithoutCustomerInput = {
-    where: KycCaseWhereUniqueInput
-    data: XOR<KycCaseUpdateWithoutCustomerInput, KycCaseUncheckedUpdateWithoutCustomerInput>
-  }
-
-  export type KycCaseUpdateManyWithWhereWithoutCustomerInput = {
-    where: KycCaseScalarWhereInput
-    data: XOR<KycCaseUpdateManyMutationInput, KycCaseUncheckedUpdateManyWithoutCustomerInput>
-  }
-
-  export type KycCaseScalarWhereInput = {
-    AND?: KycCaseScalarWhereInput | KycCaseScalarWhereInput[]
-    OR?: KycCaseScalarWhereInput[]
-    NOT?: KycCaseScalarWhereInput | KycCaseScalarWhereInput[]
-    id?: StringFilter<"KycCase"> | string
-    subjectType?: EnumKycSubjectTypeFilter<"KycCase"> | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFilter<"KycCase"> | $Enums.KycVerificationType
-    provider?: StringFilter<"KycCase"> | string
-    customerId?: StringNullableFilter<"KycCase"> | string | null
-    organizationId?: StringNullableFilter<"KycCase"> | string | null
-    status?: EnumKycCaseStatusFilter<"KycCase"> | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFilter<"KycCase"> | $Enums.KycDecisionStatus
-    providerEntityId?: StringNullableFilter<"KycCase"> | string | null
-    providerWorkflowRuntimeId?: StringNullableFilter<"KycCase"> | string | null
-    correlationId?: StringNullableFilter<"KycCase"> | string | null
-    collectionFlowUrl?: StringNullableFilter<"KycCase"> | string | null
-    riskScore?: FloatNullableFilter<"KycCase"> | number | null
-    riskLabels?: JsonNullableFilter<"KycCase">
-    decisionPayload?: JsonNullableFilter<"KycCase">
-    metadata?: JsonNullableFilter<"KycCase">
-    lastWebhookAt?: DateTimeNullableFilter<"KycCase"> | Date | string | null
-    completedAt?: DateTimeNullableFilter<"KycCase"> | Date | string | null
-    createdAt?: DateTimeFilter<"KycCase"> | Date | string
-    updatedAt?: DateTimeFilter<"KycCase"> | Date | string
   }
 
   export type BillerCreateWithoutOrganizationInput = {
@@ -43546,7 +44596,6 @@ export namespace Prisma {
     employer?: CustomerEmployerCreateNestedOneWithoutCustomerInput
     bankAccounts?: CustomerBankAccountCreateNestedManyWithoutCustomerInput
     bills?: BillCreateNestedManyWithoutCustomerInput
-    kycCases?: KycCaseCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutOrganizationInput = {
@@ -43570,7 +44619,6 @@ export namespace Prisma {
     employer?: CustomerEmployerUncheckedCreateNestedOneWithoutCustomerInput
     bankAccounts?: CustomerBankAccountUncheckedCreateNestedManyWithoutCustomerInput
     bills?: BillUncheckedCreateNestedManyWithoutCustomerInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutOrganizationInput = {
@@ -43710,62 +44758,6 @@ export namespace Prisma {
 
   export type OrganizationUsageEventCreateManyOrganizationInputEnvelope = {
     data: OrganizationUsageEventCreateManyOrganizationInput | OrganizationUsageEventCreateManyOrganizationInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type KycCaseCreateWithoutOrganizationInput = {
-    id?: string
-    subjectType: $Enums.KycSubjectType
-    verificationType: $Enums.KycVerificationType
-    provider?: string
-    status?: $Enums.KycCaseStatus
-    decisionStatus?: $Enums.KycDecisionStatus
-    providerEntityId?: string | null
-    providerWorkflowRuntimeId?: string | null
-    correlationId?: string | null
-    collectionFlowUrl?: string | null
-    riskScore?: number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: Date | string | null
-    completedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    customer?: CustomerCreateNestedOneWithoutKycCasesInput
-    webhookEvents?: KycWebhookEventCreateNestedManyWithoutKycCaseInput
-  }
-
-  export type KycCaseUncheckedCreateWithoutOrganizationInput = {
-    id?: string
-    subjectType: $Enums.KycSubjectType
-    verificationType: $Enums.KycVerificationType
-    provider?: string
-    customerId?: string | null
-    status?: $Enums.KycCaseStatus
-    decisionStatus?: $Enums.KycDecisionStatus
-    providerEntityId?: string | null
-    providerWorkflowRuntimeId?: string | null
-    correlationId?: string | null
-    collectionFlowUrl?: string | null
-    riskScore?: number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: Date | string | null
-    completedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    webhookEvents?: KycWebhookEventUncheckedCreateNestedManyWithoutKycCaseInput
-  }
-
-  export type KycCaseCreateOrConnectWithoutOrganizationInput = {
-    where: KycCaseWhereUniqueInput
-    create: XOR<KycCaseCreateWithoutOrganizationInput, KycCaseUncheckedCreateWithoutOrganizationInput>
-  }
-
-  export type KycCaseCreateManyOrganizationInputEnvelope = {
-    data: KycCaseCreateManyOrganizationInput | KycCaseCreateManyOrganizationInput[]
     skipDuplicates?: boolean
   }
 
@@ -44129,22 +45121,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"OrganizationUsageEvent"> | Date | string
   }
 
-  export type KycCaseUpsertWithWhereUniqueWithoutOrganizationInput = {
-    where: KycCaseWhereUniqueInput
-    update: XOR<KycCaseUpdateWithoutOrganizationInput, KycCaseUncheckedUpdateWithoutOrganizationInput>
-    create: XOR<KycCaseCreateWithoutOrganizationInput, KycCaseUncheckedCreateWithoutOrganizationInput>
-  }
-
-  export type KycCaseUpdateWithWhereUniqueWithoutOrganizationInput = {
-    where: KycCaseWhereUniqueInput
-    data: XOR<KycCaseUpdateWithoutOrganizationInput, KycCaseUncheckedUpdateWithoutOrganizationInput>
-  }
-
-  export type KycCaseUpdateManyWithWhereWithoutOrganizationInput = {
-    where: KycCaseScalarWhereInput
-    data: XOR<KycCaseUpdateManyMutationInput, KycCaseUncheckedUpdateManyWithoutOrganizationInput>
-  }
-
   export type OrganizationCreateWithoutBillersInput = {
     id?: string
     type: $Enums.OrganizationType
@@ -44164,7 +45140,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipCreateNestedManyWithoutOrganizationInput
     bills?: BillCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutBillersInput = {
@@ -44186,7 +45161,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
     bills?: BillUncheckedCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventUncheckedCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutBillersInput = {
@@ -44323,6 +45297,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigCreateWithoutBillerInput = {
+    eventVersion?: number
     id?: string
     rail: $Enums.CollectionRail
     isActive?: boolean
@@ -44332,6 +45307,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigUncheckedCreateWithoutBillerInput = {
+    eventVersion?: number
     id?: string
     rail: $Enums.CollectionRail
     isActive?: boolean
@@ -44380,7 +45356,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
     bills?: BillUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutBillersInput = {
@@ -44402,7 +45377,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
     bills?: BillUncheckedUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUncheckedUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type BillUpsertWithWhereUniqueWithoutBillerInput = {
@@ -44486,6 +45460,7 @@ export namespace Prisma {
     AND?: BillerCollectionRailConfigScalarWhereInput | BillerCollectionRailConfigScalarWhereInput[]
     OR?: BillerCollectionRailConfigScalarWhereInput[]
     NOT?: BillerCollectionRailConfigScalarWhereInput | BillerCollectionRailConfigScalarWhereInput[]
+    eventVersion?: IntFilter<"BillerCollectionRailConfig"> | number
     id?: StringFilter<"BillerCollectionRailConfig"> | string
     billerId?: StringFilter<"BillerCollectionRailConfig"> | string
     rail?: EnumCollectionRailFilter<"BillerCollectionRailConfig"> | $Enums.CollectionRail
@@ -44690,7 +45665,6 @@ export namespace Prisma {
     customers?: CustomerCreateNestedManyWithoutOrganizationInput
     memberships?: OrganizationMembershipCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutBillsInput = {
@@ -44712,7 +45686,6 @@ export namespace Prisma {
     customers?: CustomerUncheckedCreateNestedManyWithoutOrganizationInput
     memberships?: OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventUncheckedCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutBillsInput = {
@@ -44782,7 +45755,6 @@ export namespace Prisma {
     address?: CustomerAddressCreateNestedOneWithoutCustomerInput
     employer?: CustomerEmployerCreateNestedOneWithoutCustomerInput
     bankAccounts?: CustomerBankAccountCreateNestedManyWithoutCustomerInput
-    kycCases?: KycCaseCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutBillsInput = {
@@ -44806,7 +45778,6 @@ export namespace Prisma {
     address?: CustomerAddressUncheckedCreateNestedOneWithoutCustomerInput
     employer?: CustomerEmployerUncheckedCreateNestedOneWithoutCustomerInput
     bankAccounts?: CustomerBankAccountUncheckedCreateNestedManyWithoutCustomerInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutBillsInput = {
@@ -44884,7 +45855,6 @@ export namespace Prisma {
     customers?: CustomerUpdateManyWithoutOrganizationNestedInput
     memberships?: OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutBillsInput = {
@@ -44906,7 +45876,6 @@ export namespace Prisma {
     customers?: CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
     memberships?: OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUncheckedUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type BillerUpsertWithoutBillsInput = {
@@ -44988,7 +45957,6 @@ export namespace Prisma {
     address?: CustomerAddressUpdateOneWithoutCustomerNestedInput
     employer?: CustomerEmployerUpdateOneWithoutCustomerNestedInput
     bankAccounts?: CustomerBankAccountUpdateManyWithoutCustomerNestedInput
-    kycCases?: KycCaseUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutBillsInput = {
@@ -45012,7 +45980,6 @@ export namespace Prisma {
     address?: CustomerAddressUncheckedUpdateOneWithoutCustomerNestedInput
     employer?: CustomerEmployerUncheckedUpdateOneWithoutCustomerNestedInput
     bankAccounts?: CustomerBankAccountUncheckedUpdateManyWithoutCustomerNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type PaymentProjectionUpsertWithWhereUniqueWithoutBillInput = {
@@ -45171,7 +46138,6 @@ export namespace Prisma {
     employer?: CustomerEmployerCreateNestedOneWithoutCustomerInput
     bankAccounts?: CustomerBankAccountCreateNestedManyWithoutCustomerInput
     bills?: BillCreateNestedManyWithoutCustomerInput
-    kycCases?: KycCaseCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutKycProfileInput = {
@@ -45195,7 +46161,6 @@ export namespace Prisma {
     employer?: CustomerEmployerUncheckedCreateNestedOneWithoutCustomerInput
     bankAccounts?: CustomerBankAccountUncheckedCreateNestedManyWithoutCustomerInput
     bills?: BillUncheckedCreateNestedManyWithoutCustomerInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutKycProfileInput = {
@@ -45235,7 +46200,6 @@ export namespace Prisma {
     employer?: CustomerEmployerUpdateOneWithoutCustomerNestedInput
     bankAccounts?: CustomerBankAccountUpdateManyWithoutCustomerNestedInput
     bills?: BillUpdateManyWithoutCustomerNestedInput
-    kycCases?: KycCaseUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutKycProfileInput = {
@@ -45259,7 +46223,6 @@ export namespace Prisma {
     employer?: CustomerEmployerUncheckedUpdateOneWithoutCustomerNestedInput
     bankAccounts?: CustomerBankAccountUncheckedUpdateManyWithoutCustomerNestedInput
     bills?: BillUncheckedUpdateManyWithoutCustomerNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerCreateWithoutAddressInput = {
@@ -45283,7 +46246,6 @@ export namespace Prisma {
     employer?: CustomerEmployerCreateNestedOneWithoutCustomerInput
     bankAccounts?: CustomerBankAccountCreateNestedManyWithoutCustomerInput
     bills?: BillCreateNestedManyWithoutCustomerInput
-    kycCases?: KycCaseCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutAddressInput = {
@@ -45307,7 +46269,6 @@ export namespace Prisma {
     employer?: CustomerEmployerUncheckedCreateNestedOneWithoutCustomerInput
     bankAccounts?: CustomerBankAccountUncheckedCreateNestedManyWithoutCustomerInput
     bills?: BillUncheckedCreateNestedManyWithoutCustomerInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutAddressInput = {
@@ -45347,7 +46308,6 @@ export namespace Prisma {
     employer?: CustomerEmployerUpdateOneWithoutCustomerNestedInput
     bankAccounts?: CustomerBankAccountUpdateManyWithoutCustomerNestedInput
     bills?: BillUpdateManyWithoutCustomerNestedInput
-    kycCases?: KycCaseUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutAddressInput = {
@@ -45371,7 +46331,6 @@ export namespace Prisma {
     employer?: CustomerEmployerUncheckedUpdateOneWithoutCustomerNestedInput
     bankAccounts?: CustomerBankAccountUncheckedUpdateManyWithoutCustomerNestedInput
     bills?: BillUncheckedUpdateManyWithoutCustomerNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerCreateWithoutEmployerInput = {
@@ -45395,7 +46354,6 @@ export namespace Prisma {
     address?: CustomerAddressCreateNestedOneWithoutCustomerInput
     bankAccounts?: CustomerBankAccountCreateNestedManyWithoutCustomerInput
     bills?: BillCreateNestedManyWithoutCustomerInput
-    kycCases?: KycCaseCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutEmployerInput = {
@@ -45419,7 +46377,6 @@ export namespace Prisma {
     address?: CustomerAddressUncheckedCreateNestedOneWithoutCustomerInput
     bankAccounts?: CustomerBankAccountUncheckedCreateNestedManyWithoutCustomerInput
     bills?: BillUncheckedCreateNestedManyWithoutCustomerInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutEmployerInput = {
@@ -45459,7 +46416,6 @@ export namespace Prisma {
     address?: CustomerAddressUpdateOneWithoutCustomerNestedInput
     bankAccounts?: CustomerBankAccountUpdateManyWithoutCustomerNestedInput
     bills?: BillUpdateManyWithoutCustomerNestedInput
-    kycCases?: KycCaseUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutEmployerInput = {
@@ -45483,7 +46439,6 @@ export namespace Prisma {
     address?: CustomerAddressUncheckedUpdateOneWithoutCustomerNestedInput
     bankAccounts?: CustomerBankAccountUncheckedUpdateManyWithoutCustomerNestedInput
     bills?: BillUncheckedUpdateManyWithoutCustomerNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerCreateWithoutBankAccountsInput = {
@@ -45507,7 +46462,6 @@ export namespace Prisma {
     address?: CustomerAddressCreateNestedOneWithoutCustomerInput
     employer?: CustomerEmployerCreateNestedOneWithoutCustomerInput
     bills?: BillCreateNestedManyWithoutCustomerInput
-    kycCases?: KycCaseCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutBankAccountsInput = {
@@ -45531,7 +46485,6 @@ export namespace Prisma {
     address?: CustomerAddressUncheckedCreateNestedOneWithoutCustomerInput
     employer?: CustomerEmployerUncheckedCreateNestedOneWithoutCustomerInput
     bills?: BillUncheckedCreateNestedManyWithoutCustomerInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutBankAccountsInput = {
@@ -45571,7 +46524,6 @@ export namespace Prisma {
     address?: CustomerAddressUpdateOneWithoutCustomerNestedInput
     employer?: CustomerEmployerUpdateOneWithoutCustomerNestedInput
     bills?: BillUpdateManyWithoutCustomerNestedInput
-    kycCases?: KycCaseUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutBankAccountsInput = {
@@ -45595,397 +46547,6 @@ export namespace Prisma {
     address?: CustomerAddressUncheckedUpdateOneWithoutCustomerNestedInput
     employer?: CustomerEmployerUncheckedUpdateOneWithoutCustomerNestedInput
     bills?: BillUncheckedUpdateManyWithoutCustomerNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutCustomerNestedInput
-  }
-
-  export type CustomerCreateWithoutKycCasesInput = {
-    id?: string
-    email: string
-    name?: string | null
-    phoneNumber?: string | null
-    alternativePhoneNumber?: string | null
-    externalRef?: string | null
-    identityStatus?: $Enums.CustomerIdentityStatus
-    identityDecision?: $Enums.KycDecisionStatus
-    latestKycCaseId?: string | null
-    identityRiskScore?: number | null
-    identityRiskLabels?: NullableJsonNullValueInput | InputJsonValue
-    identityVerifiedAt?: Date | string | null
-    identityLastChangedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    organization?: OrganizationCreateNestedOneWithoutCustomersInput
-    kycProfile?: CustomerKycProfileCreateNestedOneWithoutCustomerInput
-    address?: CustomerAddressCreateNestedOneWithoutCustomerInput
-    employer?: CustomerEmployerCreateNestedOneWithoutCustomerInput
-    bankAccounts?: CustomerBankAccountCreateNestedManyWithoutCustomerInput
-    bills?: BillCreateNestedManyWithoutCustomerInput
-  }
-
-  export type CustomerUncheckedCreateWithoutKycCasesInput = {
-    id?: string
-    email: string
-    name?: string | null
-    phoneNumber?: string | null
-    alternativePhoneNumber?: string | null
-    externalRef?: string | null
-    identityStatus?: $Enums.CustomerIdentityStatus
-    identityDecision?: $Enums.KycDecisionStatus
-    latestKycCaseId?: string | null
-    identityRiskScore?: number | null
-    identityRiskLabels?: NullableJsonNullValueInput | InputJsonValue
-    identityVerifiedAt?: Date | string | null
-    identityLastChangedAt?: Date | string | null
-    organizationId?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    kycProfile?: CustomerKycProfileUncheckedCreateNestedOneWithoutCustomerInput
-    address?: CustomerAddressUncheckedCreateNestedOneWithoutCustomerInput
-    employer?: CustomerEmployerUncheckedCreateNestedOneWithoutCustomerInput
-    bankAccounts?: CustomerBankAccountUncheckedCreateNestedManyWithoutCustomerInput
-    bills?: BillUncheckedCreateNestedManyWithoutCustomerInput
-  }
-
-  export type CustomerCreateOrConnectWithoutKycCasesInput = {
-    where: CustomerWhereUniqueInput
-    create: XOR<CustomerCreateWithoutKycCasesInput, CustomerUncheckedCreateWithoutKycCasesInput>
-  }
-
-  export type OrganizationCreateWithoutKycCasesInput = {
-    id?: string
-    type: $Enums.OrganizationType
-    name: string
-    code: string
-    logoUrl?: string | null
-    externalRef?: string | null
-    contactEmail?: string | null
-    isActive?: boolean
-    meta?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    billers?: BillerCreateNestedManyWithoutOrganizationInput
-    billingProfile?: OrganizationBillingProfileCreateNestedOneWithoutOrganizationInput
-    complianceProfile?: OrganizationComplianceProfileCreateNestedOneWithoutOrganizationInput
-    pricingProfile?: OrganizationPricingProfileCreateNestedOneWithoutOrganizationInput
-    customers?: CustomerCreateNestedManyWithoutOrganizationInput
-    memberships?: OrganizationMembershipCreateNestedManyWithoutOrganizationInput
-    bills?: BillCreateNestedManyWithoutOrganizationInput
-    usageEvents?: OrganizationUsageEventCreateNestedManyWithoutOrganizationInput
-  }
-
-  export type OrganizationUncheckedCreateWithoutKycCasesInput = {
-    id?: string
-    type: $Enums.OrganizationType
-    name: string
-    code: string
-    logoUrl?: string | null
-    externalRef?: string | null
-    contactEmail?: string | null
-    isActive?: boolean
-    meta?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    billers?: BillerUncheckedCreateNestedManyWithoutOrganizationInput
-    billingProfile?: OrganizationBillingProfileUncheckedCreateNestedOneWithoutOrganizationInput
-    complianceProfile?: OrganizationComplianceProfileUncheckedCreateNestedOneWithoutOrganizationInput
-    pricingProfile?: OrganizationPricingProfileUncheckedCreateNestedOneWithoutOrganizationInput
-    customers?: CustomerUncheckedCreateNestedManyWithoutOrganizationInput
-    memberships?: OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
-    bills?: BillUncheckedCreateNestedManyWithoutOrganizationInput
-    usageEvents?: OrganizationUsageEventUncheckedCreateNestedManyWithoutOrganizationInput
-  }
-
-  export type OrganizationCreateOrConnectWithoutKycCasesInput = {
-    where: OrganizationWhereUniqueInput
-    create: XOR<OrganizationCreateWithoutKycCasesInput, OrganizationUncheckedCreateWithoutKycCasesInput>
-  }
-
-  export type KycWebhookEventCreateWithoutKycCaseInput = {
-    id?: string
-    provider: string
-    eventName: string
-    providerEventId?: string | null
-    correlationId?: string | null
-    signature?: string | null
-    payload: JsonNullValueInput | InputJsonValue
-    receivedAt?: Date | string
-    processedAt?: Date | string | null
-  }
-
-  export type KycWebhookEventUncheckedCreateWithoutKycCaseInput = {
-    id?: string
-    provider: string
-    eventName: string
-    providerEventId?: string | null
-    correlationId?: string | null
-    signature?: string | null
-    payload: JsonNullValueInput | InputJsonValue
-    receivedAt?: Date | string
-    processedAt?: Date | string | null
-  }
-
-  export type KycWebhookEventCreateOrConnectWithoutKycCaseInput = {
-    where: KycWebhookEventWhereUniqueInput
-    create: XOR<KycWebhookEventCreateWithoutKycCaseInput, KycWebhookEventUncheckedCreateWithoutKycCaseInput>
-  }
-
-  export type KycWebhookEventCreateManyKycCaseInputEnvelope = {
-    data: KycWebhookEventCreateManyKycCaseInput | KycWebhookEventCreateManyKycCaseInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type CustomerUpsertWithoutKycCasesInput = {
-    update: XOR<CustomerUpdateWithoutKycCasesInput, CustomerUncheckedUpdateWithoutKycCasesInput>
-    create: XOR<CustomerCreateWithoutKycCasesInput, CustomerUncheckedCreateWithoutKycCasesInput>
-    where?: CustomerWhereInput
-  }
-
-  export type CustomerUpdateToOneWithWhereWithoutKycCasesInput = {
-    where?: CustomerWhereInput
-    data: XOR<CustomerUpdateWithoutKycCasesInput, CustomerUncheckedUpdateWithoutKycCasesInput>
-  }
-
-  export type CustomerUpdateWithoutKycCasesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    alternativePhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    externalRef?: NullableStringFieldUpdateOperationsInput | string | null
-    identityStatus?: EnumCustomerIdentityStatusFieldUpdateOperationsInput | $Enums.CustomerIdentityStatus
-    identityDecision?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
-    latestKycCaseId?: NullableStringFieldUpdateOperationsInput | string | null
-    identityRiskScore?: NullableFloatFieldUpdateOperationsInput | number | null
-    identityRiskLabels?: NullableJsonNullValueInput | InputJsonValue
-    identityVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    identityLastChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    organization?: OrganizationUpdateOneWithoutCustomersNestedInput
-    kycProfile?: CustomerKycProfileUpdateOneWithoutCustomerNestedInput
-    address?: CustomerAddressUpdateOneWithoutCustomerNestedInput
-    employer?: CustomerEmployerUpdateOneWithoutCustomerNestedInput
-    bankAccounts?: CustomerBankAccountUpdateManyWithoutCustomerNestedInput
-    bills?: BillUpdateManyWithoutCustomerNestedInput
-  }
-
-  export type CustomerUncheckedUpdateWithoutKycCasesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    alternativePhoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    externalRef?: NullableStringFieldUpdateOperationsInput | string | null
-    identityStatus?: EnumCustomerIdentityStatusFieldUpdateOperationsInput | $Enums.CustomerIdentityStatus
-    identityDecision?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
-    latestKycCaseId?: NullableStringFieldUpdateOperationsInput | string | null
-    identityRiskScore?: NullableFloatFieldUpdateOperationsInput | number | null
-    identityRiskLabels?: NullableJsonNullValueInput | InputJsonValue
-    identityVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    identityLastChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    kycProfile?: CustomerKycProfileUncheckedUpdateOneWithoutCustomerNestedInput
-    address?: CustomerAddressUncheckedUpdateOneWithoutCustomerNestedInput
-    employer?: CustomerEmployerUncheckedUpdateOneWithoutCustomerNestedInput
-    bankAccounts?: CustomerBankAccountUncheckedUpdateManyWithoutCustomerNestedInput
-    bills?: BillUncheckedUpdateManyWithoutCustomerNestedInput
-  }
-
-  export type OrganizationUpsertWithoutKycCasesInput = {
-    update: XOR<OrganizationUpdateWithoutKycCasesInput, OrganizationUncheckedUpdateWithoutKycCasesInput>
-    create: XOR<OrganizationCreateWithoutKycCasesInput, OrganizationUncheckedCreateWithoutKycCasesInput>
-    where?: OrganizationWhereInput
-  }
-
-  export type OrganizationUpdateToOneWithWhereWithoutKycCasesInput = {
-    where?: OrganizationWhereInput
-    data: XOR<OrganizationUpdateWithoutKycCasesInput, OrganizationUncheckedUpdateWithoutKycCasesInput>
-  }
-
-  export type OrganizationUpdateWithoutKycCasesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    type?: EnumOrganizationTypeFieldUpdateOperationsInput | $Enums.OrganizationType
-    name?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
-    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    externalRef?: NullableStringFieldUpdateOperationsInput | string | null
-    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    meta?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    billers?: BillerUpdateManyWithoutOrganizationNestedInput
-    billingProfile?: OrganizationBillingProfileUpdateOneWithoutOrganizationNestedInput
-    complianceProfile?: OrganizationComplianceProfileUpdateOneWithoutOrganizationNestedInput
-    pricingProfile?: OrganizationPricingProfileUpdateOneWithoutOrganizationNestedInput
-    customers?: CustomerUpdateManyWithoutOrganizationNestedInput
-    memberships?: OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
-    bills?: BillUpdateManyWithoutOrganizationNestedInput
-    usageEvents?: OrganizationUsageEventUpdateManyWithoutOrganizationNestedInput
-  }
-
-  export type OrganizationUncheckedUpdateWithoutKycCasesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    type?: EnumOrganizationTypeFieldUpdateOperationsInput | $Enums.OrganizationType
-    name?: StringFieldUpdateOperationsInput | string
-    code?: StringFieldUpdateOperationsInput | string
-    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    externalRef?: NullableStringFieldUpdateOperationsInput | string | null
-    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    meta?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    billers?: BillerUncheckedUpdateManyWithoutOrganizationNestedInput
-    billingProfile?: OrganizationBillingProfileUncheckedUpdateOneWithoutOrganizationNestedInput
-    complianceProfile?: OrganizationComplianceProfileUncheckedUpdateOneWithoutOrganizationNestedInput
-    pricingProfile?: OrganizationPricingProfileUncheckedUpdateOneWithoutOrganizationNestedInput
-    customers?: CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
-    memberships?: OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-    bills?: BillUncheckedUpdateManyWithoutOrganizationNestedInput
-    usageEvents?: OrganizationUsageEventUncheckedUpdateManyWithoutOrganizationNestedInput
-  }
-
-  export type KycWebhookEventUpsertWithWhereUniqueWithoutKycCaseInput = {
-    where: KycWebhookEventWhereUniqueInput
-    update: XOR<KycWebhookEventUpdateWithoutKycCaseInput, KycWebhookEventUncheckedUpdateWithoutKycCaseInput>
-    create: XOR<KycWebhookEventCreateWithoutKycCaseInput, KycWebhookEventUncheckedCreateWithoutKycCaseInput>
-  }
-
-  export type KycWebhookEventUpdateWithWhereUniqueWithoutKycCaseInput = {
-    where: KycWebhookEventWhereUniqueInput
-    data: XOR<KycWebhookEventUpdateWithoutKycCaseInput, KycWebhookEventUncheckedUpdateWithoutKycCaseInput>
-  }
-
-  export type KycWebhookEventUpdateManyWithWhereWithoutKycCaseInput = {
-    where: KycWebhookEventScalarWhereInput
-    data: XOR<KycWebhookEventUpdateManyMutationInput, KycWebhookEventUncheckedUpdateManyWithoutKycCaseInput>
-  }
-
-  export type KycWebhookEventScalarWhereInput = {
-    AND?: KycWebhookEventScalarWhereInput | KycWebhookEventScalarWhereInput[]
-    OR?: KycWebhookEventScalarWhereInput[]
-    NOT?: KycWebhookEventScalarWhereInput | KycWebhookEventScalarWhereInput[]
-    id?: StringFilter<"KycWebhookEvent"> | string
-    kycCaseId?: StringNullableFilter<"KycWebhookEvent"> | string | null
-    provider?: StringFilter<"KycWebhookEvent"> | string
-    eventName?: StringFilter<"KycWebhookEvent"> | string
-    providerEventId?: StringNullableFilter<"KycWebhookEvent"> | string | null
-    correlationId?: StringNullableFilter<"KycWebhookEvent"> | string | null
-    signature?: StringNullableFilter<"KycWebhookEvent"> | string | null
-    payload?: JsonFilter<"KycWebhookEvent">
-    receivedAt?: DateTimeFilter<"KycWebhookEvent"> | Date | string
-    processedAt?: DateTimeNullableFilter<"KycWebhookEvent"> | Date | string | null
-  }
-
-  export type KycCaseCreateWithoutWebhookEventsInput = {
-    id?: string
-    subjectType: $Enums.KycSubjectType
-    verificationType: $Enums.KycVerificationType
-    provider?: string
-    status?: $Enums.KycCaseStatus
-    decisionStatus?: $Enums.KycDecisionStatus
-    providerEntityId?: string | null
-    providerWorkflowRuntimeId?: string | null
-    correlationId?: string | null
-    collectionFlowUrl?: string | null
-    riskScore?: number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: Date | string | null
-    completedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    customer?: CustomerCreateNestedOneWithoutKycCasesInput
-    organization?: OrganizationCreateNestedOneWithoutKycCasesInput
-  }
-
-  export type KycCaseUncheckedCreateWithoutWebhookEventsInput = {
-    id?: string
-    subjectType: $Enums.KycSubjectType
-    verificationType: $Enums.KycVerificationType
-    provider?: string
-    customerId?: string | null
-    organizationId?: string | null
-    status?: $Enums.KycCaseStatus
-    decisionStatus?: $Enums.KycDecisionStatus
-    providerEntityId?: string | null
-    providerWorkflowRuntimeId?: string | null
-    correlationId?: string | null
-    collectionFlowUrl?: string | null
-    riskScore?: number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: Date | string | null
-    completedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type KycCaseCreateOrConnectWithoutWebhookEventsInput = {
-    where: KycCaseWhereUniqueInput
-    create: XOR<KycCaseCreateWithoutWebhookEventsInput, KycCaseUncheckedCreateWithoutWebhookEventsInput>
-  }
-
-  export type KycCaseUpsertWithoutWebhookEventsInput = {
-    update: XOR<KycCaseUpdateWithoutWebhookEventsInput, KycCaseUncheckedUpdateWithoutWebhookEventsInput>
-    create: XOR<KycCaseCreateWithoutWebhookEventsInput, KycCaseUncheckedCreateWithoutWebhookEventsInput>
-    where?: KycCaseWhereInput
-  }
-
-  export type KycCaseUpdateToOneWithWhereWithoutWebhookEventsInput = {
-    where?: KycCaseWhereInput
-    data: XOR<KycCaseUpdateWithoutWebhookEventsInput, KycCaseUncheckedUpdateWithoutWebhookEventsInput>
-  }
-
-  export type KycCaseUpdateWithoutWebhookEventsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
-    provider?: StringFieldUpdateOperationsInput | string
-    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
-    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
-    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    customer?: CustomerUpdateOneWithoutKycCasesNestedInput
-    organization?: OrganizationUpdateOneWithoutKycCasesNestedInput
-  }
-
-  export type KycCaseUncheckedUpdateWithoutWebhookEventsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
-    provider?: StringFieldUpdateOperationsInput | string
-    customerId?: NullableStringFieldUpdateOperationsInput | string | null
-    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
-    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
-    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type OrganizationCreateWithoutBillingProfileInput = {
@@ -46007,7 +46568,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipCreateNestedManyWithoutOrganizationInput
     bills?: BillCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutBillingProfileInput = {
@@ -46029,7 +46589,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
     bills?: BillUncheckedCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventUncheckedCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutBillingProfileInput = {
@@ -46067,7 +46626,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
     bills?: BillUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutBillingProfileInput = {
@@ -46089,7 +46647,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
     bills?: BillUncheckedUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUncheckedUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationCreateWithoutComplianceProfileInput = {
@@ -46111,7 +46668,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipCreateNestedManyWithoutOrganizationInput
     bills?: BillCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutComplianceProfileInput = {
@@ -46133,7 +46689,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
     bills?: BillUncheckedCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventUncheckedCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutComplianceProfileInput = {
@@ -46367,7 +46922,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
     bills?: BillUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutComplianceProfileInput = {
@@ -46389,7 +46943,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
     bills?: BillUncheckedUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUncheckedUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type BeneficialOwnerUpsertWithWhereUniqueWithoutComplianceProfileInput = {
@@ -47604,7 +48157,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipCreateNestedManyWithoutOrganizationInput
     bills?: BillCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutPricingProfileInput = {
@@ -47626,7 +48178,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
     bills?: BillUncheckedCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventUncheckedCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutPricingProfileInput = {
@@ -47664,7 +48215,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
     bills?: BillUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutPricingProfileInput = {
@@ -47686,7 +48236,6 @@ export namespace Prisma {
     memberships?: OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
     bills?: BillUncheckedUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUncheckedUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationCreateWithoutUsageEventsInput = {
@@ -47708,7 +48257,6 @@ export namespace Prisma {
     customers?: CustomerCreateNestedManyWithoutOrganizationInput
     memberships?: OrganizationMembershipCreateNestedManyWithoutOrganizationInput
     bills?: BillCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutUsageEventsInput = {
@@ -47730,7 +48278,6 @@ export namespace Prisma {
     customers?: CustomerUncheckedCreateNestedManyWithoutOrganizationInput
     memberships?: OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
     bills?: BillUncheckedCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutUsageEventsInput = {
@@ -47809,7 +48356,6 @@ export namespace Prisma {
     customers?: CustomerUpdateManyWithoutOrganizationNestedInput
     memberships?: OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
     bills?: BillUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutUsageEventsInput = {
@@ -47831,7 +48377,6 @@ export namespace Prisma {
     customers?: CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
     memberships?: OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
     bills?: BillUncheckedUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type BillerUpsertWithoutUsageEventsInput = {
@@ -47946,7 +48491,6 @@ export namespace Prisma {
     customers?: CustomerCreateNestedManyWithoutOrganizationInput
     bills?: BillCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutMembershipsInput = {
@@ -47968,7 +48512,6 @@ export namespace Prisma {
     customers?: CustomerUncheckedCreateNestedManyWithoutOrganizationInput
     bills?: BillUncheckedCreateNestedManyWithoutOrganizationInput
     usageEvents?: OrganizationUsageEventUncheckedCreateNestedManyWithoutOrganizationInput
-    kycCases?: KycCaseUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutMembershipsInput = {
@@ -48031,7 +48574,6 @@ export namespace Prisma {
     customers?: CustomerUpdateManyWithoutOrganizationNestedInput
     bills?: BillUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
@@ -48053,7 +48595,6 @@ export namespace Prisma {
     customers?: CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
     bills?: BillUncheckedUpdateManyWithoutOrganizationNestedInput
     usageEvents?: OrganizationUsageEventUncheckedUpdateManyWithoutOrganizationNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type SystemUserUpsertWithoutMembershipsInput = {
@@ -48233,28 +48774,6 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type KycCaseCreateManyCustomerInput = {
-    id?: string
-    subjectType: $Enums.KycSubjectType
-    verificationType: $Enums.KycVerificationType
-    provider?: string
-    organizationId?: string | null
-    status?: $Enums.KycCaseStatus
-    decisionStatus?: $Enums.KycDecisionStatus
-    providerEntityId?: string | null
-    providerWorkflowRuntimeId?: string | null
-    correlationId?: string | null
-    collectionFlowUrl?: string | null
-    riskScore?: number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: Date | string | null
-    completedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
   export type CustomerBankAccountUpdateWithoutCustomerInput = {
     id?: StringFieldUpdateOperationsInput | string
     bankName?: StringFieldUpdateOperationsInput | string
@@ -48356,74 +48875,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type KycCaseUpdateWithoutCustomerInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
-    provider?: StringFieldUpdateOperationsInput | string
-    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
-    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
-    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    organization?: OrganizationUpdateOneWithoutKycCasesNestedInput
-    webhookEvents?: KycWebhookEventUpdateManyWithoutKycCaseNestedInput
-  }
-
-  export type KycCaseUncheckedUpdateWithoutCustomerInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
-    provider?: StringFieldUpdateOperationsInput | string
-    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
-    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
-    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    webhookEvents?: KycWebhookEventUncheckedUpdateManyWithoutKycCaseNestedInput
-  }
-
-  export type KycCaseUncheckedUpdateManyWithoutCustomerInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
-    provider?: StringFieldUpdateOperationsInput | string
-    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
-    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
-    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
   export type BillerCreateManyOrganizationInput = {
     id?: string
     name: string
@@ -48505,28 +48956,6 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type KycCaseCreateManyOrganizationInput = {
-    id?: string
-    subjectType: $Enums.KycSubjectType
-    verificationType: $Enums.KycVerificationType
-    provider?: string
-    customerId?: string | null
-    status?: $Enums.KycCaseStatus
-    decisionStatus?: $Enums.KycDecisionStatus
-    providerEntityId?: string | null
-    providerWorkflowRuntimeId?: string | null
-    correlationId?: string | null
-    collectionFlowUrl?: string | null
-    riskScore?: number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: Date | string | null
-    completedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
   export type BillerUpdateWithoutOrganizationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -48598,7 +49027,6 @@ export namespace Prisma {
     employer?: CustomerEmployerUpdateOneWithoutCustomerNestedInput
     bankAccounts?: CustomerBankAccountUpdateManyWithoutCustomerNestedInput
     bills?: BillUpdateManyWithoutCustomerNestedInput
-    kycCases?: KycCaseUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutOrganizationInput = {
@@ -48622,7 +49050,6 @@ export namespace Prisma {
     employer?: CustomerEmployerUncheckedUpdateOneWithoutCustomerNestedInput
     bankAccounts?: CustomerBankAccountUncheckedUpdateManyWithoutCustomerNestedInput
     bills?: BillUncheckedUpdateManyWithoutCustomerNestedInput
-    kycCases?: KycCaseUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateManyWithoutOrganizationInput = {
@@ -48792,74 +49219,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type KycCaseUpdateWithoutOrganizationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
-    provider?: StringFieldUpdateOperationsInput | string
-    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
-    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
-    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    customer?: CustomerUpdateOneWithoutKycCasesNestedInput
-    webhookEvents?: KycWebhookEventUpdateManyWithoutKycCaseNestedInput
-  }
-
-  export type KycCaseUncheckedUpdateWithoutOrganizationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
-    provider?: StringFieldUpdateOperationsInput | string
-    customerId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
-    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
-    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    webhookEvents?: KycWebhookEventUncheckedUpdateManyWithoutKycCaseNestedInput
-  }
-
-  export type KycCaseUncheckedUpdateManyWithoutOrganizationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    subjectType?: EnumKycSubjectTypeFieldUpdateOperationsInput | $Enums.KycSubjectType
-    verificationType?: EnumKycVerificationTypeFieldUpdateOperationsInput | $Enums.KycVerificationType
-    provider?: StringFieldUpdateOperationsInput | string
-    customerId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumKycCaseStatusFieldUpdateOperationsInput | $Enums.KycCaseStatus
-    decisionStatus?: EnumKycDecisionStatusFieldUpdateOperationsInput | $Enums.KycDecisionStatus
-    providerEntityId?: NullableStringFieldUpdateOperationsInput | string | null
-    providerWorkflowRuntimeId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    collectionFlowUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
-    riskLabels?: NullableJsonNullValueInput | InputJsonValue
-    decisionPayload?: NullableJsonNullValueInput | InputJsonValue
-    metadata?: NullableJsonNullValueInput | InputJsonValue
-    lastWebhookAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
   export type BillCreateManyBillerInput = {
     id?: string
     externalBillId: string
@@ -48909,6 +49268,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigCreateManyBillerInput = {
+    eventVersion?: number
     id?: string
     rail: $Enums.CollectionRail
     isActive?: boolean
@@ -49064,6 +49424,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigUpdateWithoutBillerInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
     id?: StringFieldUpdateOperationsInput | string
     rail?: EnumCollectionRailFieldUpdateOperationsInput | $Enums.CollectionRail
     isActive?: BoolFieldUpdateOperationsInput | boolean
@@ -49073,6 +49434,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigUncheckedUpdateWithoutBillerInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
     id?: StringFieldUpdateOperationsInput | string
     rail?: EnumCollectionRailFieldUpdateOperationsInput | $Enums.CollectionRail
     isActive?: BoolFieldUpdateOperationsInput | boolean
@@ -49082,6 +49444,7 @@ export namespace Prisma {
   }
 
   export type BillerCollectionRailConfigUncheckedUpdateManyWithoutBillerInput = {
+    eventVersion?: IntFieldUpdateOperationsInput | number
     id?: StringFieldUpdateOperationsInput | string
     rail?: EnumCollectionRailFieldUpdateOperationsInput | $Enums.CollectionRail
     isActive?: BoolFieldUpdateOperationsInput | boolean
@@ -49148,54 +49511,6 @@ export namespace Prisma {
     occurredAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type KycWebhookEventCreateManyKycCaseInput = {
-    id?: string
-    provider: string
-    eventName: string
-    providerEventId?: string | null
-    correlationId?: string | null
-    signature?: string | null
-    payload: JsonNullValueInput | InputJsonValue
-    receivedAt?: Date | string
-    processedAt?: Date | string | null
-  }
-
-  export type KycWebhookEventUpdateWithoutKycCaseInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: StringFieldUpdateOperationsInput | string
-    eventName?: StringFieldUpdateOperationsInput | string
-    providerEventId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    signature?: NullableStringFieldUpdateOperationsInput | string | null
-    payload?: JsonNullValueInput | InputJsonValue
-    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type KycWebhookEventUncheckedUpdateWithoutKycCaseInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: StringFieldUpdateOperationsInput | string
-    eventName?: StringFieldUpdateOperationsInput | string
-    providerEventId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    signature?: NullableStringFieldUpdateOperationsInput | string | null
-    payload?: JsonNullValueInput | InputJsonValue
-    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  }
-
-  export type KycWebhookEventUncheckedUpdateManyWithoutKycCaseInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: StringFieldUpdateOperationsInput | string
-    eventName?: StringFieldUpdateOperationsInput | string
-    providerEventId?: NullableStringFieldUpdateOperationsInput | string | null
-    correlationId?: NullableStringFieldUpdateOperationsInput | string | null
-    signature?: NullableStringFieldUpdateOperationsInput | string | null
-    payload?: JsonNullValueInput | InputJsonValue
-    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type BeneficialOwnerCreateManyComplianceProfileInput = {
@@ -49588,10 +49903,6 @@ export namespace Prisma {
      */
     export type BillCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = BillCountOutputTypeDefaultArgs<ExtArgs>
     /**
-     * @deprecated Use KycCaseCountOutputTypeDefaultArgs instead
-     */
-    export type KycCaseCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = KycCaseCountOutputTypeDefaultArgs<ExtArgs>
-    /**
      * @deprecated Use OrganizationComplianceProfileCountOutputTypeDefaultArgs instead
      */
     export type OrganizationComplianceProfileCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = OrganizationComplianceProfileCountOutputTypeDefaultArgs<ExtArgs>
@@ -49648,14 +49959,6 @@ export namespace Prisma {
      */
     export type CustomerBankAccountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CustomerBankAccountDefaultArgs<ExtArgs>
     /**
-     * @deprecated Use KycCaseDefaultArgs instead
-     */
-    export type KycCaseArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = KycCaseDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use KycWebhookEventDefaultArgs instead
-     */
-    export type KycWebhookEventArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = KycWebhookEventDefaultArgs<ExtArgs>
-    /**
      * @deprecated Use OrganizationBillingProfileDefaultArgs instead
      */
     export type OrganizationBillingProfileArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = OrganizationBillingProfileDefaultArgs<ExtArgs>
@@ -49707,6 +50010,22 @@ export namespace Prisma {
      * @deprecated Use PermissionGrantDefaultArgs instead
      */
     export type PermissionGrantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PermissionGrantDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use DomainEventOutboxDefaultArgs instead
+     */
+    export type DomainEventOutboxArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DomainEventOutboxDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use DomainEventReceiptDefaultArgs instead
+     */
+    export type DomainEventReceiptArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DomainEventReceiptDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use DomainEventCursorDefaultArgs instead
+     */
+    export type DomainEventCursorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DomainEventCursorDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use DomainEventFailureDefaultArgs instead
+     */
+    export type DomainEventFailureArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DomainEventFailureDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

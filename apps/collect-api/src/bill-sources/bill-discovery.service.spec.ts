@@ -26,14 +26,14 @@ describe('BillDiscoveryService', () => {
   it('throws NotFoundException when the biller does not exist', async () => {
     prisma.biller.findUnique.mockResolvedValue(null);
 
-    await expect(service.discoverBill('biller-1', {})).rejects.toBeInstanceOf(NotFoundException);
+    await expect(service.discoverBill({ userId: 'operator-1' }, 'biller-1', {})).rejects.toBeInstanceOf(NotFoundException);
   });
 
   describe('COLLECT_UPLOAD / SFTP_FILE billers (no synchronous fetch)', () => {
     it('returns discovered: false with no bill when no externalBillId is given', async () => {
       prisma.biller.findUnique.mockResolvedValue({ id: 'biller-1', activeSourceMethod: 'COLLECT_UPLOAD', organizationId: 'org-1' });
 
-      const result = await service.discoverBill('biller-1', {});
+      const result = await service.discoverBill({ userId: 'operator-1' }, 'biller-1', {});
 
       expect(result).toEqual({ discovered: false, bill: null });
       expect(prisma.bill.findUnique).not.toHaveBeenCalled();
@@ -45,7 +45,7 @@ describe('BillDiscoveryService', () => {
       prisma.biller.findUnique.mockResolvedValue({ id: 'biller-1', activeSourceMethod: 'SFTP_FILE', organizationId: 'org-1' });
       prisma.bill.findUnique.mockResolvedValue(existingBill);
 
-      const result = await service.discoverBill('biller-1', { externalBillId: 'BILL-1' });
+      const result = await service.discoverBill({ userId: 'operator-1' }, 'biller-1', { externalBillId: 'BILL-1' });
 
       expect(result).toEqual({ discovered: false, bill: existingBill });
       expect(registry.get).not.toHaveBeenCalled();
@@ -57,14 +57,14 @@ describe('BillDiscoveryService', () => {
       prisma.biller.findUnique.mockResolvedValue({ id: 'biller-1', activeSourceMethod: 'QUERY_API', organizationId: 'org-1' });
       prisma.billSourceConfig.findUnique.mockResolvedValue(null);
 
-      await expect(service.discoverBill('biller-1', {})).rejects.toBeInstanceOf(NotFoundException);
+      await expect(service.discoverBill({ userId: 'operator-1' }, 'biller-1', {})).rejects.toBeInstanceOf(NotFoundException);
     });
 
     it('throws NotFoundException when the source config exists but is inactive', async () => {
       prisma.biller.findUnique.mockResolvedValue({ id: 'biller-1', activeSourceMethod: 'QUERY_API', organizationId: 'org-1' });
       prisma.billSourceConfig.findUnique.mockResolvedValue({ isActive: false, config: {} });
 
-      await expect(service.discoverBill('biller-1', {})).rejects.toBeInstanceOf(NotFoundException);
+      await expect(service.discoverBill({ userId: 'operator-1' }, 'biller-1', {})).rejects.toBeInstanceOf(NotFoundException);
     });
 
     it('returns discovered: false with the failure reason when the provider finds nothing', async () => {
@@ -72,7 +72,7 @@ describe('BillDiscoveryService', () => {
       prisma.billSourceConfig.findUnique.mockResolvedValue({ isActive: true, config: { baseUrl: 'https://x.test' } });
       queryApiProvider.queryBill.mockResolvedValue({ found: false, bills: [], failureReason: 'no bill on file' });
 
-      const result = await service.discoverBill('biller-1', { customerRef: '0555000111' });
+      const result = await service.discoverBill({ userId: 'operator-1' }, 'biller-1', { customerRef: '0555000111' });
 
       expect(result).toEqual({ discovered: false, bill: null, failureReason: 'no bill on file' });
     });
@@ -87,12 +87,12 @@ describe('BillDiscoveryService', () => {
       const upsertedBill = { id: 'bill-1', externalBillId: 'BILL-1', amount: 15099, currency: 'LSL' };
       prisma.bill.upsert.mockResolvedValue(upsertedBill);
 
-      const result = await service.discoverBill('biller-1', { customerRef: '0555000111' });
+      const result = await service.discoverBill({ userId: 'operator-1' }, 'biller-1', { customerRef: '0555000111' });
 
       expect(prisma.bill.upsert).toHaveBeenCalledWith(
         expect.objectContaining({
-          where: { externalBillId: 'BILL-1' },
-          create: expect.objectContaining({ externalBillId: 'BILL-1', organizationId: 'org-1', billerId: 'biller-1', amount: 15099, currency: 'LSL' }),
+          where: expect.objectContaining({ externalBillId: 'BILL-1', billerId: 'biller-1' }),
+          create: expect.objectContaining({ externalBillId: 'BILL-1', organization: expect.objectContaining({ connect: expect.objectContaining({ id: 'org-1' }) }), biller: expect.objectContaining({ connect: expect.objectContaining({ id: 'biller-1' }) }), amount: 15099, currency: 'LSL' }),
           update: expect.objectContaining({ amount: 15099, currency: 'LSL' }),
         }),
       );
@@ -104,7 +104,7 @@ describe('BillDiscoveryService', () => {
       prisma.billSourceConfig.findUnique.mockResolvedValue({ isActive: true, config: { baseUrl: 'https://x.test' } });
       queryApiProvider.queryBill.mockResolvedValue({ found: false, bills: [] });
 
-      await service.discoverBill('biller-1', { customerRef: '0555000111', externalBillId: 'BILL-1' });
+      await service.discoverBill({ userId: 'operator-1' }, 'biller-1', { customerRef: '0555000111', externalBillId: 'BILL-1' });
 
       expect(queryApiProvider.queryBill).toHaveBeenCalledWith({
         billerId: 'biller-1',
