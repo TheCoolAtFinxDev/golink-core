@@ -37,16 +37,16 @@ import { InviteResult, VetxClientSummary, VetxUserRole } from '../core/models/ve
         <h3>Bootstrap first dashboard user</h3>
         <p class="muted">For a brand-new client — after this, that user can invite their own teammates.</p>
         <div class="field">
-          <label>Email</label>
-          <input [(ngModel)]="inviteEmail" type="email" placeholder="owner@client.co.ls" />
+          <label for="bootstrap-email">Email</label>
+          <input id="bootstrap-email" [(ngModel)]="inviteEmail" type="email" placeholder="owner@client.co.ls" />
         </div>
         <div class="field">
-          <label>Name</label>
-          <input [(ngModel)]="inviteName" placeholder="Jane Doe" />
+          <label for="bootstrap-name">Name</label>
+          <input id="bootstrap-name" [(ngModel)]="inviteName" placeholder="Jane Doe" />
         </div>
         <div class="field">
-          <label>Role</label>
-          <select [(ngModel)]="inviteRole">
+          <label for="bootstrap-role">Role</label>
+          <select id="bootstrap-role" [(ngModel)]="inviteRole">
             <option value="ADMIN">Admin</option>
             <option value="VIEWER">Viewer</option>
           </select>

@@ -21,12 +21,12 @@ import { VetxClientSummary, VetxClientType } from '../core/models/vetx.models';
     @if (showCreate()) {
       <div class="card" style="margin-bottom: 1.5rem;">
         <div class="field">
-          <label>Name</label>
-          <input [(ngModel)]="newName" placeholder="e.g. Acme Bank Ltd" />
+          <label for="new-client-name">Name</label>
+          <input id="new-client-name" [(ngModel)]="newName" placeholder="e.g. Acme Bank Ltd" />
         </div>
         <div class="field">
-          <label>Type</label>
-          <select [(ngModel)]="newType">
+          <label for="new-client-type">Type</label>
+          <select id="new-client-type" [(ngModel)]="newType">
             <option value="EXTERNAL">External customer</option>
             <option value="INTERNAL">Internal (Golink system)</option>
           </select>

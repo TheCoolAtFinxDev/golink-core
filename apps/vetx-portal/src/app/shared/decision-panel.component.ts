@@ -37,20 +37,20 @@ const OPEN_STATUSES = ['DRAFT', 'PENDING', 'IN_REVIEW'];
 
         @if (canDecide()) {
           <div class="field">
-            <label>Decision</label>
-            <select [(ngModel)]="decision">
+            <label for="decision-select">Decision</label>
+            <select id="decision-select" [(ngModel)]="decision">
               <option value="APPROVE" [disabled]="blocking().length > 0">Approve</option>
               <option value="REJECT">Reject</option>
               <option value="MANUAL_REVIEW">Send to manual review</option>
             </select>
           </div>
           <div class="field">
-            <label>Reason {{ decision === 'REJECT' ? '(required)' : '(optional)' }}</label>
-            <textarea [(ngModel)]="reason" rows="2"></textarea>
+            <label for="decision-reason">Reason {{ decision === 'REJECT' ? '(required)' : '(optional)' }}</label>
+            <textarea id="decision-reason" [(ngModel)]="reason" rows="2"></textarea>
           </div>
           <div class="field">
-            <label>Risk score (0–100, optional)</label>
-            <input type="number" min="0" max="100" [(ngModel)]="riskScore" />
+            <label for="decision-risk-score">Risk score (0–100, optional)</label>
+            <input id="decision-risk-score" type="number" min="0" max="100" [(ngModel)]="riskScore" />
           </div>
           @if (error()) {
             <p class="error-text">{{ error() }}</p>

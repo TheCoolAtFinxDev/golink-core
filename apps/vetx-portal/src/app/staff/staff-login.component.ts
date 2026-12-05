@@ -15,12 +15,12 @@ import { StaffAuthService } from '../core/auth/staff-auth.service';
 
         <form (ngSubmit)="submit()">
           <div class="field">
-            <label>Email</label>
-            <input type="email" name="email" [(ngModel)]="email" required autocomplete="username" />
+            <label for="staff-email">Email</label>
+            <input id="staff-email" type="email" name="email" [(ngModel)]="email" required autocomplete="username" />
           </div>
           <div class="field">
-            <label>Password</label>
-            <input type="password" name="password" [(ngModel)]="password" required autocomplete="current-password" />
+            <label for="staff-password">Password</label>
+            <input id="staff-password" type="password" name="password" [(ngModel)]="password" required autocomplete="current-password" />
           </div>
           @if (error()) {
             <p class="error-text">{{ error() }}</p>
