@@ -28,9 +28,6 @@
       "path": "./libs/transact-client"
     },
     {
-      "path": "./apps/transact-portal"
-    },
-    {
       "path": "./apps/collect-portal"
     },
     {
@@ -41,6 +38,9 @@
     },
     {
       "path": "./apps/vetx-portal"
+    },
+    {
+      "path": "./apps/identity-api"
     }
   ]
 }
