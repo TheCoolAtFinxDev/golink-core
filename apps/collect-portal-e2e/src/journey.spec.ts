@@ -78,7 +78,7 @@ test.describe('Collect journey with real API and PostgreSQL', () => {
     const bill = await db.bill.findUniqueOrThrow({ where: { externalBillId: id('invoice') } });
     expect(bill.amount).toBe(1234); expect(bill.organizationId).toBe(id('a'));
     const Redis = require('ioredis');
-    const redis = new Redis('redis://127.0.0.1:56379/12');
+    const redis = new Redis(process.env['COLLECT_PORTAL_TEST_REDIS_URL'] || 'redis://127.0.0.1:56379/12');
     try {
       await redis.xadd('golink.transact.events', '*', 'event', JSON.stringify({
         id: randomUUID(), type: 'transact.payment.status_changed', source: 'transact-api', subject: `payment:${id('payment')}`, version: 2, occurredAt: new Date().toISOString(),
