@@ -39,7 +39,7 @@ export class AdminService {
   }
 
   listCases(params: { clientId?: string; status?: KycCaseStatus; page?: number } = {}): Promise<PagedResult<KycCase>> {
-    let query = new URLSearchParams();
+    const query = new URLSearchParams();
     if (params.clientId) query.set('clientId', params.clientId);
     if (params.status) query.set('status', params.status);
     if (params.page) query.set('page', String(params.page));

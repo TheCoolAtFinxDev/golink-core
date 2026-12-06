@@ -131,7 +131,7 @@ Set \`maxUses: 1\` for one-time use links (e.g. single invoice). Omit for reusab
   @Post(':id/notify')
   @RequirePermission(PermissionCodes.PAYMENT_LINKS_MANAGE)
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Send payment link notification', description: 'Sends the payment link URL to the recipient via the specified channels. Requires \`recipientPhone\` / \`recipientEmail\` to be set on the link.' })
+  @ApiOperation({ summary: 'Send payment link notification', description: 'Sends the payment link URL to the recipient via the specified channels. Requires `recipientPhone` / `recipientEmail` to be set on the link.' })
   @ApiParam({ name: 'id', description: 'Payment link UUID' })
   @ApiResponse({ status: 200, description: 'Notification dispatched' })
   async notify(@Param('id') id: string, @Body() dto: NotifyPaymentLinkDto, @Req() req: { user: AuthUser }) {

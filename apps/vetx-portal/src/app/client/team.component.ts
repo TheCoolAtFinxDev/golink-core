@@ -17,16 +17,16 @@ import { InviteResult, VetxUserRole } from '../core/models/vetx.models';
 
     <div class="card">
       <div class="field">
-        <label>Email</label>
-        <input [(ngModel)]="email" type="email" placeholder="teammate@yourcompany.com" />
+        <label for="team-invite-email">Email</label>
+        <input id="team-invite-email" [(ngModel)]="email" type="email" placeholder="teammate@yourcompany.com" />
       </div>
       <div class="field">
-        <label>Name</label>
-        <input [(ngModel)]="name" placeholder="Full name" />
+        <label for="team-invite-name">Name</label>
+        <input id="team-invite-name" [(ngModel)]="name" placeholder="Full name" />
       </div>
       <div class="field">
-        <label>Role</label>
-        <select [(ngModel)]="role">
+        <label for="team-invite-role">Role</label>
+        <select id="team-invite-role" [(ngModel)]="role">
           <option value="VIEWER">Viewer</option>
           <option value="ADMIN">Admin</option>
         </select>

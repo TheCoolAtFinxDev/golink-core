@@ -92,7 +92,7 @@ if (Math.abs(Date.now() / 1000 - Number(t)) > 300) throw new Error('Stale delive
   @Get()
   @ApiOperation({
     summary: 'List webhook endpoints',
-    description: 'Returns all active webhook endpoints for this merchant. The \`secret\` field is never returned after initial registration.',
+    description: 'Returns all active webhook endpoints for this merchant. The `secret` field is never returned after initial registration.',
   })
   @ApiResponse({ status: 200, description: 'Array of webhook endpoint records (secret omitted)' })
   list(@ApiClient() client: ApiClientContext) {

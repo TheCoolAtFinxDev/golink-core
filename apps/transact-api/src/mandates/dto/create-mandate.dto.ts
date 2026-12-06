@@ -20,7 +20,7 @@ prompt shown to the customer and must be passed back in Direct Debit Payment cal
   reference!: string;
 
   @ApiProperty({
-    description: 'Confirm the customer has agreed to your terms and conditions. Must be \`true\`.',
+    description: 'Confirm the customer has agreed to your terms and conditions. Must be `true`.',
     example: true,
   })
   @IsBoolean()
