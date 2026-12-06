@@ -13,7 +13,7 @@ if (databaseUrl) {
   if (!['localhost', '127.0.0.1'].includes(url.hostname) || url.port !== '55439' || url.pathname !== '/golink_portal_test') throw new Error('Use disposable localhost:55439/golink_portal_test only');
   api = spawn(process.execPath, [path.join(root, 'apps/collect-api/dist/main.js')], {
     cwd: os.tmpdir(), stdio: 'inherit',
-    env: { ...process.env, NODE_ENV: 'test', DATABASE_URL: databaseUrl, PORT: '4402', JWT_SECRET: 'collect-portal-test-only-secret', JWT_EXPIRES_IN: '1h', REDIS_URL: 'redis://127.0.0.1:56379/12', TRANSACT_INTERNAL_API_KEY: '', TRANSACT_API_URL: 'http://127.0.0.1:1', VETX_API_URL: 'http://127.0.0.1:1', VETX_API_KEY: '' },
+    env: { ...process.env, NODE_ENV: 'test', DATABASE_URL: databaseUrl, PORT: '4402', JWT_SECRET: 'collect-portal-test-only-secret', JWT_EXPIRES_IN: '1h', REDIS_URL: process.env.COLLECT_PORTAL_TEST_REDIS_URL || 'redis://127.0.0.1:56379/12', TRANSACT_INTERNAL_API_KEY: '', TRANSACT_API_URL: 'http://127.0.0.1:1', VETX_API_URL: 'http://127.0.0.1:1', VETX_API_KEY: '' },
   });
   api.on('exit', code => { if (code) process.exit(code); });
 }
